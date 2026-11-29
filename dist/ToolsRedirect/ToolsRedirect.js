@@ -73,6 +73,7 @@ var SUFFIX_APPEND = 0;
 var SUFFIX_REPLACE = 1;
 var SUFFIX_SETDEFAULT = 2;
 var VARIANTS = ["zh-hans", "zh-hant", "zh-cn", "zh-hk", "zh-mo", "zh-sg", "zh-my", "zh-tw"];
+var CREATE_INTERVAL = 1e3;
 //! src/ToolsRedirect/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
 var api = (0, import_ext_gadget.initMwApi)(`ToolsRedirect/${version}`);
@@ -119,6 +120,17 @@ var IS_CATEGORY = wgNamespaceNumber === 14;
 var findRedirectCallbacks = [];
 var pageWithRedirectTextSuffix = {};
 var redirectExcludes = {};
+var createProgressListener = null;
+var sleep = (milliseconds) => {
+  return new Promise((resolve) => {
+    setTimeout(resolve, milliseconds);
+  });
+};
+var reportCreateProgress = (progress) => {
+  if (createProgressListener) {
+    createProgressListener(progress);
+  }
+};
 var findRedirectCallback = function(callback, ...args) {
   if (callback) {
     findRedirectCallbacks[findRedirectCallbacks.length] = callback;
@@ -196,10 +208,20 @@ var ToolsRedirect = {
   },
   create(pagenames) {
     const self = this;
+    const showProgress = pagenames.length > 1;
     $("p.desc", self.tabs.create.cont).text(getMessage("createloading"));
     $("p[class!=desc]", self.tabs.create.cont).remove();
     self.loading(self.tabs.create.cont);
-    void self.bulkEdit(pagenames, getMessage(IS_CATEGORY ? "createtext-category" : "createtext").replace("$1", wgPageName), getMessage("createsummary").replace("$1", wgPageName)).then(() => {
+    if (showProgress) {
+      reportCreateProgress({
+        total: pagenames.length,
+        done: 0,
+        title: "",
+        failedTitles: [],
+        finished: false
+      });
+    }
+    void self.bulkEditSequential(pagenames, getMessage(IS_CATEGORY ? "createtext-category" : "createtext").replace("$1", wgPageName), getMessage("createsummary").replace("$1", wgPageName), showProgress ? reportCreateProgress : void 0).then(() => {
       setTimeout(() => {
         self.loaded(self.tabs.create.cont);
         self.tabs.view.loaded = false;
@@ -244,6 +266,77 @@ ${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
       }
       return $.when(...deferreds);
     });
+  },
+  bulkEditSequential(titles, text, summary, onProgress) {
+    const self = this;
+    titles = titles.filter((v, i, arr) => {
+      return arr.indexOf(v) === i;
+    });
+    const deferred = $.Deferred();
+    const failedTitles = [];
+    let total = 0;
+    void (async () => {
+      const {
+        query
+      } = await api.post({
+        action: "query",
+        format: "json",
+        formatversion: "2",
+        prop: "info",
+        titles
+      });
+      const pages = query.pages;
+      total = pages.length;
+      for (const [index, {
+        title
+      }] of pages.entries()) {
+        onProgress === null || onProgress === void 0 || onProgress({
+          total,
+          done: index,
+          title,
+          failedTitles: [...failedTitles],
+          finished: false
+        });
+        try {
+          await api.postWithToken("csrf", {
+            action: "edit",
+            format: "json",
+            formatversion: "2",
+            title,
+            text: self.addRedirectTextSuffix(title, text),
+            summary,
+            tags: apiTag
+          });
+        } catch {
+          failedTitles[failedTitles.length] = title;
+        }
+        onProgress === null || onProgress === void 0 || onProgress({
+          total,
+          done: index + 1,
+          title,
+          failedTitles: [...failedTitles],
+          finished: false
+        });
+        if (index + 1 < total) {
+          await sleep(CREATE_INTERVAL);
+        }
+      }
+      deferred.resolveWith(self, [failedTitles]);
+    })().catch((error) => {
+      deferred.rejectWith(self, [error]);
+    }).finally(() => {
+      onProgress === null || onProgress === void 0 || onProgress({
+        total,
+        done: total,
+        title: "",
+        failedTitles: [...failedTitles],
+        finished: true
+      });
+    });
+    return deferred.promise();
+  },
+  onCreateProgress(listener) {
+    createProgressListener = listener;
   },
   bulkEditByRegex(titles, regex, text, summary) {
     titles = titles.filter((v, i, arr) => {
@@ -717,6 +810,50 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     const activeTab = (0, import_vue2.ref)("view");
     const viewContainer = (0, import_vue2.ref)();
     const createContainer = (0, import_vue2.ref)();
+    const createProgress = (0, import_vue2.ref)(null);
+    const isProgressOpen = (0, import_vue2.ref)(false);
+    props.controller.onCreateProgress((progress) => {
+      const isRunning = createProgress.value !== null && !createProgress.value.finished;
+      createProgress.value = progress;
+      if (progress && !isRunning) {
+        isProgressOpen.value = true;
+      }
+    });
+    const progressMax = (0, import_vue2.computed)(() => {
+      var _createProgress$value;
+      return Math.max(((_createProgress$value = createProgress.value) === null || _createProgress$value === void 0 ? void 0 : _createProgress$value.total) ?? 0, 1);
+    });
+    const progressValue = (0, import_vue2.computed)(() => {
+      var _createProgress$value2;
+      return ((_createProgress$value2 = createProgress.value) === null || _createProgress$value2 === void 0 ? void 0 : _createProgress$value2.done) ?? 0;
+    });
+    const progressStatus = (0, import_vue2.computed)(() => {
+      const progress = createProgress.value;
+      if (!progress) {
+        return "";
+      }
+      if (!progress.total) {
+        return progress.finished ? getMessage("progressinterrupted") : getMessage("progresswaiting");
+      }
+      if (progress.finished) {
+        return progress.failedTitles.length ? getMessage("progressfailed").replace("$1", String(progress.total)).replace("$2", String(progress.failedTitles.length)) : getMessage("progressdone").replace("$1", String(progress.total));
+      }
+      return getMessage("progresscreating").replace("$1", String(Math.min(progress.done + 1, progress.total))).replace("$2", String(progress.total));
+    });
+    const progressCurrentTitle = (0, import_vue2.computed)(() => {
+      const progress = createProgress.value;
+      if (!progress || progress.finished || !progress.title) {
+        return "";
+      }
+      return getMessage("progresscurrent").replace("$1", progress.title);
+    });
+    const progressFailedTitles = (0, import_vue2.computed)(() => {
+      const progress = createProgress.value;
+      if (!(progress !== null && progress !== void 0 && progress.finished) || !progress.failedTitles.length) {
+        return "";
+      }
+      return getMessage("progressfailedlist").replace("$1", progress.failedTitles.join("、"));
+    });
     const open = () => {
       isOpen.value = true;
     };
@@ -749,6 +886,13 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       activeTab,
       viewContainer,
       createContainer,
+      createProgress,
+      isProgressOpen,
+      progressMax,
+      progressValue,
+      progressStatus,
+      progressCurrentTitle,
+      progressFailedTitles,
       open,
       loadTab,
       get CdxButton() {
@@ -756,6 +900,9 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       },
       get CdxDialog() {
         return import_codex.CdxDialog;
+      },
+      get CdxProgressBar() {
+        return import_codex.CdxProgressBar;
       },
       get getMessage() {
         return getMessage;
@@ -783,55 +930,109 @@ var _hoisted_3 = {
   class: "dialog-redirect tab-redirect",
   role: "tabpanel"
 };
+var _hoisted_4 = {
+  class: "tools-redirect-progress"
+};
+var _hoisted_5 = {
+  class: "tools-redirect-progress__status"
+};
+var _hoisted_6 = {
+  key: 0,
+  class: "tools-redirect-progress__title"
+};
+var _hoisted_7 = {
+  key: 1,
+  class: "tools-redirect-progress__failed"
+};
 function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue3.openBlock)(), (0, import_vue3.createBlock)($setup["CdxDialog"], {
-    open: $setup.isOpen,
-    "onUpdate:open": _cache[2] || (_cache[2] = ($event) => $setup.isOpen = $event),
-    title: $setup.getMessage("dlgtitle"),
-    "use-close-button": true
-  }, {
-    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createElementVNode)("div", _hoisted_1, [(0, import_vue3.createVNode)($setup["CdxButton"], {
-      weight: $setup.activeTab === "view" ? "primary" : "quiet",
-      role: "tab",
-      "aria-selected": $setup.activeTab === "view",
-      onClick: _cache[0] || (_cache[0] = ($event) => $setup.activeTab = "view")
+  return (0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)(
+    import_vue3.Fragment,
+    null,
+    [(0, import_vue3.createVNode)($setup["CdxDialog"], {
+      open: $setup.isOpen,
+      "onUpdate:open": _cache[2] || (_cache[2] = ($event) => $setup.isOpen = $event),
+      title: $setup.getMessage("dlgtitle"),
+      "use-close-button": true
     }, {
-      default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
-        (0, import_vue3.toDisplayString)($setup.getMessage("tabviewtitle")),
-        1
-        /* TEXT */
-      )]),
+      default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createElementVNode)("div", _hoisted_1, [(0, import_vue3.createVNode)($setup["CdxButton"], {
+        weight: $setup.activeTab === "view" ? "primary" : "quiet",
+        role: "tab",
+        "aria-selected": $setup.activeTab === "view",
+        onClick: _cache[0] || (_cache[0] = ($event) => $setup.activeTab = "view")
+      }, {
+        default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+          (0, import_vue3.toDisplayString)($setup.getMessage("tabviewtitle")),
+          1
+          /* TEXT */
+        )]),
+        _: 1
+        /* STABLE */
+      }, 8, ["weight", "aria-selected"]), (0, import_vue3.createVNode)($setup["CdxButton"], {
+        weight: $setup.activeTab === "create" ? "primary" : "quiet",
+        role: "tab",
+        "aria-selected": $setup.activeTab === "create",
+        onClick: _cache[1] || (_cache[1] = ($event) => $setup.activeTab = "create")
+      }, {
+        default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+          (0, import_vue3.toDisplayString)($setup.getMessage("tabcreatetitle")),
+          1
+          /* TEXT */
+        )]),
+        _: 1
+        /* STABLE */
+      }, 8, ["weight", "aria-selected"])]), (0, import_vue3.withDirectives)((0, import_vue3.createElementVNode)(
+        "div",
+        _hoisted_2,
+        null,
+        512
+        /* NEED_PATCH */
+      ), [[import_vue3.vShow, $setup.activeTab === "view"]]), (0, import_vue3.withDirectives)((0, import_vue3.createElementVNode)(
+        "div",
+        _hoisted_3,
+        null,
+        512
+        /* NEED_PATCH */
+      ), [[import_vue3.vShow, $setup.activeTab === "create"]])]),
       _: 1
       /* STABLE */
-    }, 8, ["weight", "aria-selected"]), (0, import_vue3.createVNode)($setup["CdxButton"], {
-      weight: $setup.activeTab === "create" ? "primary" : "quiet",
-      role: "tab",
-      "aria-selected": $setup.activeTab === "create",
-      onClick: _cache[1] || (_cache[1] = ($event) => $setup.activeTab = "create")
+    }, 8, ["open", "title"]), (0, import_vue3.createVNode)($setup["CdxDialog"], {
+      open: $setup.isProgressOpen,
+      "onUpdate:open": _cache[3] || (_cache[3] = ($event) => $setup.isProgressOpen = $event),
+      title: $setup.getMessage("progresstitle"),
+      "use-close-button": false,
+      "default-action": {
+        label: $setup.getMessage("progressclose")
+      },
+      onDefault: _cache[4] || (_cache[4] = ($event) => $setup.isProgressOpen = false)
     }, {
-      default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
-        (0, import_vue3.toDisplayString)($setup.getMessage("tabcreatetitle")),
+      default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createElementVNode)("div", _hoisted_4, [(0, import_vue3.createElementVNode)(
+        "p",
+        _hoisted_5,
+        (0, import_vue3.toDisplayString)($setup.progressStatus),
         1
         /* TEXT */
-      )]),
+      ), (0, import_vue3.createVNode)($setup["CdxProgressBar"], {
+        value: $setup.progressValue,
+        max: $setup.progressMax
+      }, null, 8, ["value", "max"]), $setup.progressCurrentTitle ? ((0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)(
+        "p",
+        _hoisted_6,
+        (0, import_vue3.toDisplayString)($setup.progressCurrentTitle),
+        1
+        /* TEXT */
+      )) : (0, import_vue3.createCommentVNode)("v-if", true), $setup.progressFailedTitles ? ((0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)(
+        "p",
+        _hoisted_7,
+        (0, import_vue3.toDisplayString)($setup.progressFailedTitles),
+        1
+        /* TEXT */
+      )) : (0, import_vue3.createCommentVNode)("v-if", true)])]),
       _: 1
       /* STABLE */
-    }, 8, ["weight", "aria-selected"])]), (0, import_vue3.withDirectives)((0, import_vue3.createElementVNode)(
-      "div",
-      _hoisted_2,
-      null,
-      512
-      /* NEED_PATCH */
-    ), [[import_vue3.vShow, $setup.activeTab === "view"]]), (0, import_vue3.withDirectives)((0, import_vue3.createElementVNode)(
-      "div",
-      _hoisted_3,
-      null,
-      512
-      /* NEED_PATCH */
-    ), [[import_vue3.vShow, $setup.activeTab === "create"]])]),
-    _: 1
-    /* STABLE */
-  }, 8, ["open", "title"]);
+    }, 8, ["open", "title", "default-action"])],
+    64
+    /* STABLE_FRAGMENT */
+  );
 }
 //! src/ToolsRedirect/App.vue
 App_default.render = render;
@@ -878,7 +1079,16 @@ var setMessages = () => {
     "toolsredirect-createtext-category": "{{分类重定向|$1}}",
     "toolsredirect-createsummary": "编辑工具：自动创建重定向到[[$1]]",
     "toolsredirect-errcycleredirect": "无法自动修复：发现循环重定向",
-    "toolsredirect-refresh": "刷新"
+    "toolsredirect-refresh": "刷新",
+    "toolsredirect-progresstitle": "重定向创建进度",
+    "toolsredirect-progresswaiting": "正在准备创建重定向……",
+    "toolsredirect-progresscreating": "正在创建第$1个重定向（共$2个）",
+    "toolsredirect-progressinterrupted": "创建过程中断，请稍后重试。",
+    "toolsredirect-progresscurrent": "当前页面：$1",
+    "toolsredirect-progressdone": "已创建$1个重定向。",
+    "toolsredirect-progressfailed": "共$1个重定向，其中$2个创建失败。",
+    "toolsredirect-progressfailedlist": "创建失败：$1",
+    "toolsredirect-progressclose": "关闭"
   };
   const DEFAULT_MESSAGES_HANT = {
     "toolsredirect-btntitle": "重新導向",
@@ -905,7 +1115,16 @@ var setMessages = () => {
     "toolsredirect-createtext-category": "{{分类重定向|$1}}",
     "toolsredirect-createsummary": "編輯工具：自動創建重新導向到[[$1]]",
     "toolsredirect-errcycleredirect": "無法自動修復：發現循環重新導向",
-    "toolsredirect-refresh": "刷新"
+    "toolsredirect-refresh": "刷新",
+    "toolsredirect-progresstitle": "重新導向創建進度",
+    "toolsredirect-progresswaiting": "正在準備創建重新導向……",
+    "toolsredirect-progresscreating": "正在創建第$1個重新導向（共$2個）",
+    "toolsredirect-progressinterrupted": "創建過程中斷，請稍後重試。",
+    "toolsredirect-progresscurrent": "當前頁面：$1",
+    "toolsredirect-progressdone": "已創建$1個重新導向。",
+    "toolsredirect-progressfailed": "共$1個重新導向，其中$2個創建失敗。",
+    "toolsredirect-progressfailedlist": "創建失敗：$1",
+    "toolsredirect-progressclose": "關閉"
   };
   if (["zh-hant", "zh-hk", "zh-mo", "zh-tw"].includes(wgUserLanguage)) {
     mw.messages.set(DEFAULT_MESSAGES_HANT);

@@ -1,6 +1,6 @@
 import * as OPTIONS from '../options.json';
-import {RedirectCallback, RedirectMethod, ToolsRedirectApi} from './types';
-import {SUFFIX_APPEND, SUFFIX_REPLACE, SUFFIX_SETDEFAULT, VARIANTS} from './constant';
+import {CREATE_INTERVAL, SUFFIX_APPEND, SUFFIX_REPLACE, SUFFIX_SETDEFAULT, VARIANTS} from './constant';
+import {RedirectCallback, RedirectCreateProgress, RedirectMethod, ToolsRedirectApi} from './types';
 import {api} from './api';
 import {fixNamespace} from './util/fixNamespace';
 import {getMessage} from './util/getMessage';
@@ -9,6 +9,19 @@ const IS_CATEGORY = wgNamespaceNumber === 14;
 let findRedirectCallbacks: RedirectCallback[] = [];
 const pageWithRedirectTextSuffix: Record<string, string[]> = {};
 const redirectExcludes: Record<string, boolean> = {};
+let createProgressListener: ((progress: RedirectCreateProgress | null) => void) | null = null;
+
+const sleep = (milliseconds: number): Promise<void> => {
+	return new Promise((resolve) => {
+		setTimeout(resolve, milliseconds);
+	});
+};
+
+const reportCreateProgress = (progress: RedirectCreateProgress | null): void => {
+	if (createProgressListener) {
+		createProgressListener(progress);
+	}
+};
 
 /**
  * Add new custom callback for finding new potential redirect titles.
@@ -104,14 +117,19 @@ const ToolsRedirect: ToolsRedirectApi = {
 	},
 	create(pagenames) {
 		const self = this;
+		const showProgress = pagenames.length > 1;
 		$('p.desc', self.tabs.create.cont).text(getMessage('createloading'));
 		$('p[class!=desc]', self.tabs.create.cont).remove();
 		self.loading(self.tabs.create.cont);
+		if (showProgress) {
+			reportCreateProgress({total: pagenames.length, done: 0, title: '', failedTitles: [], finished: false});
+		}
 		void self
-			.bulkEdit(
+			.bulkEditSequential(
 				pagenames,
 				getMessage(IS_CATEGORY ? 'createtext-category' : 'createtext').replace('$1', wgPageName),
-				getMessage('createsummary').replace('$1', wgPageName)
+				getMessage('createsummary').replace('$1', wgPageName),
+				showProgress ? reportCreateProgress : undefined
 			)
 			.then(() => {
 				// delay load before the asynchronous tasks on server finished
@@ -156,6 +174,76 @@ const ToolsRedirect: ToolsRedirectApi = {
 				}
 				return $.when(...deferreds);
 			});
+	},
+	bulkEditSequential(titles, text, summary, onProgress) {
+		const self = this;
+		titles = titles.filter((v, i, arr) => {
+			return arr.indexOf(v) === i;
+		});
+		const deferred = $.Deferred<string[]>();
+		const failedTitles: string[] = [];
+		let total = 0;
+		void (async (): Promise<void> => {
+			const {query} = await api.post({
+				action: 'query',
+				format: 'json',
+				formatversion: '2',
+				prop: 'info',
+				titles,
+			});
+			const pages: {title: string}[] = query.pages;
+			total = pages.length;
+			for (const [index, {title}] of pages.entries()) {
+				onProgress?.({
+					total,
+					done: index,
+					title,
+					failedTitles: [...failedTitles],
+					finished: false,
+				});
+				try {
+					await api.postWithToken('csrf', {
+						action: 'edit',
+						format: 'json',
+						formatversion: '2',
+						title,
+						text: self.addRedirectTextSuffix(title, text),
+						summary,
+						tags: OPTIONS.apiTag,
+					});
+				} catch {
+					failedTitles[failedTitles.length] = title;
+				}
+				onProgress?.({
+					total,
+					done: index + 1,
+					title,
+					failedTitles: [...failedTitles],
+					finished: false,
+				});
+				if (index + 1 < total) {
+					// Never send two creation requests at the same time
+					await sleep(CREATE_INTERVAL);
+				}
+			}
+			deferred.resolveWith(self, [failedTitles]);
+		})()
+			.catch((error: unknown) => {
+				deferred.rejectWith(self, [error]);
+			})
+			.finally(() => {
+				onProgress?.({
+					total,
+					done: total,
+					title: '',
+					failedTitles: [...failedTitles],
+					finished: true,
+				});
+			});
+		return deferred.promise();
+	},
+	onCreateProgress(listener) {
+		createProgressListener = listener;
 	},
 	bulkEditByRegex(titles, regex, text, summary) {
 		titles = titles.filter((v, i, arr) => {

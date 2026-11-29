@@ -70,6 +70,21 @@
 .dialog-redirect[data-v-59c8339e] a.new:visited {
   color: #a55858;
 }
+.tools-redirect-progress[data-v-59c8339e] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: min(85vw, 25rem);
+}
+.tools-redirect-progress__status[data-v-59c8339e],
+.tools-redirect-progress__title[data-v-59c8339e],
+.tools-redirect-progress__failed[data-v-59c8339e] {
+  margin: 0;
+  word-break: break-word;
+}
+.tools-redirect-progress__failed[data-v-59c8339e] {
+  color: #d73333;
+}
 
 /* </nowiki> */
 
