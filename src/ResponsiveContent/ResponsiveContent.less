@@ -5,12 +5,14 @@
 @media (min-width: 1440px) {
 	:not(@{root_not_selector}) .ns-0 {
 		.mw-body-content {
-			.mw-parser-output {
+			.mw-parser-output,
+			.mw-parser-output > section {
 				& > * {
 					margin-right: 350px !important;
 				}
 
-				& > .mw-parser-output {
+				& > .mw-parser-output,
+				& > section {
 					margin-right: 0 !important;
 					margin-left: 0 !important;
 				}
@@ -87,27 +89,33 @@
 				}
 			}
 
-			.ext-WikiEditor-realtimepreview-preview .mw-parser-output {
+			.ext-WikiEditor-realtimepreview-preview {
+				.mw-parser-output,
+				.mw-parser-output > section {
+					& > :is(ul, ol, li) {
+						margin-right: 0 !important;
+					}
+
+					& > *:not(ul, ol, li) {
+						max-width: 100%;
+						margin-right: 0 !important;
+						margin-left: 0 !important;
+					}
+				}
+			}
+		}
+
+		.ve-init-mw-desktopArticleTarget .mw-body-content {
+			.mw-parser-output,
+			.mw-parser-output > section {
 				& > :is(ul, ol, li) {
 					margin-right: 0 !important;
 				}
 
 				& > *:not(ul, ol, li) {
-					max-width: 100%;
 					margin-right: 0 !important;
 					margin-left: 0 !important;
 				}
-			}
-		}
-
-		.ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output {
-			& > :is(ul, ol, li) {
-				margin-right: 0 !important;
-			}
-
-			& > *:not(ul, ol, li) {
-				margin-right: 0 !important;
-				margin-left: 0 !important;
 			}
 		}
 	}
