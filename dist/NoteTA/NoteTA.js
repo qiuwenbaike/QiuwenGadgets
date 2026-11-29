@@ -237,9 +237,11 @@ function assert(value, valueName) {
   }
 }
 //! src/NoteTA/modules/util/convertCollapsibles.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
 var convertCollapsibles = (html) => {
   const template = document.createElement("template");
   template.innerHTML = html;
+  (0, import_ext_gadget3.unwrapSections)(template.content);
   for (const collapsible of template.content.querySelectorAll(".mw-collapsible")) {
     const details = document.createElement("details");
     details.open = !collapsible.classList.contains("mw-collapsed");
@@ -548,7 +550,7 @@ var initGlobalMethods = ($body) => {
   return globalMethods;
 };
 //! src/NoteTA/NoteTA.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
+var import_ext_gadget4 = require("ext.gadget.Util");
 //! src/NoteTA/modules/util/generatePortletLink.ts
 var generatePortletLink = (hash) => {
   if (!portletId) {
@@ -599,7 +601,7 @@ mw.hook("wikipage.content").add(function noteTA($content) {
       $element = $portletLink;
     }
     const openerListener = (event) => {
-      if (!(0, import_ext_gadget3.checkA11yConfirmKey)(event)) {
+      if (!(0, import_ext_gadget4.checkA11yConfirmKey)(event)) {
         return;
       }
       event.preventDefault();

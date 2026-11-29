@@ -307,7 +307,16 @@ friendlytag.callback = (): void => {
 			// Look for existing maintenance tags in the lead section and put them in array
 			// All tags are HTML table elements that are direct children of .mw-parser-output,
 			// except when they are within {{multiple issues}}
-			for (const e of $body.find('.mw-parser-output').children().toArray()) {
+			// The Parsoid parser wraps content blocks in <section> tags, so flatten one level
+			const leadChildren: Element[] = [];
+			for (const child of $body.find('.mw-parser-output').children().toArray()) {
+				if (child.tagName === 'SECTION') {
+					leadChildren.push(...child.children);
+				} else {
+					leadChildren.push(child);
+				}
+			}
+			for (const e of leadChildren) {
 				// break out on encountering the first heading, which means we are no
 				// longer in the lead section
 				if (e.tagName === 'H2') {

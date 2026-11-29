@@ -3119,7 +3119,15 @@ friendlytag.callback = () => {
   if (currentMode === "article") {
     const presentTags = [];
     if (canRemove) {
-      for (const e of $body3.find(".mw-parser-output").children().toArray()) {
+      const leadChildren = [];
+      for (const child of $body3.find(".mw-parser-output").children().toArray()) {
+        if (child.tagName === "SECTION") {
+          leadChildren.push(...child.children);
+        } else {
+          leadChildren.push(child);
+        }
+      }
+      for (const e of leadChildren) {
         if (e.tagName === "H2") {
           break;
         }
@@ -4887,6 +4895,7 @@ twinklebatchprotect.callback = () => {
 Twinkle.batchprotect = twinklebatchprotect;
 Twinkle.addInitCallback(twinklebatchprotect, "batchprotect");
 //! src/TwinkleCore/modules/twinkleclose.ts
+var import_ext_gadget4 = require("ext.gadget.Util");
 /*! Twinkle.js - twinkleclose.ts */
 var twinkleclose = () => {
   if (Twinkle.getPref("XfdClose") === "hide" || !/^Qiuwen([_ ]talk)?:存废讨论\/记录(?:\/\d+){3}$/.test(mw.config.get("wgPageName"))) {
@@ -4905,57 +4914,74 @@ var addLinks = ($content) => {
     span.appendChild(document.createTextNode(content));
     return span;
   };
-  $content.find("h1:has(.mw-headline),h2:has(.mw-headline),h3:has(.mw-headline),h4:has(.mw-headline),h5:has(.mw-headline),h6:has(.mw-headline)").each((index, element) => {
+  const headings = $content.find("h1, h2, h3, h4, h5, h6").filter((_index, element) => {
+    const id = (0, import_ext_gadget4.getHeadingId)(element);
+    return id !== "" && !id.startsWith("mw-toc") && element.closest("#toc, .toc, nav") === null;
+  }).toArray();
+  for (const [index, element] of headings.entries()) {
     element.dataset["section"] = String(index + 1);
-  });
-  const selector = ":has(.mw-headline a:only-of-type):not(:has(+ div.NavFrame))";
-  const titles = $content.find(`h2${selector}:not(:has(+ p + h3)), h3${selector}`);
+  }
+  const isFollowedByNavFrame = (heading) => {
+    var _next2;
+    let next = (heading.closest(".mw-heading") ?? heading).nextElementSibling;
+    while (((_next = next) === null || _next === void 0 ? void 0 : _next.tagName) === "SECTION") {
+      var _next;
+      next = next.nextElementSibling;
+    }
+    return ((_next2 = next) === null || _next2 === void 0 ? void 0 : _next2.classList.contains("NavFrame")) ?? false;
+  };
+  const subscribeLinkSelector = ".ext-discussiontools-init-section-subscribe-link";
   const delNode = document.createElement("strong");
   const delLink = document.createElement("a");
   delLink.appendChild(spanTag("Black", "["));
   delLink.appendChild(spanTag("Red", uls("关闭讨论", "關閉討論")));
   delLink.appendChild(spanTag("Black", "]"));
   delNode.appendChild(delLink);
-  for (const current of titles) {
-    const headlinehref = $(current).find(".mw-headline a:not(.ext-discussiontools-init-section-subscribe-link)").attr("href");
-    if (headlinehref !== void 0) {
-      let title = null;
-      if (headlinehref.includes("redlink=1")) {
-        title = headlinehref.slice(19, -22);
-      } else {
-        const m = headlinehref.match(/\/wiki\/([^?]+)/);
-        if (m !== null) {
-          title = m[1] ?? null;
-        }
-      }
-      if (title !== null) {
-        let normalized;
-        try {
-          normalized = decodeURIComponent(title);
-        } catch (error) {
-          if (!(error instanceof URIError)) {
-            throw error;
-          }
-          normalized = title;
-        }
-        normalized = normalized.replace(/_/g, " ");
-        const pagenotexist = $(current).find(".mw-headline a").hasClass("new");
-        const section = current.dataset["section"];
-        const [node] = current.querySelectorAll(".mw-headline");
-        if (!node || section === void 0) {
-          continue;
-        }
-        node.appendChild(document.createTextNode(" "));
-        const tmpNode = delNode.cloneNode(true);
-        const anchor = tmpNode.firstChild;
-        anchor.href = `#${section}`;
-        $(anchor).on("click", () => {
-          twinkleclose.callback(normalized, section, pagenotexist);
-          return false;
-        });
-        node.appendChild(tmpNode);
+  for (const [index, current] of headings.entries()) {
+    if (!current.matches("h2, h3") || isFollowedByNavFrame(current)) {
+      continue;
+    }
+    if (current.matches("h2")) {
+      const nextHeading = headings[index + 1];
+      if (nextHeading !== null && nextHeading !== void 0 && nextHeading.matches("h3, h4, h5, h6")) {
+        continue;
       }
     }
+    const link = $(current).find(`a:not(${subscribeLinkSelector})`).get(0);
+    if (!link) {
+      continue;
+    }
+    const href = link.getAttribute("href") ?? "";
+    const match = href.match(/\/wiki\/([^?#]+)/) ?? href.match(/^\.\/([^?#]+)/);
+    if (!match) {
+      continue;
+    }
+    const title = match[1];
+    let normalized;
+    try {
+      normalized = decodeURIComponent(title);
+    } catch (error) {
+      if (!(error instanceof URIError)) {
+        throw error;
+      }
+      normalized = title;
+    }
+    normalized = normalized.replace(/_/g, " ");
+    const pagenotexist = link.classList.contains("new");
+    const section = current.dataset["section"];
+    if (section === void 0) {
+      continue;
+    }
+    const node = current.querySelector(".mw-headline") ?? current;
+    node.appendChild(document.createTextNode(" "));
+    const tmpNode = delNode.cloneNode(true);
+    const anchor = tmpNode.firstChild;
+    anchor.href = `#${section}`;
+    $(anchor).on("click", () => {
+      twinkleclose.callback(normalized, section, pagenotexist);
+      return false;
+    });
+    node.appendChild(tmpNode);
   }
 };
 twinkleclose.callback = (title, section, noop) => {

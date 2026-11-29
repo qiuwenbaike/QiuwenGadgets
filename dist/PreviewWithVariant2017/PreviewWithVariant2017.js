@@ -49,7 +49,7 @@
 
 // dist/PreviewWithVariant2017/PreviewWithVariant2017.js
 //! src/PreviewWithVariant2017/PreviewWithVariant2017.ts
-var import_ext_gadget2 = require("ext.gadget.Util");
+var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/PreviewWithVariant2017/options.json
 var configKey = "gadget-PreviewWithVariant2017__Initialized";
 //! src/PreviewWithVariant2017/modules/constant.ts
@@ -333,6 +333,7 @@ Preview_default.__scopeId = "data-v-a8871ef3";
 var Preview_default2 = Preview_default;
 //! src/PreviewWithVariant2017/modules/processVisualEditor.ts
 var import_vue4 = require("vue");
+var import_ext_gadget2 = require("ext.gadget.Util");
 PWV2017messages();
 var processVisualEditor = () => {
   const {
@@ -348,7 +349,9 @@ var processVisualEditor = () => {
     if (skin === "vector") {
       $result.addClass("vector-body");
     }
-    $result.append($("<h1>").addClass("firstHeading").html(title), $("<div>").addClass(`mw-content-${mw.config.get("wgVisualEditor").pageLanguageDir}`).attr("lang", ((_DATA$find = DATA.find((item) => item.var === variant)) === null || _DATA$find === void 0 ? void 0 : _DATA$find.htmlLang) ?? variant).html(wikitext), $.parseHTML(categories));
+    const $content = $("<div>").addClass(`mw-content-${mw.config.get("wgVisualEditor").pageLanguageDir}`).attr("lang", ((_DATA$find = DATA.find((item) => item.var === variant)) === null || _DATA$find === void 0 ? void 0 : _DATA$find.htmlLang) ?? variant).html(wikitext);
+    (0, import_ext_gadget2.unwrapSections)($content[0]);
+    $result.append($("<h1>").addClass("firstHeading").html(title), $content, $.parseHTML(categories));
     const $preview = $result;
     mw.hook("wikipage.content").fire($preview);
     const previewElement = $preview[0];
@@ -420,7 +423,7 @@ var processVisualEditor = () => {
   }
 };
 //! src/PreviewWithVariant2017/PreviewWithVariant2017.ts
-void (0, import_ext_gadget2.getBody)().then(() => {
+void (0, import_ext_gadget3.getBody)().then(() => {
   mw.hook("ve.saveDialog.stateChanged").add(() => {
     processVisualEditor();
   });

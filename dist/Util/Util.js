@@ -74,9 +74,13 @@ __export(Util_exports, {
   delay: () => delay,
   generateArray: () => generateArray,
   getBody: () => getBody,
+  getHeadingEditSection: () => getHeadingEditSection,
+  getHeadingId: () => getHeadingId,
+  getNearestPrecedingHeading: () => getNearestPrecedingHeading,
   initMwApi: () => initMwApi,
   scrollTop: () => scrollTop,
   uniqueArray: () => uniqueArray,
+  unwrapSections: () => unwrapSections,
   userIsInGroup: () => userIsInGroup
 });
 module.exports = __toCommonJS(Util_exports);
@@ -179,6 +183,36 @@ var getBody = () => {
     return $body;
   });
 };
+//! src/Util/modules/sectionHeading.ts
+var HEADINGS = "h1, h2, h3, h4, h5, h6";
+var getHeadingId = (heading) => {
+  var _heading$querySelecto;
+  return heading.id || ((_heading$querySelecto = heading.querySelector(".mw-headline")) === null || _heading$querySelecto === void 0 ? void 0 : _heading$querySelecto.id) || "";
+};
+var getHeadingEditSection = (heading) => {
+  const own = heading.querySelector(".mw-editsection");
+  if (own) {
+    return own;
+  }
+  const wrapper = heading.closest(".mw-heading") ?? heading.parentElement;
+  return (wrapper === null || wrapper === void 0 ? void 0 : wrapper.querySelector(":scope > .mw-editsection")) ?? null;
+};
+var getNearestPrecedingHeading = (element) => {
+  for (let current = element; current && current !== document.body; current = current.parentElement) {
+    let sibling = current.previousElementSibling;
+    while (sibling) {
+      if (sibling.matches(HEADINGS)) {
+        return sibling;
+      }
+      const nested = [...sibling.querySelectorAll(HEADINGS)].at(-1) ?? null;
+      if (nested) {
+        return nested;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+  }
+  return null;
+};
 //! src/Util/modules/mwUri.ts
 var MwUri = class extends URL {
   constructor(url, base = location.origin) {
@@ -217,6 +251,12 @@ var userIsInGroup = (groups) => {
   return [...wgUserGroups || [], ...wgGlobalGroups || []].some((element) => {
     return generateArray(groups).includes(element);
   });
+};
+//! src/Util/modules/unwrapSections.ts
+var unwrapSections = (root) => {
+  for (const section of root.querySelectorAll("section")) {
+    section.replaceWith(...section.childNodes);
+  }
 };
 
 })();

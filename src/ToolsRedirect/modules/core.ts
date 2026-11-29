@@ -557,7 +557,10 @@ const ToolsRedirect: ToolsRedirectApi = {
 		const frcDeferreds = [];
 		const container = self.tabs.create.cont;
 		const $body = $('body');
-		const $content = $body.find('#mw-content-text > div.mw-parser-output');
+		// descendant lookup: Parsoid output may wrap `.mw-parser-output` in `<section>` tags
+		const $content =
+			$body.find('#mw-content-text > div.mw-parser-output') ??
+			$body.find('#mw-content-text .mw-parser-output').first();
 		const deferred = $.Deferred();
 		let titles: string[] = [];
 		self.loading(container);

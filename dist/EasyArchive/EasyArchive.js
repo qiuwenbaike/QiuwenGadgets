@@ -131,6 +131,7 @@ var mountPointSelector = "#footer-info,.page-info";
 var version = "1.0";
 //! src/EasyArchive/modules/loadEasyArchive.ts
 var import_vue6 = require("vue");
+var import_ext_gadget5 = require("ext.gadget.Util");
 //! src/EasyArchive/modules/util/getSettings.ts
 var ifArcLocNotAllowed = (arcLoc) => {
   const {
@@ -960,7 +961,14 @@ var createFooterRoot = (mountPoint) => {
   return root;
 };
 //! src/EasyArchive/modules/loadEasyArchive.ts
-var import_ext_gadget5 = require("ext.gadget.Toastify");
+var import_ext_gadget6 = require("ext.gadget.Toastify");
+var decodeAnchor = (anchor) => {
+  try {
+    return decodeURIComponent(anchor);
+  } catch {
+    return anchor;
+  }
+};
 var loadEasyArchive = () => {
   if (isNotSupported()) {
     return;
@@ -1008,18 +1016,19 @@ var loadEasyArchive = () => {
     secDel
   } = settings;
   void getSections(wgPageName).then((sections) => {
-    const headings = document.querySelectorAll(`h${arcLevel}`);
-    const headlineIds = new Set([...headings].map((heading) => {
-      var _heading$querySelecto;
-      return (_heading$querySelecto = heading.querySelector(".mw-headline")) === null || _heading$querySelecto === void 0 ? void 0 : _heading$querySelecto.id;
-    }).filter((id) => Boolean(id)));
+    const headingsByAnchor = /* @__PURE__ */ new Map();
+    for (const heading of document.querySelectorAll(`h${arcLevel}`)) {
+      const id = (0, import_ext_gadget5.getHeadingId)(heading);
+      if (id) {
+        headingsByAnchor.set(decodeAnchor(id), heading);
+      }
+    }
     for (const section of sections) {
-      var _headline$parentEleme;
-      if (section.level !== arcLevel || !headlineIds.has(section.anchor)) {
+      if (section.level !== arcLevel) {
         continue;
       }
-      const headline = document.getElementById(section.anchor);
-      const editSection = headline === null || headline === void 0 || (_headline$parentEleme = headline.parentElement) === null || _headline$parentEleme === void 0 ? void 0 : _headline$parentEleme.querySelector(".mw-editsection");
+      const headline = headingsByAnchor.get(decodeAnchor(section.anchor));
+      const editSection = headline ? (0, import_ext_gadget5.getHeadingEditSection)(headline) : null;
       if (!editSection) {
         continue;
       }
@@ -1034,7 +1043,7 @@ var loadEasyArchive = () => {
     }
   }).catch((error) => {
     console.error("EasyArchive failed to load sections", error);
-    (0, import_ext_gadget5.toastify)({
+    (0, import_ext_gadget6.toastify)({
       text: getMessage("Easy Archive operation failed"),
       close: true
     }, "error");

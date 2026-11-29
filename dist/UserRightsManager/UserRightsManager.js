@@ -26,7 +26,7 @@
 
 // dist/UserRightsManager/UserRightsManager.js
 //! src/UserRightsManager/UserRightsManager.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
+var import_ext_gadget4 = require("ext.gadget.Util");
 //! src/UserRightsManager/modules/getPagePermissions.ts
 var getPagePermissions = () => {
   const {
@@ -159,6 +159,7 @@ var issueTemplate = ({
   return api.postWithEditToken(params);
 };
 //! src/UserRightsManager/modules/markAsDone.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 var tagLine = userRightsManagerSummary;
 var queryRevisions = async (titles, rvsection) => {
   const params = {
@@ -179,12 +180,20 @@ var markAsDone = ({
   index,
   closingRemarks
 }) => {
+  var _ref, _sectionEditLink$href;
   const {
     wgPageName,
     wgUserName
   } = mw.config.get();
   const sectionNode = document.getElementById(`User:${userName.replace(/"/g, ".22").replace(/ /g, "_")}${index ?? ""}`);
-  const sectionNumber = $(sectionNode).siblings(".mw-editsection").find("a:not(.mw-editsection-visualeditor)[href*=edit]").prop("href").match(/section=(\d+)/)[1];
+  if (!sectionNode) {
+    throw new Error("markAsDone: unable to locate the section heading");
+  }
+  const sectionEditLink = (_ref = (0, import_ext_gadget2.getHeadingEditSection)(sectionNode)) === null || _ref === void 0 ? void 0 : _ref.querySelector('a:not(.mw-editsection-visualeditor)[href*="section="]');
+  const sectionNumber = sectionEditLink === null || sectionEditLink === void 0 || (_sectionEditLink$href = sectionEditLink.href.match(/section=(\d+)/)) === null || _sectionEditLink$href === void 0 ? void 0 : _sectionEditLink$href[1];
+  if (!sectionNumber) {
+    throw new Error("markAsDone: unable to locate the section edit link");
+  }
   let basetimestamp;
   let curtimestamp;
   let content;
@@ -239,8 +248,8 @@ var markAsDone = ({
   });
 };
 //! src/UserRightsManager/modules/useUls.ts
-var import_ext_gadget2 = require("ext.gadget.i18n");
-var uls = (hans, hant = hans) => (0, import_ext_gadget2.localize)({
+var import_ext_gadget3 = require("ext.gadget.i18n");
+var uls = (hans, hant = hans) => (0, import_ext_gadget3.localize)({
   "zh-hans": hans,
   "zh-hant": hant,
   en: hans
@@ -599,7 +608,7 @@ var showDialog = function showDialog2({
   app.mount(root);
 };
 //! src/UserRightsManager/UserRightsManager.ts
-void (0, import_ext_gadget3.getBody)().then(($body) => {
+void (0, import_ext_gadget4.getBody)().then(($body) => {
   const permission = getPagePermissions();
   if (!permission) {
     return;
@@ -611,7 +620,9 @@ void (0, import_ext_gadget3.getBody)().then(($body) => {
     if (!userName) {
       return;
     }
-    const sectionId = $element.parents("dl").prev("h4").find(".mw-headline").attr("id") ?? "";
+    const requestList = $element.parents("dl")[0];
+    const heading = requestList ? (0, import_ext_gadget4.getNearestPrecedingHeading)(requestList) : null;
+    const sectionId = heading ? (0, import_ext_gadget4.getHeadingId)(heading) : "";
     const index = sectionId === `User:${userName}` || sectionId === `User:${userName}`.replace(/"/g, ".22").replace(/ /g, "_") ? "" : sectionId.replace("User:", "").replace(userName, "").replace(userName.replace(/"/g, ".22").replace(/ /g, "_"), "");
     showDialog({
       $body,

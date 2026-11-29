@@ -615,7 +615,7 @@ ${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
     const frcDeferreds = [];
     const container = self.tabs.create.cont;
     const $body = $("body");
-    const $content = $body.find("#mw-content-text > div.mw-parser-output");
+    const $content = $body.find("#mw-content-text > div.mw-parser-output") ?? $body.find("#mw-content-text .mw-parser-output").first();
     const deferred = $.Deferred();
     let titles = [];
     self.loading(container);

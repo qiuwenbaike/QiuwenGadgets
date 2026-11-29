@@ -2,6 +2,7 @@ import {ajaxLoader, citeIcon} from './util/images';
 import {api} from './util/api';
 import {getMessage} from './util/getMessage';
 import {refToolbarConfig} from './RefToolbarConfig';
+import {unwrapSections} from 'ext.gadget.Util';
 
 // TODO: make autodate an option in the CiteTemplate object, not a preference
 const refToolbar2 = ($body: JQuery<HTMLBodyElement>): void => {
@@ -371,7 +372,10 @@ const refToolbar2 = ($body: JQuery<HTMLBodyElement>): void => {
 			formatversion: '2',
 		};
 		void api.get(postdata).then(({parse}): void => {
-			callback(parse.text as string);
+			// 剥离 Parsoid 的 <section> 包装后再交给回调插入预览
+			const $container: JQuery = $('<div>').html(parse.text as string);
+			unwrapSections($container[0]!);
+			callback($container.html());
 		});
 	};
 

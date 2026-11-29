@@ -4,6 +4,7 @@ import {DATA} from './constant';
 import {PWV2017messages} from './messages';
 import Preview from './Preview.vue';
 import {createApp} from 'vue';
+import {unwrapSections} from 'ext.gadget.Util';
 
 interface PreviewInstance {
 	invalidate: () => void;
@@ -24,16 +25,13 @@ const processVisualEditor = (): void => {
 			$result.addClass('vector-body');
 		}
 
-		$result.append(
-			$('<h1>').addClass('firstHeading').html(title),
-			$('<div>')
-				.addClass(
-					`mw-content-${(mw.config.get('wgVisualEditor') as {pageLanguageDir: string}).pageLanguageDir}`
-				)
-				.attr('lang', DATA.find((item) => item.var === variant)?.htmlLang ?? variant)
-				.html(wikitext),
-			$.parseHTML(categories)
-		);
+		const $content = $('<div>')
+			.addClass(`mw-content-${(mw.config.get('wgVisualEditor') as {pageLanguageDir: string}).pageLanguageDir}`)
+			.attr('lang', DATA.find((item) => item.var === variant)?.htmlLang ?? variant)
+			.html(wikitext);
+		// 剥离 Parsoid 的 <section> 包装，保证预览结构与页面渲染一致
+		unwrapSections($content[0]!);
+		$result.append($('<h1>').addClass('firstHeading').html(title), $content, $.parseHTML(categories));
 
 		const $preview = $result;
 		mw.hook('wikipage.content').fire($preview);

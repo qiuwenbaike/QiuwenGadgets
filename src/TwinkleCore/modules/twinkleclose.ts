@@ -1,4 +1,5 @@
 /*! Twinkle.js - twinkleclose.ts */
+import {getHeadingId} from 'ext.gadget.Util';
 import {mountLazyDialog} from './utils/lazyDialogs';
 import {uls} from './utils/useUls';
 
@@ -44,63 +45,85 @@ const addLinks = ($content: JQuery): void => {
 		span.appendChild(document.createTextNode(content));
 		return span;
 	};
-	$content
-		.find(
-			'h1:has(.mw-headline),h2:has(.mw-headline),h3:has(.mw-headline),h4:has(.mw-headline),h5:has(.mw-headline),h6:has(.mw-headline)'
-		)
-		.each((index, element) => {
-			element.dataset['section'] = String(index + 1);
-		});
-	const selector = ':has(.mw-headline a:only-of-type):not(:has(+ div.NavFrame))';
-	const titles = $content.find(`h2${selector}:not(:has(+ p + h3)), h3${selector}`); // really needs to work on
+	// Section anchors live on the heading element itself under Parsoid and on the inner
+	// `.mw-headline` span under the legacy parser; getHeadingId handles both. TOC headings
+	// (which are also h2 elements) must be excluded from the section numbering.
+	const headings = $content
+		.find('h1, h2, h3, h4, h5, h6')
+		.filter((_index, element) => {
+			const id = getHeadingId(element);
+			return id !== '' && !id.startsWith('mw-toc') && element.closest('#toc, .toc, nav') === null;
+		})
+		.toArray() as HTMLElement[];
+	for (const [index, element] of headings.entries()) {
+		element.dataset['section'] = String(index + 1);
+	}
+	// A NavFrame immediately following the heading indicates an archived discussion;
+	// skip the `<section>` wrappers that the Parsoid parser adds around content
+	const isFollowedByNavFrame = (heading: HTMLElement): boolean => {
+		let next: Element | null = (heading.closest('.mw-heading') ?? heading).nextElementSibling;
+		while (next?.tagName === 'SECTION') {
+			next = next.nextElementSibling;
+		}
+		return next?.classList.contains('NavFrame') ?? false;
+	};
+	const subscribeLinkSelector = '.ext-discussiontools-init-section-subscribe-link';
 	const delNode = document.createElement('strong');
 	const delLink = document.createElement('a');
 	delLink.appendChild(spanTag('Black', '['));
 	delLink.appendChild(spanTag('Red', uls('关闭讨论', '關閉討論')));
 	delLink.appendChild(spanTag('Black', ']'));
 	delNode.appendChild(delLink);
-	for (const current of titles) {
-		const headlinehref = $(current)
-			.find('.mw-headline a:not(.ext-discussiontools-init-section-subscribe-link)')
-			.attr('href');
-		if (headlinehref !== undefined) {
-			let title: string | null = null;
-			if (headlinehref.includes('redlink=1')) {
-				title = headlinehref.slice(19, -22);
-			} else {
-				const m = headlinehref.match(/\/wiki\/([^?]+)/);
-				if (m !== null) {
-					title = m[1] ?? null;
-				}
-			}
-			if (title !== null) {
-				let normalized: string;
-				try {
-					normalized = decodeURIComponent(title);
-				} catch (error) {
-					if (!(error instanceof URIError)) {
-						throw error;
-					}
-					normalized = title;
-				}
-				normalized = normalized.replace(/_/g, ' '); // Normalize for using in interface and summary
-				const pagenotexist = $(current).find('.mw-headline a').hasClass('new');
-				const section = current.dataset['section'];
-				const [node] = current.querySelectorAll('.mw-headline');
-				if (!node || section === undefined) {
-					continue;
-				}
-				node.appendChild(document.createTextNode(' '));
-				const tmpNode = delNode.cloneNode(true);
-				const anchor = tmpNode.firstChild as HTMLAnchorElement;
-				anchor.href = `#${section}`;
-				$(anchor).on('click', () => {
-					twinkleclose.callback(normalized, section, pagenotexist);
-					return false;
-				});
-				node.appendChild(tmpNode);
+	for (const [index, current] of headings.entries()) {
+		if (!current.matches('h2, h3') || isFollowedByNavFrame(current)) {
+			continue;
+		}
+		if (current.matches('h2')) {
+			// an h2 followed by any deeper heading is a parent section, not a page title
+			const nextHeading = headings[index + 1];
+			if (nextHeading?.matches('h3, h4, h5, h6')) {
+				continue;
 			}
 		}
+		// A page title heading carries exactly one link, pointing to that page
+		const link = $(current).find(`a:not(${subscribeLinkSelector})`).get(0) as HTMLAnchorElement | undefined;
+		if (!link) {
+			continue;
+		}
+		const href = link.getAttribute('href') ?? '';
+		// Page links are `/wiki/Page?…` in legacy output and `./Page?…` in Parsoid output;
+		// both forms (including redlinks) carry the page title before the query string
+		const match = href.match(/\/wiki\/([^?#]+)/) ?? href.match(/^\.\/([^?#]+)/);
+		if (!match) {
+			continue;
+		}
+		const title = match[1] as string;
+		let normalized: string;
+		try {
+			normalized = decodeURIComponent(title);
+		} catch (error) {
+			if (!(error instanceof URIError)) {
+				throw error;
+			}
+			normalized = title;
+		}
+		normalized = normalized.replace(/_/g, ' '); // Normalize for using in interface and summary
+		const pagenotexist = link.classList.contains('new');
+		const section = current.dataset['section'];
+		if (section === undefined) {
+			continue;
+		}
+		// The anchor node is the `.mw-headline` span in legacy output, the heading itself under Parsoid
+		const node: HTMLElement = current.querySelector<HTMLElement>('.mw-headline') ?? current;
+		node.appendChild(document.createTextNode(' '));
+		const tmpNode = delNode.cloneNode(true);
+		const anchor = tmpNode.firstChild as HTMLAnchorElement;
+		anchor.href = `#${section}`;
+		$(anchor).on('click', () => {
+			twinkleclose.callback(normalized, section, pagenotexist);
+			return false;
+		});
+		node.appendChild(tmpNode);
 	}
 };
 

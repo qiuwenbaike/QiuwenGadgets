@@ -1,8 +1,11 @@
 import {getMessage} from '../i18n';
+import {unwrapSections} from 'ext.gadget.Util';
 
 const convertCollapsibles = (html: string): string => {
 	const template = document.createElement('template');
 	template.innerHTML = html;
+	// 剥离 Parsoid 的 <section> 包装，避免破坏下方 `:scope >` 标题查找
+	unwrapSections(template.content);
 
 	for (const collapsible of template.content.querySelectorAll<HTMLElement>('.mw-collapsible')) {
 		const details = document.createElement('details');

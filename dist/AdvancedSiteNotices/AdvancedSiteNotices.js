@@ -150,7 +150,7 @@ var storageKey = "ext.gadget.AdvancedSiteNotices_dismissASN";
 var cacheKey = "ext.gadget.AdvancedSiteNotices_cache";
 var version = "4.0";
 //! src/AdvancedSiteNotices/AdvancedSiteNotices.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
+var import_ext_gadget4 = require("ext.gadget.Util");
 //! src/AdvancedSiteNotices/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
 var api = (0, import_ext_gadget.initMwApi)(`AdvancedSiteNotices/${version}`);
@@ -185,13 +185,16 @@ var queryApi = async () => {
   }
 };
 //! src/AdvancedSiteNotices/modules/loadRemoteNotices.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 var loadRemoteNotices = async () => {
   const response = await queryApi();
   const responseParse = response["parse"];
   if (!(responseParse !== null && responseParse !== void 0 && responseParse.text)) {
     return {};
   }
-  const $remoteNotice = $("<div>").html(responseParse.text).find("ul.sitents");
+  const $container = $("<div>").html(responseParse.text);
+  (0, import_ext_gadget2.unwrapSections)($container[0]);
+  const $remoteNotice = $container.find("ul.sitents");
   if (!$remoteNotice) {
     return {};
   }
@@ -208,28 +211,28 @@ var import_vue3 = require("vue");
 var import_vue = require("vue");
 var import_codex = require("@wikimedia/codex");
 //! src/AdvancedSiteNotices/modules/i18n.ts
-var import_ext_gadget2 = require("ext.gadget.i18n");
+var import_ext_gadget3 = require("ext.gadget.i18n");
 var getI18nMessages = () => {
   return {
-    Dismiss: (0, import_ext_gadget2.localize)({
+    Dismiss: (0, import_ext_gadget3.localize)({
       en: "Turn off this notice",
       ja: "ASNをオフにする",
       "zh-hans": "关闭公告",
       "zh-hant": "關閉公告"
     }),
-    DismissNoticeTitle: (0, import_ext_gadget2.localize)({
+    DismissNoticeTitle: (0, import_ext_gadget3.localize)({
       en: "You have chosen to turn off Advanced Site Notices for the next 30 days.",
       ja: "今後30日間、ASNをオフにすることを選択しました。",
       "zh-hans": "您已选择在接下来30日内关闭“高级站点通告”。",
       "zh-hant": "您已選擇在接下來30日內關閉「高級站點通告」。"
     }),
-    DismissNotice: (0, import_ext_gadget2.localize)({
+    DismissNotice: (0, import_ext_gadget3.localize)({
       en: "If the site-wide announcement is not updated within the next 30 days, it will no longer be displayed; however, if the site-wide announcement is updated, it will be displayed again.",
       ja: "サイト全体の通知が今後30日以内に更新されない場合、表示されなくなります。ただし、サイト全体の通知が更新される場合は、再び表示されます。",
       "zh-hans": "若接下来30日内全站公告未有更新，则不再显示；但是，若全站公告内容更新，则将重新显示。",
       "zh-hant": "若接下來30日內全站公告未有更新，則不再顯示；但是，若全站公告內容更新，則將重新顯示。"
     }),
-    Title: (0, import_ext_gadget2.localize)({
+    Title: (0, import_ext_gadget3.localize)({
       en: "Announcement",
       ja: "通知",
       zh: "公告"
@@ -555,7 +558,7 @@ broadcastChannel.addEventListener("message", closeNotices);
 //! src/AdvancedSiteNotices/AdvancedSiteNotices.ts
 (async function advancedSiteNotices() {
   var _remoteNotices$$notic;
-  const $body = await (0, import_ext_gadget3.getBody)();
+  const $body = await (0, import_ext_gadget4.getBody)();
   const $mountPoint = $body.find(mountPointSelector);
   if (!$mountPoint.length) {
     return;
