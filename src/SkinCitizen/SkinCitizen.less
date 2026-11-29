@@ -16,9 +16,9 @@
 @not_infobox_selector: ~'.metadata, .infobox, .sidebar, .vertical-navbox';
 
 @media (min-width: 1440px) {
-	.ns-0 .mw-body-content {
-		.mw-parser-output,
-		.mw-parser-output > section {
+	.ns-0 .mw-body-content .mw-parser-output {
+		&,
+		section {
 			& > *:not(@{not_figure_selector}, @{not_citizen_overflow_wrapper_selector}) {
 				margin-right: 0;
 			}

@@ -4,9 +4,9 @@
 
 @media (min-width: 1440px) {
 	:not(@{root_not_selector}) .ns-0 {
-		.mw-body-content {
-			.mw-parser-output,
-			.mw-parser-output > section {
+		.mw-body-content .mw-parser-output {
+			&,
+			section {
 				& > * {
 					margin-right: 350px !important;
 				}
@@ -89,9 +89,9 @@
 				}
 			}
 
-			.ext-WikiEditor-realtimepreview-preview {
-				.mw-parser-output,
-				.mw-parser-output > section {
+			.ext-WikiEditor-realtimepreview-preview .mw-parser-output {
+				&,
+				section {
 					& > :is(ul, ol, li) {
 						margin-right: 0 !important;
 					}
@@ -105,9 +105,9 @@
 			}
 		}
 
-		.ve-init-mw-desktopArticleTarget .mw-body-content {
-			.mw-parser-output,
-			.mw-parser-output > section {
+		.ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output {
+			&,
+			section {
 				& > :is(ul, ol, li) {
 					margin-right: 0 !important;
 				}
