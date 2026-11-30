@@ -239,8 +239,7 @@ var TwStatus_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
       }
     });
     (0, import_vue5.onBeforeUnmount)(() => {
-      var _observer;
-      (_observer = observer) === null || _observer === void 0 || _observer.disconnect();
+      observer === null || observer === void 0 || observer.disconnect();
     });
     const exposed = {
       getStatusRoot: () => raw.value,
@@ -4279,10 +4278,9 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
           query["type"] = "userrights";
         }
         void api.get(query).then((response) => {
-          var _block;
           const data = response;
           let block = data.query.blocks[0];
-          if (data.query.blocks.length > 1 && ((_block = block) === null || _block === void 0 ? void 0 : _block["user"]) !== relevantUser) {
+          if (data.query.blocks.length > 1 && (block === null || block === void 0 ? void 0 : block["user"]) !== relevantUser) {
             block = data.query.blocks[1];
           }
           const logevents = data.query.logevents[0];
@@ -14049,8 +14047,7 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       };
     };
     const autolevelProc = (oldSub) => {
-      var _talkpageObj;
-      const wikitext = ((_talkpageObj = talkpageObj) === null || _talkpageObj === void 0 ? void 0 : _talkpageObj.getPageText()) ?? "";
+      const wikitext = (talkpageObj === null || talkpageObj === void 0 ? void 0 : talkpageObj.getPageText()) ?? "";
       const [latest] = dateProcessing(wikitext);
       const pseudoParams = {
         sub_group: oldSub,
@@ -14092,7 +14089,7 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       }
     };
     const main = (pageobj) => {
-      var _history$params$sub_g, _messageData5;
+      var _history$params$sub_g;
       const text = pageobj.getPageText() ?? "";
       const statelem = pageobj.getStatusElement();
       const params = pageobj.getCallbackParameters();
@@ -14124,7 +14121,6 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
         return;
       }
       const customProcess = (template) => {
-        var _messageData;
         template = template.split("|")[0] ?? "";
         let prefix;
         switch (template.slice(-1)) {
@@ -14139,13 +14135,12 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
             prefix = "提醒";
             break;
         }
-        return `${prefix}：${Morebits.string.toUpperCaseFirstChar(((_messageData = messageData) === null || _messageData === void 0 ? void 0 : _messageData.label) ?? "")}`;
+        return `${prefix}：${Morebits.string.toUpperCaseFirstChar((messageData === null || messageData === void 0 ? void 0 : messageData.label) ?? "")}`;
       };
       let summary = "";
       if (params.main_group === "custom") {
         summary = customProcess(params.sub_group);
       } else {
-        var _messageData2, _messageData3, _messageData4;
         if (params.main_group === "kitchensink" && !/^D+$/.test(params.sub_group)) {
           let sub = params.sub_group.slice(-1);
           if (sub === "m") {
@@ -14155,10 +14150,10 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
             params.main_group = `level${sub}`;
           }
         }
-        const levelEntry = (_messageData2 = messageData) === null || _messageData2 === void 0 ? void 0 : _messageData2[params.main_group];
-        summary = ((_messageData3 = messageData) === null || _messageData3 === void 0 ? void 0 : _messageData3.summary) || (levelEntry === null || levelEntry === void 0 ? void 0 : levelEntry.summary) || "";
+        const levelEntry = messageData === null || messageData === void 0 ? void 0 : messageData[params.main_group];
+        summary = (messageData === null || messageData === void 0 ? void 0 : messageData.summary) || (levelEntry === null || levelEntry === void 0 ? void 0 : levelEntry.summary) || "";
         summary || (summary = customProcess(params.sub_group));
-        if (((_messageData4 = messageData) === null || _messageData4 === void 0 ? void 0 : _messageData4.suppressArticleInSummary) !== true && params.article) {
+        if ((messageData === null || messageData === void 0 ? void 0 : messageData.suppressArticleInSummary) !== true && params.article) {
           if (params.sub_group === "uw-aiv") {
             summary += `（${uls("对于", "對於")}[[User:${params.article}]]）`;
           } else if (params.sub_group === "uw-bite") {
@@ -14174,7 +14169,7 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       const warningText = getWarningWikitext(params.sub_group, params.article, params.reason, params.main_group === "custom");
       let sectionExists = false;
       let sectionNumber = 0;
-      if (!((_messageData5 = messageData) !== null && _messageData5 !== void 0 && _messageData5.heading) && text.length) {
+      if (!(messageData !== null && messageData !== void 0 && messageData.heading) && text.length) {
         const sections = text.match(/^(==*).+\1/gm);
         if (sections && sections.length !== 0) {
           const dateHeaderRegex = now.monthHeaderRegex();
@@ -14191,8 +14186,7 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
 ${warningText}`);
         pageobj.append();
       } else {
-        var _messageData6;
-        if ((_messageData6 = messageData) !== null && _messageData6 !== void 0 && _messageData6.heading) {
+        if (messageData !== null && messageData !== void 0 && messageData.heading) {
           pageobj.setNewSectionTitle(messageData.heading);
         } else {
           Morebits.status.info(uls("信息", "資訊"), uls("未找到当月的二级标题，将创建新的", "未找到當月的二級標題，將建立新的"));

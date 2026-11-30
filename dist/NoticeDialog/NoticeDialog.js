@@ -203,12 +203,11 @@ var showNoticeDialog = (options) => {
   let app = null;
   let closed = false;
   const close = () => {
-    var _app;
     if (closed) {
       return;
     }
     closed = true;
-    (_app = app) === null || _app === void 0 || _app.unmount();
+    app === null || app === void 0 || app.unmount();
     root.remove();
   };
   app = (0, import_vue3.createApp)(NoticeDialog_default2, {

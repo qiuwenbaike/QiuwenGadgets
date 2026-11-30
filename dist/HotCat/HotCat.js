@@ -102,9 +102,8 @@ void (0, import_ext_gadget2.getBody)().then(function hotCatCheck($body) {
       mw.storage.set(storageItemName, val, 60 * 60 * 24 * 7);
     };
     const closeDialog = () => {
-      var _$overlay;
       $(document).off("keydown.hotcatCheck");
-      (_$overlay = $overlay) === null || _$overlay === void 0 || _$overlay.remove();
+      $overlay === null || $overlay === void 0 || $overlay.remove();
       $body.find("#hotcatCommitForm").trigger("submit");
     };
     const finishDialog = (storageValue) => {

@@ -118,7 +118,7 @@ void (0, import_ext_gadget.getBody)().then(function codeLinks($body) {
   };
   const moduleNameElementArray = [];
   for (const functionNameElement of $body.find(`.${classes.functionName}`)) {
-    var _functionNameElement$, _nextElement$firstChi, _nextElement$firstChi3, _nextElementFirstValu;
+    var _functionNameElement$, _nextElement$firstChi, _nextElement$firstChi3;
     const text = (_functionNameElement$ = functionNameElement.firstChild) === null || _functionNameElement$ === void 0 ? void 0 : _functionNameElement$.nodeValue;
     if (text !== "require") {
       continue;
@@ -153,7 +153,7 @@ void (0, import_ext_gadget.getBody)().then(function codeLinks($body) {
       continue;
     }
     nextElementFirstValue = (_nextElement$firstChi3 = nextElement.firstChild) === null || _nextElement$firstChi3 === void 0 ? void 0 : _nextElement$firstChi3.nodeValue;
-    if (hasParenthesis && ((_nextElementFirstValu = nextElementFirstValue) === null || _nextElementFirstValu === void 0 ? void 0 : _nextElementFirstValu[0]) !== ")") {
+    if (hasParenthesis && (nextElementFirstValue === null || nextElementFirstValue === void 0 ? void 0 : nextElementFirstValue[0]) !== ")") {
       continue;
     }
     moduleNameElementArray[moduleNameElementArray.length] = element;
