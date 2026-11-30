@@ -3,12 +3,46 @@ import {RedirectCallback, RedirectMethod, ToolsRedirectApi} from './types';
 import {SUFFIX_APPEND, SUFFIX_REPLACE, SUFFIX_SETDEFAULT, VARIANTS} from './constant';
 import {api} from './api';
 import {fixNamespace} from './util/fixNamespace';
+import {getLegacyParserParams} from 'ext.gadget.Util';
 import {getMessage} from './util/getMessage';
 const {wgNamespaceNumber, wgPageName} = mw.config.get();
 const IS_CATEGORY = wgNamespaceNumber === 14;
 let findRedirectCallbacks: RedirectCallback[] = [];
 const pageWithRedirectTextSuffix: Record<string, string[]> = {};
 const redirectExcludes: Record<string, boolean> = {};
+
+/**
+ * Iterate over paragraphs that are direct children of the content root, or of
+ * Parsoid's `<section>` wrappers.
+ *
+ * Parsoid puts top-level content inside nested `<section data-mw-section-id>`
+ * elements. Unwrapping or cloning the whole content just to restore the legacy
+ * `> p` semantics would duplicate a potentially large article DOM, so this
+ * helper walks the live DOM instead and descends only through those Parsoid
+ * section wrappers. Paragraphs nested in infoboxes, tables, other `<div>`s, or
+ * arbitrary `<section>` elements emitted by templates are therefore still
+ * skipped, matching the original `$content.find('> p > …')` behavior.
+ *
+ * @param $content the `.mw-parser-output` container
+ * @param callback called once per matching paragraph, in document order
+ */
+const forEachTopLevelParagraph = ($content: JQuery, callback: (paragraph: HTMLParagraphElement) => void): void => {
+	const visit = (parent: Element): void => {
+		// Linked-list traversal avoids materialising an HTMLCollection/NodeList for
+		// every container and keeps the walk allocation-free.
+		for (let child = parent.firstElementChild; child; child = child.nextElementSibling) {
+			if (child.tagName === 'P') {
+				callback(child as HTMLParagraphElement);
+			} else if (child.tagName === 'SECTION' && child.hasAttribute('data-mw-section-id')) {
+				visit(child);
+			}
+		}
+	};
+
+	$content.each((_index: number, root: HTMLElement): void => {
+		visit(root);
+	});
+};
 
 /**
  * Add new custom callback for finding new potential redirect titles.
@@ -449,6 +483,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 		for (const variant of VARIANTS) {
 			const xhr = api
 				.post({
+					...getLegacyParserParams(),
 					action: 'parse',
 					format: 'json',
 					formatversion: '2',
@@ -505,6 +540,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 		for (const variant of VARIANTS) {
 			deferreds[deferreds.length] = api
 				.get({
+					...getLegacyParserParams(),
 					action: 'parse',
 					format: 'json',
 					formatversion: '2',
@@ -558,9 +594,8 @@ const ToolsRedirect: ToolsRedirectApi = {
 		const container = self.tabs.create.cont;
 		const $body = $('body');
 		// descendant lookup: Parsoid output may wrap `.mw-parser-output` in `<section>` tags
-		const $content =
-			$body.find('#mw-content-text > div.mw-parser-output') ??
-			$body.find('#mw-content-text .mw-parser-output').first();
+		const $primary = $body.find('#mw-content-text > div.mw-parser-output');
+		const $content = $primary.length ? $primary : $body.find('#mw-content-text .mw-parser-output').first();
 		const deferred = $.Deferred();
 		let titles: string[] = [];
 		self.loading(container);
@@ -654,4 +689,4 @@ const ToolsRedirect: ToolsRedirectApi = {
 	},
 };
 
-export {ToolsRedirect, findRedirectCallback, findRedirectBySelector, setRedirectTextSuffix};
+export {ToolsRedirect, findRedirectCallback, findRedirectBySelector, forEachTopLevelParagraph, setRedirectTextSuffix};

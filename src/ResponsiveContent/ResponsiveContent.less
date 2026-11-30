@@ -70,7 +70,10 @@
 					height: auto;
 				}
 
-				& > #toc,
+				// TOC is a direct child in 1.43 and sits inside a Parsoid <section>
+				// (or another skin wrapper) in newer output; use a descendant
+				// selector so both placements receive the narrower margin.
+				& #toc,
 				& > .floatleft,
 				& > .mw-halign-left,
 				& > .tleft {

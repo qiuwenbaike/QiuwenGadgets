@@ -62,6 +62,7 @@ var ToolsRedirect_exports = {};
 __export(ToolsRedirect_exports, {
   findRedirectBySelector: () => findRedirectBySelector,
   findRedirectCallback: () => findRedirectCallback,
+  forEachTopLevelParagraph: () => forEachTopLevelParagraph,
   setRedirectTextSuffix: () => setRedirectTextSuffix
 });
 module.exports = __toCommonJS(ToolsRedirect_exports);
@@ -105,6 +106,8 @@ var fixNamespace = (title) => {
   }
   return nsCanonPrefix + title;
 };
+//! src/ToolsRedirect/modules/core.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/ToolsRedirect/modules/util/getMessage.ts
 var getMessage = (key, ...args) => {
   const fullKey = `toolsredirect-${key}`;
@@ -119,6 +122,20 @@ var IS_CATEGORY = wgNamespaceNumber === 14;
 var findRedirectCallbacks = [];
 var pageWithRedirectTextSuffix = {};
 var redirectExcludes = {};
+var forEachTopLevelParagraph = ($content, callback) => {
+  const visit = (parent) => {
+    for (let child = parent.firstElementChild; child; child = child.nextElementSibling) {
+      if (child.tagName === "P") {
+        callback(child);
+      } else if (child.tagName === "SECTION" && child.hasAttribute("data-mw-section-id")) {
+        visit(child);
+      }
+    }
+  };
+  $content.each((_index, root) => {
+    visit(root);
+  });
+};
 var findRedirectCallback = function(callback, ...args) {
   if (callback) {
     findRedirectCallbacks[findRedirectCallbacks.length] = callback;
@@ -514,6 +531,7 @@ ${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
     const deferreds = [];
     for (const variant of VARIANTS) {
       const xhr = api.post({
+        ...(0, import_ext_gadget2.getLegacyParserParams)(),
         action: "parse",
         format: "json",
         formatversion: "2",
@@ -562,6 +580,7 @@ ${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
     let alltitles = [];
     for (const variant of VARIANTS) {
       deferreds[deferreds.length] = api.get({
+        ...(0, import_ext_gadget2.getLegacyParserParams)(),
         action: "parse",
         format: "json",
         formatversion: "2",
@@ -615,7 +634,8 @@ ${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
     const frcDeferreds = [];
     const container = self.tabs.create.cont;
     const $body = $("body");
-    const $content = $body.find("#mw-content-text > div.mw-parser-output") ?? $body.find("#mw-content-text .mw-parser-output").first();
+    const $primary = $body.find("#mw-content-text > div.mw-parser-output");
+    const $content = $primary.length ? $primary : $body.find("#mw-content-text .mw-parser-output").first();
     const deferred = $.Deferred();
     let titles = [];
     self.loading(container);
@@ -695,7 +715,7 @@ ${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
   }
 };
 //! src/ToolsRedirect/ToolsRedirect.ts
-var import_ext_gadget2 = require("ext.gadget.Util");
+var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/ToolsRedirect/modules/ui.ts
 var import_vue4 = require("vue");
 var import_vue = require("vue");
@@ -915,7 +935,7 @@ var setMessages = () => {
 };
 //! src/ToolsRedirect/ToolsRedirect.ts
 setMessages();
-void (0, import_ext_gadget2.getBody)().then(($body) => {
+void (0, import_ext_gadget3.getBody)().then(($body) => {
   const {
     open
   } = mountToolsRedirect(ToolsRedirect);

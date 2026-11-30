@@ -1,6 +1,7 @@
 import {api} from './api';
 import {generateResult} from './generateResult';
 import {generateText} from './generateText';
+import {getLegacyParserParams} from 'ext.gadget.Util';
 import {variants} from './idb';
 
 const getVariants = async (string: string): Promise<VariantRecord | undefined> => {
@@ -10,6 +11,7 @@ const getVariants = async (string: string): Promise<VariantRecord | undefined> =
 	}
 
 	const params: ApiParseParams = {
+		...getLegacyParserParams(),
 		action: 'parse',
 		format: 'json',
 		text: generateText(string),

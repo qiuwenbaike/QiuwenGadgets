@@ -27,10 +27,10 @@ const parse = async (page: string) => {
 };
 
 const getElements = (element: Document | HTMLElement) => {
-	return [
-		...element.querySelectorAll<HTMLAnchorElement>("a[href^='/wiki/File:']"),
-		...element.querySelectorAll<HTMLAnchorElement>("a[href*='title=File:']"),
-	];
+	// Parsoid emits relative wikilinks (`./File:…`, `./../File:…`) instead of the
+	// legacy `/wiki/File:…` form, so match by the namespace prefix rather than by
+	// the article path. `getImagesFromElements()` below still validates each href.
+	return [...element.querySelectorAll<HTMLAnchorElement>("a[href*='File:']")];
 };
 
 const getElementsFromParse = async (titles: string[]) => {

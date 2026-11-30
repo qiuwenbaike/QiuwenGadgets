@@ -215,7 +215,37 @@ var import_vue3 = require("vue");
 var import_ext_gadget = require("ext.gadget.Util");
 var api = (0, import_ext_gadget.initMwApi)(`EasyArchive/${version}`);
 //! src/EasyArchive/modules/util/getSection.ts
+var tocDataUnsupported = false;
+var normalizeSection = (section) => ({
+  level: String(section.level ?? ""),
+  index: String(section.index ?? ""),
+  anchor: section.anchor ?? ""
+});
 var getSections = async (title) => {
+  if (!tocDataUnsupported) {
+    try {
+      const params2 = {
+        action: "parse",
+        format: "json",
+        formatversion: "2",
+        page: title,
+        prop: "tocdata"
+      };
+      const {
+        parse: parse2
+      } = await api.get(params2);
+      const tocData = parse2.tocdata;
+      if (tocData) {
+        return (tocData.sections ?? []).map((section) => normalizeSection({
+          level: section.hLevel ?? "",
+          index: section.index ?? "",
+          anchor: section.anchor ?? ""
+        })).filter((section) => !section.index.startsWith("T-"));
+      }
+    } catch {
+    }
+    tocDataUnsupported = true;
+  }
   const params = {
     action: "parse",
     format: "json",

@@ -4,6 +4,7 @@ import {ApiRetryFailError} from './util/ApiRetryFailError';
 import NoteTADialog from './ViewerDialog.vue';
 import {assert} from './util/assert';
 import {convertCollapsibles} from './util/convertCollapsibles';
+import {getLegacyParserParams} from 'ext.gadget.Util';
 import {getMessage} from './i18n';
 import {viewerMap} from './initViewMap';
 
@@ -103,6 +104,7 @@ const getViewer = ($body: JQuery<HTMLBodyElement>, hash: string): typeof viewer 
 				void titleDeferred.resolve();
 			} else {
 				parseWikitext(`{{noteTA/multititle|${actualTitle}}}`, {
+					...getLegacyParserParams(),
 					title: actualTitle,
 					variant: 'zh',
 				})
@@ -242,6 +244,7 @@ const getViewer = ($body: JQuery<HTMLBodyElement>, hash: string): typeof viewer 
 			NoteTAViewer.getNoteTAParseText()
 				.then((wikitext: ApiResponse) =>
 					parseWikitext(wikitext as ApiParseResponse, {
+						...getLegacyParserParams(),
 						title: 'Template:CGroup/-',
 						variant: wgUserVariant as string,
 					})
