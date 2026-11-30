@@ -61,8 +61,7 @@ void (0, import_ext_gadget2.getBody)().then(function switcherJS() {
         name: radioName
       });
       $radio.on("click", () => {
-        var _$selectedSwitcher;
-        (_$selectedSwitcher = $selectedSwitcher) === null || _$selectedSwitcher === void 0 || _$selectedSwitcher.hide();
+        $selectedSwitcher === null || $selectedSwitcher === void 0 || $selectedSwitcher.hide();
         $switcher.show();
         $selectedSwitcher = $switcher;
       });
@@ -93,8 +92,7 @@ void (0, import_ext_gadget2.getBody)().then(function switcherJS() {
       $label.prepend($showAllRadio);
       $label.appendTo(container);
     } else if (switchers.length) {
-      var _$radio;
-      (_$radio = $radio) === null || _$radio === void 0 || _$radio.remove();
+      $radio === null || $radio === void 0 || $radio.remove();
     }
   }
 });

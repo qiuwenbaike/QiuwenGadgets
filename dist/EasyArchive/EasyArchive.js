@@ -636,11 +636,10 @@ var App_default = /* @__PURE__ */ (0, import_vue3.defineComponent)({
     let conflictApp;
     let conflictRoot;
     const hideToast = () => {
-      var _conflictApp, _conflictRoot;
       toastifyInstance.hideToast();
-      (_conflictApp = conflictApp) === null || _conflictApp === void 0 || _conflictApp.unmount();
+      conflictApp === null || conflictApp === void 0 || conflictApp.unmount();
       conflictApp = void 0;
-      (_conflictRoot = conflictRoot) === null || _conflictRoot === void 0 || _conflictRoot.remove();
+      conflictRoot === null || conflictRoot === void 0 || conflictRoot.remove();
       conflictRoot = void 0;
     };
     const showToast = (text, type = "info", duration = -1) => {
@@ -985,9 +984,8 @@ var loadEasyArchive = () => {
   } else if (isNotAllowed()) {
     noticeType = "notAllowed";
   } else {
-    var _settings;
     settings = getSettings();
-    if (!((_settings = settings) !== null && _settings !== void 0 && _settings.arcLoc)) {
+    if (!(settings !== null && settings !== void 0 && settings.arcLoc)) {
       noticeType = "noArcLoc";
     } else if (ifArcLocNotAllowed(settings.arcLoc)) {
       noticeType = "arcLocNotAllowed";

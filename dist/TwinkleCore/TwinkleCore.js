@@ -1368,9 +1368,8 @@ twinkleblock.callback = () => {
   currentBlockInfo = void 0;
   let dialog = null;
   const mountBlockDialog = () => {
-    var _dialog;
     twinkleblock.transformBlockPresets();
-    (_dialog = dialog) === null || _dialog === void 0 || _dialog.close();
+    dialog === null || dialog === void 0 || dialog.close();
     const partialChecked = blockedUserName === relevantUserName2 && currentBlockInfo ? currentBlockInfo.partial === "" : Twinkle.getPref("defaultToPartialBlocks");
     const groups = buildPresetGroups(partialChecked);
     dialogData = (0, import_vue4.reactive)({
@@ -1437,10 +1436,10 @@ twinkleblock.callback = () => {
 };
 twinkleblock.fetchedData = {};
 twinkleblock.processUserInfo = (data, fn) => {
-  var _blockinfo, _data$query$logevents;
+  var _data$query$logevents;
   let blockinfo = data.query.blocks[0];
   const userinfo = data.query.users[0];
-  if (data.query.blocks.length > 1 && ((_blockinfo = blockinfo) === null || _blockinfo === void 0 ? void 0 : _blockinfo.user) !== relevantUserName2) {
+  if (data.query.blocks.length > 1 && (blockinfo === null || blockinfo === void 0 ? void 0 : blockinfo.user) !== relevantUserName2) {
     blockinfo = data.query.blocks[1];
   }
   if (userinfo) {
@@ -4922,13 +4921,11 @@ var addLinks = ($content) => {
     element.dataset["section"] = String(index + 1);
   }
   const isFollowedByNavFrame = (heading) => {
-    var _next2;
     let next = (heading.closest(".mw-heading") ?? heading).nextElementSibling;
-    while (((_next = next) === null || _next === void 0 ? void 0 : _next.tagName) === "SECTION") {
-      var _next;
+    while ((next === null || next === void 0 ? void 0 : next.tagName) === "SECTION") {
       next = next.nextElementSibling;
     }
-    return ((_next2 = next) === null || _next2 === void 0 ? void 0 : _next2.classList.contains("NavFrame")) ?? false;
+    return (next === null || next === void 0 ? void 0 : next.classList.contains("NavFrame")) ?? false;
   };
   const subscribeLinkSelector = ".ext-discussiontools-init-section-subscribe-link";
   const delNode = document.createElement("strong");

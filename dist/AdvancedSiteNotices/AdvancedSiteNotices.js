@@ -453,7 +453,6 @@ var showPendingNotice = ($mountPoint) => {
   scheduleNextNotice($mountPoint, nextNotice.nextIndex);
 };
 function closeNotices() {
-  var _noticeApp, _noticeRoot;
   if (closed) {
     return;
   }
@@ -463,8 +462,8 @@ function closeNotices() {
   if (timer) {
     clearTimeout(timer);
   }
-  (_noticeApp = noticeApp) === null || _noticeApp === void 0 || _noticeApp.unmount();
-  (_noticeRoot = noticeRoot) === null || _noticeRoot === void 0 || _noticeRoot.remove();
+  noticeApp === null || noticeApp === void 0 || noticeApp.unmount();
+  noticeRoot === null || noticeRoot === void 0 || noticeRoot.remove();
   mw.storage.set(storageKey, currentVersion, 60 * 60 * 24 * 30);
 }
 function dismissNotice() {

@@ -53,6 +53,11 @@ var __esm = (fn, res, err) => function __init() {
     throw err = [e], e;
   }
 };
+//! src/Wikiplus-highlight/styles.less
+var init_styles = __esm({
+  "src/Wikiplus-highlight/styles.less"() {
+  }
+});
 var getObject;
 var isGlobal;
 var init_dist = __esm({
@@ -198,15 +203,18 @@ var init_core = __esm({
 });
 //! src/Wikiplus-highlight/src/main.ts
 var main_exports = {};
+var $VERSION;
 var init_main = __esm({
   "src/Wikiplus-highlight/src/main.ts"() {
     "use strict";
+    init_styles();
     init_core();
     /**
      * @name Wikiplus-highlight Wikiplus编辑器的CodeMirror语法高亮扩展
      * @author Bhsd <https://github.com/bhsd-harry>
      * @license GPL-3.0-or-later
      */
+    $VERSION = "3.6.0";
     (async () => {
       if (!mw.config.get("wgIsArticle") || mw.config.get("wgAction") !== "view") {
         return;
@@ -217,12 +225,12 @@ var init_main = __esm({
         wphl
       } = libs;
       if (!(wphl !== null && wphl !== void 0 && wphl.version)) {
-        const version = "3.6.0";
+        const version = $VERSION;
         libs.wphl = {
           version,
           ...wphl
         };
-        const CM_CDN = "https://gitcdn.qiuwen.net.cn/InterfaceAdmin/codemirror-mediawiki/raw/branch/npm/dist/mw.min.js?version=20261117";
+        const CM_CDN = "https://gitcdn.qiuwen.net.cn/InterfaceAdmin/codemirror-mediawiki/raw/branch/npm/dist/mw.min.js?version=20261130";
         if (typeof CodeMirror6 !== "function") {
           await $.ajax(CM_CDN, {
             dataType: "script",

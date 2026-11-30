@@ -585,12 +585,11 @@ var showDialog = function showDialog2({
   permission,
   index
 }) {
-  var _root;
   if (app) {
     app.unmount();
     app = void 0;
   }
-  (_root = root) === null || _root === void 0 || _root.remove();
+  root === null || root === void 0 || root.remove();
   root = document.createElement("div");
   $body.append(root);
   app = (0, import_vue4.createApp)(App_default2, {
@@ -598,10 +597,9 @@ var showDialog = function showDialog2({
     permission,
     index,
     onClose: () => {
-      var _app, _root2;
-      (_app = app) === null || _app === void 0 || _app.unmount();
+      app === null || app === void 0 || app.unmount();
       app = void 0;
-      (_root2 = root) === null || _root2 === void 0 || _root2.remove();
+      root === null || root === void 0 || root.remove();
       root = void 0;
     }
   });
