@@ -1322,9 +1322,13 @@ var init_ui = __esm({
        * @return {JQuery<HTMLElement>} button
        */
       addFunctionButton(text, id) {
-        const button = $("<li>").addClass("mw-list-item").addClass("vector-tab-noicon").attr("id", id).append($("<a>").attr("href", "javascript:void(0);").text(text));
-        $("#p-cactions ul").append(button);
-        return $(`#${id}`);
+        try {
+          const button = $("<li>").addClass("mw-list-item").addClass("vector-tab-noicon").attr("id", id).append($("<a>").attr("href", "javascript:void(0);").text(text));
+          $("#p-cactions ul").append(button);
+          return $(`#${id}`);
+        } catch {
+          log_default.info(i18n_default.translate("cant_add_funcbtn"));
+        }
       }
       /**
        * 插入快速重定向按钮
@@ -1429,14 +1433,14 @@ var init_ui = __esm({
         $("#mw-content-text a.external").each(function() {
           const url = $(this).attr("href") || "";
           const parsed = parseEditUrl(url, constants_default.articlePath);
-          if (parsed && parsed.origin === location.origin && parsed.action === "edit" && parsed.title && parsed.section !== "new") {
+          if (parsed && parsed.origin === location.origin && parsed["action"] === "edit" && parsed["title"] !== void 0 && parsed["section"] !== "new") {
             $(this).after($("<a>").attr({
               href: "javascript:void(0)",
               class: "Wikiplus-Edit-EveryWhereBtn"
             }).text(`(${i18n_default.translate("quickedit_sectionbtn")})`).on("click", () => {
               onClick({
-                targetPageName: parsed.title,
-                sectionNumber: Number.parseInt(parsed.section, 10) ?? -1
+                targetPageName: parsed["title"],
+                sectionNumber: Number.parseInt(parsed["section"], 10) ?? -1
               });
             }));
           }
@@ -1495,7 +1499,7 @@ var init_ui = __esm({
           }, 200);
           const result = await onParse(wikiText);
           $("#Wikiplus-Quickedit-Preview-Output").fadeOut("100", () => {
-            $("#Wikiplus-Quickedit-Preview-Output").html(`<hr><div class='mw-body-content'>${result}</div><hr>`);
+            $("#Wikiplus-Quickedit-Preview-Output").html(`<hr><div class="mw-body-content">${result}</div><hr>`);
             $("#Wikiplus-Quickedit-Preview-Output").fadeIn("100");
             $("#Wikiplus-Quickedit-Preview-Submit").prop("disabled", false);
           });
@@ -1582,7 +1586,7 @@ var init_ui = __esm({
         applyBtn.on("click", async () => {
           const title = $("#Wikiplus-SR-Title").val();
           const summary = $("#Wikiplus-SR-Summary").val();
-          $(".Wikiplus-InterBox-Content").html(`<div class='Wikiplus-Banner'>${i18n_default.translate("submitting_edit")}</div>`);
+          $(".Wikiplus-InterBox-Content").html(`<div class="Wikiplus-Banner">${i18n_default.translate("submitting_edit")}</div>`);
           try {
             await onEdit({
               title,
@@ -1603,7 +1607,7 @@ var init_ui = __esm({
                 this.hideSimpleRedirectPanel(dialog);
               });
               continueBtn.on("click", async () => {
-                $(".Wikiplus-InterBox-Content").html(`<div class='Wikiplus-Banner'>${i18n_default.translate("submitting_edit")}</div>`);
+                $(".Wikiplus-InterBox-Content").html(`<div class="Wikiplus-Banner">${i18n_default.translate("submitting_edit")}</div>`);
                 try {
                   await onEdit({
                     title,
