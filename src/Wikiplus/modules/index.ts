@@ -211,9 +211,10 @@ $(async () => {
 	UI.insertTopQuickEditEntry(handleQuickEditButtonClicked);
 	UI.insertSectionQuickEditEntries(handleQuickEditButtonClicked);
 	UI.insertLinkEditEntries(handleQuickEditButtonClicked);
+	UI.bindPreloadEvents(handlePreload);
+
 	UI.insertSimpleRedirectButton(handleSimpleRedirectButtonClicked);
 	UI.insertSettingsPanelButton(handleSettingsButtonClicked);
-	UI.bindPreloadEvents(handlePreload);
 });
 
 export {};

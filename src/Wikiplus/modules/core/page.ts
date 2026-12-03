@@ -97,6 +97,9 @@ class Page {
 	 * @param {string} config.revisionId
 	 */
 	async getWikiText({section = ''}: {section?: number | string} = {}): Promise<string> {
+		if (!this.revisionId) {
+			return '';
+		}
 		const sec = section === -1 ? 0 : section;
 		if (this.sectionCache[sec]) {
 			return this.sectionCache[sec];

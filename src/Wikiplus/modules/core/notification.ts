@@ -50,7 +50,7 @@ class Notification {
 		$('.MoeNotification-notice').each(function (i) {
 			if (f && typeof f === 'function') {
 				const ele = $(this);
-				setTimeout(() => {
+				setTimeout(function () {
 					f(ele);
 				}, 200 * i);
 			} else {

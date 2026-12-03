@@ -100,36 +100,45 @@ class Wiki {
 	 * @return {Promise<string>} wikitext内容
 	 */
 	async getWikiText({section, revisionId}: {section: string | number; revisionId: number}): Promise<string | void> {
+		if (!revisionId) {
+			return '';
+		}
+		const params: ApiQueryRevisionsParams = {
+			action: 'query',
+			prop: 'revisions',
+			rvprop: 'content',
+			// `formatversion=2` nests the revision content under `slots.main`
+			rvslots: 'main',
+			format: 'json',
+			formatversion: '2',
+		};
+		if (revisionId) {
+			params.revids = revisionId;
+		}
+		if (section) {
+			params.rvsection = section;
+		}
+		let response;
 		try {
-			const params: ApiQueryRevisionsParams = {
-				action: 'query',
-				prop: 'revisions',
-				rvprop: 'content',
-				// `formatversion=2` nests the revision content under `slots.main`
-				rvslots: 'main',
-				format: 'json',
-				formatversion: '2',
-			};
-			if (revisionId) {
-				params.revids = revisionId;
-			}
-			if (section) {
-				params.rvsection = section;
-			}
-			const response = await requests.get(params);
-			if (response.query && response.query.pages) {
-				const [page] = response.query.pages;
-				if (page.missing) {
-					// 不存在这一页面
-					// Page not found.
-					return '';
-				}
-				const [revision] = page.revisions;
-				return revision.slots.main.content as string;
-			}
+			response = await requests.get(params);
 		} catch {
 			Log.error('fail_to_get_wikitext');
 		}
+		if (response.query && response.query.pages) {
+			const [page] = response.query.pages;
+			if (page.missing) {
+				// 不存在这一页面
+				// Page not found.
+				return '';
+			}
+			const [revision] = page.revisions;
+			const content = revision.slots.main.content as string;
+			if (typeof content === 'string') {
+				return content;
+			}
+			Log.error('fail_to_get_wikitext');
+		}
+		Log.error('fail_to_get_wikitext');
 	}
 	/**
 	 * 解析 Wikitext

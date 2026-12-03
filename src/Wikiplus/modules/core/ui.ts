@@ -3,7 +3,7 @@ import Log, {WikiplusError} from '../utils/log';
 import Constants from '../utils/constants';
 import Notification from './notification';
 import i18n from '../utils/i18n';
-import {parseQuery} from '../utils/helpers';
+import {parseEditUrl} from '../utils/helpers';
 import sleep from '../utils/sleep';
 
 class UI {
@@ -88,49 +88,17 @@ class UI {
 	 * @return {JQuery<HTMLElement>} button
 	 */
 	addFunctionButton(text: string, id: string): JQuery<HTMLElement> | void {
-		let button;
-		switch (Constants.skin) {
-			case 'minerva':
-				button = $('<li>')
-					.attr('id', id)
-					.addClass('toggle-list-item')
-					.append(
-						$('<a>')
-							.addClass('mw-ui-icon mw-ui-icon-before toggle-list-item__anchor')
-							.append(
-								$('<span>')
-									.attr('href', 'javascript:void(0);')
-									.addClass('toggle-list-item__label')
-									.text(text)
-							)
-					);
-				break;
-
-			case 'moeskin':
-				button = $('<li>')
-					.addClass('Wikiplus-More-Function-Button')
-					.attr('id', id)
-					.append($('<a>').attr('href', 'javascript:void(0);').text(text));
-				break;
-
-			default:
-				button = $('<li>')
-					.addClass('mw-list-item')
-					.addClass('vector-tab-noicon')
-					.attr('id', id)
-					.append($('<a>').attr('href', 'javascript:void(0);').text(text));
-		}
-		if (Constants.skin === 'minerva' && $('#p-tb').length > 0) {
-			$('#p-tb').append(button);
-			return $(`#${id}`);
-		} else if (Constants.skin === 'moeskin') {
-			$('.more-actions-list').first().append(button);
-			return $(`#${id}`);
-		} else if ($('#p-cactions').length > 0) {
+		try {
+			const button = $('<li>')
+				.addClass('mw-list-item')
+				.addClass('vector-tab-noicon')
+				.attr('id', id)
+				.append($('<a>').attr('href', 'javascript:void(0);').text(text));
 			$('#p-cactions ul').append(button);
 			return $(`#${id}`);
+		} catch {
+			Log.info(i18n.translate('cant_add_funcbtn'));
 		}
-		Log.info(i18n.translate('cant_add_funcbtn'));
 	}
 
 	/**
@@ -153,7 +121,10 @@ class UI {
 	insertSettingsPanelButton(onClick: () => void = () => {}): void {
 		const button = this.addFunctionButton(i18n.translate('wikiplus_settings'), 'Wikiplus-Settings-Intro');
 		if (button) {
-			button.on('click', onClick);
+			button.on('click', (e) => {
+				e.preventDefault();
+				onClick();
+			});
 		}
 	}
 
@@ -170,17 +141,6 @@ class UI {
 			.text(`${i18n.translate('quickedit_topbtn')}`);
 		topBtn.append(topBtnLink);
 		switch (Constants.skin) {
-			case 'minerva':
-				topBtn.css({'align-items': 'center', display: 'flex'});
-				topBtn.find('span').addClass('page-actions-menu__list-item');
-				topBtn
-					.find('a')
-					.addClass(
-						'mw-ui-icon mw-ui-icon-element mw-ui-icon-wikimedia-edit-base20 mw-ui-icon-with-label-desktop'
-					)
-					.css('vertical-align', 'middle');
-				break;
-
 			case 'vector-2022':
 				topBtn.addClass('vector-tab-noicon');
 				break;
@@ -198,11 +158,7 @@ class UI {
 			});
 		});
 		if ($('#ca-edit').length > 0 && $('#Wikiplus-Edit-TopBtn').length === 0) {
-			if (Constants.skin === 'minerva)') {
-				$('#ca-edit').parent().after(topBtn);
-			} else {
-				$('#ca-edit').after(topBtn);
-			}
+			$('#ca-edit').after(topBtn);
 		}
 	}
 
@@ -214,32 +170,23 @@ class UI {
 	 */
 	insertSectionQuickEditEntries(onClick: OnClick): void {
 		onClick ||= () => {};
-		const sectionBtn =
-			Constants.skin === 'minerva'
-				? $('<span>').append(
-						$('<a>')
-							.addClass(
-								'Wikiplus-Edit-SectionBtn mw-ui-icon mw-ui-icon-element mw-ui-icon-wikimedia-edit-base20 edit-page mw-ui-icon-flush-right'
-							)
-							.css('margin-left', '0.75em')
-							.attr('href', 'javascript:void(0)')
-							.attr('title', i18n.translate('quickedit_sectionbtn'))
-					)
-				: $('<span>')
-						.append($('<span>').addClass('mw-editsection-divider').text(' | '))
-						.append(
-							$('<a>')
-								.addClass('Wikiplus-Edit-SectionBtn')
-								.attr('href', 'javascript:void(0)')
-								.text(i18n.translate('quickedit_sectionbtn'))
-						);
+		const sectionBtn = $('<span>')
+			.append($('<span>').addClass('mw-editsection-divider').text(' | '))
+			.append(
+				$('<a>')
+					.addClass('Wikiplus-Edit-SectionBtn')
+					.attr('href', 'javascript:void(0)')
+					.text(i18n.translate('quickedit_sectionbtn'))
+			);
 		$('.mw-editsection').each(function () {
 			try {
 				const editURL = $(this).find("a[href*='action=edit']").first().attr('href') || '';
-				const [, sectionLabel] = editURL.match(/&[ve]*section\=([^&]+)/) as RegExpExecArray; // `ve` for visual editor
-				const sectionNumber = sectionLabel?.replace(/T-/gi, ''); // embedded pages use T-series section number
-				const [, sectionTargetLabel] = editURL.match(/title=(.+?)&/) as RegExpExecArray;
-				const sectionTargetName = decodeURIComponent(sectionTargetLabel || '');
+				const parsed = parseEditUrl(editURL, Constants.articlePath);
+				if (!parsed || !parsed.section || !parsed.title) {
+					throw new Error('fail_to_init_quickedit');
+				}
+				const sectionNumber = parsed.section;
+				const sectionTargetName = parsed.title;
 				const cloneNode = $(this).prev().clone();
 				cloneNode.find('.mw-headline-number').remove();
 				const sectionName = cloneNode.text().trim();
@@ -251,11 +198,7 @@ class UI {
 						targetPageName: sectionTargetName,
 					});
 				});
-				if (Constants.skin === 'minerva') {
-					$(this).append(_sectionBtn);
-				} else {
-					$(this).find('.mw-editsection-bracket').last().before(_sectionBtn);
-				}
+				$(this).find('.mw-editsection-bracket').last().before(_sectionBtn);
 			} catch {
 				Log.error('fail_to_init_quickedit');
 			}
@@ -271,8 +214,14 @@ class UI {
 		onClick ||= () => {};
 		$('#mw-content-text a.external').each(function () {
 			const url = $(this).attr('href') || '';
-			const params = parseQuery(url);
-			if (params['action'] === 'edit' && params['title'] !== undefined && params['section'] !== 'new') {
+			const parsed = parseEditUrl(url, Constants.articlePath);
+			if (
+				parsed &&
+				parsed.origin === location.origin &&
+				parsed['action'] === 'edit' &&
+				parsed['title'] !== undefined &&
+				parsed['section'] !== 'new'
+			) {
 				$(this).after(
 					$('<a>')
 						.attr({
@@ -282,8 +231,8 @@ class UI {
 						.text(`(${i18n.translate('quickedit_sectionbtn')})`)
 						.on('click', () => {
 							onClick({
-								targetPageName: params['title'] as string,
-								sectionNumber: Number.parseInt(params['section'] as string, 10) ?? -1,
+								targetPageName: parsed['title'] as string,
+								sectionNumber: Number.parseInt(parsed['section'] as string, 10) ?? -1,
 							});
 						})
 				);
