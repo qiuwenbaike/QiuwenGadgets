@@ -197,7 +197,10 @@ var submit = async (ids, toHide, reason, otherReasons) => {
       break;
     }
   }
-  const rrdArr = ["{{Revdel", "|status = ", `|article = ${wgPageName}`, `|set = ${toHide}`, `|reason = ${reason}${otherReasons}`];
+  const rrdArr = ["{{Revdel", "|status = ", `|article = ${wgPageName}`, `|set = ${toHide}`, `|reason = ${reason}`];
+  if (otherReasons) {
+    rrdArr[rrdArr.length] = `|reason2 = ${otherReasons}`;
+  }
   for (const [index, id] of (0, import_ext_gadget3.uniqueArray)(ids).entries()) {
     rrdArr[rrdArr.length] = `|id${index + 1} = ${id}`;
   }
@@ -325,10 +328,7 @@ var App_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
       const shouldHideUsername = hideUsername.value;
       const shouldHideSummary = hideSummary.value;
       const rrdReason = reason.value || void 0;
-      let rrdOtherReasons = otherReasons.value || void 0;
-      if (rrdOtherReasons && rrdReason) {
-        rrdOtherReasons = `，${rrdOtherReasons}`;
-      }
+      const rrdOtherReasons = otherReasons.value || void 0;
       const toHide = [];
       if (shouldHideContent) {
         toHide.push(isSpecialLog() ? getMessage("hideLog") : getMessage("hideContent"));
