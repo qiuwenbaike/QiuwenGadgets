@@ -289,10 +289,9 @@ var appendUserRightsMark = (userLinks, userGroups) => {
     for (const $element of $elements) {
       let $sups = getSupContainer($element, user);
       const groupsToAdd = groupsToMark.filter((group) => {
-        var _$sups;
         const className = `gadgets-markrights__${group}`;
         const deprecatedClassName = `gadgets-markrights-${group}`;
-        const $supsOfGroup = (_$sups = $sups) === null || _$sups === void 0 ? void 0 : _$sups.children("sup");
+        const $supsOfGroup = $sups === null || $sups === void 0 ? void 0 : $sups.children("sup");
         if (!$supsOfGroup) {
           return true;
         }

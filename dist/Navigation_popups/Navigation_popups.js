@@ -1449,18 +1449,20 @@ var Title = class _Title extends Stringwrapper {
       }
       split[j] = value.split("_").join(" ");
     }
-    return split.join("");
+    let ret = split.join("");
+    if (ret.includes("%")) {
+      try {
+        ret = decodeURIComponent(ret);
+      } catch {
+      }
+    }
+    return ret;
   }
   urlAnchor() {
-    const split = this.anchor.split("/((?:[%][0-9A-F]{2})+)/");
-    const len = split.length;
-    for (let j = 1; j < len; j += 2) {
-      split[j] = split[j].split("%").join(".");
-    }
-    return split.join("");
+    return this.anchor;
   }
   anchorFromUtf(str) {
-    this.anchor = encodeURIComponent(str.split(" ").join("_")).split("%3A").join(":").split("'").join("%27").split("%").join(".");
+    this.anchor = str.split(" ").join("_");
   }
   fromURL(h) {
     if (typeof h !== "string") {
@@ -1509,7 +1511,7 @@ var Title = class _Title extends Stringwrapper {
   }
   static decodeNasties(txt) {
     try {
-      let ret = decodeURI(_Title.decodeEscapes(txt.toString()));
+      let ret = decodeURIComponent(_Title.decodeEscapes(txt.toString()));
       ret = ret.replace(/[ _]*$/, "");
       return ret;
     } catch {
@@ -1735,7 +1737,7 @@ var parseParams = (url) => {
 var myDecodeURI = (str) => {
   let ret;
   try {
-    ret = decodeURI(str.toString());
+    ret = decodeURIComponent(str.toString());
   } catch {
     return str;
   }

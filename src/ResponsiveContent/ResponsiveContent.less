@@ -4,13 +4,15 @@
 
 @media (min-width: 1440px) {
 	:not(@{root_not_selector}) .ns-0 {
-		.mw-body-content {
-			.mw-parser-output {
+		.mw-body-content .mw-parser-output {
+			&,
+			section {
 				& > * {
 					margin-right: 350px !important;
 				}
 
-				& > .mw-parser-output {
+				& > .mw-parser-output,
+				& > section {
 					margin-right: 0 !important;
 					margin-left: 0 !important;
 				}
@@ -68,7 +70,10 @@
 					height: auto;
 				}
 
-				& > #toc,
+				// TOC is a direct child in 1.43 and sits inside a Parsoid <section>
+				// (or another skin wrapper) in newer output; use a descendant
+				// selector so both placements receive the narrower margin.
+				& #toc,
 				& > .floatleft,
 				& > .mw-halign-left,
 				& > .tleft {
@@ -88,26 +93,32 @@
 			}
 
 			.ext-WikiEditor-realtimepreview-preview .mw-parser-output {
-				& > :is(ul, ol, li) {
-					margin-right: 0 !important;
-				}
+				&,
+				section {
+					& > :is(ul, ol, li) {
+						margin-right: 0 !important;
+					}
 
-				& > *:not(ul, ol, li) {
-					max-width: 100%;
-					margin-right: 0 !important;
-					margin-left: 0 !important;
+					& > *:not(ul, ol, li) {
+						max-width: 100%;
+						margin-right: 0 !important;
+						margin-left: 0 !important;
+					}
 				}
 			}
 		}
 
 		.ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output {
-			& > :is(ul, ol, li) {
-				margin-right: 0 !important;
-			}
+			&,
+			section {
+				& > :is(ul, ol, li) {
+					margin-right: 0 !important;
+				}
 
-			& > *:not(ul, ol, li) {
-				margin-right: 0 !important;
-				margin-left: 0 !important;
+				& > *:not(ul, ol, li) {
+					margin-right: 0 !important;
+					margin-left: 0 !important;
+				}
 			}
 		}
 	}

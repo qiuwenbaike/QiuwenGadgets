@@ -124,7 +124,6 @@ export const renderEditor = async (target: HTMLTextAreaElement, setting: boolean
 			cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyS, () => {
 				submitMinor();
 			});
-
 			cm.editor.addCommand(monaco.KeyCode.Escape, () => {
 				escapeEdit();
 			});

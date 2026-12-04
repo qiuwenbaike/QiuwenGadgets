@@ -106,11 +106,12 @@ class Title extends Stringwrapper {
 		if (!this.anchor) {
 			return '';
 		}
+		// Anchors may be dot-encoded (legacy `.E7.A0.A3` form) or percent-encoded
+		// (modern HTML5 fragment URLs use `%E7%A0%A3`); decode both forms
 		const split = this.anchor.split(/((?:\.[\dA-F]{2})+)/);
 		const len = split.length;
 		let value = '';
 		for (let j = 1; j < len; j += 2) {
-			// FIXME s/decodeURI/decodeURIComponent/g ?
 			value = split[j]!.split('.').join('%');
 			try {
 				value = decodeURIComponent(value);
@@ -119,24 +120,28 @@ class Title extends Stringwrapper {
 			}
 			split[j] = value.split('_').join(' ');
 		}
-		return split.join('');
+		let ret = split.join('');
+		if (ret.includes('%')) {
+			// decode percent-encoded sequences in the untouched segments
+			try {
+				ret = decodeURIComponent(ret);
+			} catch {
+				// cannot decode
+			}
+		}
+		return ret;
 	}
 	urlAnchor() {
-		const split = this.anchor.split('/((?:[%][0-9A-F]{2})+)/');
-		const len = split.length;
-		for (let j = 1; j < len; j += 2) {
-			split[j] = split[j]!.split('%').join('.');
-		}
-		return split.join('');
+		// HTML5 fragment mode (and Parsoid output) uses raw Unicode ids; keep the
+		// anchor as stored and let encodeURI/`urlString` handle the URL escaping
+		// (the previous %-to-dot conversion only matched pre-HTML5 id attributes)
+		return this.anchor;
 	}
 	anchorFromUtf(str: string) {
-		this.anchor = encodeURIComponent(str.split(' ').join('_'))
-			.split('%3A')
-			.join(':')
-			.split("'")
-			.join('%27')
-			.split('%')
-			.join('.');
+		// HTML5 fragment mode: anchors are the raw UTF-8 text with spaces as
+		// underscores; percent/dot-encoding is applied by the browser when the
+		// link is followed (legacy dot-encoded anchors no longer match page ids)
+		this.anchor = str.split(' ').join('_');
 	}
 	fromURL(h: unknown) {
 		if (typeof h !== 'string') {
@@ -201,7 +206,7 @@ class Title extends Stringwrapper {
 		// thus ruining citations previews, which are formated as "cite_note-1"
 		// Title 实参先归一化（原版经鸭子类型调用其 split 方法，等价）
 		try {
-			let ret = decodeURI(Title.decodeEscapes(txt.toString()));
+			let ret = decodeURIComponent(Title.decodeEscapes(txt.toString()));
 			ret = ret.replace(/[ _]*$/, '');
 			return ret;
 		} catch {
@@ -456,9 +461,10 @@ const parseParams = (url: string): WikiParams => {
 };
 const myDecodeURI = (str: string) => {
 	let ret;
-	// FIXME decodeURIComponent??
+	// decodeURIComponent (rather than decodeURI) so that encoded reserved characters
+	// in titles, such as `%3F` (`?`) or `%27` (`'`), are decoded as well
 	try {
-		ret = decodeURI(str.toString());
+		ret = decodeURIComponent(str.toString());
 	} catch {
 		return str;
 	}

@@ -1,12 +1,21 @@
 import './loadEasyArchive.less';
 import * as OPTIONS from '../options.json';
 import {createApp, reactive} from 'vue';
+import {getHeadingEditSection, getHeadingId} from 'ext.gadget.Util';
 import {getSettings, ifArcLocNotAllowed, isInBlacklist, isNotAllowed, isNotSupported} from './util/getSettings';
 import App from './App.vue';
 import {createFooterRoot} from './util/createFooterRoot';
 import {getMessage} from './i18n';
 import {getSections} from './util/getSection';
 import {toastify} from 'ext.gadget.Toastify';
+
+const decodeAnchor = (anchor: string): string => {
+	try {
+		return decodeURIComponent(anchor);
+	} catch {
+		return anchor;
+	}
+};
 
 const loadEasyArchive = (): void => {
 	if (isNotSupported()) {
@@ -55,20 +64,24 @@ const loadEasyArchive = (): void => {
 	const {arcLevel, secArc, secDel} = settings;
 	void getSections(wgPageName)
 		.then((sections) => {
-			const headings = document.querySelectorAll(`h${arcLevel}`);
-			const headlineIds = new Set(
-				[...headings]
-					.map((heading) => heading.querySelector<HTMLElement>('.mw-headline')?.id)
-					.filter((id): id is string => Boolean(id))
-			);
+			// The section anchor may live on the heading itself (Parsoid) or on the inner
+			// `.mw-headline` span (legacy parser). Compare decoded forms so percent-encoded
+			// API anchors still match Unicode DOM ids and vice versa.
+			const headingsByAnchor = new Map<string, HTMLElement>();
+			for (const heading of document.querySelectorAll<HTMLElement>(`h${arcLevel}`)) {
+				const id = getHeadingId(heading);
+				if (id) {
+					headingsByAnchor.set(decodeAnchor(id), heading);
+				}
+			}
 
 			for (const section of sections) {
-				if (section.level !== arcLevel || !headlineIds.has(section.anchor)) {
+				if (section.level !== arcLevel) {
 					continue;
 				}
 
-				const headline = document.getElementById(section.anchor);
-				const editSection = headline?.parentElement?.querySelector<HTMLElement>('.mw-editsection');
+				const headline = headingsByAnchor.get(decodeAnchor(section.anchor));
+				const editSection = headline ? getHeadingEditSection(headline) : null;
 				if (!editSection) {
 					continue;
 				}

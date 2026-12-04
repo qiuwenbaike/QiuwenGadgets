@@ -57,20 +57,29 @@ const floatTOC = ($originToc: JQuery): void => {
 			return;
 		}
 
-		const target = event.target as HTMLElement;
-		const $target: JQuery = $(target).parent();
-		const href: string | undefined = $target.attr('href');
+		const {target} = event;
+		if (!(target instanceof Element)) {
+			return;
+		}
+		const anchor = target.closest<HTMLAnchorElement>('a[href^="#"]');
+		const href = anchor?.getAttribute('href');
 		if (!href) {
 			return;
 		}
 
-		const anchorOffset: JQuery.Coordinates | undefined = $(href).offset();
-		if (!anchorOffset) {
+		let id: string;
+		try {
+			id = decodeURIComponent(href.slice(1));
+		} catch {
+			return;
+		}
+		const anchorElement = document.getElementById(id);
+		if (!anchorElement) {
 			return;
 		}
 
 		event.preventDefault();
-		scrollTop(`${anchorOffset.top}px`);
+		scrollTop(`${anchorElement.getBoundingClientRect().top + window.scrollY}px`);
 	};
 
 	// Ignore altered (Ctrl/Cmd/Shift/Alt or non-primary button) clicks so

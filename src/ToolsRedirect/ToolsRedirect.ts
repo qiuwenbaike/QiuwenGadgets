@@ -11,4 +11,9 @@ void getBody().then(($body: JQuery<HTMLBodyElement>): void => {
 	ToolsRedirect.init($body, open);
 });
 
-export {findRedirectCallback, findRedirectBySelector, setRedirectTextSuffix} from './modules/core';
+export {
+	findRedirectCallback,
+	findRedirectBySelector,
+	forEachTopLevelParagraph,
+	setRedirectTextSuffix,
+} from './modules/core';

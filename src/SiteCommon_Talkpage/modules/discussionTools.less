@@ -43,11 +43,14 @@
 }
 
 body .mw-parser-output {
-	& > dl {
-		.discussiontools-ui-replyWidget-margin-left(10, dl);
-	}
+	&,
+	section {
+		& > dl {
+			.discussiontools-ui-replyWidget-margin-left(10, dl);
+		}
 
-	& > ul {
-		.discussiontools-ui-replyWidget-margin-left(10, ul);
+		& > ul {
+			.discussiontools-ui-replyWidget-margin-left(10, ul);
+		}
 	}
 }

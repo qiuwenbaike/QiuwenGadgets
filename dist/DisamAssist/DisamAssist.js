@@ -696,31 +696,58 @@ var extractPageName = (link) => {
   }
   return getCanonicalTitle(title) + section;
 };
+var isImageLink = (link) => link.hasClass("image") || link.hasClass("mw-file-description") || link.hasClass("mw-file-source");
 var extractPageNameRaw = (link) => {
   const {
-    wgScript,
     wgArticlePath
   } = mw.config.get();
-  if (link.hasClass("image")) {
+  if (isImageLink(link)) {
     return;
   }
   const href = link.attr("href");
+  if (!href || href.startsWith("#") || href.startsWith("?")) {
+    return;
+  }
+  if (!link.hasClass("new")) {
+    const regexResult = new RegExp(`^${wgArticlePath.replace("$1", "(.*)")}$`).exec(href);
+    if ((regexResult === null || regexResult === void 0 ? void 0 : regexResult[1]) !== void 0) {
+      return decodeURIComponent(regexResult[1]);
+    }
+  }
+  let url;
+  try {
+    url = new URL(href, location.href);
+  } catch {
+    return;
+  }
+  if (url.host !== location.host) {
+    return;
+  }
+  const articlePath = new URL(wgArticlePath.replace("$1", ""), location.href).pathname;
   if (link.hasClass("new")) {
-    if (href && href.includes(wgScript)) {
-      return mw.util.getParamValue("title", href);
+    const title = url.searchParams.get("title");
+    if (title) {
+      return title + decodeURIComponent(url.hash);
+    }
+    if (url.pathname.startsWith(articlePath)) {
+      return decodeURIComponent(url.pathname.slice(articlePath.length) + url.hash);
     }
     return;
   }
-  if (!href) {
+  if (!url.pathname.startsWith(articlePath)) {
     return;
   }
-  const regex = wgArticlePath.replace("$1", "(.*)");
-  const regexResult = new RegExp(`^${regex}$`).exec(href);
-  const pageName = regexResult === null || regexResult === void 0 ? void 0 : regexResult[1];
-  if (pageName === void 0) {
-    return;
+  const pageName = url.pathname.slice(articlePath.length);
+  if (pageName) {
+    return decodeURIComponent(pageName + url.hash);
   }
-  return decodeURIComponent(pageName);
+  if (wgArticlePath.includes("?")) {
+    const title = url.searchParams.get("title");
+    if (title) {
+      return title + decodeURIComponent(url.hash);
+    }
+  }
+  return void 0;
 };
 var isDisam = () => {
   const {

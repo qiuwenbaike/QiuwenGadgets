@@ -334,6 +334,7 @@ var applyPrintStyles = ({
     printStyle += "img,.thumb{display:none}";
   }
   if (norefs) {
+    printStyle += "#References,.mw-heading:has(#References){display:none}";
     printStyle += '.mw-headline[id="References"],ol.references,.reference{display:none}';
   }
   if (notoc) {

@@ -59,6 +59,8 @@ var generateResult = (result) => Object.fromEntries([...VARIANTS.map((variant) =
 })]);
 //! src/FetchVariants/modules/generateText.ts
 var generateText = (string) => `<ul id="fetchvariants">${VARIANTS.map((variant) => `<li id="${variant}">-{${variant}|${string}}-</li>`)}</ul>`;
+//! src/FetchVariants/modules/getVariants.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/FetchVariants/modules/idb.ts
 var import_ext_gadget2 = require("ext.gadget.idb-plus");
 var variants = new import_ext_gadget2.IDBPlus(storageKey, "variants");
@@ -69,6 +71,7 @@ var getVariants = async (string) => {
     variants.delete(string);
   }
   const params = {
+    ...(0, import_ext_gadget3.getLegacyParserParams)(),
     action: "parse",
     format: "json",
     text: generateText(string),

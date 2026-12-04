@@ -43,7 +43,7 @@
 
 // dist/SpecialWikitext/SpecialWikitext.js
 //! src/SpecialWikitext/SpecialWikitext.ts
-var import_ext_gadget5 = require("ext.gadget.Util");
+var import_ext_gadget7 = require("ext.gadget.Util");
 //! src/SpecialWikitext/components/SpecialWikitext.module.less
 var previewLoadingContent = "SpecialWikitext-module__preview-loading__content_0PrDlG__4100";
 var previewLoadingInner = "SpecialWikitext-module__preview-loading__inner_0PrDlG__4100";
@@ -115,12 +115,15 @@ var checkElementExist = (selectors) => {
   return false;
 };
 //! src/SpecialWikitext/modules/util/addParsedWikitext.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
 var addParsedWikitext = (parsedWikitext) => {
   const $body = $("body");
-  const $parsedWikitext = $().html(parsedWikitext);
+  const $container = $("<div>").html(parsedWikitext);
+  (0, import_ext_gadget3.unwrapSections)($container[0]);
+  const $parsedWikitext = $container.contents();
   if (checkElementExist("#specialwikitext-preview-loading")) {
     const $element = $body.find("#specialwikitext-preview-loading");
-    $element.html(parsedWikitext);
+    $element.empty().append($parsedWikitext);
     mw.hook("wikipage.content").fire($element);
   } else if (checkElementExist(".diff-currentversion-title")) {
     $body.find(".diff-currentversion-title").append($parsedWikitext);
@@ -268,8 +271,8 @@ var luaGetJSwikitext = (inputString) => {
   return wikitext.trim();
 };
 //! src/SpecialWikitext/modules/api.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget3.initMwApi)(`SpecialWikitext/${version}`);
+var import_ext_gadget4 = require("ext.gadget.Util");
+var api = (0, import_ext_gadget4.initMwApi)(`SpecialWikitext/${version}`);
 //! src/SpecialWikitext/modules/util/getLanguage.ts
 var {
   wgUserLanguage,
@@ -472,7 +475,7 @@ var mwApplyRevision = async (currentPageName) => {
   }
 };
 //! src/SpecialWikitext/modules/util/checkMwConfig.ts
-var import_ext_gadget4 = require("ext.gadget.Util");
+var import_ext_gadget5 = require("ext.gadget.Util");
 var allMwConfig = mw.config.get();
 var checkMwConfig = (configKey, expectConfig) => {
   let mwConfig = allMwConfig[configKey];
@@ -483,7 +486,7 @@ var checkMwConfig = (configKey, expectConfig) => {
   if (!mwConfig) {
     return false;
   }
-  return (0, import_ext_gadget4.generateArray)(expectConfig).includes(mwConfig);
+  return (0, import_ext_gadget5.generateArray)(expectConfig).includes(mwConfig);
 };
 //! src/SpecialWikitext/modules/util/checkNeedPreview.ts
 var checkNeedPreview = () => {
@@ -558,6 +561,7 @@ var mwAddPreview = ($body) => {
   }
 };
 //! src/SpecialWikitext/modules/wikitextPreviewTestcase.ts
+var import_ext_gadget6 = require("ext.gadget.Util");
 var {
   wgPageName: wgPageName2
 } = mw.config.get();
@@ -646,7 +650,9 @@ ${wikitext}
       }
       const parsedWikitext = data["parse"].text.trim();
       if (parsedWikitext) {
-        const $parsedElement = $(parsedWikitext);
+        const $container = $("<div>").html(parsedWikitext);
+        (0, import_ext_gadget6.unwrapSections)($container[0]);
+        const $parsedElement = $container.contents();
         for (const [key, testcaseItem] of Object.entries(testcaseDataList)) {
           const {
             element,
@@ -669,7 +675,7 @@ ${wikitext}
   }
 };
 //! src/SpecialWikitext/SpecialWikitext.ts
-void (0, import_ext_gadget5.getBody)().then(function specialWikitext($body) {
+void (0, import_ext_gadget7.getBody)().then(function specialWikitext($body) {
   mwAddPreview($body);
   void wikitextPreviewTestcase(true);
 });

@@ -300,18 +300,29 @@ var floatTOC = ($originToc) => {
     if (skin === "citizen") {
       return;
     }
-    const target = event.target;
-    const $target = $(target).parent();
-    const href = $target.attr("href");
+    const {
+      target
+    } = event;
+    if (!(target instanceof Element)) {
+      return;
+    }
+    const anchor = target.closest('a[href^="#"]');
+    const href = anchor === null || anchor === void 0 ? void 0 : anchor.getAttribute("href");
     if (!href) {
       return;
     }
-    const anchorOffset = $(href).offset();
-    if (!anchorOffset) {
+    let id;
+    try {
+      id = decodeURIComponent(href.slice(1));
+    } catch {
+      return;
+    }
+    const anchorElement = document.getElementById(id);
+    if (!anchorElement) {
       return;
     }
     event.preventDefault();
-    (0, import_ext_gadget3.scrollTop)(`${anchorOffset.top}px`);
+    (0, import_ext_gadget3.scrollTop)(`${anchorElement.getBoundingClientRect().top + window.scrollY}px`);
   };
   const triggerScroll = (0, import_ext_gadget2.filterAlteredClicks)(smoothScroll);
   const triggerOpen = () => {

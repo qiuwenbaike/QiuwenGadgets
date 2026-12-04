@@ -21,95 +21,149 @@
 
 /* src/ResponsiveContent/ResponsiveContent.less */
 @media (min-width: 1440px) {
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > * {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > *,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > * {
     margin-right: 350px !important;
   }
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-parser-output {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-parser-output,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mw-parser-output,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > section,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > section {
     margin-right: 0 !important;
     margin-left: 0 !important;
   }
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .infobox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .infobox,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .sidebar,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .sidebar,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .vertical-navbox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .vertical-navbox,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .stack-right,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .stack-right,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .stack-clear-right,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .stack-clear-right,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .floatright,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .floatright,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-halign-right,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mw-halign-right,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .sistersitebox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .sistersitebox,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mbox-small,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mbox-small,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tright,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .tright,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Thumb"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none),
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none),
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > figure[typeof~="mw:File/Thumb"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none),
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) {
     margin-right: 0 !important;
     margin-left: 2em !important;
   }
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .navbox {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .navbox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .navbox {
     margin-right: auto !important;
     margin-left: auto !important;
   }
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mbox:not(.mbox-small),
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tmbox:not(.mbox-small) {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tmbox:not(.mbox-small),
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mbox:not(.mbox-small),
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .tmbox:not(.mbox-small) {
     margin-right: 0.25em !important;
     margin-left: 0.25em !important;
   }
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .infobox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .infobox,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .sidebar,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .sidebar,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .vertical-navbox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .vertical-navbox,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .stack-right,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .stack-right,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .stack-clear-right,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .stack-clear-right,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .floatright,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .floatright,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-halign-right,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mw-halign-right,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tright,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .tright,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Thumb"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img,
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > figure[typeof~="mw:File/Thumb"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img {
     min-width: 320px !important;
   }
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .infobox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .infobox,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .sidebar,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .sidebar,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .vertical-navbox,
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tright > .thumbinner {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .vertical-navbox,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tright > .thumbinner,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .tright > .thumbinner {
     width: 320px !important;
     box-sizing: border-box;
   }
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tright .thumbimage,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .tright .thumbimage,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .floatright img,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .floatright img,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-halign-right img,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mw-halign-right img,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Thumb"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img,
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > figure[typeof~="mw:File/Thumb"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > figure[typeof~="mw:File/Frame"]:not(.mw-halign-left):not(.mw-halign-center):not(.mw-halign-none) img {
     max-width: 100%;
     height: auto;
   }
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > #toc,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output #toc,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section #toc,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .floatleft,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .floatleft,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-halign-left,
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tleft {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mw-halign-left,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .tleft,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .tleft {
     margin-right: 1.4em !important;
   }
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > table,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > table,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .center,
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-halign-center {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .center,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-halign-center,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .mw-halign-center {
     max-width: calc(100% - 350px);
   }
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .citizen-overflow-wrapper {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .citizen-overflow-wrapper,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .citizen-overflow-wrapper {
     margin-right: auto !important;
     margin-left: auto;
   }
-  :not(.ve-activated) .ns-0 .mw-body-content .ext-WikiEditor-realtimepreview-preview .mw-parser-output > ul,
-  :not(.ve-activated) .ns-0 .mw-body-content .ext-WikiEditor-realtimepreview-preview .mw-parser-output > ol,
-  :not(.ve-activated) .ns-0 .mw-body-content .ext-WikiEditor-realtimepreview-preview .mw-parser-output > li {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output > ul,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output > ol,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output > li,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output section > ul,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output section > ol,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output section > li {
     margin-right: 0 !important;
   }
-  :not(.ve-activated) .ns-0 .mw-body-content .ext-WikiEditor-realtimepreview-preview .mw-parser-output > *:not(ul):not(ol):not(li) {
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output > *:not(ul):not(ol):not(li),
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output .ext-WikiEditor-realtimepreview-preview .mw-parser-output section > *:not(ul):not(ol):not(li) {
     max-width: 100%;
     margin-right: 0 !important;
     margin-left: 0 !important;
   }
   :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output > ul,
   :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output > ol,
-  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output > li {
+  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output > li,
+  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output section > ul,
+  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output section > ol,
+  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output section > li {
     margin-right: 0 !important;
   }
-  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output > *:not(ul):not(ol):not(li) {
+  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output > *:not(ul):not(ol):not(li),
+  :not(.ve-activated) .ns-0 .ve-init-mw-desktopArticleTarget .mw-body-content .mw-parser-output section > *:not(ul):not(ol):not(li) {
     margin-right: 0 !important;
     margin-left: 0 !important;
   }

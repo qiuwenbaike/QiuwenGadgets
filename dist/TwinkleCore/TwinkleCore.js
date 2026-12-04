@@ -1368,9 +1368,8 @@ twinkleblock.callback = () => {
   currentBlockInfo = void 0;
   let dialog = null;
   const mountBlockDialog = () => {
-    var _dialog;
     twinkleblock.transformBlockPresets();
-    (_dialog = dialog) === null || _dialog === void 0 || _dialog.close();
+    dialog === null || dialog === void 0 || dialog.close();
     const partialChecked = blockedUserName === relevantUserName2 && currentBlockInfo ? currentBlockInfo.partial === "" : Twinkle.getPref("defaultToPartialBlocks");
     const groups = buildPresetGroups(partialChecked);
     dialogData = (0, import_vue4.reactive)({
@@ -1437,10 +1436,10 @@ twinkleblock.callback = () => {
 };
 twinkleblock.fetchedData = {};
 twinkleblock.processUserInfo = (data, fn) => {
-  var _blockinfo, _data$query$logevents;
+  var _data$query$logevents;
   let blockinfo = data.query.blocks[0];
   const userinfo = data.query.users[0];
-  if (data.query.blocks.length > 1 && ((_blockinfo = blockinfo) === null || _blockinfo === void 0 ? void 0 : _blockinfo.user) !== relevantUserName2) {
+  if (data.query.blocks.length > 1 && (blockinfo === null || blockinfo === void 0 ? void 0 : blockinfo.user) !== relevantUserName2) {
     blockinfo = data.query.blocks[1];
   }
   if (userinfo) {
@@ -3119,23 +3118,41 @@ friendlytag.callback = () => {
   if (currentMode === "article") {
     const presentTags = [];
     if (canRemove) {
-      for (const e of $body3.find(".mw-parser-output").children().toArray()) {
-        if (e.tagName === "H2") {
-          break;
-        }
-        const boxClass = e.classList[0];
-        if (boxClass && e.className.indexOf("box-") === 0) {
+      const collectTag = (element) => {
+        const boxClass = element.classList[0];
+        if (boxClass && element.className.indexOf("box-") === 0) {
           if (boxClass === "box-问题条目") {
-            $(e).find(".ambox").each((_index, element) => {
-              const amboxClass = element.classList[0];
+            $(element).find(".ambox").each((_index, ambox) => {
+              const amboxClass = ambox.classList[0];
               if (amboxClass && amboxClass.indexOf("box-") === 0) {
                 const boxTag = amboxClass.slice("box-".length).replace(/_/g, " ");
                 presentTags.push(boxTag);
               }
             });
-            continue;
+            return;
           }
           presentTags.push(boxClass.slice("box-".length).replace(/_/g, " "));
+        }
+      };
+      const isH2Boundary = (element) => element.tagName === "H2" || element.classList.contains("mw-heading2") || element.classList.contains("mw-heading") && element.querySelector(":scope > h2") !== null;
+      const visit = (parent) => {
+        for (let child = parent.firstElementChild; child; child = child.nextElementSibling) {
+          if (isH2Boundary(child)) {
+            return true;
+          }
+          if (child.tagName === "SECTION" && child.hasAttribute("data-mw-section-id")) {
+            if (visit(child)) {
+              return true;
+            }
+            continue;
+          }
+          collectTag(child);
+        }
+        return false;
+      };
+      for (const root of $body3.find(".mw-parser-output").toArray()) {
+        if (visit(root)) {
+          break;
         }
       }
       if (document.querySelectorAll(".box-Uncategorized").length) {
@@ -4887,6 +4904,7 @@ twinklebatchprotect.callback = () => {
 Twinkle.batchprotect = twinklebatchprotect;
 Twinkle.addInitCallback(twinklebatchprotect, "batchprotect");
 //! src/TwinkleCore/modules/twinkleclose.ts
+var import_ext_gadget4 = require("ext.gadget.Util");
 /*! Twinkle.js - twinkleclose.ts */
 var twinkleclose = () => {
   if (Twinkle.getPref("XfdClose") === "hide" || !/^Qiuwen([_ ]talk)?:存废讨论\/记录(?:\/\d+){3}$/.test(mw.config.get("wgPageName"))) {
@@ -4905,57 +4923,72 @@ var addLinks = ($content) => {
     span.appendChild(document.createTextNode(content));
     return span;
   };
-  $content.find("h1:has(.mw-headline),h2:has(.mw-headline),h3:has(.mw-headline),h4:has(.mw-headline),h5:has(.mw-headline),h6:has(.mw-headline)").each((index, element) => {
+  const headings = $content.find("h1, h2, h3, h4, h5, h6").filter((_index, element) => {
+    const id = (0, import_ext_gadget4.getHeadingId)(element);
+    return id !== "" && !id.startsWith("mw-toc") && element.closest("#toc, .toc, nav") === null;
+  }).toArray();
+  for (const [index, element] of headings.entries()) {
     element.dataset["section"] = String(index + 1);
-  });
-  const selector = ":has(.mw-headline a:only-of-type):not(:has(+ div.NavFrame))";
-  const titles = $content.find(`h2${selector}:not(:has(+ p + h3)), h3${selector}`);
+  }
+  const isFollowedByNavFrame = (heading) => {
+    let next = (heading.closest(".mw-heading") ?? heading).nextElementSibling;
+    while ((next === null || next === void 0 ? void 0 : next.tagName) === "SECTION") {
+      next = next.nextElementSibling;
+    }
+    return (next === null || next === void 0 ? void 0 : next.classList.contains("NavFrame")) ?? false;
+  };
+  const subscribeLinkSelector = ".ext-discussiontools-init-section-subscribe-link";
   const delNode = document.createElement("strong");
   const delLink = document.createElement("a");
   delLink.appendChild(spanTag("Black", "["));
   delLink.appendChild(spanTag("Red", uls("关闭讨论", "關閉討論")));
   delLink.appendChild(spanTag("Black", "]"));
   delNode.appendChild(delLink);
-  for (const current of titles) {
-    const headlinehref = $(current).find(".mw-headline a:not(.ext-discussiontools-init-section-subscribe-link)").attr("href");
-    if (headlinehref !== void 0) {
-      let title = null;
-      if (headlinehref.includes("redlink=1")) {
-        title = headlinehref.slice(19, -22);
-      } else {
-        const m = headlinehref.match(/\/wiki\/([^?]+)/);
-        if (m !== null) {
-          title = m[1] ?? null;
-        }
-      }
-      if (title !== null) {
-        let normalized;
-        try {
-          normalized = decodeURIComponent(title);
-        } catch (error) {
-          if (!(error instanceof URIError)) {
-            throw error;
-          }
-          normalized = title;
-        }
-        normalized = normalized.replace(/_/g, " ");
-        const pagenotexist = $(current).find(".mw-headline a").hasClass("new");
-        const section = current.dataset["section"];
-        const [node] = current.querySelectorAll(".mw-headline");
-        if (!node || section === void 0) {
-          continue;
-        }
-        node.appendChild(document.createTextNode(" "));
-        const tmpNode = delNode.cloneNode(true);
-        const anchor = tmpNode.firstChild;
-        anchor.href = `#${section}`;
-        $(anchor).on("click", () => {
-          twinkleclose.callback(normalized, section, pagenotexist);
-          return false;
-        });
-        node.appendChild(tmpNode);
+  for (const [index, current] of headings.entries()) {
+    if (!current.matches("h2, h3") || isFollowedByNavFrame(current)) {
+      continue;
+    }
+    if (current.matches("h2")) {
+      const nextHeading = headings[index + 1];
+      if (nextHeading !== null && nextHeading !== void 0 && nextHeading.matches("h3, h4, h5, h6")) {
+        continue;
       }
     }
+    const link = $(current).find(`a:not(${subscribeLinkSelector})`).get(0);
+    if (!link) {
+      continue;
+    }
+    const href = link.getAttribute("href") ?? "";
+    const match = href.match(/\/wiki\/([^?#]+)/) ?? href.match(/^\.\/([^?#]+)/);
+    if (!match) {
+      continue;
+    }
+    const title = match[1];
+    let normalized;
+    try {
+      normalized = decodeURIComponent(title);
+    } catch (error) {
+      if (!(error instanceof URIError)) {
+        throw error;
+      }
+      normalized = title;
+    }
+    normalized = normalized.replace(/_/g, " ");
+    const pagenotexist = link.classList.contains("new");
+    const section = current.dataset["section"];
+    if (section === void 0) {
+      continue;
+    }
+    const node = current.querySelector(".mw-headline") ?? current;
+    node.appendChild(document.createTextNode(" "));
+    const tmpNode = delNode.cloneNode(true);
+    const anchor = tmpNode.firstChild;
+    anchor.href = `#${section}`;
+    $(anchor).on("click", () => {
+      twinkleclose.callback(normalized, section, pagenotexist);
+      return false;
+    });
+    node.appendChild(tmpNode);
   }
 };
 twinkleclose.callback = (title, section, noop) => {

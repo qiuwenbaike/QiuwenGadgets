@@ -60,6 +60,10 @@ const applyPrintStyles = ({enhanced, noimages, norefs, notoc, nobackground, blac
 		printStyle += 'img,.thumb{display:none}';
 	}
 	if (norefs) {
+		// the "References" heading: the ID sits on the heading itself under Parsoid and on
+		// the inner `.mw-headline` span under the legacy parser; hide the wrapper as well
+		printStyle += '#References,.mw-heading:has(#References){display:none}';
+		// Kept for historical reasons (former RemexHtml)
 		printStyle += '.mw-headline[id="References"],ol.references,.reference{display:none}';
 	}
 	if (notoc) {
