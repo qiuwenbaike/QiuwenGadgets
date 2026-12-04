@@ -54,8 +54,8 @@ var api = (0, import_ext_gadget.initMwApi)(`FetchVariants/${version}`);
 var VARIANTS = ["zh", "zh-hans", "zh-cn", "zh-my", "zh-sg", "zh-hant", "zh-hk", "zh-mo", "zh-tw"];
 //! src/FetchVariants/modules/generateResult.ts
 var generateResult = (result) => Object.fromEntries([...VARIANTS.map((variant) => {
-  var _result$querySelector;
-  return [variant, ((_result$querySelector = result.querySelector(`#${variant}`)) === null || _result$querySelector === void 0 ? void 0 : _result$querySelector.textContent) ?? ""];
+  var _result$querySelector, _result$querySelector2;
+  return [variant, (_result$querySelector = (_result$querySelector2 = result.querySelector(`#${variant}`)) === null || _result$querySelector2 === void 0 ? void 0 : _result$querySelector2.textContent) !== null && _result$querySelector !== void 0 ? _result$querySelector : ""];
 })]);
 //! src/FetchVariants/modules/generateText.ts
 var generateText = (string) => `<ul id="fetchvariants">${VARIANTS.map((variant) => `<li id="${variant}">-{${variant}|${string}}-</li>`)}</ul>`;

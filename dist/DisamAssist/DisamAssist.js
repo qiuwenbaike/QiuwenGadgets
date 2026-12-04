@@ -346,7 +346,7 @@ var chooseReplacement = (pageTitle, extra, summary) => {
   const changeSummary = summary || (pageTitle ? messages.summaryChanged.replace("$1", pageTitle) : messages.summaryOmitted);
   addChange(currentPageTitle, currentPageParameters, currentPageParameters.content, currentLink, changeSummary);
   if (pageTitle && (pageTitle !== getTargetPage() || extra)) {
-    currentPageParameters.content = replaceLink(currentPageParameters.content, pageTitle, currentLink, extra ?? "");
+    currentPageParameters.content = replaceLink(currentPageParameters.content, pageTitle, currentLink, extra !== null && extra !== void 0 ? extra : "");
   }
   doLink();
 };
@@ -443,12 +443,13 @@ var notifyCompletion = () => {
 var updateContext = () => {
   updateEditCounter();
   if (currentLink) {
+    var _ui$context$height;
     ui.pageTitleLine.html(messages.pageTitleLine.replace("$1", mw.util.getUrl(currentPageTitle, {
       redirect: "no"
     })).replace("$2", mw.html.escape(currentPageTitle)));
     const context = extractContext(currentPageParameters.content, currentLink);
     ui.context.empty().append($("<span>").text(context[0])).append($("<span>").text(context[1]).addClass("disamassist-inclink")).append($("<span>").text(context[2]));
-    const numLines = Math.ceil((ui.context.height() ?? 0) / Number.parseFloat(ui.context.css("line-height")));
+    const numLines = Math.ceil(((_ui$context$height = ui.context.height()) !== null && _ui$context$height !== void 0 ? _ui$context$height : 0) / Number.parseFloat(ui.context.css("line-height")));
     if (numLines < cfg.numContextLines) {
       ui.context.append(Array.from({
         length: cfg.numContextLines - numLines + 2
@@ -595,6 +596,7 @@ var removeLinkText = (text, link) => {
   return linkStart + link.description + link.afterDescription + linkEnd;
 };
 var extractLink = (text, lastIndex) => {
+  var _match$;
   const titleRegex = /\[\[(.*?)(?:\|(.*?))?]]/g;
   const templateRegex = /^(\w*[\s!),.:;?}]*){{\s*([^{|}]+?)\s*(?:\|[^{]*?)?}}/;
   titleRegex.lastIndex = lastIndex;
@@ -602,7 +604,7 @@ var extractLink = (text, lastIndex) => {
   if (!match) {
     return;
   }
-  const matchTitle = match[1] ?? "";
+  const matchTitle = (_match$ = match[1]) !== null && _match$ !== void 0 ? _match$ : "";
   const matchDescription = match[2];
   let end2 = match.index + 4 + matchTitle.length + (matchDescription ? 1 + matchDescription.length : 0);
   let afterDescription = "";
@@ -611,14 +613,16 @@ var extractLink = (text, lastIndex) => {
   const rest = text.slice(Math.max(0, end2));
   const templateMatch = templateRegex.exec(rest);
   if (templateMatch) {
-    const templateTitle = getCanonicalTitle(templateMatch[2] ?? "");
+    var _templateMatch$;
+    const templateTitle = getCanonicalTitle((_templateMatch$ = templateMatch[2]) !== null && _templateMatch$ !== void 0 ? _templateMatch$ : "");
     const {
       disamLinkTemplates,
       disamLinkIgnoreTemplates
     } = cfg;
     if (disamLinkTemplates.includes(templateTitle)) {
+      var _templateMatch$2;
       end2 += templateMatch[0].length;
-      afterDescription = (templateMatch[1] ?? "").replace(/\s$/, "");
+      afterDescription = ((_templateMatch$2 = templateMatch[1]) !== null && _templateMatch$2 !== void 0 ? _templateMatch$2 : "").replace(/\s$/, "");
       hasDisamTemplate = true;
     } else if (disamLinkIgnoreTemplates.includes(templateTitle)) {
       possiblyAmbiguous = false;
@@ -630,7 +634,7 @@ var extractLink = (text, lastIndex) => {
     possiblyAmbiguous,
     hasDisamTemplate,
     title: matchTitle,
-    description: matchDescription ?? matchTitle,
+    description: matchDescription !== null && matchDescription !== void 0 ? matchDescription : matchTitle,
     afterDescription
   };
 };
@@ -655,8 +659,9 @@ var getTitle = () => {
   return wgPageName.replace(/_/g, " ");
 };
 var removeDisam = (title) => {
+  var _match$2;
   const match = new RegExp(cfg.disamRegExp).exec(title);
-  return (match === null || match === void 0 ? void 0 : match[1]) ?? title;
+  return (_match$2 = match === null || match === void 0 ? void 0 : match[1]) !== null && _match$2 !== void 0 ? _match$2 : title;
 };
 var isSamePage = (title1, title2) => {
   return getCanonicalTitle(title1) === getCanonicalTitle(title2);
@@ -826,7 +831,8 @@ var fetchRedirects = (pageTitles) => {
   api.get(params).done(({
     query
   }) => {
-    const theseRedirects = query.redirects ?? [];
+    var _query$redirects;
+    const theseRedirects = (_query$redirects = query.redirects) !== null && _query$redirects !== void 0 ? _query$redirects : [];
     if (restTitles.length) {
       fetchRedirects(restTitles).done((redirects) => {
         deferred.resolve([...theseRedirects, ...redirects]);

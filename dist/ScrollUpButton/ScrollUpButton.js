@@ -106,7 +106,8 @@ var onMouseEnterMouseLeave = (event) => {
 var scrollDownButton = () => {
   const TO_BOTTOM = getMessage("ToBottom");
   const onClick = () => {
-    (0, import_ext_gadget2.scrollTop)(($(document).height() ?? 0) - ($(window).height() ?? 0));
+    var _$$height, _$$height2;
+    (0, import_ext_gadget2.scrollTop)(((_$$height = $(document).height()) !== null && _$$height !== void 0 ? _$$height : 0) - ((_$$height2 = $(window).height()) !== null && _$$height2 !== void 0 ? _$$height2 : 0));
   };
   return button({
     additionalClassName: scrollButtonDown,

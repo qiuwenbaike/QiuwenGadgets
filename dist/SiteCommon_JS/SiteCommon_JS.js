@@ -70,14 +70,15 @@ var loadWithURL = async () => {
   }
   const URL_USE = mw.util.getParamValue("use");
   if (URL_USE) {
-    const wgUserNameExcaped = mw.util.escapeRegExp(wgUserName ?? "");
+    const wgUserNameExcaped = mw.util.escapeRegExp(wgUserName !== null && wgUserName !== void 0 ? wgUserName : "");
     const REGEX_FILE = new RegExp(`^(?:MediaWiki:${wgUserNameExcaped ? `|User:${wgUserNameExcaped}/` : ""})[^&<>=%#]*\\.(js|css)$`);
     const REGEX_EXT = /^ext\.[^,]+$/;
     const path = wgScript;
     const useFiles = URL_USE.split(/[,|]/);
     for (const useFile of useFiles) {
+      var _REGEX_FILE$exec;
       const name = useFile.toString().trim();
-      const what = REGEX_FILE.exec(name) ?? ["", ""];
+      const what = (_REGEX_FILE$exec = REGEX_FILE.exec(name)) !== null && _REGEX_FILE$exec !== void 0 ? _REGEX_FILE$exec : ["", ""];
       switch (what[1]) {
         case "css":
           mw.loader.load(`${path}?action=raw&ctype=text/css&title=${encodeURIComponent(name)}`);
@@ -99,7 +100,7 @@ var loadWithURL = async () => {
 var highLightRev = ($body) => {
   const URL_HIGHLIGHT = mw.util.getParamValue("highlight");
   const URL_HILIGHT = mw.util.getParamValue("hilight");
-  const highlight = URL_HIGHLIGHT ?? URL_HILIGHT;
+  const highlight = URL_HIGHLIGHT !== null && URL_HIGHLIGHT !== void 0 ? URL_HIGHLIGHT : URL_HILIGHT;
   if (!highlight || wgAction !== "history") {
     return;
   }
@@ -142,7 +143,7 @@ var openSearchInNewTab = ($body) => {
       metaKey,
       target
     } = event;
-    $(target).attr("target", ctrlKey ?? metaKey ? "_blank" : "");
+    $(target).attr("target", (ctrlKey !== null && ctrlKey !== void 0 ? ctrlKey : metaKey) ? "_blank" : "");
   });
 };
 var titleCleanUp = ($body) => {
@@ -186,8 +187,9 @@ var toggleLink = ($body) => {
 //! src/SiteCommon_JS/modules/tippy.ts
 var import_ext_gadget2 = require("ext.gadget.Tippy");
 var getContent = (reference) => {
+  var _reference$getAttribu;
   const label = reference.getAttribute("aria-label");
-  const title = reference.getAttribute("alt") ?? reference.getAttribute("title");
+  const title = (_reference$getAttribu = reference.getAttribute("alt")) !== null && _reference$getAttribu !== void 0 ? _reference$getAttribu : reference.getAttribute("title");
   return (label === title ? label : title || label) || reference.textContent;
 };
 var onCreateCallback = (instance) => {

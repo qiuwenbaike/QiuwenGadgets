@@ -127,7 +127,10 @@ var processElement = ({
     html = html.replace(regexWikilink2, regexSubstinWikilink2);
     html = html.replace(REGEX_INTERNAL_URL, `$1$2<a class="external autolink" style="color:${color}" href="$3">$3</a>$2`);
     html = html.replace(REGEX_IMPORT_SCRIPT, `$1$2<a class="autolink" style="color:${color}" href="/wiki/$3">$3</a>$4`);
-    html = html.replace(/<!--autolink(\d+)-->/g, (_, index) => existingAnchors[Number(index)] ?? "");
+    html = html.replace(/<!--autolink(\d+)-->/g, (_, index) => {
+      var _existingAnchors$Numb;
+      return (_existingAnchors$Numb = existingAnchors[Number(index)]) !== null && _existingAnchors$Numb !== void 0 ? _existingAnchors$Numb : "";
+    });
     html = html.replace(/&shy;<&shy;/g, "&lt;");
     html = html.replace(/&shy;>&shy;/g, "&gt;");
     if (isActivateHTML) {

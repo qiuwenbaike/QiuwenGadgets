@@ -171,6 +171,7 @@ var openPage = (url) => {
 //! src/EnhancedSpecialSearch/modules/addListener.ts
 var addListener = (targetElement, getSelectedOption) => {
   targetElement.addEventListener("submit", (event) => {
+    var _selectedOption$url;
     const inputElement = targetElement.querySelector('[type="search"]');
     if (!inputElement) {
       return;
@@ -180,7 +181,7 @@ var addListener = (targetElement, getSelectedOption) => {
       return;
     }
     event.preventDefault();
-    openPage((selectedOption.url ?? "").replace("$1", encodeURIComponent(inputElement.value)));
+    openPage(((_selectedOption$url = selectedOption.url) !== null && _selectedOption$url !== void 0 ? _selectedOption$url : "").replace("$1", encodeURIComponent(inputElement.value)));
   });
 };
 //! src/EnhancedSpecialSearch/modules/processElement.ts
@@ -226,13 +227,14 @@ var processElement = (searchElement, targetElement) => {
 };
 //! src/EnhancedSpecialSearch/EnhancedSpecialSearch.ts
 void (0, import_ext_gadget2.getBody)().then(function enhancedSpecialSearch($body) {
+  var _$body$find$get;
   const {
     wgCanonicalSpecialPageName
   } = mw.config.get();
   if (wgCanonicalSpecialPageName !== "Search") {
     return;
   }
-  const searchElement = $body.find("#search").get(0) ?? $body.find("#powersearch").get(0);
+  const searchElement = (_$body$find$get = $body.find("#search").get(0)) !== null && _$body$find$get !== void 0 ? _$body$find$get : $body.find("#powersearch").get(0);
   const targetElement = $body.find("#mw-search-top-table").get(0);
   if (!searchElement || !targetElement) {
     return;

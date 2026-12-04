@@ -65,11 +65,12 @@ var getGeoInfo = async () => {
     return storeGeoInfo;
   }
   try {
+    var _ref, _response$country, _response$region, _response$city;
     const response = await $.getJSON("/rest.php/geo");
     const geoInfo = {
-      countryOrArea: response.country ?? response.countryOrArea ?? "",
-      region: response.region ?? "",
-      city: response.city ?? ""
+      countryOrArea: (_ref = (_response$country = response.country) !== null && _response$country !== void 0 ? _response$country : response.countryOrArea) !== null && _ref !== void 0 ? _ref : "",
+      region: (_response$region = response.region) !== null && _response$region !== void 0 ? _response$region : "",
+      city: (_response$city = response.city) !== null && _response$city !== void 0 ? _response$city : ""
     };
     mw.storage.setObject(storageKey, geoInfo, 60 * 60 * 24);
     return geoInfo;

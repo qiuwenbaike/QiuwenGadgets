@@ -204,10 +204,10 @@ var getSettings = () => {
     secDel
   } = dataset;
   return {
-    arcLevel: arcLevel ?? "2",
-    arcLoc: arcLoc ?? "",
-    secArc: secArc ?? "1",
-    secDel: secDel ?? "1"
+    arcLevel: arcLevel !== null && arcLevel !== void 0 ? arcLevel : "2",
+    arcLoc: arcLoc !== null && arcLoc !== void 0 ? arcLoc : "",
+    secArc: secArc !== null && secArc !== void 0 ? secArc : "1",
+    secDel: secDel !== null && secDel !== void 0 ? secDel : "1"
   };
 };
 var import_vue3 = require("vue");
@@ -251,7 +251,7 @@ var getSectionContent = async ({
   title,
   section
 }) => {
-  var _response$query$pages;
+  var _response$query$pages, _response$query$pages2;
   const params = {
     action: "query",
     prop: "revisions",
@@ -263,7 +263,7 @@ var getSectionContent = async ({
     rvslots: "main"
   };
   const response = await api.get(params);
-  return ((_response$query$pages = response["query"].pages[0]) === null || _response$query$pages === void 0 || (_response$query$pages = _response$query$pages.revisions) === null || _response$query$pages === void 0 ? void 0 : _response$query$pages[0].slots.main.content) ?? null;
+  return (_response$query$pages = (_response$query$pages2 = response["query"].pages[0]) === null || _response$query$pages2 === void 0 || (_response$query$pages2 = _response$query$pages2.revisions) === null || _response$query$pages2 === void 0 ? void 0 : _response$query$pages2[0].slots.main.content) !== null && _response$query$pages !== void 0 ? _response$query$pages : null;
 };
 //! src/EasyArchive/modules/i18n.ts
 var import_ext_gadget2 = require("ext.gadget.i18n");
@@ -461,7 +461,7 @@ var removeSection = async ({
     return {
       section: index,
       text: "",
-      summary: summary ?? getMessage("Delete summary"),
+      summary: summary !== null && summary !== void 0 ? summary : getMessage("Delete summary"),
       minor: true
     };
   });

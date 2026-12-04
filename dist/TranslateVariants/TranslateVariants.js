@@ -57,9 +57,9 @@ var nameOfLangs = {
 //! src/TranslateVariants/modules/util/translate.ts
 var import_ext_gadget2 = require("ext.gadget.i18n");
 var translate = (simplified, traditional, en) => (0, import_ext_gadget2.localize)({
-  en: en ?? simplified,
-  "zh-hans": simplified ?? traditional,
-  "zh-hant": traditional ?? simplified
+  en: en !== null && en !== void 0 ? en : simplified,
+  "zh-hans": simplified !== null && simplified !== void 0 ? simplified : traditional,
+  "zh-hant": traditional !== null && traditional !== void 0 ? traditional : simplified
 });
 //! src/TranslateVariants/modules/processTranslate.ts
 var processTranslate = async ({
@@ -82,7 +82,7 @@ var processTranslate = async ({
     };
     results.push(result);
     try {
-      var _parsedContent$queryS;
+      var _parsedContent$queryS, _parsedContent$queryS2;
       const contentID = "TranslateVariants-content";
       let content;
       try {
@@ -96,7 +96,7 @@ var processTranslate = async ({
       }
       const parsedContent = document.createElement("div");
       parsedContent.innerHTML = content;
-      const newPageContent = ((_parsedContent$queryS = parsedContent.querySelector(`#${contentID}`)) === null || _parsedContent$queryS === void 0 ? void 0 : _parsedContent$queryS.textContent) ?? "";
+      const newPageContent = (_parsedContent$queryS = (_parsedContent$queryS2 = parsedContent.querySelector(`#${contentID}`)) === null || _parsedContent$queryS2 === void 0 ? void 0 : _parsedContent$queryS2.textContent) !== null && _parsedContent$queryS !== void 0 ? _parsedContent$queryS : "";
       const queryDiffParams = {
         action: "query",
         format: "json",
@@ -229,11 +229,12 @@ var TranslateVariantsView_default = /* @__PURE__ */ (0, import_vue.defineCompone
       }
       delete result.save;
       try {
+        var _result$successMessag;
         await save();
-        notify(result.successMessage ?? "", "success");
+        notify((_result$successMessag = result.successMessage) !== null && _result$successMessag !== void 0 ? _result$successMessag : "", "success");
       } catch (error) {
-        var _result$errorMessage;
-        notify(((_result$errorMessage = result.errorMessage) === null || _result$errorMessage === void 0 ? void 0 : _result$errorMessage.call(result, error)) ?? String(error));
+        var _result$errorMessage, _result$errorMessage2;
+        notify((_result$errorMessage = (_result$errorMessage2 = result.errorMessage) === null || _result$errorMessage2 === void 0 ? void 0 : _result$errorMessage2.call(result, error)) !== null && _result$errorMessage !== void 0 ? _result$errorMessage : String(error));
       }
     };
     const publishAll = () => {
@@ -406,7 +407,7 @@ var import_ext_gadget3 = require("ext.gadget.Util");
 var getLangQueue = () => {
   const runLangs = prompt(translate("转换以下语言（以逗号隔开）：", "轉換以下語言（以逗號隔開）："), langs.join(","));
   const supportedLangs = new Set(langs);
-  const langQueue = [...new Set((runLangs ?? langs.join(",")).split(",").map((lang) => lang.trim()).filter((lang) => supportedLangs.has(lang)))];
+  const langQueue = [...new Set((runLangs !== null && runLangs !== void 0 ? runLangs : langs.join(",")).split(",").map((lang) => lang.trim()).filter((lang) => supportedLangs.has(lang)))];
   return langQueue;
 };
 //! src/TranslateVariants/TranslateVariants.ts

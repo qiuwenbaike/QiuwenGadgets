@@ -341,15 +341,15 @@ var processVisualEditor = () => {
     wgUserLanguage,
     wgUserVariant
   } = mw.config.get();
-  let variant = wgUserVariant ?? "zh";
+  let variant = wgUserVariant !== null && wgUserVariant !== void 0 ? wgUserVariant : "zh";
   const visualEditor = window.ve;
   const constructDocument = (title, wikitext, categories) => {
-    var _DATA$find;
+    var _DATA$find$htmlLang, _DATA$find, _$preview$prop;
     const $result = $("<div>").addClass("mw-body mw-body-content");
     if (skin === "vector") {
       $result.addClass("vector-body");
     }
-    const $content = $("<div>").addClass(`mw-content-${mw.config.get("wgVisualEditor").pageLanguageDir}`).attr("lang", ((_DATA$find = DATA.find((item) => item.var === variant)) === null || _DATA$find === void 0 ? void 0 : _DATA$find.htmlLang) ?? variant).html(wikitext);
+    const $content = $("<div>").addClass(`mw-content-${mw.config.get("wgVisualEditor").pageLanguageDir}`).attr("lang", (_DATA$find$htmlLang = (_DATA$find = DATA.find((item) => item.var === variant)) === null || _DATA$find === void 0 ? void 0 : _DATA$find.htmlLang) !== null && _DATA$find$htmlLang !== void 0 ? _DATA$find$htmlLang : variant).html(wikitext);
     (0, import_ext_gadget2.unwrapSections)($content[0]);
     $result.append($("<h1>").addClass("firstHeading").html(title), $content, $.parseHTML(categories));
     const $preview = $result;
@@ -358,7 +358,7 @@ var processVisualEditor = () => {
     if (previewElement) {
       visualEditor.targetLinksToNewWindow(previewElement);
     }
-    return $preview.prop("outerHTML") ?? "";
+    return (_$preview$prop = $preview.prop("outerHTML")) !== null && _$preview$prop !== void 0 ? _$preview$prop : "";
   };
   const process = () => {
     const {

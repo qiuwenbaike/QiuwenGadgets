@@ -24,6 +24,23 @@
 "use strict";
 
 // dist/LogFilter/LogFilter.js
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all) __defProp(target, name, {
@@ -97,8 +114,9 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     }];
     const msg = (key) => mw.message(`filter-${key}`).plain();
     const filter = (highlight) => {
+      var _type$value;
       props.onFilter({
-        type: type.value ?? "0",
+        type: (_type$value = type.value) !== null && _type$value !== void 0 ? _type$value : "0",
         invert: invert.value,
         search: search.value,
         caseSensitive: caseSensitive.value
@@ -289,9 +307,9 @@ var {
   wgCanonicalSpecialPageName
 } = mw.config.get();
 var LogFilter = class _LogFilter {
-  rightsLogOnly = wgCanonicalNamespace === "Special" && wgCanonicalSpecialPageName === "Log" && (location.href.includes("type=rights") || location.href.includes("/rights"));
-  $body;
   constructor($body) {
+    _defineProperty(this, "rightsLogOnly", wgCanonicalNamespace === "Special" && wgCanonicalSpecialPageName === "Log" && (location.href.includes("type=rights") || location.href.includes("/rights")));
+    _defineProperty(this, "$body", void 0);
     this.$body = $body;
     mw.messages.set(MESSAGES);
   }
@@ -318,7 +336,7 @@ var LogFilter = class _LogFilter {
     const initialOptions = {
       type: "0",
       invert: URL_LIFILTER_INV === "1",
-      search: URL_LIFILTER_EXPR ?? "",
+      search: URL_LIFILTER_EXPR !== null && URL_LIFILTER_EXPR !== void 0 ? URL_LIFILTER_EXPR : "",
       caseSensitive: URL_LIFILTER_CASE !== "1"
     };
     (0, import_vue4.createApp)(App_default2, {

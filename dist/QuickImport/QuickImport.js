@@ -121,7 +121,7 @@ var uploadFile = async (target, url) => {
     duration: -1
   }, "info");
   const params = {
-    url: url ?? `https://zh.wikipedia.org/wiki/Special:Redirect/file/${mw.util.rawurlencode(target)}`,
+    url: url !== null && url !== void 0 ? url : `https://zh.wikipedia.org/wiki/Special:Redirect/file/${mw.util.rawurlencode(target)}`,
     action: "upload",
     format: "json",
     filename: target,
@@ -299,6 +299,7 @@ var getIwPrefix = () => {
     }
   }
   element.addEventListener("click", async () => {
+    var _ref;
     const pageName = redirectTextA ? redirectTextA.textContent || wgPageName : wgPageName;
     const pageNames = [pageName];
     if (wgPageName2) {
@@ -308,7 +309,7 @@ var getIwPrefix = () => {
       pageNames[pageNames.length] = wgPageName3;
     }
     await detectIfFileRedirect(pageNames, isFileNS);
-    refreshPage(wgPageName3 ?? wgPageName2 ?? wgPageName);
+    refreshPage((_ref = wgPageName3 !== null && wgPageName3 !== void 0 ? wgPageName3 : wgPageName2) !== null && _ref !== void 0 ? _ref : wgPageName);
   });
 })();
 window.detectIfFileRedirect = detectIfFileRedirect;

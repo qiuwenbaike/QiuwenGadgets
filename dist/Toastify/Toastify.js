@@ -393,7 +393,7 @@ module.exports = __toCommonJS(Toastify_exports);
 var import_toastify_js = __toESM(require_toastify(), 1);
 var toastify = (options, type) => {
   var _options, _options2;
-  options ?? (options = {});
+  options !== null && options !== void 0 ? options : options = {};
   let className = "gadget-toastify";
   if (type) {
     switch (type) {

@@ -198,8 +198,8 @@ var TwStatus_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
       const originals = raw.value.children;
       const rendered = messagesRoot.value.children;
       for (const [index, messageElement] of Array.from(rendered).entries()) {
-        var _originals$index;
-        const originalLinks = ((_originals$index = originals[index]) === null || _originals$index === void 0 ? void 0 : _originals$index.querySelectorAll("a")) ?? [];
+        var _originals$index$quer, _originals$index;
+        const originalLinks = (_originals$index$quer = (_originals$index = originals[index]) === null || _originals$index === void 0 ? void 0 : _originals$index.querySelectorAll("a")) !== null && _originals$index$quer !== void 0 ? _originals$index$quer : [];
         const renderedLinks = messageElement.querySelectorAll("a");
         for (const [linkIndex, link] of Array.from(renderedLinks).entries()) {
           const original = originalLinks[linkIndex];
@@ -524,12 +524,12 @@ var TwArvDialog_default = /* @__PURE__ */ (0, import_vue7.defineComponent)({
       previewer.beginRender(`__NOTOC__${reason2[0]}`, title);
     };
     const submit = () => {
-      var _statusRef$value;
+      var _statusRef$value$getS, _statusRef$value;
       if (submitting.value) {
         return;
       }
       submitting.value = true;
-      evaluate(buildParams(), ((_statusRef$value = statusRef.value) === null || _statusRef$value === void 0 ? void 0 : _statusRef$value.getStatusRoot()) ?? null, () => {
+      evaluate(buildParams(), (_statusRef$value$getS = (_statusRef$value = statusRef.value) === null || _statusRef$value === void 0 ? void 0 : _statusRef$value.getStatusRoot()) !== null && _statusRef$value$getS !== void 0 ? _statusRef$value$getS : null, () => {
         submitting.value = false;
       });
     };
@@ -727,7 +727,8 @@ var TwArvDialog_default = /* @__PURE__ */ (0, import_vue7.defineComponent)({
             }
             comment += `* {{pagelinks|${page2.getPrefixedText().includes("=") ? "1=" : ""}${page2.getPrefixedText()}}}`;
             if (input.badid) {
-              comment += `（{{diff|${page2.getPrefixedText()}|${input.badid}|${input.goodid ?? ""}|diff}}）`;
+              var _input$goodid;
+              comment += `（{{diff|${page2.getPrefixedText()}|${input.badid}|${(_input$goodid = input.goodid) !== null && _input$goodid !== void 0 ? _input$goodid : ""}|diff}}）`;
             }
             comment += "\n";
           }
@@ -749,7 +750,8 @@ var TwArvDialog_default = /* @__PURE__ */ (0, import_vue7.defineComponent)({
       return [reason2, comment];
     };
     const appendReportToPageEnd = (page2, report) => {
-      const text = (page2.getPageText() ?? "").trimEnd();
+      var _page2$getPageText;
+      const text = ((_page2$getPageText = page2.getPageText()) !== null && _page2$getPageText !== void 0 ? _page2$getPageText : "").trimEnd();
       page2.setPageText(`${text === "" ? "" : `${text}
 
 `}${report.trim()}
@@ -780,7 +782,7 @@ var TwArvDialog_default = /* @__PURE__ */ (0, import_vue7.defineComponent)({
           ewipPage.load(() => {
             const text = ewipPage.getPageText();
             const $ewipLink = '<a rel="noopener" target="_blank" href="/wiki/QW:EWIP">QW:EWIP</a>';
-            if (new RegExp(`===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*${Morebits.string.escapeRegExp(uid)}\\s*\\}\\}\\s*===`).test(text ?? "")) {
+            if (new RegExp(`===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*${Morebits.string.escapeRegExp(uid)}\\s*\\}\\}\\s*===`).test(text !== null && text !== void 0 ? text : "")) {
               ewipPage.getStatusElement().error(uls("报告已存在，将不会加入新的", "報告已存在，將不會加入新的"));
               Morebits.status.printUserText(report[1], uls("您输入的评论已在下方提供，您可以将其加入到", "您輸入的評論已在下方提供，您可以將其加入到") + $ewipLink + uls("已存在的小节中：", "已存在的小節中："));
               return;
@@ -808,7 +810,7 @@ var TwArvDialog_default = /* @__PURE__ */ (0, import_vue7.defineComponent)({
           uaaPage.setFollowRedirect(true);
           uaaPage.load(() => {
             const text = uaaPage.getPageText();
-            if (new RegExp(`\\{\\{\\s*user-uaa\\s*\\|\\s*(1\\s*=\\s*)?${Morebits.string.escapeRegExp(uid)}\\s*(\\||\\})`).test(text ?? "")) {
+            if (new RegExp(`\\{\\{\\s*user-uaa\\s*\\|\\s*(1\\s*=\\s*)?${Morebits.string.escapeRegExp(uid)}\\s*(\\||\\})`).test(text !== null && text !== void 0 ? text : "")) {
               uaaPage.getStatusElement().error(uls("用户已被列入。", "使用者已被列入。"));
               const $uaaLink = '<a rel="noopener" target="_blank" href="/wiki/QW:UAA">QW:UAA</a>';
               Morebits.status.printUserText(report[1], uls("您输入的评论已在下方提供，您可以将其手工加入", "您輸入的評論已在下方提供，您可以將其手工加入") + $uaaLink + uls("上该用户的报告中：", "上該使用者的報告中："));
@@ -867,7 +869,7 @@ var TwArvDialog_default = /* @__PURE__ */ (0, import_vue7.defineComponent)({
           aivPage.load(() => {
             const text = aivPage.getPageText();
             const $aivLink = '<a rel="noopener" target="_blank" href="/wiki/QW:VIP">QW:VIP</a>';
-            if (new RegExp(`===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*${Morebits.string.escapeRegExp(uid)}\\s*\\}\\}\\s*===`).test(text ?? "")) {
+            if (new RegExp(`===\\s*\\{\\{\\s*(?:[Vv]andal)\\s*\\|\\s*(?:1=)?\\s*${Morebits.string.escapeRegExp(uid)}\\s*\\}\\}\\s*===`).test(text !== null && text !== void 0 ? text : "")) {
               aivPage.getStatusElement().error(uls("报告已存在，将不会加入新的", "報告已存在，將不會加入新的"));
               Morebits.status.printUserText(report[1], uls("您输入的评论已在下方提供，您可以将其加入到", "您輸入的評論已在下方提供，您可以將其加入到") + $aivLink + uls("已存在的小节中：", "已存在的小節中："));
               return;
@@ -1024,11 +1026,12 @@ function render3(_ctx, _cache, $props, $setup, $data, $options) {
           import_vue9.Fragment,
           null,
           (0, import_vue9.renderList)($setup.pages, (_, index) => {
+            var _$setup$pages$index;
             return (0, import_vue9.openBlock)(), (0, import_vue9.createElementBlock)("div", {
               key: index,
               class: "tw-arv-dyninput"
             }, [(0, import_vue9.createVNode)($setup["CdxTextInput"], {
-              "model-value": $setup.pages[index] ?? "",
+              "model-value": (_$setup$pages$index = $setup.pages[index]) !== null && _$setup$pages$index !== void 0 ? _$setup$pages$index : "",
               "aria-label": `${$setup.uls("页面：", "頁面：")} ${index + 1}`,
               disabled: $setup.submitting,
               "onUpdate:modelValue": ($event) => $setup.updatePage(index, $event)
@@ -1188,11 +1191,12 @@ function render3(_ctx, _cache, $props, $setup, $data, $options) {
           import_vue9.Fragment,
           null,
           (0, import_vue9.renderList)($setup.sockpuppets, (_, index) => {
+            var _$setup$sockpuppets$i;
             return (0, import_vue9.openBlock)(), (0, import_vue9.createElementBlock)("div", {
               key: index,
               class: "tw-arv-dyninput"
             }, [(0, import_vue9.createVNode)($setup["CdxTextInput"], {
-              "model-value": $setup.sockpuppets[index] ?? "",
+              "model-value": (_$setup$sockpuppets$i = $setup.sockpuppets[index]) !== null && _$setup$sockpuppets$i !== void 0 ? _$setup$sockpuppets$i : "",
               "aria-label": `${$setup.uls("傀儡：", "傀儡：")} ${index + 1}`,
               disabled: $setup.submitting,
               "onUpdate:modelValue": ($event) => $setup.updateSockpuppet(index, $event)
@@ -1531,8 +1535,8 @@ var TwBatchDeleteDialog_default = /* @__PURE__ */ (0, import_vue10.defineCompone
     const statusRef = (0, import_vue11.ref)(null);
     __expose({
       getStatusRoot: () => {
-        var _statusRef$value2;
-        return ((_statusRef$value2 = statusRef.value) === null || _statusRef$value2 === void 0 ? void 0 : _statusRef$value2.getStatusRoot()) ?? null;
+        var _statusRef$value$getS2, _statusRef$value2;
+        return (_statusRef$value$getS2 = (_statusRef$value2 = statusRef.value) === null || _statusRef$value2 === void 0 ? void 0 : _statusRef$value2.getStatusRoot()) !== null && _statusRef$value$getS2 !== void 0 ? _statusRef$value$getS2 : null;
       },
       clear: () => {
         var _statusRef$value3;
@@ -1629,7 +1633,7 @@ var TwBatchDeleteDialog_default = /* @__PURE__ */ (0, import_vue10.defineCompone
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value4;
+      var _statusRef$value$getS3, _statusRef$value4;
       if (submitting.value) {
         return;
       }
@@ -1662,7 +1666,7 @@ var TwBatchDeleteDialog_default = /* @__PURE__ */ (0, import_vue10.defineCompone
         unlink_subpages: unlinkSubpages.value,
         unlink_page: unlinkPage.value,
         unlink_file: unlinkFile.value
-      }, ((_statusRef$value4 = statusRef.value) === null || _statusRef$value4 === void 0 ? void 0 : _statusRef$value4.getStatusRoot()) ?? null, () => {
+      }, (_statusRef$value$getS3 = (_statusRef$value4 = statusRef.value) === null || _statusRef$value4 === void 0 ? void 0 : _statusRef$value4.getStatusRoot()) !== null && _statusRef$value$getS3 !== void 0 ? _statusRef$value$getS3 : null, () => {
         submitting.value = false;
       });
     };
@@ -1753,12 +1757,13 @@ var TwBatchDeleteDialog_default = /* @__PURE__ */ (0, import_vue10.defineCompone
         });
       },
       deleteTalk: (apiobj) => {
+        var _apiobj$params$talkPa;
         const xml = apiobj.getResponse();
         const exists = $(xml).find("page:not([missing])").length > 0;
         if (!exists) {
           return;
         }
-        const page = new Morebits.wiki.page(apiobj.params.talkPage ?? "", uls("正在删除页面 ", "正在刪除頁面 ") + apiobj.params.page + uls(" 的讨论页", " 的討論頁"));
+        const page = new Morebits.wiki.page((_apiobj$params$talkPa = apiobj.params.talkPage) !== null && _apiobj$params$talkPa !== void 0 ? _apiobj$params$talkPa : "", uls("正在删除页面 ", "正在刪除頁面 ") + apiobj.params.page + uls(" 的讨论页", " 的討論頁"));
         page.setEditSummary(`[[QW:CSD#G9|G9]]: ${uls("已删页面“", "已刪頁面「")}${apiobj.params.page}${uls("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]")}`);
         page.setChangeTags(Twinkle.changeTags);
         page.deletePage();
@@ -1797,9 +1802,11 @@ var TwBatchDeleteDialog_default = /* @__PURE__ */ (0, import_vue10.defineCompone
         }
         let text;
         if (params.title !== void 0 && params.title in unlinkCache) {
-          text = unlinkCache[params.title] ?? "";
+          var _unlinkCache$params$t;
+          text = (_unlinkCache$params$t = unlinkCache[params.title]) !== null && _unlinkCache$params$t !== void 0 ? _unlinkCache$params$t : "";
         } else {
-          text = pageobj.getPageText() ?? "";
+          var _pageobj$getPageText;
+          text = (_pageobj$getPageText = pageobj.getPageText()) !== null && _pageobj$getPageText !== void 0 ? _pageobj$getPageText : "";
         }
         const old_text = text;
         const wikitextPage = new Morebits.wikitext.page(text);
@@ -1853,9 +1860,11 @@ var TwBatchDeleteDialog_default = /* @__PURE__ */ (0, import_vue10.defineCompone
         const image = params.page.replace(new RegExp(`^${Morebits.namespaceRegex(6)}:`), "");
         let text;
         if (params.title !== void 0 && params.title in unlinkCache) {
-          text = unlinkCache[params.title] ?? "";
+          var _unlinkCache$params$t2;
+          text = (_unlinkCache$params$t2 = unlinkCache[params.title]) !== null && _unlinkCache$params$t2 !== void 0 ? _unlinkCache$params$t2 : "";
         } else {
-          text = pageobj.getPageText() ?? "";
+          var _pageobj$getPageText2;
+          text = (_pageobj$getPageText2 = pageobj.getPageText()) !== null && _pageobj$getPageText2 !== void 0 ? _pageobj$getPageText2 : "";
         }
         const old_text = text;
         const wikitextPage = new Morebits.wikitext.page(text);
@@ -2432,12 +2441,12 @@ var TwBatchProtectDialog_default = /* @__PURE__ */ (0, import_vue13.defineCompon
     expose: __expose,
     emit: __emit
   }) {
-    var _props$levels$find;
+    var _props$levels$find$va, _props$levels$find;
     const props = __props;
     const emit = __emit;
     const open = (0, import_vue14.ref)(true);
     const editmodify = (0, import_vue14.ref)(true);
-    const editlevel = (0, import_vue14.ref)(((_props$levels$find = props.levels.find((level) => level.value === "sysop")) === null || _props$levels$find === void 0 ? void 0 : _props$levels$find.value) ?? "sysop");
+    const editlevel = (0, import_vue14.ref)((_props$levels$find$va = (_props$levels$find = props.levels.find((level) => level.value === "sysop")) === null || _props$levels$find === void 0 ? void 0 : _props$levels$find.value) !== null && _props$levels$find$va !== void 0 ? _props$levels$find$va : "sysop");
     const editexpiry = (0, import_vue14.ref)("2 days");
     const movemodify = (0, import_vue14.ref)(true);
     const movelevel = (0, import_vue14.ref)("sysop");
@@ -2454,8 +2463,8 @@ var TwBatchProtectDialog_default = /* @__PURE__ */ (0, import_vue13.defineCompon
     } = useShiftClick();
     __expose({
       getStatusRoot: () => {
-        var _statusRef$value5;
-        return ((_statusRef$value5 = statusRef.value) === null || _statusRef$value5 === void 0 ? void 0 : _statusRef$value5.getStatusRoot()) ?? null;
+        var _statusRef$value$getS4, _statusRef$value5;
+        return (_statusRef$value$getS4 = (_statusRef$value5 = statusRef.value) === null || _statusRef$value5 === void 0 ? void 0 : _statusRef$value5.getStatusRoot()) !== null && _statusRef$value$getS4 !== void 0 ? _statusRef$value$getS4 : null;
       },
       clear: () => {
         var _statusRef$value6;
@@ -2537,7 +2546,7 @@ var TwBatchProtectDialog_default = /* @__PURE__ */ (0, import_vue13.defineCompon
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value7;
+      var _statusRef$value$getS5, _statusRef$value7;
       if (submitting.value) {
         return;
       }
@@ -2569,7 +2578,7 @@ var TwBatchProtectDialog_default = /* @__PURE__ */ (0, import_vue13.defineCompon
         createmodify: createmodify.value,
         createlevel: createlevel.value,
         createexpiry: createexpiry.value
-      }, ((_statusRef$value7 = statusRef.value) === null || _statusRef$value7 === void 0 ? void 0 : _statusRef$value7.getStatusRoot()) ?? null, () => {
+      }, (_statusRef$value$getS5 = (_statusRef$value7 = statusRef.value) === null || _statusRef$value7 === void 0 ? void 0 : _statusRef$value7.getStatusRoot()) !== null && _statusRef$value$getS5 !== void 0 ? _statusRef$value$getS5 : null, () => {
         submitting.value = false;
       });
     };
@@ -2580,14 +2589,14 @@ var TwBatchProtectDialog_default = /* @__PURE__ */ (0, import_vue13.defineCompon
     });
     const callbacks = {
       main: (apiobj) => {
-        var _queryResult$pages$;
+        var _query$query, _queryResult$pages$;
         const query = apiobj.getResponse();
-        const queryResult = query.query ?? {
+        const queryResult = (_query$query = query.query) !== null && _query$query !== void 0 ? _query$query : {
           pages: []
         };
         if (queryResult.normalized) {
-          var _queryResult$normaliz;
-          apiobj.params.page = ((_queryResult$normaliz = queryResult.normalized[0]) === null || _queryResult$normaliz === void 0 ? void 0 : _queryResult$normaliz.to) ?? apiobj.params.page;
+          var _queryResult$normaliz, _queryResult$normaliz2;
+          apiobj.params.page = (_queryResult$normaliz = (_queryResult$normaliz2 = queryResult.normalized[0]) === null || _queryResult$normaliz2 === void 0 ? void 0 : _queryResult$normaliz2.to) !== null && _queryResult$normaliz !== void 0 ? _queryResult$normaliz : apiobj.params.page;
         }
         const exists = !((_queryResult$pages$ = queryResult.pages[0]) !== null && _queryResult$pages$ !== void 0 && _queryResult$pages$.missing);
         const page = new Morebits.wiki.page(apiobj.params.page, `正在保护${apiobj.params.page}`);
@@ -3008,8 +3017,8 @@ var TwBatchUndeleteDialog_default = /* @__PURE__ */ (0, import_vue16.defineCompo
     } = useShiftClick();
     __expose({
       getStatusRoot: () => {
-        var _statusRef$value8;
-        return ((_statusRef$value8 = statusRef.value) === null || _statusRef$value8 === void 0 ? void 0 : _statusRef$value8.getStatusRoot()) ?? null;
+        var _statusRef$value$getS6, _statusRef$value8;
+        return (_statusRef$value$getS6 = (_statusRef$value8 = statusRef.value) === null || _statusRef$value8 === void 0 ? void 0 : _statusRef$value8.getStatusRoot()) !== null && _statusRef$value$getS6 !== void 0 ? _statusRef$value$getS6 : null;
       },
       clear: () => {
         var _statusRef$value9;
@@ -3041,7 +3050,7 @@ var TwBatchUndeleteDialog_default = /* @__PURE__ */ (0, import_vue16.defineCompo
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value0;
+      var _statusRef$value$getS7, _statusRef$value0;
       if (submitting.value) {
         return;
       }
@@ -3065,7 +3074,7 @@ var TwBatchUndeleteDialog_default = /* @__PURE__ */ (0, import_vue16.defineCompo
         reason: reason.value.trim(),
         pages: [...selectedPages.value],
         protectedCount: protectedCount.value
-      }, ((_statusRef$value0 = statusRef.value) === null || _statusRef$value0 === void 0 ? void 0 : _statusRef$value0.getStatusRoot()) ?? null, () => {
+      }, (_statusRef$value$getS7 = (_statusRef$value0 = statusRef.value) === null || _statusRef$value0 === void 0 ? void 0 : _statusRef$value0.getStatusRoot()) !== null && _statusRef$value$getS7 !== void 0 ? _statusRef$value$getS7 : null, () => {
         submitting.value = false;
       });
     };
@@ -3098,13 +3107,14 @@ var TwBatchUndeleteDialog_default = /* @__PURE__ */ (0, import_vue16.defineCompo
         }
       },
       undeleteTalk: (apiobj) => {
+        var _apiobj$params$talkPa2;
         const xml = apiobj.getResponse();
         const exists = $(xml).find("page:not([missing])").length > 0;
         const delrevs = $(xml).find("rev").attr("revid");
         if (exists || !delrevs) {
           return;
         }
-        const page = new Morebits.wiki.page(apiobj.params.talkPage ?? "", uls("正在反删除", "正在反刪除") + apiobj.params.page + uls("的讨论页", "的討論頁"));
+        const page = new Morebits.wiki.page((_apiobj$params$talkPa2 = apiobj.params.talkPage) !== null && _apiobj$params$talkPa2 !== void 0 ? _apiobj$params$talkPa2 : "", uls("正在反删除", "正在反刪除") + apiobj.params.page + uls("的讨论页", "的討論頁"));
         page.setEditSummary(uls("反删除“", "反刪除「") + apiobj.params.page + uls("”的[[Help:讨论页|讨论页]]", "」的[[Help:討論頁|討論頁]]"));
         page.setChangeTags(Twinkle.changeTags);
         page.undeletePage();
@@ -3624,7 +3634,8 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
         return;
       }
       if (!data["useInitialOptions"]) {
-        let presetExpiry = String(data["expiry"] ?? "");
+        var _data$expiry;
+        let presetExpiry = String((_data$expiry = data["expiry"]) !== null && _data$expiry !== void 0 ? _data$expiry : "");
         if (Date.parse(presetExpiry)) {
           presetExpiry = new Date(presetExpiry).toUTCString();
           expiryPreset.value = "custom";
@@ -3650,7 +3661,8 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       if (data["prependReason"] && data["reason"]) {
         reason.value = `${String(data["reason"])}；${reason.value}`;
       } else {
-        reason.value = String(data["reason"] ?? "");
+        var _data$reason;
+        reason.value = String((_data$reason = data["reason"]) !== null && _data$reason !== void 0 ? _data$reason : "");
       }
       if (!data["useInitialOptions"]) {
         pagerestrictionsInput.value = "";
@@ -3673,7 +3685,8 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       applyTemplate();
     };
     const applyTemplate = () => {
-      const settings = props.presetsInfo[template.value] ?? {};
+      var _props$presetsInfo$te;
+      const settings = (_props$presetsInfo$te = props.presetsInfo[template.value]) !== null && _props$presetsInfo$te !== void 0 ? _props$presetsInfo$te : {};
       if (!toBlock.value) {
         if (settings["indefinite"] || settings["nonstandard"]) {
           templateExpiry.value = "infinity";
@@ -3682,30 +3695,35 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
         }
       }
       if (settings["reasonParam"]) {
-        var _props$presetsInfo$pr;
-        blockReason.value = String(((_props$presetsInfo$pr = props.presetsInfo[preset.value]) === null || _props$presetsInfo$pr === void 0 ? void 0 : _props$presetsInfo$pr["reason"]) ?? "");
+        var _props$presetsInfo$pr, _props$presetsInfo$pr2;
+        blockReason.value = String((_props$presetsInfo$pr = (_props$presetsInfo$pr2 = props.presetsInfo[preset.value]) === null || _props$presetsInfo$pr2 === void 0 ? void 0 : _props$presetsInfo$pr2["reason"]) !== null && _props$presetsInfo$pr !== void 0 ? _props$presetsInfo$pr : "");
       } else {
         blockReason.value = "";
       }
     };
     const templateExpiryHidden = (0, import_vue20.computed)(() => {
-      const settings = props.presetsInfo[template.value] ?? {};
+      var _props$presetsInfo$te2;
+      const settings = (_props$presetsInfo$te2 = props.presetsInfo[template.value]) !== null && _props$presetsInfo$te2 !== void 0 ? _props$presetsInfo$te2 : {};
       return !toBlock.value && (settings["indefinite"] || settings["nonstandard"]);
     });
     const blankDurationVisible = (0, import_vue20.computed)(() => {
-      const settings = props.presetsInfo[template.value] ?? {};
+      var _props$presetsInfo$te3;
+      const settings = (_props$presetsInfo$te3 = props.presetsInfo[template.value]) !== null && _props$presetsInfo$te3 !== void 0 ? _props$presetsInfo$te3 : {};
       return !settings["indefinite"] && !settings["nonstandard"];
     });
     const notalkVisible = (0, import_vue20.computed)(() => {
-      const settings = props.presetsInfo[template.value] ?? {};
+      var _props$presetsInfo$te4;
+      const settings = (_props$presetsInfo$te4 = props.presetsInfo[template.value]) !== null && _props$presetsInfo$te4 !== void 0 ? _props$presetsInfo$te4 : {};
       return !settings["nonstandard"];
     });
     const articleVisible = (0, import_vue20.computed)(() => {
-      const settings = props.presetsInfo[template.value] ?? {};
+      var _props$presetsInfo$te5;
+      const settings = (_props$presetsInfo$te5 = props.presetsInfo[template.value]) !== null && _props$presetsInfo$te5 !== void 0 ? _props$presetsInfo$te5 : {};
       return !!settings["pageParam"];
     });
     const blockReasonVisible = (0, import_vue20.computed)(() => {
-      const settings = props.presetsInfo[template.value] ?? {};
+      var _props$presetsInfo$te6;
+      const settings = (_props$presetsInfo$te6 = props.presetsInfo[template.value]) !== null && _props$presetsInfo$te6 !== void 0 ? _props$presetsInfo$te6 : {};
       return !!settings["reasonParam"];
     });
     const areaVisible = (0, import_vue20.computed)(() => toPartial.value && !toBlock.value);
@@ -3784,12 +3802,12 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       );
     };
     const submit = () => {
-      var _statusRef$value1;
+      var _statusRef$value$getS8, _statusRef$value1;
       if (submitting.value) {
         return;
       }
       submitting.value = true;
-      evaluate(buildParams(), ((_statusRef$value1 = statusRef.value) === null || _statusRef$value1 === void 0 ? void 0 : _statusRef$value1.getStatusRoot()) ?? null, () => {
+      evaluate(buildParams(), (_statusRef$value$getS8 = (_statusRef$value1 = statusRef.value) === null || _statusRef$value1 === void 0 ? void 0 : _statusRef$value1.getStatusRoot()) !== null && _statusRef$value$getS8 !== void 0 ? _statusRef$value$getS8 : null, () => {
         submitting.value = false;
       });
     };
@@ -3831,7 +3849,8 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       namespaceLabels[ns.value] = ns.label;
     }
     const getRelevantUserName = (block642) => {
-      const userName = mw.config.get("wgRelevantUserName") ?? "";
+      var _mw$config$get;
+      const userName = (_mw$config$get = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get !== void 0 ? _mw$config$get : "";
       return block642 ? Morebits.ip.get64(userName) || userName : userName;
     };
     const buildTemplateParams = (params) => {
@@ -3856,8 +3875,9 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       };
     };
     const getBlockNoticeWikitext = (params) => {
+      var _props$presetsInfo$pa;
       let text = "{{";
-      const settings = props.presetsInfo[params.template] ?? {};
+      const settings = (_props$presetsInfo$pa = props.presetsInfo[params.template]) !== null && _props$presetsInfo$pa !== void 0 ? _props$presetsInfo$pa : {};
       if (settings["nonstandard"]) {
         text += params.template;
       } else {
@@ -3900,7 +3920,8 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
             }
             if (params.namespacerestrictions.length) {
               const namespaceNames = params.namespacerestrictions.map((id) => {
-                return namespaceLabels[Number(id)] ?? String(id);
+                var _namespaceLabels$Numb;
+                return (_namespaceLabels$Numb = namespaceLabels[Number(id)]) !== null && _namespaceLabels$Numb !== void 0 ? _namespaceLabels$Numb : String(id);
               });
               text += `${uls("[[Help:命名空间|命名空间]]（", "[[Help:命名空間|命名空間]]（") + makeSentence(namespaceNames)}）`;
             }
@@ -3931,12 +3952,12 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       return `${text}}}`;
     };
     const issue_template = (formData) => {
-      var _props$presetsInfo;
+      var _props$presetsInfo$fo, _props$presetsInfo$su, _props$presetsInfo;
       const userTalkPage = `User_talk:${mw.config.get("wgRelevantUserName")}`;
       const params = {
         ...formData,
-        messageData: props.presetsInfo[formData.template] ?? {},
-        usertalk_summary: String(((_props$presetsInfo = props.presetsInfo[formData.preset || formData.template]) === null || _props$presetsInfo === void 0 ? void 0 : _props$presetsInfo["summary"]) ?? ""),
+        messageData: (_props$presetsInfo$fo = props.presetsInfo[formData.template]) !== null && _props$presetsInfo$fo !== void 0 ? _props$presetsInfo$fo : {},
+        usertalk_summary: String((_props$presetsInfo$su = (_props$presetsInfo = props.presetsInfo[formData.preset || formData.template]) === null || _props$presetsInfo === void 0 ? void 0 : _props$presetsInfo["summary"]) !== null && _props$presetsInfo$su !== void 0 ? _props$presetsInfo$su : ""),
         reason: formData.block_reason,
         disabletalk: formData.notalk,
         noemail: formData.noemail_template,
@@ -3949,8 +3970,9 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       qiuwen_page.load(main);
     };
     const main = (pageobj) => {
+      var _pageobj$getLoadTime;
       const params = pageobj.getCallbackParameters();
-      const date = new Morebits.date(pageobj.getLoadTime() ?? "");
+      const date = new Morebits.date((_pageobj$getLoadTime = pageobj.getLoadTime()) !== null && _pageobj$getLoadTime !== void 0 ? _pageobj$getLoadTime : "");
       const messageData = params.messageData;
       let text;
       params.indefinite = Morebits.string.isInfinity(params.expiry);
@@ -3959,7 +3981,8 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
         text = `${date.monthHeader()}
 `;
       } else {
-        text = pageobj.getPageText() ?? "";
+        var _pageobj$getPageText3;
+        text = (_pageobj$getPageText3 = pageobj.getPageText()) !== null && _pageobj$getPageText3 !== void 0 ? _pageobj$getPageText3 : "";
         const dateHeaderRegex = date.monthHeaderRegex();
         let dateHeaderRegexLast;
         let dateHeaderRegexResult = null;
@@ -4065,10 +4088,11 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
       }
     };
     const closeRequest = (vipPage) => {
+      var _vipPage$getPageText, _mw$config$get2;
       const params = vipPage.getCallbackParameters();
-      let text = vipPage.getPageText() ?? "";
+      let text = (_vipPage$getPageText = vipPage.getPageText()) !== null && _vipPage$getPageText !== void 0 ? _vipPage$getPageText : "";
       const statusElement = vipPage.getStatusElement();
-      const userName = mw.config.get("wgRelevantUserName") ?? "";
+      const userName = (_mw$config$get2 = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get2 !== void 0 ? _mw$config$get2 : "";
       const expiryText = Morebits.string.formatTime(params.expiry);
       const comment = `{{Blocked|${Morebits.string.isInfinity(params.expiry) ? "indef" : expiryText}}}。`;
       const requestList = text.split(/(?=\n===.+===\s*\n)/);
@@ -4287,6 +4311,7 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
           const user = data.query.users ? data.query.users[0] : null;
           const logid = data.query.logevents.length && logevents ? logevents.logid : false;
           if (logid !== props.blockLogId || !!block !== !!props.currentBlockInfo) {
+            var _blockActionText, _logevents$action;
             let message = blockoptions.user + uls("的封禁状态已被修改。", "的封鎖狀態已被修改。");
             if (block) {
               message += uls("新状态：", "新狀態：");
@@ -4298,13 +4323,15 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
               if (logevents.params.duration === "infinity") {
                 logExpiry = uls("无限期", "無限期");
               } else {
-                const expiryDate = new Morebits.date(logevents.params.expiry ?? "");
+                var _logevents$params$exp;
+                const expiryDate = new Morebits.date((_logevents$params$exp = logevents.params.expiry) !== null && _logevents$params$exp !== void 0 ? _logevents$params$exp : "");
                 logExpiry += (expiryDate.isBefore(/* @__PURE__ */ new Date()) ? uls("过期于", "過期於") : "直到") + expiryDate.calendar(UTC8_OFFSET_MINUTES);
               }
             } else {
-              logExpiry = `於${new Morebits.date((logevents === null || logevents === void 0 ? void 0 : logevents.timestamp) ?? "").calendar(UTC8_OFFSET_MINUTES)}`;
+              var _logevents$timestamp;
+              logExpiry = `於${new Morebits.date((_logevents$timestamp = logevents === null || logevents === void 0 ? void 0 : logevents.timestamp) !== null && _logevents$timestamp !== void 0 ? _logevents$timestamp : "").calendar(UTC8_OFFSET_MINUTES)}`;
             }
-            message += `由${logevents === null || logevents === void 0 ? void 0 : logevents.user}${uls("以“", "以「")}${logevents === null || logevents === void 0 ? void 0 : logevents.comment}${uls("”", "」")}${blockActionText[(logevents === null || logevents === void 0 ? void 0 : logevents.action) ?? ""] ?? ""}${logExpiry}${uls("，你想要以你的设置更改封禁吗？", "，你想要以你的設定變更封鎖嗎？")}`;
+            message += `由${logevents === null || logevents === void 0 ? void 0 : logevents.user}${uls("以“", "以「")}${logevents === null || logevents === void 0 ? void 0 : logevents.comment}${uls("”", "」")}${(_blockActionText = blockActionText[(_logevents$action = logevents === null || logevents === void 0 ? void 0 : logevents.action) !== null && _logevents$action !== void 0 ? _logevents$action : ""]) !== null && _blockActionText !== void 0 ? _blockActionText : ""}${logExpiry}${uls("，你想要以你的设置更改封禁吗？", "，你想要以你的設定變更封鎖嗎？")}`;
             if (!confirm(message)) {
               Morebits.status.info(uls("执行封禁", "執行封鎖"), uls("用户取消操作", "使用者取消操作"));
               return;
@@ -4334,13 +4361,13 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
             if (groupsToBeRemoved.length > 0) {
               const rightStatusElement = new Morebits.status(uls("移除权限", "移除權限"));
               if (confirm(uls("该用户有以下权限：", "該使用者有以下權限：") + groupsToBeRemoved.join("、") + uls("，您是否想要同时移除这些权限？", "，您是否想要同時移除這些權限？"))) {
-                var _data$query$tokens;
+                var _blockoptions$user, _data$query$tokens$us, _data$query$tokens;
                 const revokeOptions = {
                   action: "userrights",
-                  user: blockoptions.user ?? "",
+                  user: (_blockoptions$user = blockoptions.user) !== null && _blockoptions$user !== void 0 ? _blockoptions$user : "",
                   remove: groupsToBeRemoved.join("|"),
                   reason: uls("用户已被无限期封禁", "使用者已被無限期封鎖"),
-                  token: ((_data$query$tokens = data.query.tokens) === null || _data$query$tokens === void 0 ? void 0 : _data$query$tokens.userrightstoken) ?? "",
+                  token: (_data$query$tokens$us = (_data$query$tokens = data.query.tokens) === null || _data$query$tokens === void 0 ? void 0 : _data$query$tokens.userrightstoken) !== null && _data$query$tokens$us !== void 0 ? _data$query$tokens$us : "",
                   tags: Twinkle.changeTags
                 };
                 const mrApi = new Morebits.wiki.api(uls("移除权限", "移除權限"), revokeOptions, () => {
@@ -4366,6 +4393,7 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
         qiuwen_page.load(taguserpage);
       }
       if (toUnblock2) {
+        var _mw$config$get3;
         if (!unblockoptions["reason"]) {
           void mw.notify(uls("请提供解除封禁理由！", "請提供解除封鎖理由！"), {
             type: "warn",
@@ -4377,7 +4405,7 @@ var TwBlockDialog_default = /* @__PURE__ */ (0, import_vue19.defineComponent)({
         Morebits.status.init(statusContainer);
         const unblockStatusElement = new Morebits.status(uls("执行解除封禁", "執行解除封鎖"));
         unblockoptions["action"] = "unblock";
-        unblockoptions["user"] = mw.config.get("wgRelevantUserName") ?? "";
+        unblockoptions["user"] = (_mw$config$get3 = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get3 !== void 0 ? _mw$config$get3 : "";
         unblockoptions["tags"] = Twinkle.changeTags;
         unblockoptions["token"] = mw.user.tokens.get("csrfToken");
         const unblockMbApi = new Morebits.wiki.api(uls("执行解除封禁", "執行解除封鎖"), unblockoptions, () => {
@@ -5345,7 +5373,7 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
     expose: __expose,
     emit: __emit
   }) {
-    var _groups$flatMap$find, _groups$flatMap$find2;
+    var _groups$flatMap$find$, _groups$flatMap$find, _groups$flatMap$find2;
     __expose();
     const props = __props;
     const emit = __emit;
@@ -5474,22 +5502,25 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
     }];
     const groups = codes.map((group) => ({
       label: group.key,
-      items: Object.entries(group.value).map(([key, itemProperties]) => ({
-        value: key,
-        label: `${key}：${itemProperties.label}`,
-        reason: itemProperties.value ?? itemProperties.label,
-        action: itemProperties.action,
-        disabled: Twinkle.getPref("XfdClose") !== "all" && itemProperties.adminonly === true || itemProperties.disabled === true,
-        selected: itemProperties.selected === true
-      }))
+      items: Object.entries(group.value).map(([key, itemProperties]) => {
+        var _itemProperties$value;
+        return {
+          value: key,
+          label: `${key}：${itemProperties.label}`,
+          reason: (_itemProperties$value = itemProperties.value) !== null && _itemProperties$value !== void 0 ? _itemProperties$value : itemProperties.label,
+          action: itemProperties.action,
+          disabled: Twinkle.getPref("XfdClose") !== "all" && itemProperties.adminonly === true || itemProperties.disabled === true,
+          selected: itemProperties.selected === true
+        };
+      })
     }));
     const open = (0, import_vue23.ref)(true);
-    const defaultCode = ((_groups$flatMap$find = groups.flatMap((group) => group.items).find((item) => {
+    const defaultCode = (_groups$flatMap$find$ = (_groups$flatMap$find = groups.flatMap((group) => group.items).find((item) => {
       return item.selected && !item.disabled;
-    })) === null || _groups$flatMap$find === void 0 ? void 0 : _groups$flatMap$find.value) ?? ((_groups$flatMap$find2 = groups.flatMap((group) => group.items).find((item) => {
+    })) === null || _groups$flatMap$find === void 0 ? void 0 : _groups$flatMap$find.value) !== null && _groups$flatMap$find$ !== void 0 ? _groups$flatMap$find$ : (_groups$flatMap$find2 = groups.flatMap((group) => group.items).find((item) => {
       return !item.disabled;
-    })) === null || _groups$flatMap$find2 === void 0 ? void 0 : _groups$flatMap$find2.value);
-    const selectedCode = (0, import_vue23.ref)(defaultCode ?? null);
+    })) === null || _groups$flatMap$find2 === void 0 ? void 0 : _groups$flatMap$find2.value;
+    const selectedCode = (0, import_vue23.ref)(defaultCode !== null && defaultCode !== void 0 ? defaultCode : null);
     const sdreason = (0, import_vue23.ref)("");
     const remark = (0, import_vue23.ref)("");
     const noop = (0, import_vue23.ref)(props.initialNoop);
@@ -5501,7 +5532,10 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
     const talkpageNamespace = talkpageTitle.getNamespaceId();
     const showTalkpage = talkpageNamespace % 2 === 0 && talkpageNamespace !== 2;
     const options = (0, import_vue23.computed)(() => groups.flatMap((group) => group.items));
-    const currentOption = (0, import_vue23.computed)(() => options.value.find((item) => item.value === selectedCode.value) ?? null);
+    const currentOption = (0, import_vue23.computed)(() => {
+      var _options$value$find;
+      return (_options$value$find = options.value.find((item) => item.value === selectedCode.value)) !== null && _options$value$find !== void 0 ? _options$value$find : null;
+    });
     const currentAction = (0, import_vue23.computed)(() => {
       var _currentOption$value;
       return (_currentOption$value = currentOption.value) === null || _currentOption$value === void 0 ? void 0 : _currentOption$value.action;
@@ -5557,7 +5591,7 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
       disabled: submitting.value || currentOption.value === null
     }));
     const submit = () => {
-      var _statusRef$value10;
+      var _statusRef$value$getS9, _statusRef$value10;
       if (submitting.value || currentOption.value === null) {
         return;
       }
@@ -5573,7 +5607,7 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
         talkpage: showTalkpage && talkpage.value,
         redirects: redirects.value,
         noop: noop.value
-      }, ((_statusRef$value10 = statusRef.value) === null || _statusRef$value10 === void 0 ? void 0 : _statusRef$value10.getStatusRoot()) ?? null);
+      }, (_statusRef$value$getS9 = (_statusRef$value10 = statusRef.value) === null || _statusRef$value10 === void 0 ? void 0 : _statusRef$value10.getStatusRoot()) !== null && _statusRef$value$getS9 !== void 0 ? _statusRef$value$getS9 : null);
     };
     (0, import_vue23.watch)(open, (value) => {
       if (!value) {
@@ -5695,12 +5729,13 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
         page.deletePage();
       },
       keep: (pageobj) => {
+        var _pageobj$getPageText4;
         const statelem = pageobj.getStatusElement();
         if (!pageobj.exists()) {
           statelem.error("页面不存在，可能已被删除");
           return;
         }
-        const text = pageobj.getPageText() ?? "";
+        const text = (_pageobj$getPageText4 = pageobj.getPageText()) !== null && _pageobj$getPageText4 !== void 0 ? _pageobj$getPageText4 : "";
         const params = pageobj.getCallbackParameters();
         const pagetitle = mw.Title.newFromText(params.title);
         if (pagetitle && pagetitle.getNamespaceId() % 2 === 0) {
@@ -5749,8 +5784,9 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
         qiuwen_page.load(callbacks.saveTalk);
       },
       saveTalk: (pageobj) => {
+        var _pageobj$getPageText5, _bar$, _split$;
         const statelem = pageobj.getStatusElement();
-        let text = pageobj.getPageText() ?? "";
+        let text = (_pageobj$getPageText5 = pageobj.getPageText()) !== null && _pageobj$getPageText5 !== void 0 ? _pageobj$getPageText5 : "";
         const params = pageobj.getCallbackParameters();
         if (text.includes("{{delh")) {
           statelem.error("讨论已被关闭");
@@ -5761,8 +5797,8 @@ var TwCloseDialog_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
         text = text.replace("\n<section begin=backlog />", "");
         text = text.replace("\n<section end=backlog />", "");
         const bar = text.split("\n----\n");
-        const split = (bar[0] ?? "").split("\n");
-        text = `${split[0] ?? ""}
+        const split = ((_bar$ = bar[0]) !== null && _bar$ !== void 0 ? _bar$ : "").split("\n");
+        text = `${(_split$ = split[0]) !== null && _split$ !== void 0 ? _split$ : ""}
 {{delh|${params.code}}}
 `;
         text += split.slice(1).join("\n");
@@ -6222,10 +6258,11 @@ var TwConfigPanel_default = /* @__PURE__ */ (0, import_vue28.defineComponent)({
       values[name] = value === true;
     };
     const setOrder = (pref) => {
+      var _pref$setValues;
       if (pref.setDisplayOrder) {
         return [...pref.setDisplayOrder];
       }
-      return Object.keys(pref.setValues ?? {});
+      return Object.keys((_pref$setValues = pref.setValues) !== null && _pref$setValues !== void 0 ? _pref$setValues : {});
     };
     const updateSet = (name, value, modelValue) => {
       if (Array.isArray(modelValue)) {
@@ -6237,7 +6274,8 @@ var TwConfigPanel_default = /* @__PURE__ */ (0, import_vue28.defineComponent)({
       }
     };
     const enumItems = (pref) => {
-      const items = Object.entries(pref.enumValues ?? {}).map(([value, label]) => ({
+      var _pref$enumValues;
+      const items = Object.entries((_pref$enumValues = pref.enumValues) !== null && _pref$enumValues !== void 0 ? _pref$enumValues : {}).map(([value, label]) => ({
         value,
         label
       }));
@@ -6291,12 +6329,12 @@ var TwConfigPanel_default = /* @__PURE__ */ (0, import_vue28.defineComponent)({
       }
     };
     const submit = () => {
-      var _statusRef$value11;
+      var _statusRef$value$getS0, _statusRef$value11;
       if (submitting.value) {
         return;
       }
       submitting.value = true;
-      saveConfig(values, ((_statusRef$value11 = statusRef.value) === null || _statusRef$value11 === void 0 ? void 0 : _statusRef$value11.getStatusRoot()) ?? null, () => {
+      saveConfig(values, (_statusRef$value$getS0 = (_statusRef$value11 = statusRef.value) === null || _statusRef$value11 === void 0 ? void 0 : _statusRef$value11.getStatusRoot()) !== null && _statusRef$value$getS0 !== void 0 ? _statusRef$value$getS0 : null, () => {
         submitting.value = false;
       });
     };
@@ -6315,6 +6353,7 @@ var TwConfigPanel_default = /* @__PURE__ */ (0, import_vue28.defineComponent)({
       qiuwen_page.load(writePrefs);
     };
     const writePrefs = (pageobj) => {
+      var _savedValues$pref$nam;
       const {
         values: savedValues,
         restore
@@ -6362,12 +6401,14 @@ var TwConfigPanel_default = /* @__PURE__ */ (0, import_vue28.defineComponent)({
                 case "string":
                 // read from the input box or combo box
                 case "enum":
-                  userValue = String(savedValues[pref.name] ?? "");
+                  userValue = String((_savedValues$pref$nam = savedValues[pref.name]) !== null && _savedValues$pref$nam !== void 0 ? _savedValues$pref$nam : "");
                   break;
                 case "integer": {
-                  const parsed = Number.parseInt(String(savedValues[pref.name] ?? ""), 10);
+                  var _savedValues$pref$nam2;
+                  const parsed = Number.parseInt(String((_savedValues$pref$nam2 = savedValues[pref.name]) !== null && _savedValues$pref$nam2 !== void 0 ? _savedValues$pref$nam2 : ""), 10);
                   if (Number.isNaN(parsed)) {
-                    Morebits.status.warn(uls("保存", "儲存"), `${uls("您为 ", "您為 ") + pref.name} 指定的值（${String(savedValues[pref.name] ?? "")}${uls("）不合法，会继续保存操作，但此值将会跳过。", "）不合法，會繼續儲存操作，但此值將會跳過。")}`);
+                    var _savedValues$pref$nam3;
+                    Morebits.status.warn(uls("保存", "儲存"), `${uls("您为 ", "您為 ") + pref.name} 指定的值（${String((_savedValues$pref$nam3 = savedValues[pref.name]) !== null && _savedValues$pref$nam3 !== void 0 ? _savedValues$pref$nam3 : "")}${uls("）不合法，会继续保存操作，但此值将会跳过。", "）不合法，會繼續儲存操作，但此值將會跳過。")}`);
                     userValue = null;
                   } else {
                     userValue = parsed;
@@ -6544,6 +6585,7 @@ var _hoisted_182 = {
   class: "plainlinks"
 };
 function render10(_ctx, _cache, $props, $setup, $data, $options) {
+  var _$setup$listPref$labe, _$setup$listPref$cust, _$setup$listPref$cust2;
   return (0, import_vue30.openBlock)(), (0, import_vue30.createElementBlock)(
     import_vue30.Fragment,
     null,
@@ -6670,9 +6712,9 @@ function render10(_ctx, _cache, $props, $setup, $data, $options) {
                     "onUpdate:modelValue": ($event) => $setup.updateSet(pref.name, item, $event)
                   }, {
                     default: (0, import_vue30.withCtx)(() => {
-                      var _pref$setValues;
+                      var _pref$setValues$item, _pref$setValues2;
                       return [(0, import_vue30.createTextVNode)(
-                        (0, import_vue30.toDisplayString)(((_pref$setValues = pref.setValues) === null || _pref$setValues === void 0 ? void 0 : _pref$setValues[item]) ?? item),
+                        (0, import_vue30.toDisplayString)((_pref$setValues$item = (_pref$setValues2 = pref.setValues) === null || _pref$setValues2 === void 0 ? void 0 : _pref$setValues2[item]) !== null && _pref$setValues$item !== void 0 ? _pref$setValues$item : item),
                         1
                         /* TEXT */
                       )];
@@ -6758,9 +6800,9 @@ function render10(_ctx, _cache, $props, $setup, $data, $options) {
       key: 0,
       open: $setup.listDialogOpen,
       "onUpdate:open": _cache[1] || (_cache[1] = ($event) => $setup.listDialogOpen = $event),
-      title: $setup.listPref.label ?? "",
-      "value-title": $setup.listPref.customListValueTitle ?? $setup.uls("数值", "數值"),
-      "label-title": $setup.listPref.customListLabelTitle ?? $setup.uls("标签", "標籤"),
+      title: (_$setup$listPref$labe = $setup.listPref.label) !== null && _$setup$listPref$labe !== void 0 ? _$setup$listPref$labe : "",
+      "value-title": (_$setup$listPref$cust = $setup.listPref.customListValueTitle) !== null && _$setup$listPref$cust !== void 0 ? _$setup$listPref$cust : $setup.uls("数值", "數值"),
+      "label-title": (_$setup$listPref$cust2 = $setup.listPref.customListLabelTitle) !== null && _$setup$listPref$cust2 !== void 0 ? _$setup$listPref$cust2 : $setup.uls("标签", "標籤"),
       "initial-rows": $setup.getCustom($setup.listPref.name),
       "default-rows": Array.isArray($props.defaults[$setup.listPref.name]) ? $props.defaults[$setup.listPref.name] : [],
       onSave: $setup.onListSave
@@ -6809,7 +6851,7 @@ var TwCopyvioDialog_default = /* @__PURE__ */ (0, import_vue31.defineComponent)(
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value12;
+      var _statusRef$value$getS1, _statusRef$value12;
       if (submitting.value) {
         return;
       }
@@ -6827,7 +6869,7 @@ var TwCopyvioDialog_default = /* @__PURE__ */ (0, import_vue31.defineComponent)(
         g4_pagename: g4Pagename.value.trim(),
         notify: notify.value,
         logpage: "Qiuwen_talk:侵权提报"
-      }, ((_statusRef$value12 = statusRef.value) === null || _statusRef$value12 === void 0 ? void 0 : _statusRef$value12.getStatusRoot()) ?? null);
+      }, (_statusRef$value$getS1 = (_statusRef$value12 = statusRef.value) === null || _statusRef$value12 === void 0 ? void 0 : _statusRef$value12.getStatusRoot()) !== null && _statusRef$value$getS1 !== void 0 ? _statusRef$value$getS1 : null);
     };
     (0, import_vue32.watch)(open, (value) => {
       if (!value) {
@@ -6846,7 +6888,8 @@ var TwCopyvioDialog_default = /* @__PURE__ */ (0, import_vue31.defineComponent)(
     };
     const callbacks = {
       tryTagging: (pageobj) => {
-        const text = pageobj.getPageText() ?? "";
+        var _pageobj$getPageText6;
+        const text = (_pageobj$getPageText6 = pageobj.getPageText()) !== null && _pageobj$getPageText6 !== void 0 ? _pageobj$getPageText6 : "";
         if (text.includes("{{Copyvio|")) {
           Morebits.status.error(uls("错误", "錯誤"), uls("页面已经标记侵权，请人工确认是否已经提报。", "頁面已經標記侵權，請人工確認是否已經提報。"));
         } else {
@@ -6876,10 +6919,11 @@ var TwCopyvioDialog_default = /* @__PURE__ */ (0, import_vue31.defineComponent)(
         }
       },
       taggingArticle: (pageobj) => {
+        var _pageobj$getPageText7;
         const params = pageobj.getCallbackParameters();
         const revisionId = mw.config.get("wgRevisionId") || mw.config.get("wgDiffNewId") || mw.config.get("wgCurRevisionId");
         let tag = "{{".concat("subst:", `Copyvio/auto|url=${params.source.replace(/http/g, "&#104;ttp").replace(/\n+/g, "\n").replace(/^\s*([^*])/gm, "* $1").replace(/^\* $/m, "")}|OldRevision=${revisionId}}}`);
-        const text = pageobj.getPageText() ?? "";
+        const text = (_pageobj$getPageText7 = pageobj.getPageText()) !== null && _pageobj$getPageText7 !== void 0 ? _pageobj$getPageText7 : "";
         const oldcsd = text.match(/\{\{\s*(db(-\w*)?|d|delete)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}/i);
         if (oldcsd && confirm(uls("在页面上找到快速删除模板，要保留吗？\n\n当页面同时侵犯著作权又符合快速删除标准时，应该优先走快速删除程序。\n单击“确认”以保留快速删除模板，若您认为快速删除理由不合，单击“取消”以移除快速删除模板。", "在頁面上找到快速刪除模板，要保留嗎？\n\n當頁面同時侵犯版權又符合快速刪除標準時，應該優先走快速刪除程序。\n點擊「確認」以保留快速刪除模板，若您認為快速刪除理由不合，點擊「取消」以移除快速刪除模板。"))) {
           tag = `${oldcsd[0]}
@@ -6907,7 +6951,8 @@ ${tag}`;
         }
       },
       copyvioList: (pageobj) => {
-        const text = pageobj.getPageText() ?? "";
+        var _pageobj$getPageText8;
+        const text = (_pageobj$getPageText8 = pageobj.getPageText()) !== null && _pageobj$getPageText8 !== void 0 ? _pageobj$getPageText8 : "";
         let output = "";
         const date = /* @__PURE__ */ new Date();
         const dateHeaderRegex = new RegExp(`^==+\\s*${date.getUTCMonth() + 1}月${date.getUTCDate()}日\\s*==+`, "mg");
@@ -7122,7 +7167,7 @@ var TwImageDialog_default = /* @__PURE__ */ (0, import_vue34.defineComponent)({
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value13;
+      var _statusRef$value$getS10, _statusRef$value13;
       if (submitting.value) {
         return;
       }
@@ -7132,7 +7177,7 @@ var TwImageDialog_default = /* @__PURE__ */ (0, import_vue34.defineComponent)({
         notify: notify.value,
         f1_source: f1Source.value,
         f4_type: f4Type.value
-      }, ((_statusRef$value13 = statusRef.value) === null || _statusRef$value13 === void 0 ? void 0 : _statusRef$value13.getStatusRoot()) ?? null, () => {
+      }, (_statusRef$value$getS10 = (_statusRef$value13 = statusRef.value) === null || _statusRef$value13 === void 0 ? void 0 : _statusRef$value13.getStatusRoot()) !== null && _statusRef$value$getS10 !== void 0 ? _statusRef$value$getS10 : null, () => {
         submitting.value = false;
       });
     };
@@ -7143,8 +7188,9 @@ var TwImageDialog_default = /* @__PURE__ */ (0, import_vue34.defineComponent)({
     });
     const callbacks = {
       taggingImage: (pageobj) => {
+        var _pageobj$getPageText9, _params$normalized, _params$normalized2;
         const params = pageobj.getCallbackParameters();
-        let text = pageobj.getPageText() ?? "";
+        let text = (_pageobj$getPageText9 = pageobj.getPageText()) !== null && _pageobj$getPageText9 !== void 0 ? _pageobj$getPageText9 : "";
         text = text.replace(/\{\{(mtc|(copy |move )?to ?(share|commons)|move to (qiuwen share|wikimedia commons)|copy to (qiuwen share|wikimedia commons))[^}]*\}\}/gi, "");
         if (params.type !== "orphaned fair use") {
           const qiuwen_page = new Morebits.wiki.page("Qiuwen_talk:存废讨论/文件快速删除提报", uls("加入快速删除记录项", "加入快速刪除記錄項"));
@@ -7176,7 +7222,7 @@ var TwImageDialog_default = /* @__PURE__ */ (0, import_vue34.defineComponent)({
         }
         pageobj.setPageText(tag + text);
         let editSummary = uls("请求快速删除（", "請求快速刪除（");
-        editSummary += `[[QW:CSD#${(params.normalized ?? "").toUpperCase()}|CSD ${(params.normalized ?? "").toUpperCase()}]]`;
+        editSummary += `[[QW:CSD#${((_params$normalized = params.normalized) !== null && _params$normalized !== void 0 ? _params$normalized : "").toUpperCase()}|CSD ${((_params$normalized2 = params.normalized) !== null && _params$normalized2 !== void 0 ? _params$normalized2 : "").toUpperCase()}]]`;
         editSummary += "）";
         pageobj.setEditSummary(editSummary);
         pageobj.setChangeTags(Twinkle.changeTags);
@@ -7185,8 +7231,9 @@ var TwImageDialog_default = /* @__PURE__ */ (0, import_vue34.defineComponent)({
         pageobj.save();
       },
       userNotification: (pageobj) => {
+        var _pageobj$getCreator;
         const params = pageobj.getCallbackParameters();
-        const initialContrib = pageobj.getCreator() ?? "";
+        const initialContrib = (_pageobj$getCreator = pageobj.getCreator()) !== null && _pageobj$getCreator !== void 0 ? _pageobj$getCreator : "";
         if (initialContrib === mw.config.get("wgUserName")) {
           pageobj.getStatusElement().warn(`您（${initialContrib}）${uls("创建了该页，跳过通知", "建立了該頁，跳過通知")}`);
         } else {
@@ -7208,7 +7255,8 @@ var TwImageDialog_default = /* @__PURE__ */ (0, import_vue34.defineComponent)({
         }
       },
       imageList: (pageobj) => {
-        const text = pageobj.getPageText() ?? "";
+        var _pageobj$getPageText0;
+        const text = (_pageobj$getPageText0 = pageobj.getPageText()) !== null && _pageobj$getPageText0 !== void 0 ? _pageobj$getPageText0 : "";
         pageobj.setPageText(`${text}
 * [[:${Morebits.pageNameNorm}]]——~~`.concat("~~"));
         pageobj.setEditSummary(`加入[[${Morebits.pageNameNorm}]]`);
@@ -7632,8 +7680,8 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
     const tagOptionsDisabled = (0, import_vue38.computed)(() => tagtype.value === "none" || tagtype.value === "noop");
     const requestExpiryDisabled = (0, import_vue38.computed)(() => category.value === "unprotect");
     const firstProtectionLength = (0, import_vue38.computed)(() => {
-      var _props$protectionLeng;
-      return ((_props$protectionLeng = props.protectionLengths[0]) === null || _props$protectionLeng === void 0 ? void 0 : _props$protectionLeng.value) ?? "1 day";
+      var _props$protectionLeng, _props$protectionLeng2;
+      return (_props$protectionLeng = (_props$protectionLeng2 = props.protectionLengths[0]) === null || _props$protectionLeng2 === void 0 ? void 0 : _props$protectionLeng2.value) !== null && _props$protectionLeng !== void 0 ? _props$protectionLeng : "1 day";
     });
     const beijingToday = (0, import_vue38.computed)(() => new Date(Date.now() + UTC8_OFFSET_MINUTES * 6e4).toISOString().slice(0, 10));
     const applyCustomDate = (target, value) => {
@@ -7695,6 +7743,7 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
         return;
       }
       if (actiontype.value === "protect") {
+        var _item$reason;
         const item = props.protectionPresetsInfo[value];
         if (!item) {
           return;
@@ -7720,9 +7769,10 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
           }
           createexpiry.value = item.expiry || "1 week";
         }
-        protectReason.value = item.reason ?? "";
+        protectReason.value = (_item$reason = item.reason) !== null && _item$reason !== void 0 ? _item$reason : "";
         if (props.pageExists && !props.isScribunto) {
-          tagtype.value = value === "unprotect" ? "none" : item.template ?? value;
+          var _item$template;
+          tagtype.value = value === "unprotect" ? "none" : (_item$template = item.template) !== null && _item$template !== void 0 ? _item$template : value;
           if (/template/.test(value)) {
             noinclude.value = true;
           } else if (mw.config.get("wgNamespaceNumber") !== 10) {
@@ -7763,12 +7813,12 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value14;
+      var _statusRef$value$getS11, _statusRef$value14;
       if (submitting.value) {
         return;
       }
       submitting.value = true;
-      evaluate(buildParams(), ((_statusRef$value14 = statusRef.value) === null || _statusRef$value14 === void 0 ? void 0 : _statusRef$value14.getStatusRoot()) ?? null, () => {
+      evaluate(buildParams(), (_statusRef$value$getS11 = (_statusRef$value14 = statusRef.value) === null || _statusRef$value14 === void 0 ? void 0 : _statusRef$value14.getStatusRoot()) !== null && _statusRef$value$getS11 !== void 0 ? _statusRef$value$getS11 : null, () => {
         submitting.value = false;
       });
     };
@@ -7839,8 +7889,9 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
         };
       },
       taggingPage: (protectedPage) => {
+        var _protectedPage$getPag;
         const params = protectedPage.getCallbackParameters();
-        const text = protectedPage.getPageText() ?? "";
+        const text = (_protectedPage$getPag = protectedPage.getPageText()) !== null && _protectedPage$getPag !== void 0 ? _protectedPage$getPag : "";
         const newVersion = callbacks.getTaggedPage(params, text);
         if (newVersion === void 0) {
           protectedPage.getStatusElement().info("完成");
@@ -7855,8 +7906,9 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
         protectedPage.save();
       },
       fileRequest: (rppPage) => {
+        var _rppPage$getPageText;
         const params = rppPage.getCallbackParameters();
-        let text = rppPage.getPageText() ?? "";
+        let text = (_rppPage$getPageText = rppPage.getPageText()) !== null && _rppPage$getPageText !== void 0 ? _rppPage$getPageText : "";
         const statusElement = rppPage.getStatusElement();
         const rppRe = new RegExp(`===\\s*(\\[\\[)?\\s*:?\\s*${Morebits.string.escapeRegExp(Morebits.pageNameNorm)}\\s*(\\]\\])?\\s*===`, "m");
         const tag = rppRe.exec(text);
@@ -7900,8 +7952,9 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
         rppPage.setPageText(text);
         rppPage.setCreateOption("recreate");
         rppPage.save(() => {
+          var _mw$user$options$get;
           const watchPref = Twinkle.getPref("watchRequestedPages");
-          const watch19 = watchPref !== "no" && (watchPref !== "default" || !!Number.parseInt(mw.user.options.get("watchdefault") ?? "", 10));
+          const watch19 = watchPref !== "no" && (watchPref !== "default" || !!Number.parseInt((_mw$user$options$get = mw.user.options.get("watchdefault")) !== null && _mw$user$options$get !== void 0 ? _mw$user$options$get : "", 10));
           if (watch19) {
             var _Twinkle$protect;
             const watch_query = {
@@ -7917,12 +7970,14 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
         });
       },
       closeRequest: (rppPage) => {
+        var _rppPage$getPageText2, _params$expiry5;
         const params = rppPage.getCallbackParameters();
-        let text = rppPage.getPageText() ?? "";
+        let text = (_rppPage$getPageText2 = rppPage.getPageText()) !== null && _rppPage$getPageText2 !== void 0 ? _rppPage$getPageText2 : "";
         const statusElement = rppPage.getStatusElement();
         let expiryText = "";
         if (params.type !== "unprotect") {
-          expiryText = /^\d{4}-\d{2}-\d{2}T/.test(params.expiry ?? "") ? new Morebits.date(params.expiry ?? "").format("YYYY-MM-DD HH:mm", UTC8_OFFSET_MINUTES) : Morebits.string.formatTime(params.expiry ?? "");
+          var _params$expiry, _params$expiry2, _params$expiry3;
+          expiryText = /^\d{4}-\d{2}-\d{2}T/.test((_params$expiry = params.expiry) !== null && _params$expiry !== void 0 ? _params$expiry : "") ? new Morebits.date((_params$expiry2 = params.expiry) !== null && _params$expiry2 !== void 0 ? _params$expiry2 : "").format("YYYY-MM-DD HH:mm", UTC8_OFFSET_MINUTES) : Morebits.string.formatTime((_params$expiry3 = params.expiry) !== null && _params$expiry3 !== void 0 ? _params$expiry3 : "");
         }
         const requestList = text.split(/(?=\n===.+===\s*\n)/);
         let found = false;
@@ -7933,8 +7988,9 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
             if (params.type === "unprotect") {
               request += "\n: {{RFPP|isun}}。——~~".concat("~~\n");
             } else {
+              var _params$expiry4;
               request += `
-: {{RFPP|${params.type}|${Morebits.string.isInfinity(params.expiry ?? "") ? "infinity" : expiryText}}}。——~~`.concat("~~\n");
+: {{RFPP|${params.type}|${Morebits.string.isInfinity((_params$expiry4 = params.expiry) !== null && _params$expiry4 !== void 0 ? _params$expiry4 : "") ? "infinity" : expiryText}}}。——~~`.concat("~~\n");
             }
             requestList[index] = request;
             found = true;
@@ -7976,7 +8032,7 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
             statusElement.warn(uls("未知保护类型", "未知保護類別"));
             return;
         }
-        if (Morebits.string.isInfinity(params.expiry ?? "")) {
+        if (Morebits.string.isInfinity((_params$expiry5 = params.expiry) !== null && _params$expiry5 !== void 0 ? _params$expiry5 : "")) {
           summary = expiryText + summary;
         } else {
           summary += expiryText;
@@ -7988,9 +8044,10 @@ var TwProtectDialog_default = /* @__PURE__ */ (0, import_vue37.defineComponent)(
       }
     };
     const evaluate = (input, statusContainer, restore) => {
-      input.editexpiry = normalizeExpiry(input.editexpiry ?? "");
-      input.moveexpiry = normalizeExpiry(input.moveexpiry ?? "");
-      input.createexpiry = normalizeExpiry(input.createexpiry ?? "");
+      var _input$editexpiry, _input$moveexpiry, _input$createexpiry;
+      input.editexpiry = normalizeExpiry((_input$editexpiry = input.editexpiry) !== null && _input$editexpiry !== void 0 ? _input$editexpiry : "");
+      input.moveexpiry = normalizeExpiry((_input$moveexpiry = input.moveexpiry) !== null && _input$moveexpiry !== void 0 ? _input$moveexpiry : "");
+      input.createexpiry = normalizeExpiry((_input$createexpiry = input.createexpiry) !== null && _input$createexpiry !== void 0 ? _input$createexpiry : "");
       let tagparams;
       if (input.actiontype === "tag" || input.actiontype === "protect" && mw.config.get("wgArticleId") && mw.config.get("wgPageContentModel") !== "Scribunto") {
         tagparams = {
@@ -8929,7 +8986,7 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
       const multipleMode = isMultiple.value;
       const sysop = sysopMode.value;
       const result = [];
-      for (const raw of list ?? []) {
+      for (const raw of list !== null && list !== void 0 ? list : []) {
         const criterion = {
           ...raw
         };
@@ -9069,7 +9126,10 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
     }, {
       immediate: true
     });
-    const getSubgroupValue = (name) => subgroupValues[name] ?? "";
+    const getSubgroupValue = (name) => {
+      var _subgroupValues$name;
+      return (_subgroupValues$name = subgroupValues[name]) !== null && _subgroupValues$name !== void 0 ? _subgroupValues$name : "";
+    };
     const setSubgroupValue = (name, value) => {
       subgroupValues[name] = value === null || value === void 0 ? "" : String(value);
     };
@@ -9101,8 +9161,8 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
       if (modelValue === value) {
         selectedCsd.value = [value];
         if (sysopMode.value && !isMultiple.value) {
-          var _Twinkle$speedy4;
-          const normalized = ((_Twinkle$speedy4 = Twinkle.speedy) === null || _Twinkle$speedy4 === void 0 ? void 0 : _Twinkle$speedy4.normalizeHash[value]) ?? value;
+          var _Twinkle$speedy$norma, _Twinkle$speedy4;
+          const normalized = (_Twinkle$speedy$norma = (_Twinkle$speedy4 = Twinkle.speedy) === null || _Twinkle$speedy4 === void 0 ? void 0 : _Twinkle$speedy4.normalizeHash[value]) !== null && _Twinkle$speedy$norma !== void 0 ? _Twinkle$speedy$norma : value;
           const prefs = Twinkle.getPref("openUserTalkPageOnSpeedyDelete");
           openusertalk.value = Array.isArray(prefs) && prefs.includes(normalized);
         }
@@ -9134,7 +9194,7 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
       multiple: multiple.value
     });
     const submit = () => {
-      var _statusRef$value15;
+      var _statusRef$value$getS12, _statusRef$value15;
       if (submitting.value || nonWikitextNotice.value) {
         return;
       }
@@ -9146,7 +9206,7 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
         return;
       }
       submitting.value = true;
-      evaluate(buildParams(), ((_statusRef$value15 = statusRef.value) === null || _statusRef$value15 === void 0 ? void 0 : _statusRef$value15.getStatusRoot()) ?? null, () => {
+      evaluate(buildParams(), (_statusRef$value$getS12 = (_statusRef$value15 = statusRef.value) === null || _statusRef$value15 === void 0 ? void 0 : _statusRef$value15.getStatusRoot()) !== null && _statusRef$value$getS12 !== void 0 ? _statusRef$value$getS12 : null, () => {
         submitting.value = false;
       });
     };
@@ -9178,7 +9238,8 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
         let redimage;
         switch (value) {
           case "reason": {
-            const dbrationale = subgroups["reason_1"] ?? "";
+            var _subgroups$reason_;
+            const dbrationale = (_subgroups$reason_ = subgroups["reason_1"]) !== null && _subgroups$reason_ !== void 0 ? _subgroups$reason_ : "";
             if (!dbrationale.trim()) {
               void mw.notify(uls("自定义理由：请指定理由。", "自訂理由：請指定理由。"), {
                 type: "warn",
@@ -9297,11 +9358,11 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
         code = "{{delete";
         params.utparams = {};
         for (const [index, norm] of params.normalizeds.entries()) {
-          var _params$templateParam;
+          var _params$templateParam, _params$templateParam2;
           if (norm !== "db") {
             code += `|${norm.toUpperCase()}`;
           }
-          parameters = ((_params$templateParam = params.templateParams) === null || _params$templateParam === void 0 ? void 0 : _params$templateParam[index]) ?? {};
+          parameters = (_params$templateParam = (_params$templateParam2 = params.templateParams) === null || _params$templateParam2 === void 0 ? void 0 : _params$templateParam2[index]) !== null && _params$templateParam !== void 0 ? _params$templateParam : {};
           code = appendParameters(code, parameters, rationaleNorms.has(norm));
           params.utparams = {
             ...params.utparams,
@@ -9310,26 +9371,26 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
         }
         code += "}}";
       } else {
-        var _params$templateParam2;
-        parameters = ((_params$templateParam2 = params.templateParams) === null || _params$templateParam2 === void 0 ? void 0 : _params$templateParam2[0]) ?? {};
+        var _params$templateParam3, _params$templateParam4, _params$normalizeds$, _params$normalizeds$2;
+        parameters = (_params$templateParam3 = (_params$templateParam4 = params.templateParams) === null || _params$templateParam4 === void 0 ? void 0 : _params$templateParam4[0]) !== null && _params$templateParam3 !== void 0 ? _params$templateParam3 : {};
         code = "{{delete";
         if (params.values[0] !== "reason") {
           code += `|${params.values[0]}`;
         }
-        code = appendParameters(code, parameters, rationaleNorms.has(params.normalizeds[0] ?? ""));
+        code = appendParameters(code, parameters, rationaleNorms.has((_params$normalizeds$ = params.normalizeds[0]) !== null && _params$normalizeds$ !== void 0 ? _params$normalizeds$ : ""));
         code += "}}";
-        params.utparams = getUserTalkParameters(params.normalizeds[0] ?? "");
+        params.utparams = getUserTalkParameters((_params$normalizeds$2 = params.normalizeds[0]) !== null && _params$normalizeds$2 !== void 0 ? _params$normalizeds$2 : "");
       }
       return [code, params.utparams];
     };
     const getCustomRationales = (params) => {
       const rationales = [];
       for (const [index, norm] of params.normalizeds.entries()) {
-        var _params$templateParam3;
+        var _params$templateParam5;
         if (norm !== "db") {
           continue;
         }
-        const rationale = (_params$templateParam3 = params.templateParams) === null || _params$templateParam3 === void 0 || (_params$templateParam3 = _params$templateParam3[index]) === null || _params$templateParam3 === void 0 ? void 0 : _params$templateParam3["1"];
+        const rationale = (_params$templateParam5 = params.templateParams) === null || _params$templateParam5 === void 0 || (_params$templateParam5 = _params$templateParam5[index]) === null || _params$templateParam5 === void 0 ? void 0 : _params$templateParam5["1"];
         if (typeof rationale === "string" && rationale.trim()) {
           rationales.push(rationale.trim());
         }
@@ -9343,9 +9404,9 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
           reason = prompt(uls("输入删除理由：", "輸入刪除理由："), "");
           sysopCallbacks.deletePage(reason, params);
         } else {
-          var _Twinkle$speedy5;
+          var _Twinkle$speedy5, _mw$config$get4;
           const [code] = getTemplateCodeAndParams(params);
-          (_Twinkle$speedy5 = Twinkle.speedy) === null || _Twinkle$speedy5 === void 0 || _Twinkle$speedy5.callbacks.parseWikitext(mw.config.get("wgPageName") ?? "", code, (deleteReason) => {
+          (_Twinkle$speedy5 = Twinkle.speedy) === null || _Twinkle$speedy5 === void 0 || _Twinkle$speedy5.callbacks.parseWikitext((_mw$config$get4 = mw.config.get("wgPageName")) !== null && _mw$config$get4 !== void 0 ? _mw$config$get4 : "", code, (deleteReason) => {
             let reason2 = deleteReason;
             if (!reason2) {
               const rationales = getCustomRationales(params);
@@ -9354,14 +9415,16 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
               }
             }
             if (params.promptForSummary) {
-              reason2 = prompt(uls("输入删除理由，或单击确定以接受自动生成的：", "輸入刪除理由，或點擊確定以接受自動生成的："), reason2 ?? "") ?? null;
+              var _prompt;
+              reason2 = (_prompt = prompt(uls("输入删除理由，或单击确定以接受自动生成的：", "輸入刪除理由，或點擊確定以接受自動生成的："), reason2 !== null && reason2 !== void 0 ? reason2 : "")) !== null && _prompt !== void 0 ? _prompt : null;
             }
             sysopCallbacks.deletePage(reason2, params);
           });
         }
       },
       deletePage: (reason, params) => {
-        const thispage = new Morebits.wiki.page(mw.config.get("wgPageName") ?? "", uls("删除页面", "刪除頁面"));
+        var _mw$config$get5;
+        const thispage = new Morebits.wiki.page((_mw$config$get5 = mw.config.get("wgPageName")) !== null && _mw$config$get5 !== void 0 ? _mw$config$get5 : "", uls("删除页面", "刪除頁面"));
         if (reason === null) {
           Morebits.status.error(uls("询问理由", "詢問理由"), uls("用户取消操作。", "使用者取消操作。"));
           return;
@@ -9391,7 +9454,8 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
       deleteTalk: (params) => {
         var _document$querySelect;
         if (params.deleteTalkPage && params.normalized !== "o1" && !((_document$querySelect = document.querySelector("#ca-talk")) !== null && _document$querySelect !== void 0 && _document$querySelect.classList.contains("new"))) {
-          const talkpage2 = new Morebits.wiki.page(`${mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceNumber") + 1] ?? ""}:${mw.config.get("wgTitle")}`, uls("删除讨论页", "刪除討論頁"));
+          var _mw$config$get6;
+          const talkpage2 = new Morebits.wiki.page(`${(_mw$config$get6 = mw.config.get("wgFormattedNamespaces")[mw.config.get("wgNamespaceNumber") + 1]) !== null && _mw$config$get6 !== void 0 ? _mw$config$get6 : ""}:${mw.config.get("wgTitle")}`, uls("删除讨论页", "刪除討論頁"));
           talkpage2.setEditSummary(`[[QW:CSD#G9|G9]]: 孤立页面：已删除页面“${Morebits.pageNameNorm}”的讨论页`);
           talkpage2.setChangeTags(Twinkle.changeTags);
           talkpage2.deletePage();
@@ -9465,6 +9529,7 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
         Morebits.status.info("工具", $link[0]);
       },
       openUserTalkPage: (pageobj) => {
+        var _params$normalized3;
         pageobj.getStatusElement().unlink();
         const user = pageobj.getCreator();
         const params = pageobj.getCallbackParameters();
@@ -9474,7 +9539,7 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
           vanarticle: Morebits.pageNameNorm
         };
         const title = `User talk:${user}`;
-        if (params.normalized === "db" || Twinkle.getPref("promptForSpeedyDeletionSummary").includes(params.normalized ?? "")) {
+        if (params.normalized === "db" || Twinkle.getPref("promptForSpeedyDeletionSummary").includes((_params$normalized3 = params.normalized) !== null && _params$normalized3 !== void 0 ? _params$normalized3 : "")) {
           const $link = $("<a>").attr({
             href: mw.util.getUrl(title, query),
             target: "_blank",
@@ -9528,7 +9593,8 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
         };
         Morebits.wiki.addCheckpoint();
         $snapshot.each((_key, value) => {
-          const title = $(value).attr("title") ?? "";
+          var _$$attr;
+          const title = (_$$attr = $(value).attr("title")) !== null && _$$attr !== void 0 ? _$$attr : "";
           const page = new Morebits.wiki.page(title, `${uls('删除重定向 "', '刪除重新導向 "') + title}"`);
           page.setEditSummary(`[[QW:CSD#G9|G9]]: 孤立页面：重定向到已删除页面“${Morebits.pageNameNorm}”`);
           page.setChangeTags(Twinkle.changeTags);
@@ -9538,12 +9604,13 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
     };
     const userCallbacks = {
       main: (pageobj) => {
+        var _pageobj$getPageText1, _xfd$, _params$normalizeds$3;
         const statelem = pageobj.getStatusElement();
         if (!pageobj.exists()) {
           statelem.error(uls("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
           return;
         }
-        let text = pageobj.getPageText() ?? "";
+        let text = (_pageobj$getPageText1 = pageobj.getPageText()) !== null && _pageobj$getPageText1 !== void 0 ? _pageobj$getPageText1 : "";
         const params = pageobj.getCallbackParameters();
         statelem.status(uls("检查页面已有标记…", "檢查頁面已有標記…"));
         const textNoSd = text.replace(/\{\{\s*(db(-\w*)?|d|delete|deletebecause|speedy|csd|速刪|速删|快删|快刪)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/gi, "");
@@ -9558,7 +9625,7 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
           return;
         }
         const xfd = /(?:\{\{([rsaiftcmv]fd|md1|proposed deletion)[^{}]*?\}\})/i.exec(text);
-        if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + (xfd[1] ?? "") + uls("}}已被置于页面中，您是否仍想加入一个快速删除模板？", "}}已被置於頁面中，您是否仍想加入一個快速刪除模板？"))) {
+        if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + ((_xfd$ = xfd[1]) !== null && _xfd$ !== void 0 ? _xfd$ : "") + uls("}}已被置于页面中，您是否仍想加入一个快速删除模板？", "}}已被置於頁面中，您是否仍想加入一個快速刪除模板？"))) {
           statelem.error(uls("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
           return;
         }
@@ -9580,7 +9647,7 @@ var TwSpeedyDialog_default = /* @__PURE__ */ (0, import_vue40.defineComponent)({
           code = `{{salt}}
 ${code}`;
         }
-        const firstNorm = params.normalizeds[0] ?? "";
+        const firstNorm = (_params$normalizeds$3 = params.normalizeds[0]) !== null && _params$normalizeds$3 !== void 0 ? _params$normalizeds$3 : "";
         let editsummary;
         if (params.normalizeds.length > 1) {
           editsummary = uls("请求快速删除（", "請求快速刪除（");
@@ -9592,12 +9659,12 @@ ${code}`;
           editsummary = editsummary.slice(0, Math.max(0, editsummary.length - 1));
           editsummary += "）";
         } else if (firstNorm === "db") {
-          var _params$templateParam4;
-          editsummary = uls("请求[[QW:CSD|快速删除]]：", "請求[[QW:CSD|快速刪除]]：") + (((_params$templateParam4 = params.templateParams) === null || _params$templateParam4 === void 0 || (_params$templateParam4 = _params$templateParam4[0]) === null || _params$templateParam4 === void 0 ? void 0 : _params$templateParam4["1"]) ?? "");
+          var _params$templateParam6, _params$templateParam7;
+          editsummary = uls("请求[[QW:CSD|快速删除]]：", "請求[[QW:CSD|快速刪除]]：") + ((_params$templateParam6 = (_params$templateParam7 = params.templateParams) === null || _params$templateParam7 === void 0 || (_params$templateParam7 = _params$templateParam7[0]) === null || _params$templateParam7 === void 0 ? void 0 : _params$templateParam7["1"]) !== null && _params$templateParam6 !== void 0 ? _params$templateParam6 : "");
         } else {
-          var _params$templateParam5;
+          var _params$templateParam8;
           editsummary = `${uls("请求快速删除", "請求快速刪除")}（[[QW:CSD#${firstNorm.toUpperCase()}|CSD ${firstNorm.toUpperCase()}]]）`;
-          if (firstNorm === "g6" && (_params$templateParam5 = params.templateParams) !== null && _params$templateParam5 !== void 0 && (_params$templateParam5 = _params$templateParam5[0]) !== null && _params$templateParam5 !== void 0 && _params$templateParam5["1"]) {
+          if (firstNorm === "g6" && (_params$templateParam8 = params.templateParams) !== null && _params$templateParam8 !== void 0 && (_params$templateParam8 = _params$templateParam8[0]) !== null && _params$templateParam8 !== void 0 && _params$templateParam8["1"]) {
             editsummary += "：".concat(params.templateParams[0]["1"]);
           }
         }
@@ -9630,7 +9697,7 @@ ${code}`;
               Morebits.status.warn(uls("通知页面创建者：由机器人创建，跳过通知", "通知頁面建立者：由機器人建立，跳過通知"));
               initialContrib = null;
             } else {
-              initialContrib = creator ?? "";
+              initialContrib = creator !== null && creator !== void 0 ? creator : "";
               const talkPageName = `User talk:${initialContrib}`;
               const usertalkpage = new Morebits.wiki.page(talkPageName, `${uls("通知页面创建者（", "通知頁面建立者（") + initialContrib}）`);
               let notifytext;
@@ -9671,8 +9738,8 @@ ${code}`;
     const evaluate = (params, statusContainer, restore) => {
       const values = params.values;
       const normalizeds = values.map((value) => {
-        var _Twinkle$speedy8;
-        return ((_Twinkle$speedy8 = Twinkle.speedy) === null || _Twinkle$speedy8 === void 0 ? void 0 : _Twinkle$speedy8.normalizeHash[value]) ?? value;
+        var _Twinkle$speedy$norma2, _Twinkle$speedy8;
+        return (_Twinkle$speedy$norma2 = (_Twinkle$speedy8 = Twinkle.speedy) === null || _Twinkle$speedy8 === void 0 ? void 0 : _Twinkle$speedy8.normalizeHash[value]) !== null && _Twinkle$speedy$norma2 !== void 0 ? _Twinkle$speedy$norma2 : value;
       });
       let watchPage;
       if (params.tagOnly) {
@@ -10079,6 +10146,7 @@ function render14(_ctx, _cache, $props, $setup, $data, $options) {
             import_vue42.Fragment,
             null,
             (0, import_vue42.renderList)(group.items, (criterion) => {
+              var _$setup$selectedCsd$;
               return (0, import_vue42.openBlock)(), (0, import_vue42.createElementBlock)(
                 import_vue42.Fragment,
                 {
@@ -10086,7 +10154,7 @@ function render14(_ctx, _cache, $props, $setup, $data, $options) {
                 },
                 [!$setup.isMultiple ? ((0, import_vue42.openBlock)(), (0, import_vue42.createBlock)($setup["CdxRadio"], {
                   key: 0,
-                  "model-value": $setup.selectedCsd[0] ?? "",
+                  "model-value": (_$setup$selectedCsd$ = $setup.selectedCsd[0]) !== null && _$setup$selectedCsd$ !== void 0 ? _$setup$selectedCsd$ : "",
                   "input-value": criterion.value,
                   name: "tw-speedy-csd",
                   disabled: $setup.radioDisabled(criterion),
@@ -10135,6 +10203,7 @@ function render14(_ctx, _cache, $props, $setup, $data, $options) {
                   import_vue42.Fragment,
                   null,
                   (0, import_vue42.renderList)($setup.subgroupList(criterion), (subgroup) => {
+                    var _subgroup$list;
                     return (0, import_vue42.openBlock)(), (0, import_vue42.createElementBlock)(
                       import_vue42.Fragment,
                       {
@@ -10164,7 +10233,7 @@ function render14(_ctx, _cache, $props, $setup, $data, $options) {
                         }, (0, import_vue42.toDisplayString)(subgroup.label), 9, _hoisted_82), (0, import_vue42.createVNode)($setup["CdxSelect"], {
                           id: `tw-speedy-${subgroup.name}`,
                           selected: $setup.getSubgroupValue(subgroup.name),
-                          "menu-items": (subgroup.list ?? []).map((item) => ({
+                          "menu-items": ((_subgroup$list = subgroup.list) !== null && _subgroup$list !== void 0 ? _subgroup$list : []).map((item) => ({
                             value: item.value,
                             label: item.label
                           })),
@@ -10349,7 +10418,7 @@ var TwStubDialog_default = /* @__PURE__ */ (0, import_vue43.defineComponent)({
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value16;
+      var _statusRef$value$getS13, _statusRef$value16;
       if (submitting.value) {
         return;
       }
@@ -10358,7 +10427,7 @@ var TwStubDialog_default = /* @__PURE__ */ (0, import_vue43.defineComponent)({
         patrol: patrol.value,
         tags: [...selectedTags.value],
         group: false
-      }, ((_statusRef$value16 = statusRef.value) === null || _statusRef$value16 === void 0 ? void 0 : _statusRef$value16.getStatusRoot()) ?? null, () => {
+      }, (_statusRef$value$getS13 = (_statusRef$value16 = statusRef.value) === null || _statusRef$value16 === void 0 ? void 0 : _statusRef$value16.getStatusRoot()) !== null && _statusRef$value$getS13 !== void 0 ? _statusRef$value$getS13 : null, () => {
         submitting.value = false;
       });
     };
@@ -10369,10 +10438,11 @@ var TwStubDialog_default = /* @__PURE__ */ (0, import_vue43.defineComponent)({
     });
     const callbacks = {
       main: (pageobj) => {
+        var _pageobj$getPageText10;
         const params = pageobj.getCallbackParameters();
         let summaryText = "加入";
         let tags = [];
-        let pageText = pageobj.getPageText() ?? "";
+        let pageText = (_pageobj$getPageText10 = pageobj.getPageText()) !== null && _pageobj$getPageText10 !== void 0 ? _pageobj$getPageText10 : "";
         for (const tag of params.tags) {
           const tagRe = new RegExp(`(\\{\\{${tag}(\\||\\}\\}))`, "im");
           if (tagRe.exec(pageText)) {
@@ -10546,8 +10616,9 @@ function render15(_ctx, _cache, $props, $setup, $data, $options) {
           import_vue45.Fragment,
           null,
           (0, import_vue45.renderList)(group.subgroups, (subgroup, subgroupIndex) => {
+            var _subgroup$title;
             return (0, import_vue45.openBlock)(), (0, import_vue45.createElementBlock)("div", {
-              key: `${subgroup.title ?? ""}-${subgroupIndex}`
+              key: `${(_subgroup$title = subgroup.title) !== null && _subgroup$title !== void 0 ? _subgroup$title : ""}-${subgroupIndex}`
             }, [subgroup.title ? ((0, import_vue45.openBlock)(), (0, import_vue45.createElementBlock)(
               "b",
               _hoisted_211,
@@ -10759,7 +10830,10 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
       if (!filterRegex.value) {
         return props.alreadyPresentTags;
       }
-      return props.alreadyPresentTags.filter((tag) => filterMatch(`{{${tag}}}: ${props.flatDescriptions[tag] ?? ""}`));
+      return props.alreadyPresentTags.filter((tag) => {
+        var _props$flatDescriptio;
+        return filterMatch(`{{${tag}}}: ${(_props$flatDescriptio = props.flatDescriptions[tag]) !== null && _props$flatDescriptio !== void 0 ? _props$flatDescriptio : ""}`);
+      });
     });
     const templateLink = (tag) => mw.util.getUrl(`Template:${tag}`);
     (0, import_vue47.watch)(() => props.alreadyPresentTags, (tags) => {
@@ -10791,8 +10865,9 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
     };
     const addTag = (value, modelValue) => {
       if (Array.isArray(modelValue)) {
+        var _next$at;
         const next = modelValue.filter((item) => typeof item === "string");
-        selectedTags.value = !groupByDefault.value && next.length > 1 ? [next.at(-1) ?? value] : next;
+        selectedTags.value = !groupByDefault.value && next.length > 1 ? [(_next$at = next.at(-1)) !== null && _next$at !== void 0 ? _next$at : value] : next;
       } else if (modelValue) {
         if (groupByDefault.value) {
           selectedTags.value = [...selectedTags.value, value];
@@ -10805,7 +10880,8 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
     };
     (0, import_vue47.watch)(groupByDefault, (grouped) => {
       if (!grouped && selectedTags.value.length > 1) {
-        selectedTags.value = [selectedTags.value.at(-1) ?? ""].filter(Boolean);
+        var _selectedTags$value$a;
+        selectedTags.value = [(_selectedTags$value$a = selectedTags.value.at(-1)) !== null && _selectedTags$value$a !== void 0 ? _selectedTags$value$a : ""].filter(Boolean);
       }
     });
     const addExisting = (value, modelValue) => {
@@ -10844,12 +10920,12 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value17;
+      var _statusRef$value$getS14, _statusRef$value17;
       if (submitting.value) {
         return;
       }
       submitting.value = true;
-      evaluate(buildParams(), ((_statusRef$value17 = statusRef.value) === null || _statusRef$value17 === void 0 ? void 0 : _statusRef$value17.getStatusRoot()) ?? null, () => {
+      evaluate(buildParams(), (_statusRef$value$getS14 = (_statusRef$value17 = statusRef.value) === null || _statusRef$value17 === void 0 ? void 0 : _statusRef$value17.getStatusRoot()) !== null && _statusRef$value$getS14 !== void 0 ? _statusRef$value$getS14 : null, () => {
         submitting.value = false;
       });
     };
@@ -10904,13 +10980,14 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
       value: "Web",
       label: `{{Notability|Web}}：${uls("网站、网络内容", "網站、網路內容")}（非正式指引）`
     }];
-    const selectItems = (options) => (options ?? []).map((option) => ({
+    const selectItems = (options) => (options !== null && options !== void 0 ? options : []).map((option) => ({
       value: option.value,
       label: option.label
     }));
     const callbacks = {
       article: (pageobj) => {
-        let pageText = (pageobj.getPageText() ?? "").replace(/\{\{\s*([Nn]ew unreviewed article|[Uu]nreviewed|[Uu]serspace draft)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/g, "");
+        var _pageobj$getPageText11;
+        let pageText = ((_pageobj$getPageText11 = pageobj.getPageText()) !== null && _pageobj$getPageText11 !== void 0 ? _pageobj$getPageText11 : "").replace(/\{\{\s*([Nn]ew unreviewed article|[Uu]nreviewed|[Uu]serspace draft)\s*(\|(?:\{\{[^{}]*\}\}|[^{}])*)?\}\}\s*/g, "");
         const params = pageobj.getCallbackParameters();
         const postRemoval = () => {
           if (params.tagsToRemove.length) {
@@ -10965,6 +11042,7 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
               talkpage.newSection();
             }
             if (params.mergeTagOther) {
+              var _params$mergeTarget, _params$mergeTarget2;
               let otherTagName = "Merge";
               if (params.mergeTag === "Merge from") {
                 otherTagName = "Merge to";
@@ -10980,7 +11058,7 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
                 talkDiscussionTitle: params.talkDiscussionTitle,
                 talkDiscussionTitleLinked: params.talkDiscussionTitleLinked
               };
-              const otherpage = new Morebits.wiki.page(params.mergeTarget ?? "", `${uls("标记其他页面（", "標記其他頁面（")}${params.mergeTarget ?? ""}）`);
+              const otherpage = new Morebits.wiki.page((_params$mergeTarget = params.mergeTarget) !== null && _params$mergeTarget !== void 0 ? _params$mergeTarget : "", `${uls("标记其他页面（", "標記其他頁面（")}${(_params$mergeTarget2 = params.mergeTarget) !== null && _params$mergeTarget2 !== void 0 ? _params$mergeTarget2 : ""}）`);
               otherpage.setCallbackParameters(newParams);
               otherpage.load(callbacks.article);
             }
@@ -11034,7 +11112,8 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
             $(apiobj.responseXML).find("page").each((_idx, page) => {
               let removed = false;
               for (const element of $(page).find("lh").toArray()) {
-                const tag = ($(element).attr("title") ?? "").replace(/^(模板|template):/i, "");
+                var _$$attr2;
+                const tag = ((_$$attr2 = $(element).attr("title")) !== null && _$$attr2 !== void 0 ? _$$attr2 : "").replace(/^(模板|template):/i, "");
                 const tag_re = new RegExp(`\\{\\{${Morebits.pageNameRegex(tag)}\\s*(\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?\\}\\}\\n?`);
                 if (tag_re.test(pageText)) {
                   pageText = pageText.replace(tag_re, "");
@@ -11043,7 +11122,8 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
                 }
               }
               if (!removed) {
-                Morebits.status.warn(uls("信息", "資訊"), uls("无法在页面上找到{{", "無法在頁面上找到{{") + ($(page).attr("title") ?? "").replace(/^(模板|template):/i, "") + uls("}}……跳过", "}}……跳過"));
+                var _$$attr3;
+                Morebits.status.warn(uls("信息", "資訊"), uls("无法在页面上找到{{", "無法在頁面上找到{{") + ((_$$attr3 = $(page).attr("title")) !== null && _$$attr3 !== void 0 ? _$$attr3 : "").replace(/^(模板|template):/i, "") + uls("}}……跳过", "}}……跳過"));
               }
             });
             postRemoval();
@@ -11181,12 +11261,13 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
         }
         const miTest = /\{\{(multiple ?issues|article ?issues|mi|ai|issues|多個問題|多个问题|問題條目|问题条目|數個問題|数个问题)\s*\|[^}]+\{/im.exec(pageText);
         if (miTest && groupableTags.length > 0) {
+          var _miTest$;
           Morebits.status.info(uls("信息", "資訊"), uls("加入支持的标记入已存在的{{multiple issues}}", "加入支援的標記入已存在的{{multiple issues}}"));
           tagText = "";
           for (const tag of groupableTags) {
             addTag2(tag);
           }
-          const miRegex = new RegExp(`(\\{\\{\\s*${miTest[1] ?? ""}\\s*(?:\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?)\\}\\}\\s*`, "im");
+          const miRegex = new RegExp(`(\\{\\{\\s*${(_miTest$ = miTest[1]) !== null && _miTest$ !== void 0 ? _miTest$ : ""}\\s*(?:\\|(?:\\{\\{[^{}]*\\}\\}|[^{}])*)?)\\}\\}\\s*`, "im");
           pageText = pageText.replace(miRegex, `$1${tagText}}}
 `);
           tagText = "";
@@ -11206,7 +11287,8 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
             const tag_re = new RegExp(`(\\{\\{${Morebits.pageNameRegex(tag)}\\s*(\\|[^}]+)?\\}\\}\\n?)`);
             const match = tag_re.exec(pageText);
             if (match) {
-              tagText += match[1] ?? "";
+              var _match$;
+              tagText += (_match$ = match[1]) !== null && _match$ !== void 0 ? _match$ : "";
               pageText = pageText.replace(tag_re, "");
             } else {
               getRedirectsFor.push(`Template:${tag}`);
@@ -11229,18 +11311,21 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
             $(apiobj.responseXML).find("page").each((_idx, page) => {
               let found = false;
               for (const element of $(page).find("lh").toArray()) {
-                const tag = ($(element).attr("title") ?? "").replace(/^(模板|template):/i, "");
+                var _$$attr4;
+                const tag = ((_$$attr4 = $(element).attr("title")) !== null && _$$attr4 !== void 0 ? _$$attr4 : "").replace(/^(模板|template):/i, "");
                 const tag_re = new RegExp(`(\\{\\{${Morebits.pageNameRegex(tag)}\\s*(\\|[^}]*)?\\}\\}\\n?)`);
                 const match = tag_re.exec(pageText);
                 if (match) {
-                  tagText += match[1] ?? "";
+                  var _match$2;
+                  tagText += (_match$2 = match[1]) !== null && _match$2 !== void 0 ? _match$2 : "";
                   pageText = pageText.replace(tag_re, "");
                   found = true;
                   break;
                 }
               }
               if (!found) {
-                Morebits.status.warn(uls("信息", "資訊"), uls("无法在页面上找到{{", "無法在頁面上找到{{") + ($(page).attr("title") ?? "").replace(/^(模板|template):/i, "") + uls("}}……跳过", "}}……跳過"));
+                var _$$attr5;
+                Morebits.status.warn(uls("信息", "資訊"), uls("无法在页面上找到{{", "無法在頁面上找到{{") + ((_$$attr5 = $(page).attr("title")) !== null && _$$attr5 !== void 0 ? _$$attr5 : "").replace(/^(模板|template):/i, "") + uls("}}……跳过", "}}……跳過"));
               }
             });
             addNewTagsToMI();
@@ -11259,8 +11344,9 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
         pageobj.append();
       },
       redirect: (pageobj) => {
+        var _pageobj$getPageText12;
         const params = pageobj.getCallbackParameters();
-        let pageText = pageobj.getPageText() ?? "";
+        let pageText = (_pageobj$getPageText12 = pageobj.getPageText()) !== null && _pageobj$getPageText12 !== void 0 ? _pageobj$getPageText12 : "";
         let tagText = "";
         let summaryText = "加入";
         const tags = [];
@@ -11303,7 +11389,8 @@ var TwTagDialog_default = /* @__PURE__ */ (0, import_vue46.defineComponent)({
         if (pageText.match(/{{(?:redr|this is a redirect|r(?:edirect)?(?:.?cat.*)?[ _]?sh)/i)) {
           const oldTags = pageText.match(/(\s*{{[A-Za-z\s]+\|(?:\s*1=)?)((?:[^|{}]|{{[^}]+}})+)(}})\s*/i);
           if (oldTags) {
-            pageText = pageText.replace(oldTags[0], `${oldTags[1] ?? ""}${tagText}${oldTags[2] ?? ""}${oldTags[3] ?? ""}`);
+            var _oldTags$, _oldTags$2, _oldTags$3;
+            pageText = pageText.replace(oldTags[0], `${(_oldTags$ = oldTags[1]) !== null && _oldTags$ !== void 0 ? _oldTags$ : ""}${tagText}${(_oldTags$2 = oldTags[2]) !== null && _oldTags$2 !== void 0 ? _oldTags$2 : ""}${(_oldTags$3 = oldTags[3]) !== null && _oldTags$3 !== void 0 ? _oldTags$3 : ""}`);
           }
         } else {
           const pageTags = pageText.match(/\s*{{.+?重定向.*?}}/gim);
@@ -11337,7 +11424,8 @@ ${pageTag}`;
         }
       },
       file: (pageobj) => {
-        let text = pageobj.getPageText() ?? "";
+        var _pageobj$getPageText13;
+        let text = (_pageobj$getPageText13 = pageobj.getPageText()) !== null && _pageobj$getPageText13 !== void 0 ? _pageobj$getPageText13 : "";
         const params = pageobj.getCallbackParameters();
         let summary = "加入";
         if (params.tags.length) {
@@ -11760,8 +11848,9 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
               import_vue48.Fragment,
               null,
               (0, import_vue48.renderList)(loopGroup.subgroups, (subgroup) => {
+                var _subgroup$key;
                 return (0, import_vue48.openBlock)(), (0, import_vue48.createElementBlock)("div", {
-                  key: subgroup.key ?? loopGroup.key,
+                  key: (_subgroup$key = subgroup.key) !== null && _subgroup$key !== void 0 ? _subgroup$key : loopGroup.key,
                   class: "tw-tag-subgroup"
                 }, [subgroup.key ? ((0, import_vue48.openBlock)(), (0, import_vue48.createElementBlock)(
                   "b",
@@ -12164,10 +12253,11 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                     key: 1
                   },
                   (0, import_vue48.renderList)(item.subgroup, (subitem) => {
+                    var _subitem$name, _subitem$list;
                     return (0, import_vue48.openBlock)(), (0, import_vue48.createElementBlock)(
                       import_vue48.Fragment,
                       {
-                        key: subitem.name ?? subitem.label
+                        key: (_subitem$name = subitem.name) !== null && _subitem$name !== void 0 ? _subitem$name : subitem.label
                       },
                       [subitem.type !== "checkbox" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)(
                         $setup["CdxField"],
@@ -12181,23 +12271,32 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                             /* TEXT */
                           )]),
                           default: (0, import_vue48.withCtx)(() => {
-                            var _subitem$options;
+                            var _subitem$name2, _subitem$name4, _subitem$options$0$va, _subitem$options, _subitem$name6;
                             return [subitem.type === "textarea" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextArea"], {
                               key: 0,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name2 = subitem.name) !== null && _subitem$name2 !== void 0 ? _subitem$name2 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name3;
+                                return $setup.setSubgroupValue((_subitem$name3 = subitem.name) !== null && _subitem$name3 !== void 0 ? _subitem$name3 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"])) : subitem.type === "select" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxSelect"], {
                               key: 1,
-                              selected: $setup.getSubgroupText(subitem.name ?? "", ((_subitem$options = subitem.options) === null || _subitem$options === void 0 || (_subitem$options = _subitem$options[0]) === null || _subitem$options === void 0 ? void 0 : _subitem$options.value) ?? ""),
+                              selected: $setup.getSubgroupText((_subitem$name4 = subitem.name) !== null && _subitem$name4 !== void 0 ? _subitem$name4 : "", (_subitem$options$0$va = (_subitem$options = subitem.options) === null || _subitem$options === void 0 || (_subitem$options = _subitem$options[0]) === null || _subitem$options === void 0 ? void 0 : _subitem$options.value) !== null && _subitem$options$0$va !== void 0 ? _subitem$options$0$va : ""),
                               "menu-items": $setup.selectItems(subitem.options),
                               disabled: $setup.submitting,
-                              "onUpdate:selected": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:selected": ($event) => {
+                                var _subitem$name5;
+                                return $setup.setSubgroupValue((_subitem$name5 = subitem.name) !== null && _subitem$name5 !== void 0 ? _subitem$name5 : "", $event);
+                              }
                             }, null, 8, ["selected", "menu-items", "disabled", "onUpdate:selected"])) : ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextInput"], {
                               key: 2,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name6 = subitem.name) !== null && _subitem$name6 !== void 0 ? _subitem$name6 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name7;
+                                return $setup.setSubgroupValue((_subitem$name7 = subitem.name) !== null && _subitem$name7 !== void 0 ? _subitem$name7 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"]))];
                           }),
                           _: 2
@@ -12218,7 +12317,7 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                         {
                           key: 1
                         },
-                        (0, import_vue48.renderList)(subitem.list ?? [], (checkboxItem) => {
+                        (0, import_vue48.renderList)((_subitem$list = subitem.list) !== null && _subitem$list !== void 0 ? _subitem$list : [], (checkboxItem) => {
                           return (0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxCheckbox"], {
                             key: checkboxItem.name,
                             "model-value": $setup.getSubgroupCheck(checkboxItem.name, !!checkboxItem.checked),
@@ -12302,10 +12401,11 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                     key: 0
                   },
                   (0, import_vue48.renderList)(item.subgroup, (subitem) => {
+                    var _subitem$name8, _subitem$list2;
                     return (0, import_vue48.openBlock)(), (0, import_vue48.createElementBlock)(
                       import_vue48.Fragment,
                       {
-                        key: subitem.name ?? subitem.label
+                        key: (_subitem$name8 = subitem.name) !== null && _subitem$name8 !== void 0 ? _subitem$name8 : subitem.label
                       },
                       [subitem.type !== "checkbox" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)(
                         $setup["CdxField"],
@@ -12319,23 +12419,32 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                             /* TEXT */
                           )]),
                           default: (0, import_vue48.withCtx)(() => {
-                            var _subitem$options2;
+                            var _subitem$name9, _subitem$name1, _subitem$options$0$va2, _subitem$options2, _subitem$name11;
                             return [subitem.type === "textarea" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextArea"], {
                               key: 0,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name9 = subitem.name) !== null && _subitem$name9 !== void 0 ? _subitem$name9 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name0;
+                                return $setup.setSubgroupValue((_subitem$name0 = subitem.name) !== null && _subitem$name0 !== void 0 ? _subitem$name0 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"])) : subitem.type === "select" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxSelect"], {
                               key: 1,
-                              selected: $setup.getSubgroupText(subitem.name ?? "", ((_subitem$options2 = subitem.options) === null || _subitem$options2 === void 0 || (_subitem$options2 = _subitem$options2[0]) === null || _subitem$options2 === void 0 ? void 0 : _subitem$options2.value) ?? ""),
+                              selected: $setup.getSubgroupText((_subitem$name1 = subitem.name) !== null && _subitem$name1 !== void 0 ? _subitem$name1 : "", (_subitem$options$0$va2 = (_subitem$options2 = subitem.options) === null || _subitem$options2 === void 0 || (_subitem$options2 = _subitem$options2[0]) === null || _subitem$options2 === void 0 ? void 0 : _subitem$options2.value) !== null && _subitem$options$0$va2 !== void 0 ? _subitem$options$0$va2 : ""),
                               "menu-items": $setup.selectItems(subitem.options),
                               disabled: $setup.submitting,
-                              "onUpdate:selected": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:selected": ($event) => {
+                                var _subitem$name10;
+                                return $setup.setSubgroupValue((_subitem$name10 = subitem.name) !== null && _subitem$name10 !== void 0 ? _subitem$name10 : "", $event);
+                              }
                             }, null, 8, ["selected", "menu-items", "disabled", "onUpdate:selected"])) : ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextInput"], {
                               key: 2,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name11 = subitem.name) !== null && _subitem$name11 !== void 0 ? _subitem$name11 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name12;
+                                return $setup.setSubgroupValue((_subitem$name12 = subitem.name) !== null && _subitem$name12 !== void 0 ? _subitem$name12 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"]))];
                           }),
                           _: 2
@@ -12356,7 +12465,7 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                         {
                           key: 1
                         },
-                        (0, import_vue48.renderList)(subitem.list ?? [], (checkboxItem) => {
+                        (0, import_vue48.renderList)((_subitem$list2 = subitem.list) !== null && _subitem$list2 !== void 0 ? _subitem$list2 : [], (checkboxItem) => {
                           return (0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxCheckbox"], {
                             key: checkboxItem.name,
                             "model-value": $setup.getSubgroupCheck(checkboxItem.name, !!checkboxItem.checked),
@@ -12447,10 +12556,11 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                     key: 0
                   },
                   (0, import_vue48.renderList)(item.subgroup, (subitem) => {
+                    var _subitem$name13, _subitem$list3;
                     return (0, import_vue48.openBlock)(), (0, import_vue48.createElementBlock)(
                       import_vue48.Fragment,
                       {
-                        key: subitem.name ?? subitem.label
+                        key: (_subitem$name13 = subitem.name) !== null && _subitem$name13 !== void 0 ? _subitem$name13 : subitem.label
                       },
                       [subitem.type !== "checkbox" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)(
                         $setup["CdxField"],
@@ -12464,23 +12574,32 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                             /* TEXT */
                           )]),
                           default: (0, import_vue48.withCtx)(() => {
-                            var _subitem$options3;
+                            var _subitem$name14, _subitem$name16, _subitem$options$0$va3, _subitem$options3, _subitem$name18;
                             return [subitem.type === "textarea" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextArea"], {
                               key: 0,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name14 = subitem.name) !== null && _subitem$name14 !== void 0 ? _subitem$name14 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name15;
+                                return $setup.setSubgroupValue((_subitem$name15 = subitem.name) !== null && _subitem$name15 !== void 0 ? _subitem$name15 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"])) : subitem.type === "select" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxSelect"], {
                               key: 1,
-                              selected: $setup.getSubgroupText(subitem.name ?? "", ((_subitem$options3 = subitem.options) === null || _subitem$options3 === void 0 || (_subitem$options3 = _subitem$options3[0]) === null || _subitem$options3 === void 0 ? void 0 : _subitem$options3.value) ?? ""),
+                              selected: $setup.getSubgroupText((_subitem$name16 = subitem.name) !== null && _subitem$name16 !== void 0 ? _subitem$name16 : "", (_subitem$options$0$va3 = (_subitem$options3 = subitem.options) === null || _subitem$options3 === void 0 || (_subitem$options3 = _subitem$options3[0]) === null || _subitem$options3 === void 0 ? void 0 : _subitem$options3.value) !== null && _subitem$options$0$va3 !== void 0 ? _subitem$options$0$va3 : ""),
                               "menu-items": $setup.selectItems(subitem.options),
                               disabled: $setup.submitting,
-                              "onUpdate:selected": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:selected": ($event) => {
+                                var _subitem$name17;
+                                return $setup.setSubgroupValue((_subitem$name17 = subitem.name) !== null && _subitem$name17 !== void 0 ? _subitem$name17 : "", $event);
+                              }
                             }, null, 8, ["selected", "menu-items", "disabled", "onUpdate:selected"])) : ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextInput"], {
                               key: 2,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name18 = subitem.name) !== null && _subitem$name18 !== void 0 ? _subitem$name18 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name19;
+                                return $setup.setSubgroupValue((_subitem$name19 = subitem.name) !== null && _subitem$name19 !== void 0 ? _subitem$name19 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"]))];
                           }),
                           _: 2
@@ -12501,7 +12620,7 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                         {
                           key: 1
                         },
-                        (0, import_vue48.renderList)(subitem.list ?? [], (checkboxItem) => {
+                        (0, import_vue48.renderList)((_subitem$list3 = subitem.list) !== null && _subitem$list3 !== void 0 ? _subitem$list3 : [], (checkboxItem) => {
                           return (0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxCheckbox"], {
                             key: checkboxItem.name,
                             "model-value": $setup.getSubgroupCheck(checkboxItem.name, !!checkboxItem.checked),
@@ -12585,10 +12704,11 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                     key: 0
                   },
                   (0, import_vue48.renderList)(item.subgroup, (subitem) => {
+                    var _subitem$name20, _subitem$list4;
                     return (0, import_vue48.openBlock)(), (0, import_vue48.createElementBlock)(
                       import_vue48.Fragment,
                       {
-                        key: subitem.name ?? subitem.label
+                        key: (_subitem$name20 = subitem.name) !== null && _subitem$name20 !== void 0 ? _subitem$name20 : subitem.label
                       },
                       [subitem.type !== "checkbox" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)(
                         $setup["CdxField"],
@@ -12602,23 +12722,32 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                             /* TEXT */
                           )]),
                           default: (0, import_vue48.withCtx)(() => {
-                            var _subitem$options4;
+                            var _subitem$name21, _subitem$name23, _subitem$options$0$va4, _subitem$options4, _subitem$name25;
                             return [subitem.type === "textarea" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextArea"], {
                               key: 0,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name21 = subitem.name) !== null && _subitem$name21 !== void 0 ? _subitem$name21 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name22;
+                                return $setup.setSubgroupValue((_subitem$name22 = subitem.name) !== null && _subitem$name22 !== void 0 ? _subitem$name22 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"])) : subitem.type === "select" ? ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxSelect"], {
                               key: 1,
-                              selected: $setup.getSubgroupText(subitem.name ?? "", ((_subitem$options4 = subitem.options) === null || _subitem$options4 === void 0 || (_subitem$options4 = _subitem$options4[0]) === null || _subitem$options4 === void 0 ? void 0 : _subitem$options4.value) ?? ""),
+                              selected: $setup.getSubgroupText((_subitem$name23 = subitem.name) !== null && _subitem$name23 !== void 0 ? _subitem$name23 : "", (_subitem$options$0$va4 = (_subitem$options4 = subitem.options) === null || _subitem$options4 === void 0 || (_subitem$options4 = _subitem$options4[0]) === null || _subitem$options4 === void 0 ? void 0 : _subitem$options4.value) !== null && _subitem$options$0$va4 !== void 0 ? _subitem$options$0$va4 : ""),
                               "menu-items": $setup.selectItems(subitem.options),
                               disabled: $setup.submitting,
-                              "onUpdate:selected": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:selected": ($event) => {
+                                var _subitem$name24;
+                                return $setup.setSubgroupValue((_subitem$name24 = subitem.name) !== null && _subitem$name24 !== void 0 ? _subitem$name24 : "", $event);
+                              }
                             }, null, 8, ["selected", "menu-items", "disabled", "onUpdate:selected"])) : ((0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxTextInput"], {
                               key: 2,
-                              "model-value": $setup.getSubgroupText(subitem.name ?? ""),
+                              "model-value": $setup.getSubgroupText((_subitem$name25 = subitem.name) !== null && _subitem$name25 !== void 0 ? _subitem$name25 : ""),
                               disabled: $setup.submitting,
-                              "onUpdate:modelValue": ($event) => $setup.setSubgroupValue(subitem.name ?? "", $event)
+                              "onUpdate:modelValue": ($event) => {
+                                var _subitem$name26;
+                                return $setup.setSubgroupValue((_subitem$name26 = subitem.name) !== null && _subitem$name26 !== void 0 ? _subitem$name26 : "", $event);
+                              }
                             }, null, 8, ["model-value", "disabled", "onUpdate:modelValue"]))];
                           }),
                           _: 2
@@ -12639,7 +12768,7 @@ function render16(_ctx, _cache, $props, $setup, $data, $options) {
                         {
                           key: 1
                         },
-                        (0, import_vue48.renderList)(subitem.list ?? [], (checkboxItem) => {
+                        (0, import_vue48.renderList)((_subitem$list4 = subitem.list) !== null && _subitem$list4 !== void 0 ? _subitem$list4 : [], (checkboxItem) => {
                           return (0, import_vue48.openBlock)(), (0, import_vue48.createBlock)($setup["CdxCheckbox"], {
                             key: checkboxItem.name,
                             "model-value": $setup.getSubgroupCheck(checkboxItem.name, !!checkboxItem.checked),
@@ -12750,7 +12879,7 @@ var TwTalkbackDialog_default = /* @__PURE__ */ (0, import_vue49.defineComponent)
     expose: __expose,
     emit: __emit
   }) {
-    var _Object$entries$find;
+    var _Object$entries$find$, _Object$entries$find;
     __expose();
     const emit = __emit;
     const noticeboards = {
@@ -12779,9 +12908,9 @@ var TwTalkbackDialog_default = /* @__PURE__ */ (0, import_vue49.defineComponent)
     const page = (0, import_vue50.ref)("");
     const section = (0, import_vue50.ref)("");
     const message = (0, import_vue50.ref)("");
-    const noticeboard = (0, import_vue50.ref)(((_Object$entries$find = Object.entries(noticeboards).find(([, data]) => {
+    const noticeboard = (0, import_vue50.ref)((_Object$entries$find$ = (_Object$entries$find = Object.entries(noticeboards).find(([, data]) => {
       return data.defaultSelected;
-    })) === null || _Object$entries$find === void 0 ? void 0 : _Object$entries$find[0]) ?? "");
+    })) === null || _Object$entries$find === void 0 ? void 0 : _Object$entries$find[0]) !== null && _Object$entries$find$ !== void 0 ? _Object$entries$find$ : "");
     const submitting = (0, import_vue50.ref)(false);
     const statusRef = (0, import_vue50.ref)(null);
     const previewBox = (0, import_vue50.ref)(null);
@@ -12814,19 +12943,22 @@ var TwTalkbackDialog_default = /* @__PURE__ */ (0, import_vue49.defineComponent)
     const showMessage = (0, import_vue50.computed)(() => target.value !== "notice");
     const pageLabel = (0, import_vue50.computed)(() => target.value === "usertalk" ? uls("用户（必填）", "使用者（必填）") : uls("完整页面名", "完整頁面名"));
     const sectionLabel = (0, import_vue50.computed)(() => target.value === "mail" ? uls("电子邮件主题（可选）", "電子郵件主題（可選）") : uls("章节（可选）", "章節（可選）"));
-    const buildParams = () => ({
-      tbtarget: target.value,
-      page: target.value === "notice" ? noticeboard.value : showPageInput.value ? page.value : mw.config.get("wgUserName") ?? "",
-      section: section.value,
-      message: message.value.trim()
-    });
+    const buildParams = () => {
+      var _mw$config$get7;
+      return {
+        tbtarget: target.value,
+        page: target.value === "notice" ? noticeboard.value : showPageInput.value ? page.value : (_mw$config$get7 = mw.config.get("wgUserName")) !== null && _mw$config$get7 !== void 0 ? _mw$config$get7 : "",
+        section: section.value,
+        message: message.value.trim()
+      };
+    };
     const primaryAction = (0, import_vue50.computed)(() => ({
       label: uls("提交", "提交"),
       actionType: "progressive",
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value18;
+      var _statusRef$value$getS15, _statusRef$value18;
       if (submitting.value) {
         return;
       }
@@ -12838,7 +12970,7 @@ var TwTalkbackDialog_default = /* @__PURE__ */ (0, import_vue49.defineComponent)
         return;
       }
       submitting.value = true;
-      evaluate(buildParams(), ((_statusRef$value18 = statusRef.value) === null || _statusRef$value18 === void 0 ? void 0 : _statusRef$value18.getStatusRoot()) ?? null);
+      evaluate(buildParams(), (_statusRef$value$getS15 = (_statusRef$value18 = statusRef.value) === null || _statusRef$value18 === void 0 ? void 0 : _statusRef$value18.getStatusRoot()) !== null && _statusRef$value$getS15 !== void 0 ? _statusRef$value$getS15 : null);
     };
     let previewer = null;
     const onPreview = () => {
@@ -12868,7 +13000,7 @@ var TwTalkbackDialog_default = /* @__PURE__ */ (0, import_vue49.defineComponent)
       }
     });
     const evaluate = (params, statusContainer) => {
-      var _noticeboards$page;
+      var _noticeboards$page2$e, _noticeboards$page;
       const {
         tbtarget,
         page: page2,
@@ -12878,7 +13010,7 @@ var TwTalkbackDialog_default = /* @__PURE__ */ (0, import_vue49.defineComponent)
       let editSummary;
       switch (tbtarget) {
         case "notice":
-          editSummary = ((_noticeboards$page = noticeboards[page2]) === null || _noticeboards$page === void 0 ? void 0 : _noticeboards$page.editSummary) ?? "";
+          editSummary = (_noticeboards$page2$e = (_noticeboards$page = noticeboards[page2]) === null || _noticeboards$page === void 0 ? void 0 : _noticeboards$page.editSummary) !== null && _noticeboards$page2$e !== void 0 ? _noticeboards$page2$e : "";
           break;
         case "mail":
           editSummary = uls("通知：有新邮件", "通知：有新郵件");
@@ -13222,8 +13354,8 @@ var TwUnlinkDialog_default = /* @__PURE__ */ (0, import_vue52.defineComponent)({
     } = useShiftClick();
     __expose({
       getStatusRoot: () => {
-        var _statusRef$value19;
-        return ((_statusRef$value19 = statusRef.value) === null || _statusRef$value19 === void 0 ? void 0 : _statusRef$value19.getStatusRoot()) ?? null;
+        var _statusRef$value$getS16, _statusRef$value19;
+        return (_statusRef$value$getS16 = (_statusRef$value19 = statusRef.value) === null || _statusRef$value19 === void 0 ? void 0 : _statusRef$value19.getStatusRoot()) !== null && _statusRef$value$getS16 !== void 0 ? _statusRef$value$getS16 : null;
       },
       clear: () => {
         var _statusRef$value20;
@@ -13267,7 +13399,7 @@ var TwUnlinkDialog_default = /* @__PURE__ */ (0, import_vue52.defineComponent)({
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value21;
+      var _statusRef$value$getS17, _statusRef$value21;
       if (submitting.value) {
         return;
       }
@@ -13276,7 +13408,7 @@ var TwUnlinkDialog_default = /* @__PURE__ */ (0, import_vue52.defineComponent)({
         reason: reason.value.trim(),
         backlinks: [...selectedBacklinks.value],
         imageusage: [...selectedImageusage.value]
-      }, ((_statusRef$value21 = statusRef.value) === null || _statusRef$value21 === void 0 ? void 0 : _statusRef$value21.getStatusRoot()) ?? null, () => {
+      }, (_statusRef$value$getS17 = (_statusRef$value21 = statusRef.value) === null || _statusRef$value21 === void 0 ? void 0 : _statusRef$value21.getStatusRoot()) !== null && _statusRef$value$getS17 !== void 0 ? _statusRef$value$getS17 : null, () => {
         submitting.value = false;
       });
     };
@@ -13287,15 +13419,17 @@ var TwUnlinkDialog_default = /* @__PURE__ */ (0, import_vue52.defineComponent)({
     });
     const callbacks = {
       unlinkBacklinks: (pageobj) => {
+        var _pageobj$getPageText14;
         const params = pageobj.getCallbackParameters();
         const unlinker = params.unlinker;
-        let oldtext = pageobj.getPageText() ?? "";
+        let oldtext = (_pageobj$getPageText14 = pageobj.getPageText()) !== null && _pageobj$getPageText14 !== void 0 ? _pageobj$getPageText14 : "";
         const qiuwen_page = new Morebits.wikitext.page(oldtext);
         let summaryText = "";
         let warningString = false;
         let text;
         if (params.doImageusage) {
-          text = qiuwen_page.commentOutImage(mw.config.get("wgTitle") ?? "", uls("注释", "注釋")).getText();
+          var _mw$config$get8;
+          text = qiuwen_page.commentOutImage((_mw$config$get8 = mw.config.get("wgTitle")) !== null && _mw$config$get8 !== void 0 ? _mw$config$get8 : "", uls("注释", "注釋")).getText();
           if (text === oldtext) {
             warningString = uls("文件使用", "檔案使用");
           } else {
@@ -13304,8 +13438,9 @@ var TwUnlinkDialog_default = /* @__PURE__ */ (0, import_vue52.defineComponent)({
           }
         }
         if (params.doBacklinks) {
+          var _mw$config$get9;
           text = qiuwen_page.removeLink(Morebits.pageNameNorm).getText();
-          text = qiuwen_page.removeTemplate(mw.config.get("wgTitle") ?? "").getText();
+          text = qiuwen_page.removeTemplate((_mw$config$get9 = mw.config.get("wgTitle")) !== null && _mw$config$get9 !== void 0 ? _mw$config$get9 : "").getText();
           if (text === oldtext) {
             warningString = warningString ? uls("取消链入或文件使用", "取消連入或檔案使用") : uls("取消链入", "取消連入");
           } else {
@@ -13318,7 +13453,7 @@ var TwUnlinkDialog_default = /* @__PURE__ */ (0, import_vue52.defineComponent)({
           unlinker.workerFailure();
           return;
         }
-        pageobj.setPageText(text ?? "");
+        pageobj.setPageText(text !== null && text !== void 0 ? text : "");
         pageobj.setEditSummary(summaryText + uls("“", "「") + Morebits.pageNameNorm + uls("”：", "」：") + params.reason);
         pageobj.setChangeTags(Twinkle.changeTags);
         pageobj.setCreateOption("nocreate");
@@ -13722,6 +13857,7 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       const level = val.replace(/^\D+/g, "");
       const entries = [];
       for (const [itemKey, itemPropertiesRaw] of Object.entries(contents)) {
+        var _itemProperties$label;
         const itemProperties = itemPropertiesRaw;
         if (level && !itemProperties[val]) {
           continue;
@@ -13731,14 +13867,14 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
         const levelData = level ? itemProperties[val] : null;
         entries.push({
           value: template,
-          label: `{{${template}}}: ${levelData ? levelData.label : String(itemProperties["label"] ?? "")}`,
+          label: `{{${template}}}: ${levelData ? levelData.label : String((_itemProperties$label = itemProperties["label"]) !== null && _itemProperties$label !== void 0 ? _itemProperties$label : "")}`,
           messageData: itemProperties
         });
       }
       return entries;
     };
     const subGroups = (0, import_vue56.computed)(() => {
-      var _autolevelInfo$value;
+      var _autolevelInfo$value$, _autolevelInfo$value;
       switch (mainGroup.value) {
         case "singlenotice":
         case "singlewarn":
@@ -13805,7 +13941,7 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
             entries: createEntries(levelGroup.list, mainGroup.value)
           }));
         case "autolevel":
-          return ((_autolevelInfo$value = autolevelInfo.value) === null || _autolevelInfo$value === void 0 ? void 0 : _autolevelInfo$value.groups) ?? [];
+          return (_autolevelInfo$value$ = (_autolevelInfo$value = autolevelInfo.value) === null || _autolevelInfo$value === void 0 ? void 0 : _autolevelInfo$value.groups) !== null && _autolevelInfo$value$ !== void 0 ? _autolevelInfo$value$ : [];
         default:
           return [];
       }
@@ -13866,25 +14002,30 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
     });
     const articleLabel = (0, import_vue56.computed)(() => {
       if (subGroup.value && ["singlenotice", "singlewarn", "singlecombined", "kitchensink"].includes(mainGroup.value)) {
-        return notLinkedArticle[subGroup.value] ?? uls("页面链接", "頁面連結");
+        var _notLinkedArticle$sub;
+        return (_notLinkedArticle$sub = notLinkedArticle[subGroup.value]) !== null && _notLinkedArticle$sub !== void 0 ? _notLinkedArticle$sub : uls("页面链接", "頁面連結");
       }
       return uls("页面链接", "頁面連結");
     });
     (0, import_vue56.watch)(mainGroup, (value) => {
-      const oldSub = subGroup.value ?? "";
+      var _subGroup$value;
+      const oldSub = (_subGroup$value = subGroup.value) !== null && _subGroup$value !== void 0 ? _subGroup$value : "";
       subGroup.value = null;
       lookupInput.value = "";
       if (value === "autolevel") {
         loadTalkPageForAutolevel(oldSub);
       }
     });
-    const buildParams = () => ({
-      main_group: mainGroup.value,
-      sub_group: subGroup.value ?? "",
-      article: article.value,
-      reason: reason.value,
-      messageData: subGroup.value ? subMessageData.value[subGroup.value] : void 0
-    });
+    const buildParams = () => {
+      var _subGroup$value2;
+      return {
+        main_group: mainGroup.value,
+        sub_group: (_subGroup$value2 = subGroup.value) !== null && _subGroup$value2 !== void 0 ? _subGroup$value2 : "",
+        article: article.value,
+        reason: reason.value,
+        messageData: subGroup.value ? subMessageData.value[subGroup.value] : void 0
+      };
+    };
     const primaryAction = (0, import_vue56.computed)(() => ({
       label: uls("提交", "提交"),
       actionType: "progressive",
@@ -13894,12 +14035,12 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       preview(buildParams(), previewBox.value);
     };
     const submit = () => {
-      var _statusRef$value22;
+      var _statusRef$value$getS18, _statusRef$value22;
       if (submitting.value) {
         return;
       }
       submitting.value = true;
-      evaluate(buildParams(), ((_statusRef$value22 = statusRef.value) === null || _statusRef$value22 === void 0 ? void 0 : _statusRef$value22.getStatusRoot()) ?? null, () => {
+      evaluate(buildParams(), (_statusRef$value$getS18 = (_statusRef$value22 = statusRef.value) === null || _statusRef$value22 === void 0 ? void 0 : _statusRef$value22.getStatusRoot()) !== null && _statusRef$value$getS18 !== void 0 ? _statusRef$value$getS18 : null, () => {
         submitting.value = false;
       });
     };
@@ -13942,8 +14083,9 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       };
       let current;
       while ((current = history_re.exec(wikitext)) !== null) {
-        const template = current[1] ?? "";
-        const current_date = new Morebits.date(`${current[2] ?? ""}-${current[3] ?? ""}-${current[4] ?? ""} ${current[5] ?? ""}:${current[6] ?? ""} (CST)`);
+        var _current$, _current$2, _current$3, _current$4, _current$5, _current$6;
+        const template = (_current$ = current[1]) !== null && _current$ !== void 0 ? _current$ : "";
+        const current_date = new Morebits.date(`${(_current$2 = current[2]) !== null && _current$2 !== void 0 ? _current$2 : ""}-${(_current$3 = current[3]) !== null && _current$3 !== void 0 ? _current$3 : ""}-${(_current$4 = current[4]) !== null && _current$4 !== void 0 ? _current$4 : ""} ${(_current$5 = current[5]) !== null && _current$5 !== void 0 ? _current$5 : ""}:${(_current$6 = current[6]) !== null && _current$6 !== void 0 ? _current$6 : ""} (CST)`);
         const priorDate = history[template];
         if (priorDate === void 0 || priorDate.isBefore(current_date)) {
           history[template] = current_date;
@@ -14008,16 +14150,17 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
           const entries = [];
           const createLevelEntries = (contents, val) => {
             for (const [itemKey, itemPropertiesRaw] of Object.entries(contents)) {
+              var _itemProperties$value2, _levelData$label, _itemProperties$label2;
               const itemProperties = itemPropertiesRaw;
               if (!!val && !itemProperties[val]) {
                 continue;
               }
-              const key = typeof itemKey === "string" ? itemKey : String(itemProperties["value"] ?? "");
+              const key = typeof itemKey === "string" ? itemKey : String((_itemProperties$value2 = itemProperties["value"]) !== null && _itemProperties$value2 !== void 0 ? _itemProperties$value2 : "");
               const subTemplate = key + val;
               const levelData = val ? itemProperties[val] : void 0;
               entries.push({
                 value: subTemplate,
-                label: `{{${subTemplate}}}: ${val ? (levelData === null || levelData === void 0 ? void 0 : levelData.label) ?? "" : itemProperties.label ?? ""}`,
+                label: `{{${subTemplate}}}: ${val ? (_levelData$label = levelData === null || levelData === void 0 ? void 0 : levelData.label) !== null && _levelData$label !== void 0 ? _levelData$label : "" : (_itemProperties$label2 = itemProperties.label) !== null && _itemProperties$label2 !== void 0 ? _itemProperties$label2 : ""}`,
                 messageData: itemProperties
               });
             }
@@ -14047,7 +14190,8 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       };
     };
     const autolevelProc = (oldSub) => {
-      const wikitext = (talkpageObj === null || talkpageObj === void 0 ? void 0 : talkpageObj.getPageText()) ?? "";
+      var _talkpageObj$getPageT;
+      const wikitext = (_talkpageObj$getPageT = talkpageObj === null || talkpageObj === void 0 ? void 0 : talkpageObj.getPageText()) !== null && _talkpageObj$getPageT !== void 0 ? _talkpageObj$getPageT : "";
       const [latest] = dateProcessing(wikitext);
       const pseudoParams = {
         sub_group: oldSub,
@@ -14076,8 +14220,9 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
         const usertalk_page = new Morebits.wiki.page(`User_talk:${props.relevantUserName}`, uls("加载上次警告", "載入上次警告"));
         usertalk_page.setFollowRedirect(true, false);
         usertalk_page.load((pageobj) => {
+          var _pageobj$getPageText15;
           talkpageObj = pageobj;
-          const wikitext = pageobj.getPageText() ?? "";
+          const wikitext = (_pageobj$getPageText15 = pageobj.getPageText()) !== null && _pageobj$getPageText15 !== void 0 ? _pageobj$getPageText15 : "";
           const [latest] = dateProcessing(wikitext);
           const parsed = autolevelParse(wikitext, params, latest);
           if (parsed) {
@@ -14089,18 +14234,18 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
       }
     };
     const main = (pageobj) => {
-      var _history$params$sub_g;
-      const text = pageobj.getPageText() ?? "";
+      var _pageobj$getPageText16, _pageobj$getLoadTime2, _history$params$sub_g, _history$params$sub_g2;
+      const text = (_pageobj$getPageText16 = pageobj.getPageText()) !== null && _pageobj$getPageText16 !== void 0 ? _pageobj$getPageText16 : "";
       const statelem = pageobj.getStatusElement();
       const params = pageobj.getCallbackParameters();
       let {
         messageData
       } = params;
       const [latest, history] = dateProcessing(text);
-      const now = new Morebits.date(pageobj.getLoadTime() ?? "");
+      const now = new Morebits.date((_pageobj$getLoadTime2 = pageobj.getLoadTime()) !== null && _pageobj$getLoadTime2 !== void 0 ? _pageobj$getLoadTime2 : "");
       talkpageObj = pageobj;
       if (params.main_group === "autolevel") {
-        var _params$messageData;
+        var _params$messageData, _params$messageData2;
         const parsed = autolevelParse(text, params, latest, now, statelem);
         if (!parsed) {
           return;
@@ -14110,8 +14255,8 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
           return;
         }
         params.sub_group = parsed.template;
-        messageData = ((_params$messageData = params.messageData) === null || _params$messageData === void 0 ? void 0 : _params$messageData[`level${parsed.level}`]) ?? {};
-      } else if (params.sub_group in history && new Morebits.date(((_history$params$sub_g = history[params.sub_group]) === null || _history$params$sub_g === void 0 ? void 0 : _history$params$sub_g.getTime()) ?? 0).add(1, "day").isAfter(now) && !confirm(uls("近24小时内一个同样的 ", "近24小時內一個同樣的 ") + params.sub_group + uls(" 模板已被发出。\n是否继续？", " 模板已被發出。\n是否繼續？"))) {
+        messageData = (_params$messageData = (_params$messageData2 = params.messageData) === null || _params$messageData2 === void 0 ? void 0 : _params$messageData2[`level${parsed.level}`]) !== null && _params$messageData !== void 0 ? _params$messageData : {};
+      } else if (params.sub_group in history && new Morebits.date((_history$params$sub_g = (_history$params$sub_g2 = history[params.sub_group]) === null || _history$params$sub_g2 === void 0 ? void 0 : _history$params$sub_g2.getTime()) !== null && _history$params$sub_g !== void 0 ? _history$params$sub_g : 0).add(1, "day").isAfter(now) && !confirm(uls("近24小时内一个同样的 ", "近24小時內一個同樣的 ") + params.sub_group + uls(" 模板已被发出。\n是否继续？", " 模板已被發出。\n是否繼續？"))) {
         statelem.error(uls("用户取消", "使用者取消"));
         return;
       }
@@ -14121,7 +14266,8 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
         return;
       }
       const customProcess = (template) => {
-        template = template.split("|")[0] ?? "";
+        var _template$split$, _messageData$label;
+        template = (_template$split$ = template.split("|")[0]) !== null && _template$split$ !== void 0 ? _template$split$ : "";
         let prefix;
         switch (template.slice(-1)) {
           case "1":
@@ -14135,7 +14281,7 @@ var TwWarnDialog_default = /* @__PURE__ */ (0, import_vue55.defineComponent)({
             prefix = "提醒";
             break;
         }
-        return `${prefix}：${Morebits.string.toUpperCaseFirstChar((messageData === null || messageData === void 0 ? void 0 : messageData.label) ?? "")}`;
+        return `${prefix}：${Morebits.string.toUpperCaseFirstChar((_messageData$label = messageData === null || messageData === void 0 ? void 0 : messageData.label) !== null && _messageData$label !== void 0 ? _messageData$label : "")}`;
       };
       let summary = "";
       if (params.main_group === "custom") {
@@ -14633,7 +14779,7 @@ var TwXfdDialog_default = /* @__PURE__ */ (0, import_vue58.defineComponent)({
       disabled: submitting.value
     }));
     const submit = () => {
-      var _statusRef$value23;
+      var _statusRef$value$getS19, _statusRef$value23;
       if (submitting.value) {
         return;
       }
@@ -14646,7 +14792,7 @@ var TwXfdDialog_default = /* @__PURE__ */ (0, import_vue58.defineComponent)({
         mergeinto: mergeinto.value.trim(),
         xfdreason: xfdreason.value,
         fwdcsdreason: fwdcsdreason.value
-      }, ((_statusRef$value23 = statusRef.value) === null || _statusRef$value23 === void 0 ? void 0 : _statusRef$value23.getStatusRoot()) ?? null, () => {
+      }, (_statusRef$value$getS19 = (_statusRef$value23 = statusRef.value) === null || _statusRef$value23 === void 0 ? void 0 : _statusRef$value23.getStatusRoot()) !== null && _statusRef$value$getS19 !== void 0 ? _statusRef$value$getS19 : null, () => {
         submitting.value = false;
       });
     };
@@ -14658,9 +14804,10 @@ var TwXfdDialog_default = /* @__PURE__ */ (0, import_vue58.defineComponent)({
     const callbacks = {
       afd: {
         main: (taggingPage) => {
+          var _params$logpage;
           const params = taggingPage.getCallbackParameters();
           callbacks.afd.taggingArticle(taggingPage);
-          const discussionPage = new Morebits.wiki.page(params.logpage ?? "", uls("加入讨论到当日列表", "加入討論到當日列表"));
+          const discussionPage = new Morebits.wiki.page((_params$logpage = params.logpage) !== null && _params$logpage !== void 0 ? _params$logpage : "", uls("加入讨论到当日列表", "加入討論到當日列表"));
           discussionPage.setFollowRedirect(true);
           discussionPage.setCallbackParameters(params);
           discussionPage.load(callbacks.afd.todaysList);
@@ -14681,14 +14828,16 @@ var TwXfdDialog_default = /* @__PURE__ */ (0, import_vue58.defineComponent)({
               usertalkpage.append();
             }
             if (params.lognomination) {
-              addToLog(params, params.creator ?? null);
+              var _params$creator;
+              addToLog(params, (_params$creator = params.creator) !== null && _params$creator !== void 0 ? _params$creator : null);
             }
           } else if (params.lognomination) {
             addToLog(params, null);
           }
         },
         taggingArticle: (pageobj) => {
-          let text = pageobj.getPageText() ?? "";
+          var _pageobj$getPageText17;
+          let text = (_pageobj$getPageText17 = pageobj.getPageText()) !== null && _pageobj$getPageText17 !== void 0 ? _pageobj$getPageText17 : "";
           const params = pageobj.getCallbackParameters();
           let tag = `{{vfd|${Morebits.string.formatReasonText(params.xfdreason)}`;
           if (Morebits.isPageRedirect()) {
@@ -14727,7 +14876,8 @@ var TwXfdDialog_default = /* @__PURE__ */ (0, import_vue58.defineComponent)({
           pageobj.save();
         },
         todaysList: (pageobj) => {
-          let text = pageobj.getPageText() ?? "";
+          var _pageobj$getPageText18;
+          let text = (_pageobj$getPageText18 = pageobj.getPageText()) !== null && _pageobj$getPageText18 !== void 0 ? _pageobj$getPageText18 : "";
           const params = pageobj.getCallbackParameters();
           let type = "";
           let to = "";
@@ -14798,23 +14948,25 @@ ${commentText}
           Twinkle.xfd.currentRationale = null;
         },
         lookupCreation: (targetPage) => {
+          var _mw$config$get0;
           targetPage.getStatusElement().info("完成");
           const params = targetPage.getCallbackParameters();
           params.creator = targetPage.getCreator();
-          const taggingPage = new Morebits.wiki.page(mw.config.get("wgPageName") ?? "", uls("加入存废讨论模板到页面", "加入存廢討論模板到頁面"));
+          const taggingPage = new Morebits.wiki.page((_mw$config$get0 = mw.config.get("wgPageName")) !== null && _mw$config$get0 !== void 0 ? _mw$config$get0 : "", uls("加入存废讨论模板到页面", "加入存廢討論模板到頁面"));
           taggingPage.setFollowRedirect(false);
           taggingPage.setCallbackParameters(params);
           taggingPage.load(callbacks.afd.tryTagging);
         },
         tryTagging: (taggingPage) => {
+          var _taggingPage$getPageT, _xfd$2;
           const statelem = taggingPage.getStatusElement();
           if (!taggingPage.exists()) {
             statelem.error(uls("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
             return;
           }
-          const text = taggingPage.getPageText() ?? "";
+          const text = (_taggingPage$getPageT = taggingPage.getPageText()) !== null && _taggingPage$getPageT !== void 0 ? _taggingPage$getPageT : "";
           const xfd = /(?:\{\{([rsaiftcmv]fd|md1|proposed deletion)[^{}]*?\}\})/i.exec(text);
-          if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + (xfd[1] ?? "") + uls("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
+          if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + ((_xfd$2 = xfd[1]) !== null && _xfd$2 !== void 0 ? _xfd$2 : "") + uls("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
             statelem.error(uls("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
             return;
           }
@@ -14829,20 +14981,22 @@ ${commentText}
     };
     const ffdCallbacks = {
       main: (taggingPage) => {
+        var _params$logpage2;
         const params = taggingPage.getCallbackParameters();
         ffdCallbacks.taggingImage(taggingPage);
-        const qiuwen_page = new Morebits.wiki.page(params.logpage ?? "", uls("加入讨论到当日列表", "加入討論到當日列表"));
+        const qiuwen_page = new Morebits.wiki.page((_params$logpage2 = params.logpage) !== null && _params$logpage2 !== void 0 ? _params$logpage2 : "", uls("加入讨论到当日列表", "加入討論到當日列表"));
         qiuwen_page.setFollowRedirect(true);
         qiuwen_page.setCallbackParameters(params);
         qiuwen_page.load(ffdCallbacks.todaysList);
         if (params.notify) {
+          var _mw$config$get1;
           if (params.creator === mw.config.get("wgUserName")) {
             Morebits.status.warn(`${uls("通知页面创建者（", "通知頁面建立者（") + params.creator}）`, uls("您创建了该页，跳过通知", "您建立了該頁，跳過通知"));
             return;
           }
           const talkPageName = `User talk:${params.creator}`;
           const usertalkpage = new Morebits.wiki.page(talkPageName, `${uls("通知页面创建者（", "通知頁面建立者（") + params.creator}）`);
-          const notifytext = "\n{{".concat("subst:", `idw|File:${mw.config.get("wgTitle") ?? ""}}}`, "——~~", "~~");
+          const notifytext = "\n{{".concat("subst:", `idw|File:${(_mw$config$get1 = mw.config.get("wgTitle")) !== null && _mw$config$get1 !== void 0 ? _mw$config$get1 : ""}}}`, "——~~", "~~");
           usertalkpage.setAppendText(notifytext);
           usertalkpage.setEditSummary(`通知：文件[[${Morebits.pageNameNorm}]]存废讨论提名`);
           usertalkpage.setChangeTags(Twinkle.changeTags);
@@ -14851,14 +15005,16 @@ ${commentText}
           usertalkpage.setFollowRedirect(true, false);
           usertalkpage.append();
           if (params.lognomination) {
-            addToLog(params, params.creator ?? null);
+            var _params$creator2;
+            addToLog(params, (_params$creator2 = params.creator) !== null && _params$creator2 !== void 0 ? _params$creator2 : null);
           }
         } else if (params.lognomination) {
           addToLog(params, null);
         }
       },
       taggingImage: (pageobj) => {
-        const text = pageobj.getPageText() ?? "";
+        var _pageobj$getPageText19;
+        const text = (_pageobj$getPageText19 = pageobj.getPageText()) !== null && _pageobj$getPageText19 !== void 0 ? _pageobj$getPageText19 : "";
         const params = pageobj.getCallbackParameters();
         pageobj.setPageText(`{{ifd|${Morebits.string.formatReasonText(params.xfdreason)}|date={{`.concat("subst:", `#time:c}}}}
 ${text}`));
@@ -14869,8 +15025,9 @@ ${text}`));
         pageobj.save();
       },
       todaysList: (pageobj) => {
+        var _mw$config$get10;
         const params = pageobj.getCallbackParameters();
-        pageobj.setAppendText("\n{{".concat("subst:", `IfdItem|Filename=${mw.config.get("wgTitle") ?? ""}|Uploader=${params.creator}|Reason=${Morebits.string.formatReasonText(params.xfdreason)}}}——~~`.concat("~~")));
+        pageobj.setAppendText("\n{{".concat("subst:", `IfdItem|Filename=${(_mw$config$get10 = mw.config.get("wgTitle")) !== null && _mw$config$get10 !== void 0 ? _mw$config$get10 : ""}|Uploader=${params.creator}|Reason=${Morebits.string.formatReasonText(params.xfdreason)}}}——~~`.concat("~~")));
         pageobj.setEditSummary(`加入[[${Morebits.pageNameNorm}]]`);
         pageobj.setChangeTags(Twinkle.changeTags);
         pageobj.setWatchlist(Twinkle.getPref("xfdWatchDiscussion"));
@@ -14880,23 +15037,25 @@ ${text}`));
         });
       },
       lookupCreation: (targetPage) => {
+        var _mw$config$get11;
         targetPage.getStatusElement().info("完成");
         const params = targetPage.getCallbackParameters();
         params.creator = targetPage.getCreator();
-        const taggingPage = new Morebits.wiki.page(mw.config.get("wgPageName") ?? "", uls("加入存废讨论模板到文件描述页", "加入存廢討論模板到檔案描述頁"));
+        const taggingPage = new Morebits.wiki.page((_mw$config$get11 = mw.config.get("wgPageName")) !== null && _mw$config$get11 !== void 0 ? _mw$config$get11 : "", uls("加入存废讨论模板到文件描述页", "加入存廢討論模板到檔案描述頁"));
         taggingPage.setFollowRedirect(false);
         taggingPage.setCallbackParameters(params);
         taggingPage.load(ffdCallbacks.tryTagging);
       },
       tryTagging: (taggingPage) => {
+        var _taggingPage$getPageT2, _xfd$3;
         const statelem = taggingPage.getStatusElement();
         if (!taggingPage.exists()) {
           statelem.error(uls("页面不存在，可能已被删除", "頁面不存在，可能已被刪除"));
           return;
         }
-        const text = taggingPage.getPageText() ?? "";
+        const text = (_taggingPage$getPageT2 = taggingPage.getPageText()) !== null && _taggingPage$getPageT2 !== void 0 ? _taggingPage$getPageT2 : "";
         const xfd = /(?:\{\{([rsaiftcmv]fd|md1|proposed deletion)[^{}]*?\}\})/i.exec(text);
-        if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + (xfd[1] ?? "") + uls("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
+        if (xfd && !confirm(uls("删除相关模板{{", "刪除相關模板{{") + ((_xfd$3 = xfd[1]) !== null && _xfd$3 !== void 0 ? _xfd$3 : "") + uls("}}已被置于页面中，您是否仍想继续提报？", "}}已被置於頁面中，您是否仍想繼續提報？"))) {
           statelem.error(uls("页面已被提交至存废讨论。", "頁面已被提交至存廢討論。"));
           return;
         }
@@ -14937,7 +15096,8 @@ ${text}`));
       }
       let appendText = `# [[:${Morebits.pageNameNorm}]]`;
       if (mw.config.get("wgNamespaceNumber") === 6) {
-        appendText += `（[{{fullurl:Special:Log|page=${mw.util.wikiUrlencode(mw.config.get("wgPageName") ?? "")}}} ${uls("日志", "日誌")}]）`;
+        var _mw$config$get12;
+        appendText += `（[{{fullurl:Special:Log|page=${mw.util.wikiUrlencode((_mw$config$get12 = mw.config.get("wgPageName")) !== null && _mw$config$get12 !== void 0 ? _mw$config$get12 : "")}}} ${uls("日志", "日誌")}]）`;
       }
       appendText += `：${xfdCatName}`;
       if (params.xfdcat === "merge") {
@@ -14983,12 +15143,13 @@ ${text}`));
       const date = new Morebits.date();
       switch (params.category) {
         case "afd": {
+          var _mw$config$get13;
           params.logpage = `Qiuwen_talk:存废讨论/记录/${date.format("YYYY/MM/DD", "utc")}`;
           params.lognomination = Twinkle.getPref("logXfdNominations") === true && !Twinkle.getPref("noLogOnXfdNomination").includes(params.xfdcat);
           Morebits.wiki.addCheckpoint();
           Morebits.wiki.actionCompleted.redirect = params.logpage;
           Morebits.wiki.actionCompleted.notice = uls("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
-          const targetPage = new Morebits.wiki.page(mw.config.get("wgPageName") ?? "", uls("获取页面创建信息", "取得頁面建立資訊"));
+          const targetPage = new Morebits.wiki.page((_mw$config$get13 = mw.config.get("wgPageName")) !== null && _mw$config$get13 !== void 0 ? _mw$config$get13 : "", uls("获取页面创建信息", "取得頁面建立資訊"));
           targetPage.setCallbackParameters(params);
           if (mw.config.get("wgPageContentModel") === "wikitext") {
             targetPage.setLookupNonRedirectCreator(true);
@@ -14998,12 +15159,13 @@ ${text}`));
           break;
         }
         case "ffd": {
+          var _mw$config$get14;
           params.logpage = `Qiuwen_talk:存废讨论/记录/${date.format("YYYY/MM/DD", "utc")}`;
           params.lognomination = Twinkle.getPref("logXfdNominations") === true && !Twinkle.getPref("noLogOnXfdNomination").includes("ffd");
           Morebits.wiki.addCheckpoint();
           Morebits.wiki.actionCompleted.redirect = params.logpage;
           Morebits.wiki.actionCompleted.notice = uls("提名完成，重定向到讨论页", "提名完成，重新導向到討論頁");
-          const qiuwen_page = new Morebits.wiki.page(mw.config.get("wgPageName") ?? "", uls("获取页面创建信息", "取得頁面建立資訊"));
+          const qiuwen_page = new Morebits.wiki.page((_mw$config$get14 = mw.config.get("wgPageName")) !== null && _mw$config$get14 !== void 0 ? _mw$config$get14 : "", uls("获取页面创建信息", "取得頁面建立資訊"));
           qiuwen_page.setCallbackParameters(params);
           qiuwen_page.setLookupNonRedirectCreator(true);
           qiuwen_page.lookupCreation(ffdCallbacks.lookupCreation);

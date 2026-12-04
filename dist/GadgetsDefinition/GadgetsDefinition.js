@@ -34,8 +34,9 @@ var import_ext_gadget = require("ext.gadget.Util");
 var REXEX_GADGET_NAME = /^(\s*)([\w_-]+)\s*/;
 //! src/GadgetsDefinition/modules/util/matchGadgetName.ts
 var matchGadgetName = (innerHTML) => {
+  var _ref;
   const regExpExecArray = REXEX_GADGET_NAME.exec(innerHTML);
-  return (regExpExecArray ? regExpExecArray[2] : null) ?? "";
+  return (_ref = regExpExecArray ? regExpExecArray[2] : null) !== null && _ref !== void 0 ? _ref : "";
 };
 //! src/GadgetsDefinition/modules/util/makeLink.ts
 var makeLink = (href, text) => {
@@ -64,7 +65,8 @@ var processGadgetDefinition = (innerHTML) => {
         splitValue = splitValue.map((dependency) => {
           const gadgetName = /^ext\.gadget\.(.+)$/.exec(dependency);
           if (gadgetName) {
-            const _gadgetName = gadgetName[1] ?? "";
+            var _gadgetName$;
+            const _gadgetName = (_gadgetName$ = gadgetName[1]) !== null && _gadgetName$ !== void 0 ? _gadgetName$ : "";
             return linkGadgetAnchor(_gadgetName, dependency);
           }
           return makeWikilink(`Special:GoToInterwiki/mw:ResourceLoader/Core_modules#${dependency}`, dependency);

@@ -1378,8 +1378,9 @@ var appendGeoIcon = async () => {
     app.mount(createFooterRoot(mountPoint));
   };
   try {
+    var _response$countryOrAr, _response$regionName;
     const response = await getLocation(wgRelevantUserName);
-    const indicatorText = `${(response === null || response === void 0 ? void 0 : response.countryOrAreaName) ?? ""}${(response === null || response === void 0 ? void 0 : response.regionName) ?? ""}`;
+    const indicatorText = `${(_response$countryOrAr = response === null || response === void 0 ? void 0 : response.countryOrAreaName) !== null && _response$countryOrAr !== void 0 ? _response$countryOrAr : ""}${(_response$regionName = response === null || response === void 0 ? void 0 : response.regionName) !== null && _response$regionName !== void 0 ? _response$regionName : ""}`;
     if (!indicatorText) {
       return;
     }
@@ -1399,8 +1400,9 @@ var addElement = async () => {
     return;
   }
   try {
+    var _groupsMap$wgRelevant;
     const groupsMap = await (0, import_ext_gadget3.getLocalUserGroups)([wgRelevantUserName]);
-    const groups = groupsMap[wgRelevantUserName] ?? [];
+    const groups = (_groupsMap$wgRelevant = groupsMap[wgRelevantUserName]) !== null && _groupsMap$wgRelevant !== void 0 ? _groupsMap$wgRelevant : [];
     if (groups.includes("bot") || groups.includes("qiuwen")) {
     } else {
       void appendGeoIcon();

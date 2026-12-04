@@ -24,6 +24,7 @@
 "use strict";
 
 // dist/TwinkleCore/TwinkleCore.js
+var _mw$config$get;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -57,7 +58,7 @@ var uls = (hans, hant = hans) => (0, import_ext_gadget2.localize)({
 /*! Twinkle.js - twinkle.ts */
 var Morebits = window.Morebits;
 (function twinkle() {
-  var _window;
+  var _window, _mw$config$get$;
   const $body5 = $("body");
   const Twinkle2 = {};
   (_window = window).Twinkle || (_window.Twinkle = Twinkle2);
@@ -162,7 +163,7 @@ var Morebits = window.Morebits;
     batchMax: 5e3,
     batchChunks: 50,
     configPage: "Help:Twinkle/参数设置",
-    projectNamespaceName: mw.config.get("wgFormattedNamespaces")[4] ?? "",
+    projectNamespaceName: (_mw$config$get$ = mw.config.get("wgFormattedNamespaces")[4]) !== null && _mw$config$get$ !== void 0 ? _mw$config$get$ : "",
     sandboxPage: "Qiuwen:沙盒",
     // Deprecated options, as a fallback for add-on scripts/modules
     summaryAd: "（[[H:TW|Twinkle]]）",
@@ -246,7 +247,8 @@ var Morebits = window.Morebits;
     }
     let nextnode;
     if (nextnodeid) {
-      nextnode = document.querySelector(`#${nextnodeid}`) ?? void 0;
+      var _document$querySelect;
+      nextnode = (_document$querySelect = document.querySelector(`#${nextnodeid}`)) !== null && _document$querySelect !== void 0 ? _document$querySelect : void 0;
     }
     const skin = mw.config.get("skin");
     if (skin !== "vector" && skin !== "vector-2022" || navigation !== "left-navigation" && navigation !== "right-navigation") {
@@ -358,11 +360,13 @@ var Morebits = window.Morebits;
     }, 0);
   };
   Twinkle2.addPortletLink = (task, text, id, tooltip) => {
+    var _Twinkle2$getPref5;
     const portletArea = Twinkle2.getPref("portletArea");
     if (portletArea !== null && portletArea !== void 0) {
-      Twinkle2.addPortlet(portletArea, Twinkle2.getPref("portletId") ?? "", Twinkle2.getPref("portletName") ?? "", Twinkle2.getPref("portletType") ?? null, Twinkle2.getPref("portletNext") ?? void 0);
+      var _Twinkle2$getPref, _Twinkle2$getPref2, _Twinkle2$getPref3, _Twinkle2$getPref4;
+      Twinkle2.addPortlet(portletArea, (_Twinkle2$getPref = Twinkle2.getPref("portletId")) !== null && _Twinkle2$getPref !== void 0 ? _Twinkle2$getPref : "", (_Twinkle2$getPref2 = Twinkle2.getPref("portletName")) !== null && _Twinkle2$getPref2 !== void 0 ? _Twinkle2$getPref2 : "", (_Twinkle2$getPref3 = Twinkle2.getPref("portletType")) !== null && _Twinkle2$getPref3 !== void 0 ? _Twinkle2$getPref3 : null, (_Twinkle2$getPref4 = Twinkle2.getPref("portletNext")) !== null && _Twinkle2$getPref4 !== void 0 ? _Twinkle2$getPref4 : void 0);
     }
-    const link = mw.util.addPortletLink(Twinkle2.getPref("portletId") ?? "", typeof task === "string" ? task : "#", text, id, tooltip);
+    const link = mw.util.addPortletLink((_Twinkle2$getPref5 = Twinkle2.getPref("portletId")) !== null && _Twinkle2$getPref5 !== void 0 ? _Twinkle2$getPref5 : "", typeof task === "string" ? task : "#", text, id, tooltip);
     if (!cactionsAdjusted) {
       const $cactions = $body5.find(".client-js .skin-vector #p-cactions");
       if ($cactions.length) {
@@ -385,7 +389,8 @@ var Morebits = window.Morebits;
       return;
     }
     try {
-      return JSON.parse(match[1] ?? "");
+      var _match$;
+      return JSON.parse((_match$ = match[1]) !== null && _match$ !== void 0 ? _match$ : "");
     } catch {
       return void 0;
     }
@@ -408,7 +413,8 @@ var Morebits = window.Morebits;
     rvslots: "main"
   }).then((response) => {
     if (!response["query"].pages[0].missing) {
-      const content = response["query"].pages[0].revisions[0].slots.main.content ?? "";
+      var _response$query$pages;
+      const content = (_response$query$pages = response["query"].pages[0].revisions[0].slots.main.content) !== null && _response$query$pages !== void 0 ? _response$query$pages : "";
       if (content !== "") {
         const prefs = parseTwinkleOptions(content);
         if (prefs) {
@@ -456,11 +462,13 @@ var Morebits = window.Morebits;
     }
   };
   Twinkle2.sortByNamespace = (first, second) => {
-    return (first.ns ?? 0) - (second.ns ?? 0) || (first.title > second.title ? 1 : -1);
+    var _first$ns, _second$ns;
+    return ((_first$ns = first.ns) !== null && _first$ns !== void 0 ? _first$ns : 0) - ((_second$ns = second.ns) !== null && _second$ns !== void 0 ? _second$ns : 0) || (first.title > second.title ? 1 : -1);
   };
   Twinkle2.generateBatchPageLinks = (checkbox) => {
+    var _$checkbox$val;
     const $checkbox = $(checkbox);
-    const link = Morebits.htmlNode("a", $checkbox.val() ?? "");
+    const link = Morebits.htmlNode("a", (_$checkbox$val = $checkbox.val()) !== null && _$checkbox$val !== void 0 ? _$checkbox$val : "");
     link.setAttribute("class", "tw-batchpage-link");
     link.setAttribute("href", mw.util.getUrl($checkbox.val()));
     link.setAttribute("target", "_blank");
@@ -583,9 +591,9 @@ twinklearv.callback = (uid, isIP) => {
     query.bkusers = uid;
   }
   new window.Morebits.wiki.api(uls("检查用户的封禁状态", "檢查使用者的封鎖狀態"), query, (apiobj) => {
-    var _response$query;
+    var _response$query$block, _response$query;
     const response = apiobj.getResponse();
-    const blocklist = ((_response$query = response.query) === null || _response$query === void 0 ? void 0 : _response$query.blocks) ?? [];
+    const blocklist = (_response$query$block = (_response$query = response.query) === null || _response$query === void 0 ? void 0 : _response$query.blocks) !== null && _response$query$block !== void 0 ? _response$query$block : [];
     if (blocklist.length) {
       const [block] = blocklist;
       if (!block) {
@@ -629,7 +637,7 @@ var footerLinks = (module2, settingsText, extra = [], feedback = false) => [...e
 var import_vue3 = require("vue");
 /*! Twinkle.js - twinklewarn.ts */
 var $body = $("body");
-var relevantUserName = mw.config.get("wgRelevantUserName") ?? "";
+var relevantUserName = (_mw$config$get = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get !== void 0 ? _mw$config$get : "";
 var twinklewarn = () => {
   if (relevantUserName) {
     Twinkle.addPortletLink(twinklewarn.callback, "警告", "tw-warn", uls("警告或提醒用户", "警告或提醒使用者"));
@@ -647,16 +655,18 @@ var twinklewarn = () => {
   if (mw.config.get("wgCanonicalSpecialPageName") === "AbuseLog" && mw.config.get("wgAbuseFilterVariables") !== null) {
     const afTalkLink = $body.find(".mw-usertoollinks-talk").first();
     if (afTalkLink.length) {
+      var _afv$page_prefixedtit;
       const afv = mw.config.get("wgAbuseFilterVariables");
-      twinklewarn.makeVandalTalkLink(afTalkLink, afv["page_prefixedtitle"] ?? "");
+      twinklewarn.makeVandalTalkLink(afTalkLink, (_afv$page_prefixedtit = afv["page_prefixedtitle"]) !== null && _afv$page_prefixedtit !== void 0 ? _afv$page_prefixedtit : "");
       afTalkLink.css("font-weight", "bold");
     }
   }
 };
 twinklewarn.makeVandalTalkLink = ($vandalTalkLink, pagename) => {
+  var _$vandalTalkLink$attr;
   $vandalTalkLink.wrapInner($("<span>").attr("title", uls("如果合适，您可以用Twinkle在该用户讨论页上做出警告。", "如果合適，您可以用Twinkle在該使用者討論頁上做出警告。")));
   const extraParam = `vanarticle=${mw.util.rawurlencode(pagename)}`;
-  const href = $vandalTalkLink.attr("href") ?? "";
+  const href = (_$vandalTalkLink$attr = $vandalTalkLink.attr("href")) !== null && _$vandalTalkLink$attr !== void 0 ? _$vandalTalkLink$attr : "";
   if (href.includes("?")) {
     $vandalTalkLink.attr("href", `${href}&${extraParam}`);
   } else {
@@ -664,7 +674,7 @@ twinklewarn.makeVandalTalkLink = ($vandalTalkLink, pagename) => {
   }
 };
 twinklewarn.callback = () => {
-  var _mainGroupOptions$fin;
+  var _mainGroupOptions$fin, _mainGroupOptions$fin2;
   if (relevantUserName === mw.config.get("wgUserName") && !confirm(uls("您将要警告自己！您确定要继续吗？", "您將要警告自己！您確定要繼續嗎？"))) {
     return;
   }
@@ -714,9 +724,9 @@ twinklewarn.callback = () => {
     label: "所有警告模板",
     selected: defaultGroup === 6
   });
-  const initialMainGroup = ((_mainGroupOptions$fin = mainGroupOptions.find((option) => {
+  const initialMainGroup = (_mainGroupOptions$fin = (_mainGroupOptions$fin2 = mainGroupOptions.find((option) => {
     return option.selected;
-  })) === null || _mainGroupOptions$fin === void 0 ? void 0 : _mainGroupOptions$fin.value) ?? "autolevel";
+  })) === null || _mainGroupOptions$fin2 === void 0 ? void 0 : _mainGroupOptions$fin2.value) !== null && _mainGroupOptions$fin !== void 0 ? _mainGroupOptions$fin : "autolevel";
   const {
     close: closeDialog
   } = mountLazyDialog("TwWarnDialog", {
@@ -761,7 +771,7 @@ twinklewarn.callback = () => {
       }).post();
     }
     const checkStale = (vantimestamp_) => {
-      const revDate = new Morebits2.date(vantimestamp_ ?? "");
+      const revDate = new Morebits2.date(vantimestamp_ !== null && vantimestamp_ !== void 0 ? vantimestamp_ : "");
       if (vantimestamp_ && revDate.isValid() && revDate.add(24, "hours").isBefore(/* @__PURE__ */ new Date())) {
         message += uls("这笔编辑是在24小时前做出的，现在警告可能已过时。", "這筆編輯是在24小時前做出的，現在警告可能已過時。");
         notice.text = `警告：${message}`;
@@ -778,8 +788,9 @@ twinklewarn.callback = () => {
         revids: vanrevid
       };
       new Morebits2.wiki.api(uls("获取版本时间戳", "取得版本時間戳"), query, (apiobj) => {
+        var _$$find$attr;
         const xmlDoc = apiobj.getResponse();
-        vantimestamp = $(xmlDoc).find("revisions rev").attr("timestamp") ?? null;
+        vantimestamp = (_$$find$attr = $(xmlDoc).find("revisions rev").attr("timestamp")) !== null && _$$find$attr !== void 0 ? _$$find$attr : null;
         checkStale(vantimestamp);
       }).post();
     }
@@ -1190,7 +1201,8 @@ var blockLogId = false;
 var dialogData = null;
 var dialogEpoch = 0;
 var twinkleblock = () => {
-  relevantUserName2 = mw.config.get("wgRelevantUserName") ?? "";
+  var _mw$config$get2;
+  relevantUserName2 = (_mw$config$get2 = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get2 !== void 0 ? _mw$config$get2 : "";
   if ((Morebits2.userIsSysop || !mw.util.isIPAddress(relevantUserName2, true)) && relevantUserName2 && (!Morebits2.ip.isRange(relevantUserName2) || Morebits2.ip.validCIDR(relevantUserName2))) {
     Twinkle.addPortletLink(twinkleblock.callback, uls("封禁", "封鎖"), "tw-block", uls("封禁相关用户", "封鎖相關使用者"));
   }
@@ -1207,20 +1219,22 @@ var buildNotices = () => {
     })
   };
   if (currentBlockInfo) {
+    var _currentBlockInfo$exp;
     const sameUser = blockedUserName === relevantUserName2;
     let statusStr = `${relevantUserName2}已被${currentBlockInfo.partial === "" ? uls("部分封禁", "部分封鎖") : uls("全站封禁", "全站封鎖")}`;
     if (currentBlockInfo.rangestart !== currentBlockInfo.rangeend) {
       if (sameUser) {
         statusStr += uls("（段封禁）", "（段封鎖）");
       } else {
-        const rangeLabel = Morebits2.ip.get64(relevantUserName2) === blockedUserName ? "/64" : blockedUserName ?? "";
+        const rangeLabel = Morebits2.ip.get64(relevantUserName2) === blockedUserName ? "/64" : blockedUserName !== null && blockedUserName !== void 0 ? blockedUserName : "";
         statusStr += uls("（位于", "（位於") + rangeLabel + uls("段封禁内）", "段封鎖內）");
       }
     }
     if (currentBlockInfo.expiry === "infinity") {
       statusStr += uls("（无限期）", "（無限期）");
-    } else if (new Morebits2.date(currentBlockInfo.expiry ?? "").isValid()) {
-      statusStr += `${uls("（终止于", "（終止於") + new Morebits2.date(currentBlockInfo.expiry ?? "").calendar(UTC8_OFFSET_MINUTES)}）`;
+    } else if (new Morebits2.date((_currentBlockInfo$exp = currentBlockInfo.expiry) !== null && _currentBlockInfo$exp !== void 0 ? _currentBlockInfo$exp : "").isValid()) {
+      var _currentBlockInfo$exp2;
+      statusStr += `${uls("（终止于", "（終止於") + new Morebits2.date((_currentBlockInfo$exp2 = currentBlockInfo.expiry) !== null && _currentBlockInfo$exp2 !== void 0 ? _currentBlockInfo$exp2 : "").calendar(UTC8_OFFSET_MINUTES)}）`;
     }
     let infoStr = uls("此表单将", "此表單將");
     if (sameUser) {
@@ -1239,12 +1253,14 @@ var buildNotices = () => {
       const log = blockLog || [];
       const [lastBlockAction] = log;
       if (lastBlockAction) {
-        const blockAction = lastBlockAction.action === "unblock" ? log[1] ?? lastBlockAction : lastBlockAction;
-        let logText = `此${Morebits2.ip.isRange(relevantUserName2) ? uls("IP范围", "IP範圍") : uls("用户", "使用者")}曾在${new Morebits2.date(blockAction.timestamp).calendar(UTC8_OFFSET_MINUTES)}被${blockAction.user}${uls("封禁", "封鎖")}${Morebits2.string.formatTime(blockAction.params.duration ?? "")}`;
+        var _log$, _blockAction$params$d;
+        const blockAction = lastBlockAction.action === "unblock" ? (_log$ = log[1]) !== null && _log$ !== void 0 ? _log$ : lastBlockAction : lastBlockAction;
+        let logText = `此${Morebits2.ip.isRange(relevantUserName2) ? uls("IP范围", "IP範圍") : uls("用户", "使用者")}曾在${new Morebits2.date(blockAction.timestamp).calendar(UTC8_OFFSET_MINUTES)}被${blockAction.user}${uls("封禁", "封鎖")}${Morebits2.string.formatTime((_blockAction$params$d = blockAction.params.duration) !== null && _blockAction$params$d !== void 0 ? _blockAction$params$d : "")}`;
         if (lastBlockAction.action === "unblock") {
           logText += `，${new Morebits2.date(lastBlockAction.timestamp).calendar(UTC8_OFFSET_MINUTES)}解封`;
         } else {
-          logText += `，${new Morebits2.date(blockAction.params.expiry ?? "").calendar(UTC8_OFFSET_MINUTES)}${uls("过期", "過期")}`;
+          var _blockAction$params$e;
+          logText += `，${new Morebits2.date((_blockAction$params$e = blockAction.params.expiry) !== null && _blockAction$params$e !== void 0 ? _blockAction$params$e : "").calendar(UTC8_OFFSET_MINUTES)}${uls("过期", "過期")}`;
         }
         notices.blockLog = logText;
       }
@@ -1254,6 +1270,7 @@ var buildNotices = () => {
 };
 var filteredBlockGroups = (group, showTemplate) => {
   return group.map((blockGroup) => {
+    var _blockGroup$list;
     if (blockGroup.custom) {
       if (showTemplate) {
         let templates = Twinkle.getPref("customBlockReasonList").map((item) => {
@@ -1279,7 +1296,8 @@ var filteredBlockGroups = (group, showTemplate) => {
         });
       }
     }
-    const list = (blockGroup.list ?? []).map((blockPreset) => {
+    const list = ((_blockGroup$list = blockGroup.list) !== null && _blockGroup$list !== void 0 ? _blockGroup$list : []).map((blockPreset) => {
+      var _twinkleblock$blockPr2;
       if (!showTemplate && blockPreset.meta) {
         return null;
       }
@@ -1293,7 +1311,7 @@ var filteredBlockGroups = (group, showTemplate) => {
         default:
           break;
       }
-      const blockSettings = twinkleblock.blockPresetsInfo[blockPreset.value] ?? {};
+      const blockSettings = (_twinkleblock$blockPr2 = twinkleblock.blockPresetsInfo[blockPreset.value]) !== null && _twinkleblock$blockPr2 !== void 0 ? _twinkleblock$blockPr2 : {};
       let registrationRestrict;
       if (blockSettings.forRegisteredOnly) {
         registrationRestrict = isRegistered;
@@ -1345,9 +1363,11 @@ var buildPresetGroups = (partialBox) => {
       blockGroup = [...blockGroup, prior];
     }
     if (partialBox) {
-      priorSettings.templateName = Morebits2.string.isInfinity(currentBlockInfo.expiry ?? "") ? "uw-pblockindef" : "uw-pblock";
+      var _currentBlockInfo$exp3;
+      priorSettings.templateName = Morebits2.string.isInfinity((_currentBlockInfo$exp3 = currentBlockInfo.expiry) !== null && _currentBlockInfo$exp3 !== void 0 ? _currentBlockInfo$exp3 : "") ? "uw-pblockindef" : "uw-pblock";
     } else if (isRegistered) {
-      priorSettings.templateName = Morebits2.string.isInfinity(currentBlockInfo.expiry ?? "") ? "uw-blockindef" : "uw-block";
+      var _currentBlockInfo$exp4;
+      priorSettings.templateName = Morebits2.string.isInfinity((_currentBlockInfo$exp4 = currentBlockInfo.expiry) !== null && _currentBlockInfo$exp4 !== void 0 ? _currentBlockInfo$exp4 : "") ? "uw-blockindef" : "uw-block";
     } else {
       priorSettings.templateName = "uw-ablock";
     }
@@ -1368,6 +1388,7 @@ twinkleblock.callback = () => {
   currentBlockInfo = void 0;
   let dialog = null;
   const mountBlockDialog = () => {
+    var _mw$config$get3, _mw$config$get4;
     twinkleblock.transformBlockPresets();
     dialog === null || dialog === void 0 || dialog.close();
     const partialChecked = blockedUserName === relevantUserName2 && currentBlockInfo ? currentBlockInfo.partial === "" : Twinkle.getPref("defaultToPartialBlocks");
@@ -1381,7 +1402,7 @@ twinkleblock.callback = () => {
       notices: buildNotices()
     });
     const data = dialogData;
-    const sixtyFour = Morebits2.ip.get64(mw.config.get("wgRelevantUserName") ?? "");
+    const sixtyFour = Morebits2.ip.get64((_mw$config$get3 = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get3 !== void 0 ? _mw$config$get3 : "");
     const sixtyFourAvailable = !!sixtyFour && sixtyFour !== mw.config.get("wgRelevantUserName");
     dialog = mountLazyDialog("TwBlockDialog", {
       key: dialogEpoch,
@@ -1392,7 +1413,7 @@ twinkleblock.callback = () => {
       showProtect: isRegistered && Morebits2.userIsSysop,
       showUnblock: Morebits2.userIsSysop,
       initialBlock: Morebits2.userIsSysop,
-      initialTemplate: Morebits2.userIsSysop && !Morebits2.ip.isRange(mw.config.get("wgRelevantUserName") ?? ""),
+      initialTemplate: Morebits2.userIsSysop && !Morebits2.ip.isRange((_mw$config$get4 = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get4 !== void 0 ? _mw$config$get4 : ""),
       initialPartial: partialChecked,
       initialUnblock: false,
       sixtyFourAvailable,
@@ -1413,7 +1434,8 @@ twinkleblock.callback = () => {
         href: mw.util.getUrl("QW:BLOCK")
       }]),
       onBlock64Changed: (checked) => {
-        const wgRelevantName = mw.config.get("wgRelevantUserName") ?? "";
+        var _mw$config$get5;
+        const wgRelevantName = (_mw$config$get5 = mw.config.get("wgRelevantUserName")) !== null && _mw$config$get5 !== void 0 ? _mw$config$get5 : "";
         const originalIsRange = Morebits2.ip.isRange(wgRelevantName);
         relevantUserName2 = checked ? Morebits2.ip.get64(wgRelevantName) || wgRelevantName : wgRelevantName;
         const regenerate = () => {
@@ -1436,7 +1458,7 @@ twinkleblock.callback = () => {
 };
 twinkleblock.fetchedData = {};
 twinkleblock.processUserInfo = (data, fn) => {
-  var _data$query$logevents;
+  var _data$query$logevents, _data$query$logevents2;
   let blockinfo = data.query.blocks[0];
   const userinfo = data.query.users[0];
   if (data.query.blocks.length > 1 && (blockinfo === null || blockinfo === void 0 ? void 0 : blockinfo.user) !== relevantUserName2) {
@@ -1464,7 +1486,7 @@ twinkleblock.processUserInfo = (data, fn) => {
   blockedUserName = currentBlockInfo ? currentBlockInfo.user : void 0;
   hasBlockLog = !!data.query.logevents.length;
   blockLog = hasBlockLog ? data.query.logevents : false;
-  blockLogId = hasBlockLog ? ((_data$query$logevents = data.query.logevents[0]) === null || _data$query$logevents === void 0 ? void 0 : _data$query$logevents.logid) ?? false : false;
+  blockLogId = hasBlockLog ? (_data$query$logevents = (_data$query$logevents2 = data.query.logevents[0]) === null || _data$query$logevents2 === void 0 ? void 0 : _data$query$logevents2.logid) !== null && _data$query$logevents !== void 0 ? _data$query$logevents : false : false;
   if (typeof fn === "function") {
     fn();
   }
@@ -1489,7 +1511,8 @@ twinkleblock.fetchUserInfo = (fn) => {
   void api.get(query).then((data) => {
     twinkleblock.processUserInfo(data, fn);
   }, (error) => {
-    Morebits2.status.init($body2.find('div[name="currentblock"] span').last()[0] ?? null);
+    var _$body2$find$last$;
+    Morebits2.status.init((_$body2$find$last$ = $body2.find('div[name="currentblock"] span').last()[0]) !== null && _$body2$find$last$ !== void 0 ? _$body2$find$last$ : null);
     Morebits2.status.warn(uls("抓取用户信息出错", "抓取使用者資訊出錯"), String(error));
   });
 };
@@ -1838,9 +1861,10 @@ twinkleblock.transformBlockPresets = () => {
     }
   }
   for (const [preset, settings] of Object.entries(twinkleblock.blockPresetsInfo)) {
+    var _settings$expiry;
     settings.summary || (settings.summary = settings.reason || "");
     settings.sig = settings.sig === void 0 ? "yes" : settings.sig;
-    settings.indefinite || (settings.indefinite = Morebits2.string.isInfinity(settings.expiry ?? ""));
+    settings.indefinite || (settings.indefinite = Morebits2.string.isInfinity((_settings$expiry = settings.expiry) !== null && _settings$expiry !== void 0 ? _settings$expiry : ""));
     if (!isRegistered && settings.indefinite) {
       settings.expiry = "1 day";
     } else {
@@ -2048,8 +2072,8 @@ twinklespeedy.closeDialog = () => {
 };
 twinklespeedy.hasCSD = !!document.querySelector("#delete-reason");
 var getExistingDeletionReason = () => {
-  var _document$querySelect;
-  const text = ((_document$querySelect = document.querySelector("#delete-reason")) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.textContent) ?? "";
+  var _document$querySelect2, _document$querySelect3;
+  const text = (_document$querySelect2 = (_document$querySelect3 = document.querySelector("#delete-reason")) === null || _document$querySelect3 === void 0 ? void 0 : _document$querySelect3.textContent) !== null && _document$querySelect2 !== void 0 ? _document$querySelect2 : "";
   try {
     return decodeURIComponent(text).replace(/\+/g, " ");
   } catch {
@@ -2115,9 +2139,9 @@ twinklespeedy.callback.priorDeletionCount = (dialogData2) => {
     // A little bit goes a long way
   };
   new Morebits2.wiki.api(uls("检查之前的删除", "檢查之前的刪除"), query, (apiobj) => {
-    var _response$query2;
+    var _response$query$logev, _response$query2;
     const response = apiobj.getResponse();
-    const delCount = ((_response$query2 = response.query) === null || _response$query2 === void 0 || (_response$query2 = _response$query2.logevents) === null || _response$query2 === void 0 ? void 0 : _response$query2.length) ?? 0;
+    const delCount = (_response$query$logev = (_response$query2 = response.query) === null || _response$query2 === void 0 || (_response$query2 = _response$query2.logevents) === null || _response$query2 === void 0 ? void 0 : _response$query2.length) !== null && _response$query$logev !== void 0 ? _response$query$logev : 0;
     if (delCount) {
       let message = uls("被删除", "被刪除");
       if (response["continue"]) {
@@ -2351,9 +2375,9 @@ twinklespeedy.callbacks = {
     };
     const statusIndicator = new Morebits2.status(uls("构造删除理由", "構造刪除理由"));
     const api2 = new Morebits2.wiki.api(uls("解析删除模板", "解析刪除模板"), query, (apiObj) => {
-      var _xmlDoc$querySelector;
+      var _xmlDoc$querySelector, _xmlDoc$querySelector2;
       const xmlDoc = apiObj.getXML();
-      const raw = ((_xmlDoc$querySelector = xmlDoc.querySelector("text")) === null || _xmlDoc$querySelector === void 0 || (_xmlDoc$querySelector = _xmlDoc$querySelector.childNodes[0]) === null || _xmlDoc$querySelector === void 0 ? void 0 : _xmlDoc$querySelector.nodeValue) ?? "";
+      const raw = (_xmlDoc$querySelector = (_xmlDoc$querySelector2 = xmlDoc.querySelector("text")) === null || _xmlDoc$querySelector2 === void 0 || (_xmlDoc$querySelector2 = _xmlDoc$querySelector2.childNodes[0]) === null || _xmlDoc$querySelector2 === void 0 ? void 0 : _xmlDoc$querySelector2.nodeValue) !== null && _xmlDoc$querySelector !== void 0 ? _xmlDoc$querySelector : "";
       const encodedReason = $(raw).find("#delete-reason").addBack("#delete-reason").first().text().replace(/\+/g, " ");
       let reason = "";
       try {
@@ -2372,24 +2396,28 @@ twinklespeedy.callbacks = {
   },
   user: {
     addToLog: (params, initialContrib) => {
+      var _params$normalizeds, _params$normalizeds3;
       const usl = new Morebits2.userspaceLogger(Twinkle.getPref("speedyLogPageName"));
       usl.initialText = `这是该用户使用[[H:TW|Twinkle]]的速删模块做出的[[QW:CSD|快速删除]]提名列表。
 
 若您不再想保留此日志，请在[[${Twinkle.getPref("configPage")}|参数设置]]中关掉，并使用[[QW:CSD#O1|CSD O1]]提交快速删除。${Morebits2.userIsSysop ? "\n\n此日志并不记录用Twinkle直接执行的删除。" : ""}`;
       let appendText = `# [[:${Morebits2.pageNameNorm}]]：`;
       if (params.fromDI) {
-        appendText += `图版[[QW:CSD#${(params.normalized ?? "").toUpperCase()}|CSD ${(params.normalized ?? "").toUpperCase()}]]（{{tl|${params.templatename}}}）`;
-      } else if ((params.normalizeds ?? []).length > 1) {
+        var _params$normalized, _params$normalized2;
+        appendText += `图版[[QW:CSD#${((_params$normalized = params.normalized) !== null && _params$normalized !== void 0 ? _params$normalized : "").toUpperCase()}|CSD ${((_params$normalized2 = params.normalized) !== null && _params$normalized2 !== void 0 ? _params$normalized2 : "").toUpperCase()}]]（{{tl|${params.templatename}}}）`;
+      } else if (((_params$normalizeds = params.normalizeds) !== null && _params$normalizeds !== void 0 ? _params$normalizeds : []).length > 1) {
         appendText += "多个理由（";
-        for (const norm of params.normalizeds ?? []) {
+        for (const norm of (_params$normalizeds2 = params.normalizeds) !== null && _params$normalizeds2 !== void 0 ? _params$normalizeds2 : []) {
+          var _params$normalizeds2;
           appendText += `[[QW:CSD#${norm.toUpperCase()}|${norm.toUpperCase()}]]、`;
         }
         appendText = appendText.slice(0, Math.max(0, appendText.length - 1));
         appendText += "）";
-      } else if ((params.normalizeds ?? [])[0] === "db") {
+      } else if (((_params$normalizeds3 = params.normalizeds) !== null && _params$normalizeds3 !== void 0 ? _params$normalizeds3 : [])[0] === "db") {
         appendText += "自定义理由";
       } else {
-        const firstNorm = (params.normalizeds ?? [])[0] ?? "";
+        var _, _params$normalizeds4;
+        const firstNorm = (_ = ((_params$normalizeds4 = params.normalizeds) !== null && _params$normalizeds4 !== void 0 ? _params$normalizeds4 : [])[0]) !== null && _ !== void 0 ? _ : "";
         appendText += `[[QW:CSD#${firstNorm.toUpperCase()}|CSD ${firstNorm.toUpperCase()}]]`;
       }
       if (params.requestsalt) {
@@ -2440,6 +2468,7 @@ twinklexfd.printRationale = () => {
   }
 };
 twinklexfd.callback = () => {
+  var _deleteReasonElement$;
   const afdDefaultCategory = Twinkle.getPref("afdDefaultCategory");
   let initialXfdCat = "delete";
   if (afdDefaultCategory === "same") {
@@ -2451,7 +2480,7 @@ twinklexfd.callback = () => {
     }
   }
   const deleteReasonElement = document.querySelector("#delete-reason");
-  const fwdcsdReason = deleteReasonElement ? decodeURIComponent(deleteReasonElement.textContent ?? "").replace(/\+/g, " ") : "";
+  const fwdcsdReason = deleteReasonElement ? decodeURIComponent((_deleteReasonElement$ = deleteReasonElement.textContent) !== null && _deleteReasonElement$ !== void 0 ? _deleteReasonElement$ : "").replace(/\+/g, " ") : "";
   mountLazyDialog("TwXfdDialog", {
     title: uls("提交存废讨论", "提交存廢討論"),
     defaultCategory: mw.config.get("wgNamespaceNumber") === 6 ? "ffd" : "afd",
@@ -2549,7 +2578,7 @@ twinkleprotect.fetchProtectionLevel = () => {
     var _logevents$;
     const protectData = response;
     const [pageid] = protectData.query.pageids;
-    const page = protectData.query.pages[pageid ?? ""];
+    const page = protectData.query.pages[pageid !== null && pageid !== void 0 ? pageid : ""];
     if (!page) {
       return;
     }
@@ -3029,10 +3058,10 @@ friendlytag.callback = () => {
     };
   });
   const alphaTags = alphabeticalList.map((tag) => {
-    var _flatObject$tag;
+    var _flatObject$tag$descr, _flatObject$tag;
     return {
       tag,
-      description: ((_flatObject$tag = flatObject[tag]) === null || _flatObject$tag === void 0 ? void 0 : _flatObject$tag.description) ?? ""
+      description: (_flatObject$tag$descr = (_flatObject$tag = flatObject[tag]) === null || _flatObject$tag === void 0 ? void 0 : _flatObject$tag.description) !== null && _flatObject$tag$descr !== void 0 ? _flatObject$tag$descr : ""
     };
   });
   const fileGroups = fileList.map((group) => {
@@ -3598,9 +3627,10 @@ twinklestub.callback = () => {
   };
   const makeItems = (tags) => {
     return tags.map((tag) => {
+      var _twinklestub$article$;
       return {
         value: tag,
-        label: `{{${tag}}}: ${twinklestub.article.tags[tag] ?? ""}`,
+        label: `{{${tag}}}: ${(_twinklestub$article$ = twinklestub.article.tags[tag]) !== null && _twinklestub$article$ !== void 0 ? _twinklestub$article$ : ""}`,
         url: tagUrl(tag)
       };
     });
@@ -3613,8 +3643,9 @@ twinklestub.callback = () => {
     };
   });
   const catGroups = Object.entries(twinklestub.article.tagCategories).map(([title, content]) => {
+    var _twinklestub$article$2;
     return {
-      header: twinklestub.article.tagCategoriesHeader[title] ?? "",
+      header: (_twinklestub$article$2 = twinklestub.article.tagCategoriesHeader[title]) !== null && _twinklestub$article$2 !== void 0 ? _twinklestub$article$2 : "",
       subgroups: Array.isArray(content) ? [{
         items: makeItems(content)
       }] : Object.entries(content).map(([subtitle, subcontent]) => {
@@ -3778,7 +3809,7 @@ var twinkleunlink = () => {
   }, uls("消链", "消連"), "tw-unlink", uls("取消到本页的链接", "取消到本頁的連結"));
 };
 twinkleunlink.callback = (presetReason) => {
-  var _dialogInstance2$curr;
+  var _mw$config$get6, _dialogInstance2$curr, _dialogInstance2$curr2;
   const fileSpace = mw.config.get("wgNamespaceNumber") === 6;
   const listData = (0, import_vue8.reactive)({
     backlinks: [],
@@ -3789,13 +3820,13 @@ twinkleunlink.callback = (presetReason) => {
   const escape = mw.html.escape;
   const pageName = Morebits2.pageNameNorm;
   const linkPlainAfter = fileSpace ? `<!-- [[${escape(pageName)}]] -->` : escape(pageName);
-  const docHtml = `${uls("这个工具可以取消所有指向该页的链接（“链入”）", "這個工具可以取消所有指向該頁的連結（「連入」）") + (fileSpace ? uls("，或通过加入<!-- -->注释标记隐藏所有对此文件的使用", "，或透過加入<!-- -->注釋標記隱藏所有對此檔案的使用") : "")}。例如：<code>[[${fileSpace ? ":" : ""}${escape(pageName)}${escape(uls("|链接文字]]", "|連結文字]]"))}</code>${uls("将会变成", "將會變成")}<code>${uls("链接文字", "連結文字")}</code>，<code>[[${escape(pageName)}]]</code>${uls("将会变成", "將會變成")}<code>${linkPlainAfter}</code>，<code>{{${escape(mw.config.get("wgTitle") ?? "")}}}</code>${uls("将会被移除", "將會被移除")}${uls("。请小心使用。", "。請小心使用。")}`;
+  const docHtml = `${uls("这个工具可以取消所有指向该页的链接（“链入”）", "這個工具可以取消所有指向該頁的連結（「連入」）") + (fileSpace ? uls("，或通过加入<!-- -->注释标记隐藏所有对此文件的使用", "，或透過加入<!-- -->注釋標記隱藏所有對此檔案的使用") : "")}。例如：<code>[[${fileSpace ? ":" : ""}${escape(pageName)}${escape(uls("|链接文字]]", "|連結文字]]"))}</code>${uls("将会变成", "將會變成")}<code>${uls("链接文字", "連結文字")}</code>，<code>[[${escape(pageName)}]]</code>${uls("将会变成", "將會變成")}<code>${linkPlainAfter}</code>，<code>{{${escape((_mw$config$get6 = mw.config.get("wgTitle")) !== null && _mw$config$get6 !== void 0 ? _mw$config$get6 : "")}}}</code>${uls("将会被移除", "將會被移除")}${uls("。请小心使用。", "。請小心使用。")}`;
   const dialogInstance2 = {
     current: null
   };
   mountLazyDialog("TwUnlinkDialog", {
     ref: (instance) => {
-      dialogInstance2.current = instance ?? null;
+      dialogInstance2.current = instance !== null && instance !== void 0 ? instance : null;
     },
     title: uls("取消链入", "取消連入") + (fileSpace ? uls("和模板、文件使用", "和模板、檔案使用") : ""),
     fileSpace,
@@ -3804,7 +3835,7 @@ twinkleunlink.callback = (presetReason) => {
     list: listData,
     footerLinks: footerLinks("unlink", uls("链入设置", "連入設定"))
   });
-  const statusRoot = ((_dialogInstance2$curr = dialogInstance2.current) === null || _dialogInstance2$curr === void 0 ? void 0 : _dialogInstance2$curr.getStatusRoot()) ?? null;
+  const statusRoot = (_dialogInstance2$curr = (_dialogInstance2$curr2 = dialogInstance2.current) === null || _dialogInstance2$curr2 === void 0 ? void 0 : _dialogInstance2$curr2.getStatusRoot()) !== null && _dialogInstance2$curr !== void 0 ? _dialogInstance2$curr : null;
   if (statusRoot) {
     Morebits2.status.init(statusRoot);
   }
@@ -3827,29 +3858,30 @@ twinkleunlink.callback = (presetReason) => {
     query["blfilterredir"] = "nonredirects";
   }
   const displayBacklinks = (apiobj) => {
-    var _response$query4, _dialogInstance2$curr2;
+    var _response$query$backl, _response$query4, _dialogInstance2$curr3;
     const response = apiobj.getResponse();
     const {
       list
     } = apiobj.params;
     const namespaces = [];
     for (const v of Twinkle.getPref("unlinkNamespaces")) {
-      namespaces[namespaces.length] = v === "0" ? uls("（条目）", "（條目）") : mw.config.get("wgFormattedNamespaces")[v] ?? v;
+      var _mw$config$get$v;
+      namespaces[namespaces.length] = v === "0" ? uls("（条目）", "（條目）") : (_mw$config$get$v = mw.config.get("wgFormattedNamespaces")[v]) !== null && _mw$config$get$v !== void 0 ? _mw$config$get$v : v;
     }
     list.namespacesText = uls("已选择的命名空间：", "已選擇的命名空間：") + namespaces.join("、");
     if (apiobj.params.image) {
-      var _response$query3;
-      const imageusage = ((_response$query3 = response.query) === null || _response$query3 === void 0 ? void 0 : _response$query3.imageusage) ?? [];
+      var _response$query$image, _response$query3;
+      const imageusage = (_response$query$image = (_response$query3 = response.query) === null || _response$query3 === void 0 ? void 0 : _response$query3.imageusage) !== null && _response$query$image !== void 0 ? _response$query$image : [];
       list.imageusage.push(...[...imageusage].sort(Twinkle.sortByNamespace).map((item) => {
         return item.title;
       }));
     }
-    const backlinks = ((_response$query4 = response.query) === null || _response$query4 === void 0 ? void 0 : _response$query4.backlinks) ?? [];
+    const backlinks = (_response$query$backl = (_response$query4 = response.query) === null || _response$query4 === void 0 ? void 0 : _response$query4.backlinks) !== null && _response$query$backl !== void 0 ? _response$query$backl : [];
     list.backlinks.push(...[...backlinks].sort(Twinkle.sortByNamespace).map((item) => {
       return item.title;
     }));
     list.loaded = true;
-    (_dialogInstance2$curr2 = dialogInstance2.current) === null || _dialogInstance2$curr2 === void 0 || _dialogInstance2$curr2.clear();
+    (_dialogInstance2$curr3 = dialogInstance2.current) === null || _dialogInstance2$curr3 === void 0 || _dialogInstance2$curr3.clear();
   };
   const api2 = new Morebits2.wiki.api(uls("抓取链入", "抓取連入"), query, displayBacklinks);
   api2.params = {
@@ -3866,8 +3898,9 @@ Twinkle.addInitCallback(twinkleunlink, "unlink");
 var Morebits3 = window.Morebits;
 var $body4 = $("body");
 var getRevertSummary = () => {
+  var _select$value;
   const select = document.querySelector('select[name="revertsummary"]');
-  return (select === null || select === void 0 ? void 0 : select.value) ?? "";
+  return (_select$value = select === null || select === void 0 ? void 0 : select.value) !== null && _select$value !== void 0 ? _select$value : "";
 };
 var twinklefluff = () => {
   if (mw.config.get("wgIsProbablyEditable")) {
@@ -3925,7 +3958,7 @@ twinklefluff.linkBuilder = {
     vandal || (vandal = null);
     const elem = inline ? "span" : "div";
     const revNode = document.createElement(elem);
-    const revNumber = typeof rev === "string" ? Number.parseInt(rev, 10) : rev ?? void 0;
+    const revNumber = typeof rev === "string" ? Number.parseInt(rev, 10) : rev !== null && rev !== void 0 ? rev : void 0;
     if (revNumber) {
       revNode.setAttribute("id", `tw-revert${revNumber}`);
     } else {
@@ -3996,7 +4029,7 @@ twinklefluff.addLinks = {
       $list = $list.not(".mw-rcfilters-ui-highlights-enhanced-toplevel").find(".mw-changeslist-line-inner, td.mw-enhanced-rc-nested");
       $list.each((_key, current) => {
         const href = $(current).find(".mw-changeslist-diff").attr("href");
-        const rev = mw.util.getParamValue("diff", href ?? void 0);
+        const rev = mw.util.getParamValue("diff", href !== null && href !== void 0 ? href : void 0);
         if (rev && current.querySelector(`#tw-revert${rev}`)) {
           return;
         }
@@ -4026,9 +4059,9 @@ twinklefluff.addLinks = {
         }
       }
       for (const rev of histList) {
-        var _rev$querySelector;
+        var _rev$querySelector, _mw$util$getParamValu;
         const href = (_rev$querySelector = rev.querySelector(".mw-changeslist-date")) === null || _rev$querySelector === void 0 ? void 0 : _rev$querySelector.href;
-        const oldid = Number.parseInt(mw.util.getParamValue("oldid", href ?? void 0) ?? "", 10);
+        const oldid = Number.parseInt((_mw$util$getParamValu = mw.util.getParamValue("oldid", href !== null && href !== void 0 ? href : void 0)) !== null && _mw$util$getParamValu !== void 0 ? _mw$util$getParamValu : "", 10);
         if (!Number.isNaN(oldid)) {
           rev.appendChild(twinklefluff.linkBuilder.restoreThisRevisionLink(oldid, true));
         }
@@ -4054,8 +4087,8 @@ twinklefluff.addLinks = {
     };
     warnFromTalk("otitle");
     if (mw.config.get("wgDiffOldId") && mw.config.get("wgDiffOldId") !== mw.config.get("wgDiffNewId")) {
-      var _document$querySelect2;
-      const oldTitle = (_document$querySelect2 = document.querySelector("#mw-diff-otitle1")) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.parentElement;
+      var _document$querySelect4;
+      const oldTitle = (_document$querySelect4 = document.querySelector("#mw-diff-otitle1")) === null || _document$querySelect4 === void 0 ? void 0 : _document$querySelect4.parentElement;
       if (oldTitle) {
         const revertToRevision = twinklefluff.linkBuilder.restoreThisRevisionLink("wgDiffOldId");
         oldTitle.insertBefore(revertToRevision, oldTitle.firstChild);
@@ -4079,23 +4112,23 @@ twinklefluff.addLinks = {
     }
     warnFromTalk("ntitle");
     if (document.querySelector("#differences-nextlink")) {
-      var _document$querySelect3;
-      const newTitle = (_document$querySelect3 = document.querySelector("#mw-diff-ntitle1")) === null || _document$querySelect3 === void 0 ? void 0 : _document$querySelect3.parentElement;
+      var _document$querySelect5;
+      const newTitle = (_document$querySelect5 = document.querySelector("#mw-diff-ntitle1")) === null || _document$querySelect5 === void 0 ? void 0 : _document$querySelect5.parentElement;
       if (newTitle) {
         newTitle.insertBefore(twinklefluff.linkBuilder.restoreThisRevisionLink("wgDiffNewId"), newTitle.firstChild);
       }
     } else if (Twinkle.getPref("showRollbackLinks").includes("diff") && mw.config.get("wgDiffOldId") && (mw.config.get("wgDiffOldId") !== mw.config.get("wgDiffNewId") || document.querySelector("#differences-prevlink"))) {
-      var _$body4$find$find$, _document$querySelect4;
-      const vandal = ((_$body4$find$find$ = $body4.find("#mw-diff-ntitle2").find(".mw-userlink")[0]) === null || _$body4$find$find$ === void 0 ? void 0 : _$body4$find$find$.textContent) ?? null;
-      const ntitle = (_document$querySelect4 = document.querySelector("#mw-diff-ntitle1")) === null || _document$querySelect4 === void 0 ? void 0 : _document$querySelect4.parentElement;
+      var _$body4$find$find$0$t, _$body4$find$find$, _document$querySelect6;
+      const vandal = (_$body4$find$find$0$t = (_$body4$find$find$ = $body4.find("#mw-diff-ntitle2").find(".mw-userlink")[0]) === null || _$body4$find$find$ === void 0 ? void 0 : _$body4$find$find$.textContent) !== null && _$body4$find$find$0$t !== void 0 ? _$body4$find$find$0$t : null;
+      const ntitle = (_document$querySelect6 = document.querySelector("#mw-diff-ntitle1")) === null || _document$querySelect6 === void 0 ? void 0 : _document$querySelect6.parentElement;
       if (ntitle) {
         ntitle.insertBefore(twinklefluff.linkBuilder.rollbackLinks(vandal), ntitle.firstChild);
       }
     }
   },
   oldid: () => {
-    var _document$querySelect5;
-    const title = (_document$querySelect5 = document.querySelector("#mw-revision-info")) === null || _document$querySelect5 === void 0 ? void 0 : _document$querySelect5.parentElement;
+    var _document$querySelect7;
+    const title = (_document$querySelect7 = document.querySelector("#mw-revision-info")) === null || _document$querySelect7 === void 0 ? void 0 : _document$querySelect7.parentElement;
     if (title) {
       title.insertBefore(twinklefluff.linkBuilder.restoreThisRevisionLink("wgRevisionId"), title.firstChild);
     }
@@ -4103,7 +4136,8 @@ twinklefluff.addLinks = {
 };
 twinklefluff.disableLinks = (parentNode) => {
   $(parentNode).children().each((_i, node) => {
-    node.innerHTML = node.textContent ?? "";
+    var _node$textContent;
+    node.innerHTML = (_node$textContent = node.textContent) !== null && _node$textContent !== void 0 ? _node$textContent : "";
     $(node).css("font-weight", "normal").css("color", "darkgray");
   });
 };
@@ -4174,12 +4208,13 @@ twinklefluff.revertToRevision = (oldrev) => {
 };
 twinklefluff.callbacks = {
   toRevision: (apiobj) => {
+    var _$$find$attr2, _$$find$attr3;
     const xmlDoc = apiobj.responseXML;
-    const lastrevid = Number.parseInt($(xmlDoc).find("page").attr("lastrevid") ?? "", 10);
+    const lastrevid = Number.parseInt((_$$find$attr2 = $(xmlDoc).find("page").attr("lastrevid")) !== null && _$$find$attr2 !== void 0 ? _$$find$attr2 : "", 10);
     const touched = $(xmlDoc).find("page").attr("touched");
     const loadtimestamp = $(xmlDoc).find("api").attr("curtimestamp");
     const csrftoken = $(xmlDoc).find("tokens").attr("csrftoken");
-    const revertToRevID = Number.parseInt($(xmlDoc).find("rev").attr("revid") ?? "", 10);
+    const revertToRevID = Number.parseInt((_$$find$attr3 = $(xmlDoc).find("rev").attr("revid")) !== null && _$$find$attr3 !== void 0 ? _$$find$attr3 : "", 10);
     const revertToUser = $(xmlDoc).find("rev").attr("user");
     const revertToUserHidden = typeof $(xmlDoc).find("rev").attr("userhidden") === "string";
     if (revertToRevID !== apiobj.params.rev) {
@@ -4191,7 +4226,7 @@ twinklefluff.callbacks = {
       apiobj.statelem.error(uls("由用户取消。", "由使用者取消。"));
       return;
     }
-    const summary = twinklefluff.formatSummary(uls("回退到由$USER做出的修订版本", "回退到由$USER做出的修訂版本") + revertToRevID, revertToUserHidden ? null : revertToUser ?? null, optional_summary);
+    const summary = twinklefluff.formatSummary(uls("回退到由$USER做出的修订版本", "回退到由$USER做出的修訂版本") + revertToRevID, revertToUserHidden ? null : revertToUser !== null && revertToUser !== void 0 ? revertToUser : null, optional_summary);
     const query = {
       action: "edit",
       title: mw.config.get("wgPageName"),
@@ -4225,13 +4260,13 @@ twinklefluff.callbacks = {
     api2.post();
   },
   main: (apiobj) => {
-    var _revs$2, _revs$3;
+    var _$$find$attr4, _revs$1$getAttribute, _revs$2, _revs$3, _params$gooduser, _params$goodid;
     const xmlDoc = apiobj.responseXML;
     if ($(xmlDoc).find("actions").attr("edit") === void 0) {
       apiobj.statelem.error("Unable to edit the page, it's probably protected.");
       return;
     }
-    const lastrevid = Number.parseInt($(xmlDoc).find("page").attr("lastrevid") ?? "", 10);
+    const lastrevid = Number.parseInt((_$$find$attr4 = $(xmlDoc).find("page").attr("lastrevid")) !== null && _$$find$attr4 !== void 0 ? _$$find$attr4 : "", 10);
     const touched = $(xmlDoc).find("page").attr("touched");
     const loadtimestamp = $(xmlDoc).find("api").attr("curtimestamp");
     const csrftoken = $(xmlDoc).find("tokens").attr("csrftoken");
@@ -4262,7 +4297,7 @@ twinklefluff.callbacks = {
       params.user = lastuser;
       userNorm = params.user || twinklefluff.hiddenName;
     } else {
-      var _revs$;
+      var _top$getAttribute, _revs$;
       Morebits3.status.warn("警告", [uls("最新修订版本 ", "最新修訂版本 "), Morebits3.htmlNode("strong", String(lastrevid)), uls(" 与我们的修订版本 ", " 與我們的修訂版本 "), Morebits3.htmlNode("strong", String(params.revid)), uls("不同", "不同")]);
       if (lastuser === params.user) {
         switch (params.type) {
@@ -4275,13 +4310,13 @@ twinklefluff.callbacks = {
         }
       } else if (params.type === "vand" && // Okay to test on user since it will either fail or sysop will correctly access it
       // Besides, none of the trusted bots are going to be revdel'd
-      twinklefluff.trustedBots.includes(top.getAttribute("user") ?? "") && revs.length > 1 && // Legacy parity: the original compares the raw attribute string
+      twinklefluff.trustedBots.includes((_top$getAttribute = top.getAttribute("user")) !== null && _top$getAttribute !== void 0 ? _top$getAttribute : "") && revs.length > 1 && // Legacy parity: the original compares the raw attribute string
       // against the numeric revid, so this branch never matches
       ((_revs$ = revs[1]) === null || _revs$ === void 0 ? void 0 : _revs$.getAttribute("revid")) === params.revid) {
-        Morebits3.status.info(uls("信息", "資訊"), [uls("最新修订版本由 ", "最新修訂版本由 "), Morebits3.htmlNode("strong", lastuser ?? ""), uls("，一个可信的机器人做出，但之前的版本被认为是破坏，继续回退操作。", "，一個可信的機器人做出，但之前的版本被認為是破壞，繼續回退操作。")]);
+        Morebits3.status.info(uls("信息", "資訊"), [uls("最新修订版本由 ", "最新修訂版本由 "), Morebits3.htmlNode("strong", lastuser !== null && lastuser !== void 0 ? lastuser : ""), uls("，一个可信的机器人做出，但之前的版本被认为是破坏，继续回退操作。", "，一個可信的機器人做出，但之前的版本被認為是破壞，繼續回退操作。")]);
         index = 2;
       } else {
-        Morebits3.status.error(uls("错误", "錯誤"), [uls("最新修订版本由 ", "最新修訂版本由 "), Morebits3.htmlNode("strong", lastuser ?? ""), uls(" 做出，所以这个修订版本可能已经被回退了，取消回退操作。", " 做出，所以這個修訂版本可能已經被回退了，取消回退操作。")]);
+        Morebits3.status.error(uls("错误", "錯誤"), [uls("最新修订版本由 ", "最新修訂版本由 "), Morebits3.htmlNode("strong", lastuser !== null && lastuser !== void 0 ? lastuser : ""), uls(" 做出，所以这个修订版本可能已经被回退了，取消回退操作。", " 做出，所以這個修訂版本可能已經被回退了，取消回退操作。")]);
         return;
       }
     }
@@ -4290,7 +4325,7 @@ twinklefluff.callbacks = {
         case "vand":
           Morebits3.status.info(uls("信息", "資訊"), [uls("将对 ", "將對 "), Morebits3.htmlNode("strong", userNorm), uls(" 执行破坏回退，这是一个可信的机器人，我们假定您要回退前一个修订版本。", " 執行破壞回退，這是一個可信的機器人，我們假定您要回退前一個修訂版本。")]);
           index = 2;
-          params.user = ((_revs$2 = revs[1]) === null || _revs$2 === void 0 ? void 0 : _revs$2.getAttribute("user")) ?? null;
+          params.user = (_revs$1$getAttribute = (_revs$2 = revs[1]) === null || _revs$2 === void 0 ? void 0 : _revs$2.getAttribute("user")) !== null && _revs$1$getAttribute !== void 0 ? _revs$1$getAttribute : null;
           params.userHidden = ((_revs$3 = revs[1]) === null || _revs$3 === void 0 ? void 0 : _revs$3.getAttribute("userhidden")) === "";
           break;
         /* case 'norm': */
@@ -4298,10 +4333,10 @@ twinklefluff.callbacks = {
         default: {
           const cont = confirm(uls("选择了常规回退，但最新修改是由一个可信的机器人（", "選擇了常規回退，但最新修改是由一個可信的機器人（") + userNorm + uls("）做出的。确定以回退前一个修订版本，取消以回退机器人的修改", "）做出的。確定以回退前一個修訂版本，取消以回退機器人的修改"));
           if (cont) {
-            var _revs$4, _revs$5;
+            var _revs$1$getAttribute2, _revs$4, _revs$5;
             Morebits3.status.info(uls("信息", "資訊"), [uls("将对 ", "將對 "), Morebits3.htmlNode("strong", userNorm), uls(" 执行常规回退，这是一个可信的机器人，基于确认，我们将回退前一个修订版本。", " 執行常規回退，這是一個可信的機器人，基於確認，我們將回退前一個修訂版本。")]);
             index = 2;
-            params.user = ((_revs$4 = revs[1]) === null || _revs$4 === void 0 ? void 0 : _revs$4.getAttribute("user")) ?? null;
+            params.user = (_revs$1$getAttribute2 = (_revs$4 = revs[1]) === null || _revs$4 === void 0 ? void 0 : _revs$4.getAttribute("user")) !== null && _revs$1$getAttribute2 !== void 0 ? _revs$1$getAttribute2 : null;
             params.userHidden = ((_revs$5 = revs[1]) === null || _revs$5 === void 0 ? void 0 : _revs$5.getAttribute("userhidden")) === "";
             userNorm = params.user || twinklefluff.hiddenName;
           } else {
@@ -4341,7 +4376,7 @@ twinklefluff.callbacks = {
     params.goodid = good_revision.getAttribute("revid");
     params.gooduser = good_revision.getAttribute("user");
     params.gooduserHidden = good_revision.getAttribute("userhidden") === "";
-    statelem.status([Morebits3.htmlNode("strong", mw.language.convertNumber(count)), uls(" 个修订版本之前由 ", " 個修訂版本之前由 "), Morebits3.htmlNode("strong", params.gooduserHidden ? twinklefluff.hiddenName : params.gooduser ?? ""), uls(" 做出的修订版本 ", " 做出的修訂版本 "), Morebits3.htmlNode("strong", params.goodid ?? "")]);
+    statelem.status([Morebits3.htmlNode("strong", mw.language.convertNumber(count)), uls(" 个修订版本之前由 ", " 個修訂版本之前由 "), Morebits3.htmlNode("strong", params.gooduserHidden ? twinklefluff.hiddenName : (_params$gooduser = params.gooduser) !== null && _params$gooduser !== void 0 ? _params$gooduser : ""), uls(" 做出的修订版本 ", " 做出的修訂版本 "), Morebits3.htmlNode("strong", (_params$goodid = params.goodid) !== null && _params$goodid !== void 0 ? _params$goodid : "")]);
     let summary;
     let extra_summary;
     switch (params.type) {
@@ -4417,16 +4452,16 @@ twinklefluff.callbacks = {
         params
       } = apiobj;
       if (params.notifyUser && !params.userHidden) {
-        var _params$pagename;
-        Morebits3.status.info(uls("信息", "資訊"), [uls("开启用户 ", "開啟使用者 "), Morebits3.htmlNode("strong", params.user ?? ""), uls(" 的讨论页", " 的討論頁")]);
+        var _params$user, _params$pagename, _params$vantimestamp, _params$goodid2;
+        Morebits3.status.info(uls("信息", "資訊"), [uls("开启用户 ", "開啟使用者 "), Morebits3.htmlNode("strong", (_params$user = params.user) !== null && _params$user !== void 0 ? _params$user : ""), uls(" 的讨论页", " 的討論頁")]);
         const windowQuery = {
           title: `User talk:${params.user}`,
           action: "edit",
           preview: "yes",
           vanarticle: (_params$pagename = params.pagename) === null || _params$pagename === void 0 ? void 0 : _params$pagename.replace(/_/g, " "),
           vanarticlerevid: params.revid,
-          vantimestamp: params.vantimestamp ?? void 0,
-          vanarticlegoodrevid: params.goodid ?? void 0,
+          vantimestamp: (_params$vantimestamp = params.vantimestamp) !== null && _params$vantimestamp !== void 0 ? _params$vantimestamp : void 0,
+          vanarticlegoodrevid: (_params$goodid2 = params.goodid) !== null && _params$goodid2 !== void 0 ? _params$goodid2 : void 0,
           type: params.type,
           count: params.count
         };
@@ -4487,7 +4522,7 @@ var twinklebatchdelete = () => {
   }
 };
 twinklebatchdelete.callback = () => {
-  var _dialogInstance$curre;
+  var _dialogInstance$curre, _dialogInstance$curre2;
   const listData = (0, import_vue9.reactive)({
     pages: [],
     loaded: false,
@@ -4495,7 +4530,7 @@ twinklebatchdelete.callback = () => {
   });
   mountLazyDialog("TwBatchDeleteDialog", {
     ref: (instance) => {
-      dialogInstance.current = instance ?? null;
+      dialogInstance.current = instance !== null && instance !== void 0 ? instance : null;
     },
     title: uls("批量删除", "批次刪除"),
     reasonList: twinklebatchdelete.deletereasonlist,
@@ -4548,16 +4583,17 @@ twinklebatchdelete.callback = () => {
               metadata[metadata.length] = "redirect";
             }
             if (isProtected) {
-              metadata[metadata.length] = uls("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? uls("无限期", "無限期") : `${new Morebits2.date($editprot.attr("expiry") ?? "").calendar(UTC8_OFFSET_MINUTES)} (UTC+8)`) + uls("过期", "過期");
+              var _$editprot$attr;
+              metadata[metadata.length] = uls("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? uls("无限期", "無限期") : `${new Morebits2.date((_$editprot$attr = $editprot.attr("expiry")) !== null && _$editprot$attr !== void 0 ? _$editprot$attr : "").calendar(UTC8_OFFSET_MINUTES)} (UTC+8)`) + uls("过期", "過期");
             }
             if (ns === "6") {
               metadata[metadata.length] = `${uls("上传者：", "上傳者：") + $page.find("ii").attr("user")}，${uls("最后编辑：", "最後編輯：")}${$page.find("rev").attr("user")}`;
             } else {
-              metadata[metadata.length] = mw.language.convertNumber(Number(size ?? 0)) + uls("字节", "位元組");
+              metadata[metadata.length] = mw.language.convertNumber(Number(size !== null && size !== void 0 ? size : 0)) + uls("字节", "位元組");
             }
             subpageList[subpageList.length] = {
-              title: title ?? "",
-              label: (title ?? "") + (metadata.length ? ` (${metadata.join("; ")})` : ""),
+              title: title !== null && title !== void 0 ? title : "",
+              label: (title !== null && title !== void 0 ? title : "") + (metadata.length ? ` (${metadata.join("; ")})` : ""),
               isProtected
             };
           });
@@ -4579,7 +4615,7 @@ twinklebatchdelete.callback = () => {
       });
     }
   });
-  const statusRoot = ((_dialogInstance$curre = dialogInstance.current) === null || _dialogInstance$curre === void 0 ? void 0 : _dialogInstance$curre.getStatusRoot()) ?? null;
+  const statusRoot = (_dialogInstance$curre = (_dialogInstance$curre2 = dialogInstance.current) === null || _dialogInstance$curre2 === void 0 ? void 0 : _dialogInstance$curre2.getStatusRoot()) !== null && _dialogInstance$curre !== void 0 ? _dialogInstance$curre : null;
   if (statusRoot) {
     Morebits2.status.init(statusRoot);
   }
@@ -4600,13 +4636,13 @@ twinklebatchdelete.callback = () => {
       query["gapnamespace"] = mw.util.getParamValue("namespace");
       query["gapprefix"] = mw.util.getParamValue("prefix");
     } else {
-      var _titleSplit$;
+      var _pathSplit$, _titleSplit$0$toLower, _titleSplit$;
       let pathSplit = decodeURIComponent(location.pathname).split("/");
       if (pathSplit.length < 3 || pathSplit[2] !== "Special:前缀索引") {
         return;
       }
-      const titleSplit = (pathSplit[3] ?? "").split(":");
-      query["gapnamespace"] = mw.config.get("wgNamespaceIds")[((_titleSplit$ = titleSplit[0]) === null || _titleSplit$ === void 0 ? void 0 : _titleSplit$.toLowerCase()) ?? ""];
+      const titleSplit = ((_pathSplit$ = pathSplit[3]) !== null && _pathSplit$ !== void 0 ? _pathSplit$ : "").split(":");
+      query["gapnamespace"] = mw.config.get("wgNamespaceIds")[(_titleSplit$0$toLower = (_titleSplit$ = titleSplit[0]) === null || _titleSplit$ === void 0 ? void 0 : _titleSplit$.toLowerCase()) !== null && _titleSplit$0$toLower !== void 0 ? _titleSplit$0$toLower : ""];
       if (titleSplit.length < 2 || query["gapnamespace"] === void 0) {
         query["gapnamespace"] = 0;
         query["gapprefix"] = pathSplit.splice(3).join("/");
@@ -4626,7 +4662,7 @@ twinklebatchdelete.callback = () => {
     query["gpllimit"] = Twinkle.getPref("batchMax");
   }
   const api2 = new Morebits2.wiki.api(uls("加载中…", "載入中…"), query, (apiobj) => {
-    var _dialogInstance$curre2;
+    var _dialogInstance$curre3;
     const xml = apiobj.getResponse();
     const $pages = $(xml).find("page").filter(":not([missing])");
     $pages.each((_index, page) => {
@@ -4642,21 +4678,22 @@ twinklebatchdelete.callback = () => {
         metadata[metadata.length] = uls("重定向", "重新導向");
       }
       if (isProtected) {
-        metadata[metadata.length] = uls("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? uls("无限期", "無限期") : `${new Morebits2.date($editprot.attr("expiry") ?? "").calendar(UTC8_OFFSET_MINUTES)} (UTC+8)`) + uls("过期", "過期");
+        var _$editprot$attr2;
+        metadata[metadata.length] = uls("全保护，", "全保護，") + ($editprot.attr("expiry") === "infinity" ? uls("无限期", "無限期") : `${new Morebits2.date((_$editprot$attr2 = $editprot.attr("expiry")) !== null && _$editprot$attr2 !== void 0 ? _$editprot$attr2 : "").calendar(UTC8_OFFSET_MINUTES)} (UTC+8)`) + uls("过期", "過期");
       }
       if (ns === "6") {
         metadata[metadata.length] = `${uls("上传者：", "上傳者：") + $page.find("ii").attr("user")}，${uls("最后编辑：", "最後編輯：")}${$page.find("rev").attr("user")}`;
       } else {
-        metadata[metadata.length] = mw.language.convertNumber(Number(size ?? 0)) + uls("字节", "位元組");
+        metadata[metadata.length] = mw.language.convertNumber(Number(size !== null && size !== void 0 ? size : 0)) + uls("字节", "位元組");
       }
       listData.pages.push({
-        title: title ?? "",
-        label: (title ?? "") + (metadata.length ? `（${metadata.join("，")}）` : ""),
+        title: title !== null && title !== void 0 ? title : "",
+        label: (title !== null && title !== void 0 ? title : "") + (metadata.length ? `（${metadata.join("，")}）` : ""),
         isProtected
       });
     });
     listData.loaded = true;
-    (_dialogInstance$curre2 = dialogInstance.current) === null || _dialogInstance$curre2 === void 0 || _dialogInstance$curre2.clear();
+    (_dialogInstance$curre3 = dialogInstance.current) === null || _dialogInstance$curre3 === void 0 || _dialogInstance$curre3.clear();
   });
   api2.statelem.status(uls("加载中……", "載入中……"));
   api2.post();
@@ -4704,14 +4741,14 @@ var twinklebatchundelete = () => {
   Twinkle.addPortletLink(twinklebatchundelete.callback, uls("批复", "批復"), "tw-batch-undel", uls("反删除页面", "反刪除頁面"));
 };
 twinklebatchundelete.callback = () => {
-  var _dialogInstance2$curr3;
+  var _dialogInstance2$curr4, _dialogInstance2$curr5;
   const list = (0, import_vue10.reactive)([]);
   const dialogInstance2 = {
     current: null
   };
   mountLazyDialog("TwBatchUndeleteDialog", {
     ref: (instance) => {
-      dialogInstance2.current = instance ?? null;
+      dialogInstance2.current = instance !== null && instance !== void 0 ? instance : null;
     },
     title: uls("批量反删除", "批次反刪除"),
     list,
@@ -4720,7 +4757,7 @@ twinklebatchundelete.callback = () => {
       href: mw.util.getUrl("H:TW/DOC#batchundelete")
     }]
   });
-  const statusRoot = ((_dialogInstance2$curr3 = dialogInstance2.current) === null || _dialogInstance2$curr3 === void 0 ? void 0 : _dialogInstance2$curr3.getStatusRoot()) ?? null;
+  const statusRoot = (_dialogInstance2$curr4 = (_dialogInstance2$curr5 = dialogInstance2.current) === null || _dialogInstance2$curr5 === void 0 ? void 0 : _dialogInstance2$curr5.getStatusRoot()) !== null && _dialogInstance2$curr4 !== void 0 ? _dialogInstance2$curr4 : null;
   if (statusRoot) {
     Morebits2.status.init(statusRoot);
   }
@@ -4733,12 +4770,13 @@ twinklebatchundelete.callback = () => {
     gpllimit: Twinkle.getPref("batchMax")
   };
   const api2 = new Morebits2.wiki.api(uls("抓取页面列表", "抓取頁面列表"), query, (apiobj) => {
-    var _dialogInstance2$curr4;
+    var _dialogInstance2$curr6;
     const xml = apiobj.getResponse();
     const $pages = $(xml).find("page[missing]");
     for (const page of $pages.toArray()) {
+      var _$page$attr;
       const $page = $(page);
-      const title = $page.attr("title") ?? "";
+      const title = (_$page$attr = $page.attr("title")) !== null && _$page$attr !== void 0 ? _$page$attr : "";
       const $editprot = $page.find('pr[type="create"][level="sysop"]');
       const isProtected = $editprot.length > 0;
       const expiry = $editprot.attr("expiry");
@@ -4749,7 +4787,7 @@ twinklebatchundelete.callback = () => {
         isProtected
       });
     }
-    (_dialogInstance2$curr4 = dialogInstance2.current) === null || _dialogInstance2$curr4 === void 0 || _dialogInstance2$curr4.clear();
+    (_dialogInstance2$curr6 = dialogInstance2.current) === null || _dialogInstance2$curr6 === void 0 || _dialogInstance2$curr6.clear();
   });
   api2.statelem.status(uls("加载中……", "載入中……"));
   api2.post();
@@ -4765,7 +4803,7 @@ var twinklebatchprotect = () => {
   }
 };
 twinklebatchprotect.callback = () => {
-  var _Twinkle$protect, _Twinkle$protect2, _Twinkle$protect3, _dialogInstance2$curr5;
+  var _Twinkle$protect$prot, _Twinkle$protect, _Twinkle$protect$prot2, _Twinkle$protect2, _Twinkle$protect$prot3, _Twinkle$protect3, _dialogInstance2$curr7, _dialogInstance2$curr8;
   const listData = (0, import_vue11.reactive)({
     pages: [],
     loaded: false
@@ -4775,14 +4813,14 @@ twinklebatchprotect.callback = () => {
   };
   mountLazyDialog("TwBatchProtectDialog", {
     ref: (instance) => {
-      dialogInstance2.current = instance ?? null;
+      dialogInstance2.current = instance !== null && instance !== void 0 ? instance : null;
     },
     title: "批保",
-    levels: ((_Twinkle$protect = Twinkle.protect) === null || _Twinkle$protect === void 0 ? void 0 : _Twinkle$protect.protectionLevels) ?? [],
-    moveLevels: (((_Twinkle$protect2 = Twinkle.protect) === null || _Twinkle$protect2 === void 0 ? void 0 : _Twinkle$protect2.protectionLevels) ?? []).filter((level) => {
+    levels: (_Twinkle$protect$prot = (_Twinkle$protect = Twinkle.protect) === null || _Twinkle$protect === void 0 ? void 0 : _Twinkle$protect.protectionLevels) !== null && _Twinkle$protect$prot !== void 0 ? _Twinkle$protect$prot : [],
+    moveLevels: ((_Twinkle$protect$prot2 = (_Twinkle$protect2 = Twinkle.protect) === null || _Twinkle$protect2 === void 0 ? void 0 : _Twinkle$protect2.protectionLevels) !== null && _Twinkle$protect$prot2 !== void 0 ? _Twinkle$protect$prot2 : []).filter((level) => {
       return level.value !== "autoconfirmed";
     }),
-    lengths: ((_Twinkle$protect3 = Twinkle.protect) === null || _Twinkle$protect3 === void 0 ? void 0 : _Twinkle$protect3.protectionLengths) ?? [],
+    lengths: (_Twinkle$protect$prot3 = (_Twinkle$protect3 = Twinkle.protect) === null || _Twinkle$protect3 === void 0 ? void 0 : _Twinkle$protect3.protectionLengths) !== null && _Twinkle$protect$prot3 !== void 0 ? _Twinkle$protect$prot3 : [],
     list: listData,
     footerLinks: [{
       text: "保护方针",
@@ -4795,7 +4833,7 @@ twinklebatchprotect.callback = () => {
       href: mw.util.getUrl("HT:TW")
     }]
   });
-  const statusRoot = ((_dialogInstance2$curr5 = dialogInstance2.current) === null || _dialogInstance2$curr5 === void 0 ? void 0 : _dialogInstance2$curr5.getStatusRoot()) ?? null;
+  const statusRoot = (_dialogInstance2$curr7 = (_dialogInstance2$curr8 = dialogInstance2.current) === null || _dialogInstance2$curr8 === void 0 ? void 0 : _dialogInstance2$curr8.getStatusRoot()) !== null && _dialogInstance2$curr7 !== void 0 ? _dialogInstance2$curr7 : null;
   if (statusRoot) {
     Morebits2.status.init(statusRoot);
   }
@@ -4811,10 +4849,10 @@ twinklebatchprotect.callback = () => {
     query["gcmtitle"] = mw.config.get("wgPageName");
     query["gcmlimit"] = Twinkle.getPref("batchMax");
   } else if (mw.config.get("wgCanonicalSpecialPageName") === "Prefixindex") {
-    var _document$querySelect6, _document$querySelect7;
+    var _document$querySelect8, _document$querySelect9;
     query["generator"] = "allpages";
-    query["gapnamespace"] = mw.util.getParamValue("namespace") || ((_document$querySelect6 = document.querySelector('select[name="namespace"]')) === null || _document$querySelect6 === void 0 ? void 0 : _document$querySelect6.value) || "";
-    query["gapprefix"] = mw.util.getParamValue("prefix") || ((_document$querySelect7 = document.querySelector('input[name="prefix"]')) === null || _document$querySelect7 === void 0 ? void 0 : _document$querySelect7.value) || "";
+    query["gapnamespace"] = mw.util.getParamValue("namespace") || ((_document$querySelect8 = document.querySelector('select[name="namespace"]')) === null || _document$querySelect8 === void 0 ? void 0 : _document$querySelect8.value) || "";
+    query["gapprefix"] = mw.util.getParamValue("prefix") || ((_document$querySelect9 = document.querySelector('input[name="prefix"]')) === null || _document$querySelect9 === void 0 ? void 0 : _document$querySelect9.value) || "";
     query["gaplimit"] = Twinkle.getPref("batchMax");
   } else {
     query["generator"] = "links";
@@ -4822,9 +4860,9 @@ twinklebatchprotect.callback = () => {
     query["gpllimit"] = Twinkle.getPref("batchMax");
   }
   const api2 = new Morebits2.wiki.api(uls("抓取页面列表", "抓取頁面列表"), query, (apiobj) => {
-    var _queryResult$query, _dialogInstance2$curr6;
+    var _queryResult$query$pa, _queryResult$query, _dialogInstance2$curr9;
     const queryResult = apiobj.getResponse();
-    const pages = ((_queryResult$query = queryResult.query) === null || _queryResult$query === void 0 ? void 0 : _queryResult$query.pages) ?? [];
+    const pages = (_queryResult$query$pa = (_queryResult$query = queryResult.query) === null || _queryResult$query === void 0 ? void 0 : _queryResult$query.pages) !== null && _queryResult$query$pa !== void 0 ? _queryResult$query$pa : [];
     pages.sort(Twinkle.sortByNamespace);
     for (const page of pages) {
       const metadata = [];
@@ -4839,8 +4877,8 @@ twinklebatchprotect.callback = () => {
           var _page$imageinfo, _page$revisions;
           metadata.push(`上传者：${(_page$imageinfo = page.imageinfo) === null || _page$imageinfo === void 0 || (_page$imageinfo = _page$imageinfo[0]) === null || _page$imageinfo === void 0 ? void 0 : _page$imageinfo.user}，最后编辑者：${(_page$revisions = page.revisions) === null || _page$revisions === void 0 || (_page$revisions = _page$revisions[0]) === null || _page$revisions === void 0 ? void 0 : _page$revisions.user}`);
         } else {
-          var _page$revisions2;
-          metadata.push(`${mw.language.convertNumber(((_page$revisions2 = page.revisions) === null || _page$revisions2 === void 0 || (_page$revisions2 = _page$revisions2[0]) === null || _page$revisions2 === void 0 ? void 0 : _page$revisions2.size) ?? 0)}字节`);
+          var _page$revisions$0$siz, _page$revisions2;
+          metadata.push(`${mw.language.convertNumber((_page$revisions$0$siz = (_page$revisions2 = page.revisions) === null || _page$revisions2 === void 0 || (_page$revisions2 = _page$revisions2[0]) === null || _page$revisions2 === void 0 ? void 0 : _page$revisions2.size) !== null && _page$revisions$0$siz !== void 0 ? _page$revisions$0$siz : 0)}字节`);
         }
       }
       const protectionType = missing ? "create" : "edit";
@@ -4886,7 +4924,7 @@ twinklebatchprotect.callback = () => {
       });
     }
     listData.loaded = true;
-    (_dialogInstance2$curr6 = dialogInstance2.current) === null || _dialogInstance2$curr6 === void 0 || _dialogInstance2$curr6.clear();
+    (_dialogInstance2$curr9 = dialogInstance2.current) === null || _dialogInstance2$curr9 === void 0 || _dialogInstance2$curr9.clear();
   });
   api2.statelem.status(uls("加载中……", "載入中……"));
   api2.post();
@@ -4921,11 +4959,12 @@ var addLinks = ($content) => {
     element.dataset["section"] = String(index + 1);
   }
   const isFollowedByNavFrame = (heading) => {
-    let next = (heading.closest(".mw-heading") ?? heading).nextElementSibling;
+    var _heading$closest, _next$classList$conta;
+    let next = ((_heading$closest = heading.closest(".mw-heading")) !== null && _heading$closest !== void 0 ? _heading$closest : heading).nextElementSibling;
     while ((next === null || next === void 0 ? void 0 : next.tagName) === "SECTION") {
       next = next.nextElementSibling;
     }
-    return (next === null || next === void 0 ? void 0 : next.classList.contains("NavFrame")) ?? false;
+    return (_next$classList$conta = next === null || next === void 0 ? void 0 : next.classList.contains("NavFrame")) !== null && _next$classList$conta !== void 0 ? _next$classList$conta : false;
   };
   const subscribeLinkSelector = ".ext-discussiontools-init-section-subscribe-link";
   const delNode = document.createElement("strong");
@@ -4935,6 +4974,7 @@ var addLinks = ($content) => {
   delLink.appendChild(spanTag("Black", "]"));
   delNode.appendChild(delLink);
   for (const [index, current] of headings.entries()) {
+    var _link$getAttribute, _href$match, _current$querySelecto;
     if (!current.matches("h2, h3") || isFollowedByNavFrame(current)) {
       continue;
     }
@@ -4948,8 +4988,8 @@ var addLinks = ($content) => {
     if (!link) {
       continue;
     }
-    const href = link.getAttribute("href") ?? "";
-    const match = href.match(/\/wiki\/([^?#]+)/) ?? href.match(/^\.\/([^?#]+)/);
+    const href = (_link$getAttribute = link.getAttribute("href")) !== null && _link$getAttribute !== void 0 ? _link$getAttribute : "";
+    const match = (_href$match = href.match(/\/wiki\/([^?#]+)/)) !== null && _href$match !== void 0 ? _href$match : href.match(/^\.\/([^?#]+)/);
     if (!match) {
       continue;
     }
@@ -4969,7 +5009,7 @@ var addLinks = ($content) => {
     if (section === void 0) {
       continue;
     }
-    const node = current.querySelector(".mw-headline") ?? current;
+    const node = (_current$querySelecto = current.querySelector(".mw-headline")) !== null && _current$querySelecto !== void 0 ? _current$querySelecto : current;
     node.appendChild(document.createTextNode(" "));
     const tmpNode = delNode.cloneNode(true);
     const anchor = tmpNode.firstChild;
@@ -4984,7 +5024,7 @@ var addLinks = ($content) => {
 twinkleclose.callback = (title, section, noop) => {
   mountLazyDialog("TwCloseDialog", {
     title,
-    section: section ?? "",
+    section: section !== null && section !== void 0 ? section : "",
     initialNoop: noop,
     footerLinks: [{
       text: "存废讨论设置",
@@ -5871,6 +5911,7 @@ var sections = [{
   ]
 }];
 var init = () => {
+  var _mw$config$get7;
   if (mw.config.get("wgPageName") === String(Twinkle.getPref("configPage")) && mw.config.get("wgAction") === "view") {
     if (!document.querySelector("#twinkle-config")) {
       return;
@@ -5934,7 +5975,7 @@ var init = () => {
         });
       }
     })();
-  } else if (mw.config.get("wgNamespaceNumber") === mw.config.get("wgNamespaceIds")["user"] && mw.config.get("wgTitle").indexOf(mw.config.get("wgUserName") ?? "") === 0 && mw.config.get("wgPageName").slice(-3) === ".js") {
+  } else if (mw.config.get("wgNamespaceNumber") === mw.config.get("wgNamespaceIds")["user"] && mw.config.get("wgTitle").indexOf((_mw$config$get7 = mw.config.get("wgUserName")) !== null && _mw$config$get7 !== void 0 ? _mw$config$get7 : "") === 0 && mw.config.get("wgPageName").slice(-3) === ".js") {
     const $body5 = $("body");
     const box = document.createElement("div");
     box.setAttribute("id", "twinkle-config-headerbox");

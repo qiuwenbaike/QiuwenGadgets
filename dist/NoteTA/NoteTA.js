@@ -26,10 +26,27 @@
 
 // dist/NoteTA/NoteTA.js
 //! src/NoteTA/modules/util/ApiRetryFailError.ts
-var ApiRetryFailError = class extends Error {
-  errors;
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
+var ApiRetryFailError = class ApiRetryFailError2 extends Error {
   constructor(errors) {
     super(`Api calls failed ${errors.length} time(s) in a row.`);
+    _defineProperty(this, "errors", void 0);
     this.name = "ApiRetryFailError";
     this.errors = [...errors];
   }
@@ -288,13 +305,12 @@ var getViewer = ($body, hash) => {
     wgUserVariant
   } = mw.config.get();
   class NoteTAViewer {
-    state;
-    app;
-    root;
-    dataIsLoaded;
-    executePromise;
-    static noteTAParseText;
     constructor() {
+      _defineProperty(this, "state", void 0);
+      _defineProperty(this, "app", void 0);
+      _defineProperty(this, "root", void 0);
+      _defineProperty(this, "dataIsLoaded", void 0);
+      _defineProperty(this, "executePromise", void 0);
       this.state = (0, import_vue3.reactive)({
         open: false,
         loading: false,
@@ -495,6 +511,7 @@ var getViewer = ($body, hash) => {
       });
     }
   }
+  _defineProperty(NoteTAViewer, "noteTAParseText", void 0);
   const viewer = new NoteTAViewer();
   viewerMap.set(hash, viewer);
   return viewer;

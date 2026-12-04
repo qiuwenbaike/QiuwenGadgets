@@ -143,6 +143,23 @@
 
 // dist/Edittools-refToolbar/Edittools-refToolbar.js
 //! src/Edittools-refToolbar/Edittools-refToolbar.ts
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/Edittools-refToolbar/images/Ajax-loader.gif
 var Ajax_loader_default = "data:image/gif;base64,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";
@@ -846,10 +863,12 @@ var refToolbar2 = ($body) => {
     return CiteTB.DefaultOptions[opt];
   };
   CiteTB.init = () => {
+    var _$$width2;
     $(document).find("head").trigger("reftoolbarbase");
     const $target = $body.find("textarea[name=wpTextbox1]");
     const temlist = {};
     for (const tem of Object.values(CiteTB.Templates)) {
+      var _$$width;
       const sform = CiteTB.escStr(tem.shortform);
       const actionobj = {
         type: "dialog",
@@ -864,7 +883,7 @@ var refToolbar2 = ($body) => {
         },
         html: tem.getInitial(),
         dialog: {
-          width: Math.round($(window).width() ?? 0 * 0.8),
+          width: Math.round((_$$width = $(window).width()) !== null && _$$width !== void 0 ? _$$width : 0 * 0.8),
           open() {
             const $form = CiteTB.getOpenTemplate().getForm();
             $(this).empty().append($form);
@@ -961,13 +980,14 @@ var refToolbar2 = ($body) => {
         init: () => {
         },
         dialog: {
-          width: Math.round($(window).width() ?? 0 * 0.8),
+          width: Math.round((_$$width2 = $(window).width()) !== null && _$$width2 !== void 0 ? _$$width2 : 0 * 0.8),
           open() {
             CiteTB.loadRefs();
           },
           buttons: {
             "cite-form-submit"() {
-              const refname = String($body.find("#cite-namedref-select").val() ?? "");
+              var _$body$find$val;
+              const refname = String((_$body$find$val = $body.find("#cite-namedref-select").val()) !== null && _$body$find$val !== void 0 ? _$body$find$val : "");
               if (refname === "") {
                 return;
               }
@@ -1200,8 +1220,8 @@ var refToolbar2 = ($body) => {
     return s;
   };
   CiteTB.initAutofill = function() {
-    var _$$val;
-    const elemid = $(this).attr("id") ?? "";
+    var _$$attr, _$$val;
+    const elemid = (_$$attr = $(this).attr("id")) !== null && _$$attr !== void 0 ? _$$attr : "";
     const res = /^cite-auto-(.*?)-(.*)-(.*)$/.exec(elemid);
     if (!res) {
       return false;
@@ -1214,7 +1234,7 @@ var refToolbar2 = ($body) => {
     let url = "https://citoid.qiuwen.net.cn/lookup.php?";
     id = CiteTB.safeDecodeURIComponent(id);
     url += `${autotype}=${encodeURIComponent(id)}`;
-    url += `&template=${encodeURIComponent(tem ?? "")}`;
+    url += `&template=${encodeURIComponent(tem !== null && tem !== void 0 ? tem : "")}`;
     const s = document.createElement("script");
     s.setAttribute("src", url);
     s.setAttribute("type", "text/javascript");
@@ -1222,12 +1242,13 @@ var refToolbar2 = ($body) => {
     return false;
   };
   CiteTB.autoFill = (data, template, type) => {
+    var _data$title, _data$journal, _data$volume, _data$issue, _data$pages, _data$publisher, _data$location, _data$edition, _data$journal2, _data$volume2, _data$issue2, _data$pages2, _data$publisher2, _data$edition2, _data$isbn, _data$issn, _data$doi, _data$chapter;
     const cl = `cite-${template}-`;
     let coauthors;
-    $(`.${cl}title`).val(data.title ?? "");
+    $(`.${cl}title`).val((_data$title = data.title) !== null && _data$title !== void 0 ? _data$title : "");
     if (data.authors && data.authors.length > 0) {
       if ($(`.${cl}last-incr-1`).length > 0) {
-        var _$$eq$attr, _data$authors$, _data$authors$2;
+        var _$$eq$attr, _data$authors$0$, _data$authors$, _data$authors$0$2, _data$authors$2;
         const classes = (_$$eq$attr = $(`.${cl}last-incr-1`).eq(0).attr("class")) === null || _$$eq$attr === void 0 ? void 0 : _$$eq$attr.split(/\s+/);
         if (!classes) {
           return;
@@ -1241,17 +1262,17 @@ var refToolbar2 = ($body) => {
             break;
           }
         }
-        $(`.${cl}last-incr-1`).val(((_data$authors$ = data.authors[0]) === null || _data$authors$ === void 0 ? void 0 : _data$authors$[0]) ?? "");
-        $(`.${cl}first-incr-1`).val(((_data$authors$2 = data.authors[0]) === null || _data$authors$2 === void 0 ? void 0 : _data$authors$2[1]) ?? "");
+        $(`.${cl}last-incr-1`).val((_data$authors$0$ = (_data$authors$ = data.authors[0]) === null || _data$authors$ === void 0 ? void 0 : _data$authors$[0]) !== null && _data$authors$0$ !== void 0 ? _data$authors$0$ : "");
+        $(`.${cl}first-incr-1`).val((_data$authors$0$2 = (_data$authors$2 = data.authors[0]) === null || _data$authors$2 === void 0 ? void 0 : _data$authors$2[1]) !== null && _data$authors$0$2 !== void 0 ? _data$authors$0$2 : "");
         const elemid = `#cite-incr-${template}-${group}`;
         for (let i = 2; i < data.authors.length + 1; i++) {
-          var _data$authors, _data$authors2;
+          var _data$authors$3, _data$authors, _data$authors$4, _data$authors2;
           $(elemid).trigger("click");
-          $(`.${cl}last-incr-${i.toString()}`).val(((_data$authors = data.authors[i - 1]) === null || _data$authors === void 0 ? void 0 : _data$authors[0]) ?? "");
-          $(`.${cl}first-incr-${i.toString()}`).val(((_data$authors2 = data.authors[i - 1]) === null || _data$authors2 === void 0 ? void 0 : _data$authors2[1]) ?? "");
+          $(`.${cl}last-incr-${i.toString()}`).val((_data$authors$3 = (_data$authors = data.authors[i - 1]) === null || _data$authors === void 0 ? void 0 : _data$authors[0]) !== null && _data$authors$3 !== void 0 ? _data$authors$3 : "");
+          $(`.${cl}first-incr-${i.toString()}`).val((_data$authors$4 = (_data$authors2 = data.authors[i - 1]) === null || _data$authors2 === void 0 ? void 0 : _data$authors2[1]) !== null && _data$authors$4 !== void 0 ? _data$authors$4 : "");
         }
       } else if ($(`.${cl}author-incr-1`).length > 0) {
-        var _$$eq$attr2, _data$authors$3;
+        var _$$eq$attr2, _data$authors$0$join, _data$authors$5;
         const classes = (_$$eq$attr2 = $(`.${cl}author-incr-1`).eq(0).attr("class")) === null || _$$eq$attr2 === void 0 ? void 0 : _$$eq$attr2.split(/\s+/);
         if (!classes) {
           return;
@@ -1265,24 +1286,24 @@ var refToolbar2 = ($body) => {
             break;
           }
         }
-        $(`.${cl}author-incr-1`).val(((_data$authors$3 = data.authors[0]) === null || _data$authors$3 === void 0 ? void 0 : _data$authors$3.join(", ")) ?? "");
+        $(`.${cl}author-incr-1`).val((_data$authors$0$join = (_data$authors$5 = data.authors[0]) === null || _data$authors$5 === void 0 ? void 0 : _data$authors$5.join(", ")) !== null && _data$authors$0$join !== void 0 ? _data$authors$0$join : "");
         const elemid = `#cite-incr-${template}-${group}`;
         for (let i = 2; i < data.authors.length + 1; i++) {
-          var _data$authors3;
+          var _data$authors$join, _data$authors3;
           $(elemid).trigger("click");
-          $(`.${cl}author-incr-${i.toString()}`).val(((_data$authors3 = data.authors[i - 1]) === null || _data$authors3 === void 0 ? void 0 : _data$authors3.join(", ")) ?? "");
+          $(`.${cl}author-incr-${i.toString()}`).val((_data$authors$join = (_data$authors3 = data.authors[i - 1]) === null || _data$authors3 === void 0 ? void 0 : _data$authors3.join(", ")) !== null && _data$authors$join !== void 0 ? _data$authors$join : "");
         }
       } else if ($(`.${cl}last1`).length > 0) {
         for (let i = 0; i < data.authors.length; i++) {
           if ($(`.${cl}last${i + 1}`).length) {
-            var _data$authors$i, _data$authors$i2;
-            $(`.${cl}last${i + 1}`).val(((_data$authors$i = data.authors[i]) === null || _data$authors$i === void 0 ? void 0 : _data$authors$i[0]) ?? "");
-            $(`.${cl}first${i + 1}`).val(((_data$authors$i2 = data.authors[i]) === null || _data$authors$i2 === void 0 ? void 0 : _data$authors$i2[1]) ?? "");
+            var _data$authors$i$, _data$authors$i, _data$authors$i$2, _data$authors$i2;
+            $(`.${cl}last${i + 1}`).val((_data$authors$i$ = (_data$authors$i = data.authors[i]) === null || _data$authors$i === void 0 ? void 0 : _data$authors$i[0]) !== null && _data$authors$i$ !== void 0 ? _data$authors$i$ : "");
+            $(`.${cl}first${i + 1}`).val((_data$authors$i$2 = (_data$authors$i2 = data.authors[i]) === null || _data$authors$i2 === void 0 ? void 0 : _data$authors$i2[1]) !== null && _data$authors$i$2 !== void 0 ? _data$authors$i$2 : "");
           } else {
             coauthors = [];
             for (let j = i; j < data.authors.length; j++) {
-              var _data$authors$j;
-              coauthors.push(((_data$authors$j = data.authors[j]) === null || _data$authors$j === void 0 ? void 0 : _data$authors$j.join(", ")) ?? "");
+              var _data$authors$j$join, _data$authors$j;
+              coauthors.push((_data$authors$j$join = (_data$authors$j = data.authors[j]) === null || _data$authors$j === void 0 ? void 0 : _data$authors$j.join(", ")) !== null && _data$authors$j$join !== void 0 ? _data$authors$j$join : "");
             }
             $(`.${cl}coauthors`).val(coauthors.join("; "));
             break;
@@ -1297,13 +1318,13 @@ var refToolbar2 = ($body) => {
       } else {
         for (let i = 0; i < data.authors.length; i++) {
           if ($(`.${cl}author${i + 1}`).length) {
-            var _data$authors$i3;
-            $(`.${cl}author${i + 1}`).val(((_data$authors$i3 = data.authors[i]) === null || _data$authors$i3 === void 0 ? void 0 : _data$authors$i3.join(", ")) ?? "");
+            var _data$authors$i$join, _data$authors$i3;
+            $(`.${cl}author${i + 1}`).val((_data$authors$i$join = (_data$authors$i3 = data.authors[i]) === null || _data$authors$i3 === void 0 ? void 0 : _data$authors$i3.join(", ")) !== null && _data$authors$i$join !== void 0 ? _data$authors$i$join : "");
           } else {
             coauthors = [];
             for (let j = i; j < data.authors.length; j++) {
-              var _data$authors$j2;
-              coauthors.push(((_data$authors$j2 = data.authors[j]) === null || _data$authors$j2 === void 0 ? void 0 : _data$authors$j2.join(", ")) ?? "");
+              var _data$authors$j$join2, _data$authors$j2;
+              coauthors.push((_data$authors$j$join2 = (_data$authors$j2 = data.authors[j]) === null || _data$authors$j2 === void 0 ? void 0 : _data$authors$j2.join(", ")) !== null && _data$authors$j$join2 !== void 0 ? _data$authors$j$join2 : "");
             }
             $(`.${cl}coauthors`).val(coauthors.join("; "));
             break;
@@ -1325,47 +1346,49 @@ var refToolbar2 = ($body) => {
       } catch {
       }
     } else {
-      $(`.${cl}date`).val(data.date ?? "");
+      var _data$date;
+      $(`.${cl}date`).val((_data$date = data.date) !== null && _data$date !== void 0 ? _data$date : "");
     }
     switch (type) {
       case "pmid":
       case "doi":
-        $(`.${cl}journal`).val(data.journal ?? "");
-        $(`.${cl}volume`).val(data.volume ?? "");
-        $(`.${cl}issue`).val(data.issue ?? "");
-        $(`.${cl}pages`).val(data.pages ?? "");
+        $(`.${cl}journal`).val((_data$journal = data.journal) !== null && _data$journal !== void 0 ? _data$journal : "");
+        $(`.${cl}volume`).val((_data$volume = data.volume) !== null && _data$volume !== void 0 ? _data$volume : "");
+        $(`.${cl}issue`).val((_data$issue = data.issue) !== null && _data$issue !== void 0 ? _data$issue : "");
+        $(`.${cl}pages`).val((_data$pages = data.pages) !== null && _data$pages !== void 0 ? _data$pages : "");
         if (type === "pmid" && data.doi) {
           $(`.${cl}doi`).val(data.doi);
         }
         break;
       case "isbn":
-        $(`.${cl}publisher`).val(data.publisher ?? "");
-        $(`.${cl}location`).val(data.location ?? "");
-        $(`.${cl}edition`).val(data.edition ?? "");
+        $(`.${cl}publisher`).val((_data$publisher = data.publisher) !== null && _data$publisher !== void 0 ? _data$publisher : "");
+        $(`.${cl}location`).val((_data$location = data.location) !== null && _data$location !== void 0 ? _data$location : "");
+        $(`.${cl}edition`).val((_data$edition = data.edition) !== null && _data$edition !== void 0 ? _data$edition : "");
         break;
       case "url":
-        $(`.${cl}journal`).val(data.journal ?? "");
-        $(`.${cl}volume`).val(data.volume ?? "");
-        $(`.${cl}issue`).val(data.issue ?? "");
-        $(`.${cl}pages`).val(data.pages ?? "");
-        $(`.${cl}publisher`).val(data.publisher ?? "");
-        $(`.${cl}edition`).val(data.edition ?? "");
-        $(`.${cl}isbn`).val(data.isbn ?? "");
-        $(`.${cl}issn`).val(data.issn ?? "");
-        $(`.${cl}doi`).val(data.doi ?? "");
+        $(`.${cl}journal`).val((_data$journal2 = data.journal) !== null && _data$journal2 !== void 0 ? _data$journal2 : "");
+        $(`.${cl}volume`).val((_data$volume2 = data.volume) !== null && _data$volume2 !== void 0 ? _data$volume2 : "");
+        $(`.${cl}issue`).val((_data$issue2 = data.issue) !== null && _data$issue2 !== void 0 ? _data$issue2 : "");
+        $(`.${cl}pages`).val((_data$pages2 = data.pages) !== null && _data$pages2 !== void 0 ? _data$pages2 : "");
+        $(`.${cl}publisher`).val((_data$publisher2 = data.publisher) !== null && _data$publisher2 !== void 0 ? _data$publisher2 : "");
+        $(`.${cl}edition`).val((_data$edition2 = data.edition) !== null && _data$edition2 !== void 0 ? _data$edition2 : "");
+        $(`.${cl}isbn`).val((_data$isbn = data.isbn) !== null && _data$isbn !== void 0 ? _data$isbn : "");
+        $(`.${cl}issn`).val((_data$issn = data.issn) !== null && _data$issn !== void 0 ? _data$issn : "");
+        $(`.${cl}doi`).val((_data$doi = data.doi) !== null && _data$doi !== void 0 ? _data$doi : "");
         if (data.language && data.language !== "en-US" && data.language !== "en-GB") {
           $(`.${cl}language`).val(data.language);
         }
-        $(`.${cl}chapter`).val(data.chapter ?? "");
+        $(`.${cl}chapter`).val((_data$chapter = data.chapter) !== null && _data$chapter !== void 0 ? _data$chapter : "");
         break;
     }
   };
   CiteTB.incrementFields = function() {
+    var _$$attr2;
     const template = CiteTB.getOpenTemplate();
     const $currentrow = $(this).parents("tr").eq(0);
     $(this).prev().css("width", "100%");
     $(this).detach();
-    const elemid = $(this).attr("id") ?? "";
+    const elemid = (_$$attr2 = $(this).attr("id")) !== null && _$$attr2 !== void 0 ? _$$attr2 : "";
     const res = /^cite-incr-(.*?)-(.*)$/.exec(elemid);
     if (!res) {
       return;
@@ -1389,7 +1412,8 @@ var refToolbar2 = ($body) => {
     }
   };
   CiteTB.fillAccessdate = function() {
-    const elemid = $(this).attr("id") ?? "";
+    var _$$attr3;
+    const elemid = (_$$attr3 = $(this).attr("id")) !== null && _$$attr3 !== void 0 ? _$$attr3 : "";
     const res = /^cite-date-(.*?)-(.*)$/.exec(elemid);
     if (!res) {
       return;
@@ -1401,8 +1425,8 @@ var refToolbar2 = ($body) => {
     return false;
   };
   CiteTB.formatDate = (DT, useday, usemonth) => {
-    useday ?? (useday = true);
-    usemonth ?? (usemonth = true);
+    useday !== null && useday !== void 0 ? useday : useday = true;
+    usemonth !== null && usemonth !== void 0 ? usemonth : usemonth = true;
     let datestr = CiteTB.getOption("date format");
     const monthNum = DT.getUTCMonth() + 1;
     const month = monthNum.toString();
@@ -1418,9 +1442,10 @@ var refToolbar2 = ($body) => {
       datestr = datestr.replace("<zdate>", "");
     }
     if (usemonth) {
+      var _CiteTB$getOption$DT$;
       datestr = datestr.replace("<month>", month);
       datestr = datestr.replace("<zmonth>", zmonth);
-      datestr = datestr.replace("<monthname>", CiteTB.getOption("months")[DT.getUTCMonth()] ?? "");
+      datestr = datestr.replace("<monthname>", (_CiteTB$getOption$DT$ = CiteTB.getOption("months")[DT.getUTCMonth()]) !== null && _CiteTB$getOption$DT$ !== void 0 ? _CiteTB$getOption$DT$ : "");
     } else {
       datestr = datestr.replace("<month>", "");
       datestr = datestr.replace("<zmonth>", "");
@@ -1445,7 +1470,8 @@ var refToolbar2 = ($body) => {
       const select = $("<select>").attr("id", "cite-namedref-select");
       select.append($("<option>").attr("value", "").text(getMessage("cite-named-refs-dropdown")));
       for (const name of names) {
-        select.append($("<option>").text(name.refname ?? ""));
+        var _name$refname;
+        select.append($("<option>").text((_name$refname = name.refname) !== null && _name$refname !== void 0 ? _name$refname : ""));
       }
       stuff.after(select);
       select.before("<br>");
@@ -1475,7 +1501,8 @@ var refToolbar2 = ($body) => {
     $body.find("#cite-namedref-parsed").html(parsed);
   };
   CiteTB.nrefParseClick = () => {
-    const choice = String($body.find("#cite-namedref-select").val() ?? "");
+    var _$body$find$val2;
+    const choice = String((_$body$find$val2 = $body.find("#cite-namedref-select").val()) !== null && _$body$find$val2 !== void 0 ? _$body$find$val2 : "");
     if (choice === "") {
       $body.find("#cite-parsed-label").hide();
       $body.find("#cite-namedref-parsed").text("");
@@ -1490,7 +1517,8 @@ var refToolbar2 = ($body) => {
   };
   CiteTB.lastnamedrefchoice = "";
   CiteTB.namedRefSelectClick = () => {
-    const choice = String($body.find("#cite-namedref-select").val() ?? "");
+    var _$body$find$val3;
+    const choice = String((_$body$find$val3 = $body.find("#cite-namedref-select").val()) !== null && _$body$find$val3 !== void 0 ? _$body$find$val3 : "");
     if (CiteTB.lastnamedrefchoice === choice) {
       return;
     }
@@ -1505,8 +1533,9 @@ var refToolbar2 = ($body) => {
     }
     for (const ref of CiteTB.mainRefList) {
       if (!ref.shorttag && ref.refname === choice) {
+        var _ref$content;
         $body.find("#cite-nref-preview-label").show();
-        $body.find("#cite-namedref-preview").text(ref.content ?? "");
+        $body.find("#cite-namedref-preview").text((_ref$content = ref.content) !== null && _ref$content !== void 0 ? _ref$content : "");
         if (CiteTB.getOption("autoparse")) {
           CiteTB.nrefParseClick();
         } else {
@@ -1570,8 +1599,9 @@ var refToolbar2 = ($body) => {
     return s.replace(/\s/g, "-").replace(/'/g, String.raw`\'`).replace(/"/g, String.raw`\"`);
   };
   CiteTB.getOpenTemplate = () => {
+    var _$$find$val;
     const dialogs = $body.find(".ui-dialog-content.ui-widget-content:visible");
-    const templatename = String($(dialogs[0]).find(".cite-template").val() ?? "");
+    const templatename = String((_$$find$val = $(dialogs[0]).find(".cite-template").val()) !== null && _$$find$val !== void 0 ? _$$find$val : "");
     return CiteTB.Templates[templatename];
   };
   refToolbarConfig();
@@ -1592,12 +1622,12 @@ var refToolbarBase = () => {
     // Script defaults
   });
   window.CiteTemplate = class CiteTemplate {
-    templatename;
-    shortform;
-    basic;
-    extra;
-    incrementables;
     constructor(templatename, shortform, basicfields, expandedfields) {
+      _defineProperty(this, "templatename", void 0);
+      _defineProperty(this, "shortform", void 0);
+      _defineProperty(this, "basic", void 0);
+      _defineProperty(this, "extra", void 0);
+      _defineProperty(this, "incrementables", void 0);
       this.templatename = templatename;
       this.shortform = shortform;
       this.basic = basicfields;

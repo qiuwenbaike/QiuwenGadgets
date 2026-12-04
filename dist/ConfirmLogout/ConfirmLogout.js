@@ -66,6 +66,7 @@ var clickListener = (openConfirmDialog, event) => {
   openConfirmDialog();
 };
 var addListener = ($element, openConfirmDialog) => {
+  var _$body$get;
   refreshEventListener($element, (event) => {
     clickListener(openConfirmDialog, event);
   });
@@ -90,7 +91,7 @@ var addListener = ($element, openConfirmDialog) => {
     observer.disconnect();
   };
   const mutationObserver = new MutationObserver(observerCallback);
-  mutationObserver.observe($body.get(0) ?? document.documentElement, {
+  mutationObserver.observe((_$body$get = $body.get(0)) !== null && _$body$get !== void 0 ? _$body$get : document.documentElement, {
     attributes: true,
     attributeFilter: ["class"]
   });

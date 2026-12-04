@@ -33,7 +33,7 @@ var foreignApi = (0, import_ext_gadget.initMwApi)("LoadRNRSCredentials", "https:
     return;
   }
   try {
-    var _foreignUserdata$quer;
+    var _foreignUserdata$quer, _foreignUserdata$quer2;
     const foreignUserdata = await foreignApi.get({
       action: "query",
       meta: "userinfo",
@@ -43,7 +43,7 @@ var foreignApi = (0, import_ext_gadget.initMwApi)("LoadRNRSCredentials", "https:
     const {
       groups,
       options
-    } = (foreignUserdata === null || foreignUserdata === void 0 || (_foreignUserdata$quer = foreignUserdata["query"]) === null || _foreignUserdata$quer === void 0 ? void 0 : _foreignUserdata$quer.userinfo) ?? {
+    } = (_foreignUserdata$quer = foreignUserdata === null || foreignUserdata === void 0 || (_foreignUserdata$quer2 = foreignUserdata["query"]) === null || _foreignUserdata$quer2 === void 0 ? void 0 : _foreignUserdata$quer2.userinfo) !== null && _foreignUserdata$quer !== void 0 ? _foreignUserdata$quer : {
       groups: [],
       options: {}
     };

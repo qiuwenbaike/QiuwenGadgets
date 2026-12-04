@@ -149,7 +149,8 @@ var setRedirectTextSuffix = (title, suffix, flag) => {
   if (flag_set) {
     pageWithRedirectTextSuffix[title] = [].concat(suffix);
   } else if (flag_append) {
-    pageWithRedirectTextSuffix[title] = (pageWithRedirectTextSuffix[title] ?? []).concat(suffix);
+    var _pageWithRedirectText;
+    pageWithRedirectTextSuffix[title] = ((_pageWithRedirectText = pageWithRedirectTextSuffix[title]) !== null && _pageWithRedirectText !== void 0 ? _pageWithRedirectText : []).concat(suffix);
   }
 };
 var ToolsRedirect = {
@@ -209,8 +210,9 @@ var ToolsRedirect = {
   },
   addRedirectTextSuffix(title, text) {
     if (title in pageWithRedirectTextSuffix) {
+      var _pageWithRedirectText2;
       text += `
-${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
+${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== null && _pageWithRedirectText2 !== void 0 ? _pageWithRedirectText2 : [])].join("\n")}`;
     }
     return text;
   },
@@ -611,11 +613,12 @@ ${[...new Set(pageWithRedirectTextSuffix[title] ?? [])].join("\n")}`;
     });
   },
   findRedirect(pagename) {
+    var _$body$find;
     const self = this;
     const frcDeferreds = [];
     const container = self.tabs.create.cont;
     const $body = $("body");
-    const $content = $body.find("#mw-content-text > div.mw-parser-output") ?? $body.find("#mw-content-text .mw-parser-output").first();
+    const $content = (_$body$find = $body.find("#mw-content-text > div.mw-parser-output")) !== null && _$body$find !== void 0 ? _$body$find : $body.find("#mw-content-text .mw-parser-output").first();
     const deferred = $.Deferred();
     let titles = [];
     self.loading(container);

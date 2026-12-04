@@ -1,6 +1,7 @@
-import {DEPLOY_USER_AGENT, MAX_CONCURRENCY} from '../constant';
+import {DEPLOY_USER_AGENT, DEPLOY_USE_PROXY, MAX_CONCURRENCY} from '../constant';
 import {FakeApi, fakeConfig} from './utils/deploy-test';
 import {__rootDir, prompt, readFileContent} from './utils/general-util';
+import {applyDeployProxy, maskProxyUrl, resolveDeployProxy} from './utils/proxy-util';
 import {
 	checkConfig,
 	deleteUnusedPages,
@@ -39,8 +40,14 @@ const apiQueue = new PQueue({
  * @param {boolean} [isTest=false] Run the deploy process in test mode or not
  * @param {string[]} [gadgetFilter=[]] Only deploy the given gadgets without affecting other gadgets,
  * including skipping global pages and the deletion of unused pages
+ * @param {boolean|string} [proxy=DEPLOY_USE_PROXY] Use the system proxy (`true`) or the given proxy address
  */
-const deploy = async (isSkipAsk = false, isTest = false, gadgetFilter: string[] = []) => {
+const deploy = async (
+	isSkipAsk = false,
+	isTest = false,
+	gadgetFilter: string[] = [],
+	proxy: boolean | string = DEPLOY_USE_PROXY
+) => {
 	// Note: The program may terminate due to an expected exception
 	const definitionText = readDefinition();
 
@@ -50,16 +57,33 @@ const deploy = async (isSkipAsk = false, isTest = false, gadgetFilter: string[] 
 		isCheckApiUrlOnly: true,
 	});
 
+	const proxySettings = isTest ? undefined : resolveDeployProxy(proxy);
+	if (proxySettings) {
+		console.log(
+			chalk.yellow(
+				`--- using the proxy ${chalk.bold(maskProxyUrl(proxySettings.url))} from ${proxySettings.source}`
+			)
+		);
+	}
+
 	const uncheckedApis = Object.entries(config).map<Api>(([site, credentials]) => {
+		const apiInstance = isTest
+			? (new FakeApi(credentials) as Mwn)
+			: new Mwn({
+					...credentials,
+					maxRetries: 10,
+					userAgent: DEPLOY_USER_AGENT,
+				});
+
+		if (!isTest && proxySettings && !applyDeployProxy(apiInstance, proxySettings)) {
+			console.log(
+				chalk.yellow(`    [${chalk.bold(site)}] bypassed by the proxy exceptions, connecting directly.`)
+			);
+		}
+
 		return {
 			site,
-			apiInstance: isTest
-				? (new FakeApi(credentials) as Mwn)
-				: new Mwn({
-						...credentials,
-						maxRetries: 10,
-						userAgent: DEPLOY_USER_AGENT,
-					}),
+			apiInstance,
 		};
 	});
 

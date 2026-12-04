@@ -231,7 +231,8 @@ var adjustSpacing = (element) => {
     const nextSibling = getNextVisibleSibling(child);
     let testString = getNodeText(child);
     if (nextSibling) {
-      testString += getNodeText(nextSibling)[0] ?? "";
+      var _getNodeText$;
+      testString += (_getNodeText$ = getNodeText(nextSibling)[0]) !== null && _getNodeText$ !== void 0 ? _getNodeText$ : "";
     }
     const indexes = [];
     const regexTextNodeData = new RegExp(REGEX_STR_INTER_SCRIPT, "g");

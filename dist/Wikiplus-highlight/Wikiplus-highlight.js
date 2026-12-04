@@ -87,7 +87,7 @@ var init_core = __esm({
     };
     isDoc = (title) => title.endsWith("/doc");
     getModeFromTitle = (title, pageName, nsid, contentmodel, id) => {
-      var _t$getExtension;
+      var _ref, _EXTS$get, _t$getExtension$toLow, _t$getExtension;
       if (id && pageName === title) {
         return [contentmodel.toLowerCase(), nsid];
       }
@@ -95,7 +95,7 @@ var init_core = __esm({
       if (ns % 2 || isDoc(title)) {
         return ["wikitext", ns];
       }
-      const mode = EXTS.get(((_t$getExtension = t.getExtension()) === null || _t$getExtension === void 0 ? void 0 : _t$getExtension.toLowerCase()) ?? "") ?? NAMESPACES[ns] ?? "wikitext";
+      const mode = (_ref = (_EXTS$get = EXTS.get((_t$getExtension$toLow = (_t$getExtension = t.getExtension()) === null || _t$getExtension === void 0 ? void 0 : _t$getExtension.toLowerCase()) !== null && _t$getExtension$toLow !== void 0 ? _t$getExtension$toLow : "")) !== null && _EXTS$get !== void 0 ? _EXTS$get : NAMESPACES[ns]) !== null && _ref !== void 0 ? _ref : "wikitext";
       return [mode === "css" && ![2, 8, 2300].includes(ns) ? "sanitized-css" : mode, ns];
     };
     getModeFromValue = async (value) => {
@@ -167,9 +167,9 @@ var init_core = __esm({
       return false;
     };
     renderEditor = async (target, setting) => {
-      var _cm$view;
+      var _cm$view$dom, _cm$view;
       const cm = await CodeMirror6.fromTextArea(target, ...setting ? ["json"] : await getModeFromValue(target.value));
-      (((_cm$view = cm.view) === null || _cm$view === void 0 ? void 0 : _cm$view.dom) ?? cm.editor.getDomNode()).id = "Wikiplus-CodeMirror";
+      ((_cm$view$dom = (_cm$view = cm.view) === null || _cm$view === void 0 ? void 0 : _cm$view.dom) !== null && _cm$view$dom !== void 0 ? _cm$view$dom : cm.editor.getDomNode()).id = "Wikiplus-CodeMirror";
       if (!setting) {
         if (cm.editor) {
           cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => {

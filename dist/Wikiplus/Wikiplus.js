@@ -38,6 +38,23 @@
 "use strict";
 
 // dist/Wikiplus/Wikiplus.js
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
   if (err) throw err[0];
@@ -58,8 +75,11 @@ var constants_default;
 var init_constants = __esm({
   "src/Wikiplus/modules/utils/constants.ts"() {
     "use strict";
-    Constants = class {
-      version = "4.1.0";
+    Constants = class Constants {
+      constructor() {
+        _defineProperty(this, "version", "4.1.0");
+        _defineProperty(this, "userAgent", `Qiuwen/1.1 Wikiplus/${this.version} (${this.wikiId})`);
+      }
       get isArticle() {
         return window.mw.config.get("wgIsArticle");
       }
@@ -93,7 +113,6 @@ var init_constants = __esm({
       get wikiId() {
         return window.mw.config.get("wgWikiID");
       }
-      userAgent = `Qiuwen/1.1 Wikiplus/${this.version} (${this.wikiId})`;
     };
     constants_default = new Constants();
   }
@@ -104,11 +123,11 @@ var i18n_default;
 var init_i18n = __esm({
   "src/Wikiplus/modules/utils/i18n.ts"() {
     "use strict";
-    I18n = class {
-      language;
-      i18nData = {};
-      sessionUpdateLog = [];
+    I18n = class I18n {
       constructor() {
+        _defineProperty(this, "language", void 0);
+        _defineProperty(this, "i18nData", {});
+        _defineProperty(this, "sessionUpdateLog", []);
         let language;
         try {
           language = JSON.parse(localStorage["Wikiplus_Settings"])["language"] || navigator.language.toLowerCase();
@@ -178,10 +197,10 @@ var init_log = __esm({
   "src/Wikiplus/modules/utils/log.ts"() {
     "use strict";
     init_i18n();
-    WikiplusError = class extends Error {
-      code;
+    WikiplusError = class WikiplusError extends Error {
       constructor(message, code) {
         super(message);
+        _defineProperty(this, "code", void 0);
         this.code = code;
       }
     };
@@ -351,8 +370,10 @@ var init_wiki = __esm({
     init_i18n();
     init_requests();
     init_unwrap();
-    Wiki = class {
-      pageInfoCache = {};
+    Wiki = class Wiki {
+      constructor() {
+        _defineProperty(this, "pageInfoCache", {});
+      }
       /**
        * 获得 Edit Token
        * Get Edit Token
@@ -580,15 +601,7 @@ var init_page = __esm({
     "use strict";
     init_log();
     init_wiki();
-    Page = class {
-      timestamp = "";
-      editToken = "";
-      title;
-      revisionId;
-      inited = false;
-      isNewPage = false;
-      contentmodel = "wikitext";
-      sectionCache = {};
+    Page = class Page {
       /**
        * @param {Object} params
        * @param {string} params.title 页面标题 Page Name (optional)
@@ -598,6 +611,14 @@ var init_page = __esm({
         title,
         revisionId = 0
       }) {
+        _defineProperty(this, "timestamp", "");
+        _defineProperty(this, "editToken", "");
+        _defineProperty(this, "title", void 0);
+        _defineProperty(this, "revisionId", void 0);
+        _defineProperty(this, "inited", false);
+        _defineProperty(this, "isNewPage", false);
+        _defineProperty(this, "contentmodel", "wikitext");
+        _defineProperty(this, "sectionCache", {});
         this.title = title;
         this.revisionId = revisionId;
         this.isNewPage = !revisionId;
@@ -818,9 +839,11 @@ var init_ui = __esm({
     init_i18n();
     init_helpers();
     init_sleep();
-    UI = class {
-      quickEditPanelVisible = false;
-      scrollTop = 0;
+    UI = class UI {
+      constructor() {
+        _defineProperty(this, "quickEditPanelVisible", false);
+        _defineProperty(this, "scrollTop", 0);
+      }
       /**
        * 创建居中对话框
        *
@@ -1029,9 +1052,10 @@ var init_ui = __esm({
               href: "javascript:void(0)",
               class: "Wikiplus-Edit-EveryWhereBtn"
             }).text(`(${i18n_default.translate("quickedit_sectionbtn")})`).on("click", () => {
+              var _Number$parseInt;
               onClick({
                 targetPageName: params["title"],
-                sectionNumber: Number.parseInt(params["section"], 10) ?? -1
+                sectionNumber: (_Number$parseInt = Number.parseInt(params["section"], 10)) !== null && _Number$parseInt !== void 0 ? _Number$parseInt : -1
               });
             }));
           }

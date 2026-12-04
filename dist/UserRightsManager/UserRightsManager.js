@@ -185,7 +185,7 @@ var markAsDone = ({
     wgPageName,
     wgUserName
   } = mw.config.get();
-  const sectionNode = document.getElementById(`User:${userName.replace(/"/g, ".22").replace(/ /g, "_")}${index ?? ""}`);
+  const sectionNode = document.getElementById(`User:${userName.replace(/"/g, ".22").replace(/ /g, "_")}${index !== null && index !== void 0 ? index : ""}`);
   if (!sectionNode) {
     throw new Error("markAsDone: unable to locate the section heading");
   }
@@ -280,6 +280,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
   setup(__props, {
     expose: __expose
   }) {
+    var _getPermissionNames;
     __expose();
     const props = __props;
     const open = (0, import_vue2.ref)(true);
@@ -290,7 +291,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     const closingRemarks = (0, import_vue2.ref)("{{done}}——~~~~");
     const watchTalkPage = (0, import_vue2.ref)(false);
     const rightLog = (0, import_vue2.ref)(uls("获取中", "取得中"));
-    const permissionName = getPermissionNames(props.permission) ?? "";
+    const permissionName = (_getPermissionNames = getPermissionNames(props.permission)) !== null && _getPermissionNames !== void 0 ? _getPermissionNames : "";
     const permissionTemplate = getPermissionTemplate(props.permission);
     const logUrl = mw.util.getUrl("Special:Log/rights", {
       type: "rights",

@@ -182,24 +182,25 @@ var initI18nMethods = () => {
       return elect(candidates, wgUserLanguage);
     },
     vary: (candidates) => {
-      return elect(candidates, wgUserVariant ?? wgContentLanguage);
+      return elect(candidates, wgUserVariant !== null && wgUserVariant !== void 0 ? wgUserVariant : wgContentLanguage);
     }
   };
   return i18nMethods2;
 };
 //! src/i18n/modules/initShims.ts
 var toCandidates = (candidates) => {
+  var _ref, _ref2, _ref3, _ref4, _ref5, _ref6, _ref7, _ref8, _ref9, _ref0, _ref1, _ref10, _ref11, _ref12;
   const [rawHans, rawHant, rawCn, rawTw, rawHk, rawSg, rawZh, rawMo, rawMy, rawEn] = candidates;
-  const zh = String(rawZh ?? rawHans ?? rawHant ?? rawCn ?? rawTw ?? rawHk ?? rawSg ?? rawMo ?? rawMy ?? rawEn);
-  const hans = String(rawHans ?? rawCn ?? rawSg ?? rawMy ?? zh);
-  const hant = String(rawHant ?? rawTw ?? rawHk ?? rawMo ?? zh);
-  const cn = String(rawCn ?? hans);
-  const sg = String(rawSg ?? hans);
-  const tw = String(rawTw ?? hant);
-  const hk = String(rawHk ?? hant);
-  const mo = String(rawMo ?? hant);
-  const my = String(rawMy ?? hant);
-  const en = String(rawEn ?? zh);
+  const zh = String((_ref = (_ref2 = (_ref3 = (_ref4 = (_ref5 = (_ref6 = (_ref7 = (_ref8 = rawZh !== null && rawZh !== void 0 ? rawZh : rawHans) !== null && _ref8 !== void 0 ? _ref8 : rawHant) !== null && _ref7 !== void 0 ? _ref7 : rawCn) !== null && _ref6 !== void 0 ? _ref6 : rawTw) !== null && _ref5 !== void 0 ? _ref5 : rawHk) !== null && _ref4 !== void 0 ? _ref4 : rawSg) !== null && _ref3 !== void 0 ? _ref3 : rawMo) !== null && _ref2 !== void 0 ? _ref2 : rawMy) !== null && _ref !== void 0 ? _ref : rawEn);
+  const hans = String((_ref9 = (_ref0 = (_ref1 = rawHans !== null && rawHans !== void 0 ? rawHans : rawCn) !== null && _ref1 !== void 0 ? _ref1 : rawSg) !== null && _ref0 !== void 0 ? _ref0 : rawMy) !== null && _ref9 !== void 0 ? _ref9 : zh);
+  const hant = String((_ref10 = (_ref11 = (_ref12 = rawHant !== null && rawHant !== void 0 ? rawHant : rawTw) !== null && _ref12 !== void 0 ? _ref12 : rawHk) !== null && _ref11 !== void 0 ? _ref11 : rawMo) !== null && _ref10 !== void 0 ? _ref10 : zh);
+  const cn = String(rawCn !== null && rawCn !== void 0 ? rawCn : hans);
+  const sg = String(rawSg !== null && rawSg !== void 0 ? rawSg : hans);
+  const tw = String(rawTw !== null && rawTw !== void 0 ? rawTw : hant);
+  const hk = String(rawHk !== null && rawHk !== void 0 ? rawHk : hant);
+  const mo = String(rawMo !== null && rawMo !== void 0 ? rawMo : hant);
+  const my = String(rawMy !== null && rawMy !== void 0 ? rawMy : hant);
+  const en = String(rawEn !== null && rawEn !== void 0 ? rawEn : zh);
   return {
     en,
     zh,
