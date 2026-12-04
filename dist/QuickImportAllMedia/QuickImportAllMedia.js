@@ -49,7 +49,7 @@ var parse = async (page) => {
   return response;
 };
 var getElements = (element) => {
-  return [...element.querySelectorAll("a[href^='/wiki/File:']"), ...element.querySelectorAll("a[href*='title=File:']")];
+  return [...element.querySelectorAll("a[href*='File:']")];
 };
 var getElementsFromParse = async (titles) => {
   const fileNamesFromParse = [];

@@ -49,10 +49,25 @@ var checkRedirect = () => {
         if (!title) {
           continue;
         }
-        titles[titles.length] = title;
-        (0, import_ext_gadget.setRedirectTextSuffix)(title, "{{学名重定向}}");
+        const {
+          textContent
+        } = element;
+        let {
+          previousSibling: previousNode
+        } = element;
+        if (previousNode && REGEX_COLON.test(previousNode.textContent ?? "")) {
+          previousNode = previousNode.previousSibling;
+        }
+        if (previousNode && REGEX_PREFIX.test(previousNode.textContent ?? "")) {
+          const title = textContent === null || textContent === void 0 ? void 0 : textContent.trim();
+          if (!title) {
+            continue;
+          }
+          titles[titles.length] = title;
+          (0, import_ext_gadget.setRedirectTextSuffix)(title, "{{学名重定向}}");
+        }
       }
-    }
+    });
     return [...new Set(titles)];
   });
 };

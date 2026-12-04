@@ -255,6 +255,17 @@ function assert(value, valueName) {
 }
 //! src/NoteTA/modules/util/convertCollapsibles.ts
 var import_ext_gadget3 = require("ext.gadget.Util");
+var HEADING_SELECTOR = ":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6";
+var getCollapsibleHeading = (collapsible) => {
+  const wrapper = collapsible.querySelector(":scope > .mw-heading");
+  if (wrapper) {
+    const wrappedHeading = wrapper.querySelector(`${HEADING_SELECTOR}, :scope > .mw-headline`);
+    if (wrappedHeading) {
+      return wrappedHeading;
+    }
+  }
+  return collapsible.querySelector(`${HEADING_SELECTOR}, :scope > .mw-collapsible-heading, :scope > dl, :scope > dt`);
+};
 var convertCollapsibles = (html) => {
   const template = document.createElement("template");
   template.innerHTML = html;
@@ -273,12 +284,19 @@ var convertCollapsibles = (html) => {
       }
     }
     const summary = document.createElement("summary");
-    const heading = collapsible.querySelector(":scope > .mw-collapsible-heading, :scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6, :scope > dl, :scope > dt");
+    const heading = getCollapsibleHeading(collapsible);
     if (heading) {
+      if (!summary.id && heading.id && !heading.querySelector(".mw-headline[id]")) {
+        summary.id = heading.id;
+      }
       while (heading.firstChild) {
         summary.append(heading.firstChild);
       }
+      const wrapper = heading.closest(".mw-heading");
       heading.remove();
+      if ((wrapper === null || wrapper === void 0 ? void 0 : wrapper.parentElement) === collapsible) {
+        wrapper.remove();
+      }
     } else {
       summary.textContent = getMessage("ExpandCollapse");
     }
@@ -287,6 +305,8 @@ var convertCollapsibles = (html) => {
   }
   return template.innerHTML;
 };
+//! src/NoteTA/modules/viewer.ts
+var import_ext_gadget4 = require("ext.gadget.Util");
 //! src/NoteTA/modules/initViewMap.ts
 var viewerMap = /* @__PURE__ */ new Map();
 //! src/NoteTA/modules/viewer.ts
@@ -368,6 +388,7 @@ var getViewer = ($body, hash) => {
         void titleDeferred.resolve();
       } else {
         parseWikitext(`{{noteTA/multititle|${actualTitle}}}`, {
+          ...(0, import_ext_gadget4.getLegacyParserParams)(),
           title: actualTitle,
           variant: "zh"
         }).then((resultHtml) => {
@@ -481,6 +502,7 @@ var getViewer = ($body, hash) => {
       this.state.errors = [];
       this.state.retryable = false;
       NoteTAViewer.getNoteTAParseText().then((wikitext) => parseWikitext(wikitext, {
+        ...(0, import_ext_gadget4.getLegacyParserParams)(),
         title: "Template:CGroup/-",
         variant: wgUserVariant
       })).then((parsedHtml) => {
@@ -567,7 +589,7 @@ var initGlobalMethods = ($body) => {
   return globalMethods;
 };
 //! src/NoteTA/NoteTA.ts
-var import_ext_gadget4 = require("ext.gadget.Util");
+var import_ext_gadget5 = require("ext.gadget.Util");
 //! src/NoteTA/modules/util/generatePortletLink.ts
 var generatePortletLink = (hash) => {
   if (!portletId) {
@@ -618,7 +640,7 @@ mw.hook("wikipage.content").add(function noteTA($content) {
       $element = $portletLink;
     }
     const openerListener = (event) => {
-      if (!(0, import_ext_gadget4.checkA11yConfirmKey)(event)) {
+      if (!(0, import_ext_gadget5.checkA11yConfirmKey)(event)) {
         return;
       }
       event.preventDefault();

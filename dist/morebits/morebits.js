@@ -3503,6 +3503,9 @@ var WikiPreview = class WikiPreview2 {
         return;
       }
       previewbox.innerHTML = html;
+      for (const section of previewbox.querySelectorAll("section[data-mw-section-id]")) {
+        section.replaceWith(...section.childNodes);
+      }
       mw.loader.load(response.parse.modulestyles);
       mw.loader.load(response.parse.modules);
       $(previewbox).find("a").attr("target", "_blank").attr("rel", "noopener noreferrer");

@@ -5102,6 +5102,12 @@ class WikiPreview {
 				return;
 			}
 			previewbox.innerHTML = html;
+			// Parsoid previews wrap content in <section data-mw-section-id>; the
+			// legacy parser (MW 1.43 default) does not. Unwrap only the Parsoid
+			// wrappers so template-authored <section> elements stay intact.
+			for (const section of previewbox.querySelectorAll<HTMLElement>('section[data-mw-section-id]')) {
+				section.replaceWith(...section.childNodes);
+			}
 			mw.loader.load(response.parse.modulestyles);
 			mw.loader.load(response.parse.modules);
 			// this makes links open in new tab

@@ -43,29 +43,34 @@ var checkRedirect = () => {
   (0, import_ext_gadget.findRedirectCallback)((pageName, $content) => {
     const titles = [];
     let surname;
-    for (const element of $content.find("> p > b")) {
-      const {
-        previousSibling,
-        textContent
-      } = element;
-      if (!previousSibling || !textContent) {
-        continue;
-      }
-      const {
-        textContent: textContent2
-      } = previousSibling;
-      if (!textContent2) {
-        continue;
-      }
-      if (REGEX_PREFIX.test(textContent2)) {
-        const name = textContent.trim();
-        if (!name || textContent === pageName) {
+    (0, import_ext_gadget.forEachTopLevelParagraph)($content, (paragraph) => {
+      for (let element = paragraph.firstElementChild; element; element = element.nextElementSibling) {
+        if (element.tagName !== "B") {
           continue;
         }
-        surname || (surname = findSurname(pageName));
-        titles[titles.length] = surname + name;
+        const {
+          previousSibling,
+          textContent
+        } = element;
+        if (!previousSibling || !textContent) {
+          continue;
+        }
+        const {
+          textContent: textContent2
+        } = previousSibling;
+        if (!textContent2) {
+          continue;
+        }
+        if (REGEX_PREFIX.test(textContent2)) {
+          const name = textContent.trim();
+          if (!name || textContent === pageName) {
+            continue;
+          }
+          surname || (surname = findSurname(pageName));
+          titles[titles.length] = surname + name;
+        }
       }
-    }
+    });
     return [...new Set(titles)];
   });
 };

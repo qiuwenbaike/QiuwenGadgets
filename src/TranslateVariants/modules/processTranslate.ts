@@ -1,6 +1,7 @@
 import {Langs, nameOfLangs} from './constant';
 import {TranslationResult} from './types';
 import {api} from './util/api';
+import {getLegacyParserParams} from 'ext.gadget.Util';
 import {notify} from './util/notify';
 import {translate} from './util/translate';
 
@@ -34,10 +35,18 @@ const processTranslate = async ({
 			const contentID = 'TranslateVariants-content';
 			let content: string;
 			try {
-				content = await api.parse(`{{NoteTA|G1=IT|G2=MediaWiki}}<div id="${contentID}">${pageContent}</div>`, {
+				// `uselang` only localises interface messages; `variant` selects the
+				// content conversion. `zh` is the no-conversion variant and is valid.
+				const parseParams: ApiParseParams = {
+					...getLegacyParserParams(),
 					action: 'parse',
 					uselang: lang,
-				});
+					variant: lang,
+				};
+				content = await api.parse(
+					`{{NoteTA|G1=IT|G2=MediaWiki}}<div id="${contentID}">${pageContent}</div>`,
+					parseParams
+				);
 			} catch (error) {
 				notify(translate('解析$1时发生错误：', '解析$1時發生錯誤：').replace('$1', lang) + error);
 				continue;

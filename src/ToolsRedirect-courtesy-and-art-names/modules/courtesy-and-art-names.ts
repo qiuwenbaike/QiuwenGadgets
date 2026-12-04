@@ -1,4 +1,4 @@
-import {findRedirectCallback} from 'ext.gadget.ToolsRedirect';
+import {findRedirectCallback, forEachTopLevelParagraph} from 'ext.gadget.ToolsRedirect';
 
 const checkRedirect = (): void => {
 	const REGEX_PREFIX = /([；，]?[一又]?[字号號]\s)*$/;
@@ -83,28 +83,34 @@ const checkRedirect = (): void => {
 		const titles: string[] = [];
 
 		let surname: string | undefined;
-		for (const element of $content.find('> p > b')) {
-			const {previousSibling, textContent} = element;
-			if (!previousSibling || !textContent) {
-				continue;
-			}
-
-			const {textContent: textContent2} = previousSibling;
-			if (!textContent2) {
-				continue;
-			}
-
-			if (REGEX_PREFIX.test(textContent2)) {
-				const name: string | undefined = textContent.trim();
-				if (!name || textContent === pageName) {
+		forEachTopLevelParagraph($content, (paragraph: HTMLParagraphElement): void => {
+			for (let element = paragraph.firstElementChild; element; element = element.nextElementSibling) {
+				if (element.tagName !== 'B') {
 					continue;
 				}
 
-				surname ||= findSurname(pageName);
+				const {previousSibling, textContent} = element;
+				if (!previousSibling || !textContent) {
+					continue;
+				}
 
-				titles[titles.length] = surname + name; // Replace Array#push to avoid core-js polyfilling
+				const {textContent: textContent2} = previousSibling;
+				if (!textContent2) {
+					continue;
+				}
+
+				if (REGEX_PREFIX.test(textContent2)) {
+					const name: string | undefined = textContent.trim();
+					if (!name || textContent === pageName) {
+						continue;
+					}
+
+					surname ||= findSurname(pageName);
+
+					titles[titles.length] = surname + name; // Replace Array#push to avoid core-js polyfilling
+				}
 			}
-		}
+		});
 
 		return [...new Set(titles)]; // Replace Set with uniqueArray, avoiding core-js polyfilling
 	});

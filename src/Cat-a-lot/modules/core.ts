@@ -27,6 +27,7 @@ import type {MessageKey, Setting} from './types';
 import {DEFAULT_MESSAGES} from './messages';
 import {api} from './api';
 import {getCachedKeys} from './getCachedKeys';
+import {getLegacyParserParams} from 'ext.gadget.Util';
 
 const {wgCanonicalSpecialPageName, wgFormattedNamespaces, wgNamespaceIds, wgNamespaceNumber, wgTitle} = mw.config.get();
 
@@ -414,6 +415,7 @@ const catALot = async ($body: JQuery<HTMLBodyElement>): Promise<void> => {
 			}
 			const results: string[] = [category];
 			const params: ApiParseParams = {
+				...getLegacyParserParams(),
 				action: 'parse',
 				format: 'json',
 				formatversion: '2',

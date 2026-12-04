@@ -54,6 +54,8 @@ var nameOfLangs = {
   "zh-mo": "中國澳門繁體",
   "zh-tw": "中國臺灣繁體"
 };
+//! src/TranslateVariants/modules/processTranslate.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/TranslateVariants/modules/util/translate.ts
 var import_ext_gadget2 = require("ext.gadget.i18n");
 var translate = (simplified, traditional, en) => (0, import_ext_gadget2.localize)({
@@ -86,10 +88,13 @@ var processTranslate = async ({
       const contentID = "TranslateVariants-content";
       let content;
       try {
-        content = await api.parse(`{{NoteTA|G1=IT|G2=MediaWiki}}<div id="${contentID}">${pageContent}</div>`, {
+        const parseParams = {
+          ...(0, import_ext_gadget3.getLegacyParserParams)(),
           action: "parse",
-          uselang: lang
-        });
+          uselang: lang,
+          variant: lang
+        };
+        content = await api.parse(`{{NoteTA|G1=IT|G2=MediaWiki}}<div id="${contentID}">${pageContent}</div>`, parseParams);
       } catch (error) {
         notify(translate("解析$1时发生错误：", "解析$1時發生錯誤：").replace("$1", lang) + error);
         continue;
@@ -402,7 +407,7 @@ TranslateVariantsView_default.__scopeId = "data-v-d8df68b9";
 var TranslateVariantsView_default2 = TranslateVariantsView_default;
 //! src/TranslateVariants/TranslateVariants.ts
 var import_vue4 = require("vue");
-var import_ext_gadget3 = require("ext.gadget.Util");
+var import_ext_gadget4 = require("ext.gadget.Util");
 //! src/TranslateVariants/modules/getLangQueue.ts
 var getLangQueue = () => {
   const runLangs = prompt(translate("转换以下语言（以逗号隔开）：", "轉換以下語言（以逗號隔開）："), langs.join(","));
@@ -411,7 +416,7 @@ var getLangQueue = () => {
   return langQueue;
 };
 //! src/TranslateVariants/TranslateVariants.ts
-void (0, import_ext_gadget3.getBody)().then(($body) => {
+void (0, import_ext_gadget4.getBody)().then(($body) => {
   const {
     wgPageName
   } = mw.config.get();

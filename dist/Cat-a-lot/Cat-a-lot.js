@@ -328,6 +328,7 @@ var getCachedKeys = () => {
   return variantCache;
 };
 //! src/Cat-a-lot/modules/core.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 var {
   wgCanonicalSpecialPageName,
   wgFormattedNamespaces,
@@ -583,6 +584,7 @@ var catALot = async ($body) => {
       }
       const results = [category];
       const params = {
+        ...(0, import_ext_gadget2.getLegacyParserParams)(),
         action: "parse",
         format: "json",
         formatversion: "2",
@@ -1262,8 +1264,8 @@ var extendJQueryPrototype = () => {
   });
 };
 //! src/Cat-a-lot/Cat-a-lot.ts
-var import_ext_gadget2 = require("ext.gadget.Util");
-void (0, import_ext_gadget2.getBody)().then(($body) => {
+var import_ext_gadget3 = require("ext.gadget.Util");
+void (0, import_ext_gadget3.getBody)().then(($body) => {
   /*! jQuery checkboxShiftClick | CC-BY-SA-4.0 <https://qwbk.cc/H:CC-BY-SA-4.0> */
   extendJQueryPrototype();
   /*! Cat-a-lot messages | CC-BY-SA-4.0 <https://qwbk.cc/H:CC-BY-SA-4.0> */

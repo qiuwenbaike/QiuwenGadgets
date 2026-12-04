@@ -76,6 +76,7 @@ __export(Util_exports, {
   getBody: () => getBody,
   getHeadingEditSection: () => getHeadingEditSection,
   getHeadingId: () => getHeadingId,
+  getLegacyParserParams: () => getLegacyParserParams,
   getNearestPrecedingHeading: () => getNearestPrecedingHeading,
   initMwApi: () => initMwApi,
   scrollTop: () => scrollTop,
@@ -214,6 +215,19 @@ var getNearestPrecedingHeading = (element) => {
     }
   }
   return null;
+};
+//! src/Util/modules/actionParse.ts
+var getLegacyParserParams = () => {
+  const version = mw.config.get("wgVersion");
+  const match = /^(\d+)\.(\d+)/.exec(version);
+  if (!match) {
+    return {};
+  }
+  const major = Number(match[1] ?? 0);
+  const minor = Number(match[2] ?? 0);
+  return major > 1 || major === 1 && minor >= 45 ? {
+    parser: "legacy"
+  } : {};
 };
 //! src/Util/modules/mwUri.ts
 var MwUri = class extends URL {

@@ -805,30 +805,69 @@ const extractPageName = (link: JQuery<HTMLElement>): string | undefined => {
 	return getCanonicalTitle(title) + section;
 };
 
+const isImageLink = (link: JQuery<HTMLElement>): boolean =>
+	link.hasClass('image') || link.hasClass('mw-file-description') || link.hasClass('mw-file-source');
+
 /* Extract the page name from a link, as is */
 const extractPageNameRaw = (link: JQuery<HTMLElement>): string | null | undefined => {
-	const {wgScript, wgArticlePath} = mw.config.get();
-	if (link.hasClass('image')) {
+	const {wgArticlePath} = mw.config.get();
+	if (isImageLink(link)) {
 		return;
 	}
 	const href = link.attr('href');
+	if (!href || href.startsWith('#') || href.startsWith('?')) {
+		return;
+	}
+
+	// Keep the original absolute-path behavior first. This covers the MW 1.43
+	// default output and avoids parsing a URL for most links.
+	if (!link.hasClass('new')) {
+		const regexResult = new RegExp(`^${wgArticlePath.replace('$1', '(.*)')}$`).exec(href);
+		if (regexResult?.[1] !== undefined) {
+			return decodeURIComponent(regexResult[1]);
+		}
+	}
+
+	let url: URL;
+	try {
+		url = new URL(href, location.href);
+	} catch {
+		return;
+	}
+	if (url.host !== location.host) {
+		return;
+	}
+
+	const articlePath = new URL(wgArticlePath.replace('$1', ''), location.href).pathname;
+
 	if (link.hasClass('new')) {
-		// "Red" link
-		if (href && href.includes(wgScript)) {
-			return mw.util.getParamValue('title', href);
+		// "Red" link: Parsoid uses ./Foo?action=edit&redlink=1, while the legacy
+		// parser uses /w/index.php?title=Foo&action=edit&redlink=1.
+		const title = url.searchParams.get('title');
+		if (title) {
+			return title + decodeURIComponent(url.hash);
+		}
+		if (url.pathname.startsWith(articlePath)) {
+			return decodeURIComponent(url.pathname.slice(articlePath.length) + url.hash);
 		}
 		return;
 	}
-	if (!href) {
+
+	// Parsoid uses relative links (./Foo, ./../Foo).
+	if (!url.pathname.startsWith(articlePath)) {
 		return;
 	}
-	const regex = wgArticlePath.replace('$1', '(.*)');
-	const regexResult = new RegExp(`^${regex}$`).exec(href);
-	const pageName = regexResult?.[1];
-	if (pageName === undefined) {
-		return;
+	const pageName = url.pathname.slice(articlePath.length);
+	if (pageName) {
+		return decodeURIComponent(pageName + url.hash);
 	}
-	return decodeURIComponent(pageName);
+	if (wgArticlePath.includes('?')) {
+		const title = url.searchParams.get('title');
+		if (title) {
+			return title + decodeURIComponent(url.hash);
+		}
+	}
+	return undefined;
 };
 
 /* Check whether this is a disambiguation page */

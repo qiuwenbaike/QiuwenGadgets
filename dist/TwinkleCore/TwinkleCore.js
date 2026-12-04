@@ -3147,31 +3147,41 @@ friendlytag.callback = () => {
   if (currentMode === "article") {
     const presentTags = [];
     if (canRemove) {
-      const leadChildren = [];
-      for (const child of $body3.find(".mw-parser-output").children().toArray()) {
-        if (child.tagName === "SECTION") {
-          leadChildren.push(...child.children);
-        } else {
-          leadChildren.push(child);
-        }
-      }
-      for (const e of leadChildren) {
-        if (e.tagName === "H2") {
-          break;
-        }
-        const boxClass = e.classList[0];
-        if (boxClass && e.className.indexOf("box-") === 0) {
+      const collectTag = (element) => {
+        const boxClass = element.classList[0];
+        if (boxClass && element.className.indexOf("box-") === 0) {
           if (boxClass === "box-问题条目") {
-            $(e).find(".ambox").each((_index, element) => {
-              const amboxClass = element.classList[0];
+            $(element).find(".ambox").each((_index, ambox) => {
+              const amboxClass = ambox.classList[0];
               if (amboxClass && amboxClass.indexOf("box-") === 0) {
                 const boxTag = amboxClass.slice("box-".length).replace(/_/g, " ");
                 presentTags.push(boxTag);
               }
             });
-            continue;
+            return;
           }
           presentTags.push(boxClass.slice("box-".length).replace(/_/g, " "));
+        }
+      };
+      const isH2Boundary = (element) => element.tagName === "H2" || element.classList.contains("mw-heading2") || element.classList.contains("mw-heading") && element.querySelector(":scope > h2") !== null;
+      const visit = (parent) => {
+        for (let child = parent.firstElementChild; child; child = child.nextElementSibling) {
+          if (isH2Boundary(child)) {
+            return true;
+          }
+          if (child.tagName === "SECTION" && child.hasAttribute("data-mw-section-id")) {
+            if (visit(child)) {
+              return true;
+            }
+            continue;
+          }
+          collectTag(child);
+        }
+        return false;
+      };
+      for (const root of $body3.find(".mw-parser-output").toArray()) {
+        if (visit(root)) {
+          break;
         }
       }
       if (document.querySelectorAll(".box-Uncategorized").length) {

@@ -117,8 +117,8 @@
     max-width: 100%;
     height: auto;
   }
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > #toc,
-  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > #toc,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output #toc,
+  :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section #toc,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .floatleft,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output section > .floatleft,
   :not(.ve-activated) .ns-0 .mw-body-content .mw-parser-output > .mw-halign-left,

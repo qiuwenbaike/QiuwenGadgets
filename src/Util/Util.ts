@@ -6,6 +6,7 @@ export {delay} from './modules/delay';
 export {generateArray} from './modules/generateArray';
 export {getBody} from './modules/getBody';
 export {getHeadingEditSection, getHeadingId, getNearestPrecedingHeading} from './modules/sectionHeading';
+export {getLegacyParserParams} from './modules/actionParse';
 export {initMwApi} from './modules/initMwApi';
 export {MwUri} from './modules/mwUri';
 export {scrollTop} from './modules/scrollTop';

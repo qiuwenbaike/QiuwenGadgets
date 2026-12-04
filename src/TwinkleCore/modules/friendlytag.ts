@@ -307,41 +307,59 @@ friendlytag.callback = (): void => {
 			// Look for existing maintenance tags in the lead section and put them in array
 			// All tags are HTML table elements that are direct children of .mw-parser-output,
 			// except when they are within {{multiple issues}}
-			// The Parsoid parser wraps content blocks in <section> tags, so flatten one level
-			const leadChildren: Element[] = [];
-			for (const child of $body.find('.mw-parser-output').children().toArray()) {
-				if (child.tagName === 'SECTION') {
-					leadChildren.push(...child.children);
-				} else {
-					leadChildren.push(child);
-				}
-			}
-			for (const e of leadChildren) {
-				// break out on encountering the first heading, which means we are no
-				// longer in the lead section
-				if (e.tagName === 'H2') {
-					break;
-				}
+			// Parsoid wraps content blocks in <section data-mw-section-id> and headings in
+			// .mw-heading; walk those wrappers in place so the original `> ...` semantics
+			// are preserved without cloning the article DOM.
+			const collectTag = (element: Element): void => {
 				// The ability to remove tags depends on the template's {{ambox}} |name=
 				// parameter bearing the template's correct name (preferably) or a name that at
 				// least redirects to the actual name
 				// All tags have their first class name as "box-" + template name
-				const boxClass = e.classList[0];
-				if (boxClass && e.className.indexOf('box-') === 0) {
+				const boxClass = element.classList[0];
+				if (boxClass && element.className.indexOf('box-') === 0) {
 					if (boxClass === 'box-问题条目') {
-						$(e)
+						$(element)
 							.find('.ambox')
-							.each((_index, element) => {
-								const amboxClass = element.classList[0];
+							.each((_index, ambox) => {
+								const amboxClass = ambox.classList[0];
 								if (amboxClass && amboxClass.indexOf('box-') === 0) {
 									const boxTag = amboxClass.slice('box-'.length).replace(/_/g, ' ');
 									presentTags.push(boxTag);
 								}
 							});
-						continue;
+						return;
 					}
 
 					presentTags.push(boxClass.slice('box-'.length).replace(/_/g, ' '));
+				}
+			};
+
+			const isH2Boundary = (element: Element): boolean =>
+				element.tagName === 'H2' ||
+				element.classList.contains('mw-heading2') ||
+				(element.classList.contains('mw-heading') && element.querySelector(':scope > h2') !== null);
+
+			const visit = (parent: Element): boolean => {
+				for (let child = parent.firstElementChild; child; child = child.nextElementSibling) {
+					if (isH2Boundary(child)) {
+						return true;
+					}
+					if (child.tagName === 'SECTION' && child.hasAttribute('data-mw-section-id')) {
+						if (visit(child)) {
+							return true;
+						}
+						continue;
+					}
+					// A plain <section> emitted by a template is a normal lead child in
+					// MW 1.43; do not descend into it.
+					collectTag(child);
+				}
+				return false;
+			};
+
+			for (const root of $body.find('.mw-parser-output').toArray()) {
+				if (visit(root)) {
+					break;
 				}
 			}
 			// {{Uncategorized}} and {{Improve categories}} are usually placed at the end
