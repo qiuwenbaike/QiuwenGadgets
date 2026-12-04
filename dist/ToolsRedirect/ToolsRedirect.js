@@ -75,6 +75,7 @@ var SUFFIX_REPLACE = 1;
 var SUFFIX_SETDEFAULT = 2;
 var VARIANTS = ["zh-hans", "zh-hant", "zh-cn", "zh-hk", "zh-mo", "zh-sg", "zh-my", "zh-tw"];
 var CREATE_INTERVAL = 1e3;
+var PROGRESS_AUTO_CLOSE_DELAY = 1500;
 //! src/ToolsRedirect/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
 var api = (0, import_ext_gadget.initMwApi)(`ToolsRedirect/${version}`);
@@ -832,11 +833,28 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     const createContainer = (0, import_vue2.ref)();
     const createProgress = (0, import_vue2.ref)(null);
     const isProgressOpen = (0, import_vue2.ref)(false);
+    let closeProgressTimer;
+    const clearCloseProgressTimer = () => {
+      if (closeProgressTimer !== void 0) {
+        window.clearTimeout(closeProgressTimer);
+        closeProgressTimer = void 0;
+      }
+    };
     props.controller.onCreateProgress((progress) => {
       const isRunning = createProgress.value !== null && !createProgress.value.finished;
       createProgress.value = progress;
       if (progress && !isRunning) {
+        clearCloseProgressTimer();
         isProgressOpen.value = true;
+      }
+      if (progress !== null && progress !== void 0 && progress.finished) {
+        clearCloseProgressTimer();
+        if (progress.total && !progress.failedTitles.length) {
+          closeProgressTimer = window.setTimeout(() => {
+            closeProgressTimer = void 0;
+            isProgressOpen.value = false;
+          }, PROGRESS_AUTO_CLOSE_DELAY);
+        }
       }
     });
     const progressMax = (0, import_vue2.computed)(() => {
@@ -900,6 +918,11 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         void loadTab(activeTab.value);
       }
     });
+    (0, import_vue2.watch)(isProgressOpen, (open2) => {
+      if (!open2) {
+        clearCloseProgressTimer();
+      }
+    });
     const __returned__ = {
       props,
       isOpen,
@@ -908,6 +931,13 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       createContainer,
       createProgress,
       isProgressOpen,
+      get closeProgressTimer() {
+        return closeProgressTimer;
+      },
+      set closeProgressTimer(v) {
+        closeProgressTimer = v;
+      },
+      clearCloseProgressTimer,
       progressMax,
       progressValue,
       progressStatus,

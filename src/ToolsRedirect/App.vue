@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {CdxButton, CdxDialog, CdxProgressBar} from '@wikimedia/codex';
 import {computed, nextTick, ref, watch} from 'vue';
+import {PROGRESS_AUTO_CLOSE_DELAY} from './modules/constant';
 import type {RedirectCreateProgress} from './modules/types';
 import {ToolsRedirect} from './modules/core';
 import {getMessage} from './modules/util/getMessage';
@@ -16,13 +17,32 @@ const createContainer = ref<HTMLElement>();
 
 const createProgress = ref<RedirectCreateProgress | null>(null);
 const isProgressOpen = ref(false);
+let closeProgressTimer: number | undefined;
+
+const clearCloseProgressTimer = (): void => {
+	if (closeProgressTimer !== undefined) {
+		window.clearTimeout(closeProgressTimer);
+		closeProgressTimer = undefined;
+	}
+};
 
 props.controller.onCreateProgress((progress) => {
 	// Only open the dialog when a new creation starts, so that closing it while running does not pop it up again
 	const isRunning = createProgress.value !== null && !createProgress.value.finished;
 	createProgress.value = progress;
 	if (progress && !isRunning) {
+		clearCloseProgressTimer();
 		isProgressOpen.value = true;
+	}
+	if (progress?.finished) {
+		clearCloseProgressTimer();
+		// Close it automatically after a successful creation; keep it open when there is a failure list to read
+		if (progress.total && !progress.failedTitles.length) {
+			closeProgressTimer = window.setTimeout(() => {
+				closeProgressTimer = undefined;
+				isProgressOpen.value = false;
+			}, PROGRESS_AUTO_CLOSE_DELAY);
+		}
 	}
 });
 
@@ -96,6 +116,12 @@ watch(activeTab, (tab) => {
 watch(isOpen, (open) => {
 	if (open) {
 		void loadTab(activeTab.value);
+	}
+});
+
+watch(isProgressOpen, (open) => {
+	if (!open) {
+		clearCloseProgressTimer();
 	}
 });
 </script>
