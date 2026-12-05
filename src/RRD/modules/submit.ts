@@ -56,8 +56,11 @@ const submit = async (ids: string[], toHide: string, reason: string, otherReason
 		'|status = ',
 		`|article = ${wgPageName}`,
 		`|set = ${toHide}`,
-		`|reason = ${reason}${otherReasons}`,
+		`|reason = ${reason}`,
 	];
+	if (otherReasons) {
+		rrdArr[rrdArr.length] = `|reason2 = ${otherReasons}`;
+	}
 
 	for (const [index, id] of uniqueArray(ids).entries()) {
 		// Replace Set with uniqueArray, avoiding core-js polyfilling
