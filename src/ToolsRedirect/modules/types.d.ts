@@ -23,7 +23,16 @@ type MessageKey =
 	| 'toolsredirect-createtext-category'
 	| 'toolsredirect-createsummary'
 	| 'toolsredirect-errcycleredirect'
-	| 'toolsredirect-refresh';
+	| 'toolsredirect-refresh'
+	| 'toolsredirect-progresstitle'
+	| 'toolsredirect-progresswaiting'
+	| 'toolsredirect-progresscreating'
+	| 'toolsredirect-progressinterrupted'
+	| 'toolsredirect-progresscurrent'
+	| 'toolsredirect-progressdone'
+	| 'toolsredirect-progressfailed'
+	| 'toolsredirect-progressfailedlist'
+	| 'toolsredirect-progressclose';
 
 declare global {
 	interface Window {
@@ -45,6 +54,14 @@ type RedirectMethod = {
 	click?: (event: JQuery.ClickEvent) => void;
 };
 type RedirectLoaded = Record<string, boolean>;
+type RedirectCreateProgress = {
+	total: number;
+	done: number;
+	title: string;
+	failedTitles: string[];
+	finished: boolean;
+};
+type RedirectCreateProgressListener = (progress: RedirectCreateProgress | null) => void;
 
 interface ToolsRedirectApi {
 	variants: readonly string[];
@@ -55,6 +72,13 @@ interface ToolsRedirectApi {
 	create(pagenames: string[]): void;
 	addRedirectTextSuffix(title: string, text: string): string;
 	bulkEdit(titles: string[], text: string, summary: string): JQuery.Promise<unknown>;
+	bulkEditSequential(
+		titles: string[],
+		text: string,
+		summary: string,
+		onProgress?: (progress: RedirectCreateProgress) => void
+	): JQuery.Promise<string[]>;
+	onCreateProgress(listener: RedirectCreateProgressListener | null): void;
 	bulkEditByRegex(titles: string[], regex: RegExp, text: string, summary: string): JQuery.Promise<unknown>;
 	loadTabCont(tabname: RedirectTabName, callback: () => JQuery.Promise<unknown>, reload?: boolean): void;
 	loading(container: JQuery): void;
@@ -84,5 +108,7 @@ export type {
 	RedirectTab,
 	RedirectMethod,
 	RedirectLoaded,
+	RedirectCreateProgress,
+	RedirectCreateProgressListener,
 	ToolsRedirectApi,
 };
