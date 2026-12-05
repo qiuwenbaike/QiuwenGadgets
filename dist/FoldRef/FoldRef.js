@@ -120,11 +120,11 @@ var processElement = (element) => {
 var foldRef = () => {
   const $foldRef = document.querySelectorAll(".mw-references-wrap,.refbegin");
   for (const element of $foldRef) {
-    var _element$parentElemen, _element$parentElemen2;
+    var _element$parentElemen, _element$parentElemen2, _element$clientHeight;
     if ((_element$parentElemen = element.parentElement) !== null && _element$parentElemen !== void 0 && _element$parentElemen.classList.contains(refarea) || (_element$parentElemen2 = element.parentElement) !== null && _element$parentElemen2 !== void 0 && (_element$parentElemen2 = _element$parentElemen2.parentElement) !== null && _element$parentElemen2 !== void 0 && _element$parentElemen2.classList.contains(refarea)) {
       continue;
     }
-    const height = element.clientHeight ?? 0;
+    const height = (_element$clientHeight = element.clientHeight) !== null && _element$clientHeight !== void 0 ? _element$clientHeight : 0;
     if (!height || height <= window.innerHeight * 0.9) {
       continue;
     }

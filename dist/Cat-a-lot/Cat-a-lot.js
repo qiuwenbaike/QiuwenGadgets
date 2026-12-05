@@ -96,6 +96,23 @@
 
 // dist/Cat-a-lot/Cat-a-lot.js
 //! src/Cat-a-lot/options.json
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var apiTag = "Cat-a-lot";
 var targetNamespace = 14;
 var version = "6.0";
@@ -320,36 +337,9 @@ var {
   wgTitle
 } = mw.config.get();
 var catALot = async ($body) => {
+  var _CAL;
   /*! Cat-a-lot | CC-BY-SA-4.0 <https://qwbk.cc/H:CC-BY-SA-4.0> */
   class CAL {
-    static isSearchMode = false;
-    static MESSAGES = DEFAULT_MESSAGES;
-    static DEFAULT_SETTING = DEFAULT_SETTING;
-    static API_TAG = apiTag;
-    static TARGET_NAMESPACE = targetNamespace;
-    static CURRENT_CATEGROY = wgTitle;
-    static wgFormattedNamespaces = wgFormattedNamespaces;
-    static wgNamespaceIds = wgNamespaceIds;
-    static api = api;
-    static alreadyThere = [];
-    static connectionError = [];
-    static notFound = [];
-    static counterCurrent = 0;
-    static counterNeeded = 0;
-    static counterCat = 0;
-    static currentCategory = "";
-    static dialogHeight = 450;
-    static editToken = "";
-    static localCatName = wgFormattedNamespaces[CAL.TARGET_NAMESPACE];
-    static parentCats = [];
-    static subCats = [];
-    static settings = {};
-    static variantCache = {};
-    // Rate limiting: set to 1000 ms for ~1 request per second
-    static requestDelay = 1e3;
-    static requestQueue = [];
-    static processingQueue = false;
-    static lastStart = 0;
     static enqueueApiCall(fn) {
       return new Promise((resolve, reject) => {
         CAL.requestQueue.push({
@@ -385,20 +375,17 @@ var catALot = async ($body) => {
       }
       CAL.processingQueue = false;
     }
-    static $counter = $();
-    static $progressDialog = $();
-    static $labels = $();
-    static $selectedLabels = $();
-    $body;
-    $container;
-    $dataContainer;
-    $markCounter;
-    $resultList;
-    $searchInput;
-    $head;
-    $link;
-    resizeCleanup;
     constructor($body2) {
+      var _mw$util$getParamValu;
+      _defineProperty(this, "$body", void 0);
+      _defineProperty(this, "$container", void 0);
+      _defineProperty(this, "$dataContainer", void 0);
+      _defineProperty(this, "$markCounter", void 0);
+      _defineProperty(this, "$resultList", void 0);
+      _defineProperty(this, "$searchInput", void 0);
+      _defineProperty(this, "$head", void 0);
+      _defineProperty(this, "$link", void 0);
+      _defineProperty(this, "resizeCleanup", void 0);
       if (!mw.message("cat-a-lot-loading").parse()) {
         mw.messages.set(CAL.MESSAGES);
       }
@@ -407,11 +394,12 @@ var catALot = async ($body) => {
       const $container = $("<div>").addClass([CLASS_NAME, CLASS_NAME_CONTAINER, "noprint"]).append($("<div>").addClass(CLASS_NAME_CONTAINER_DATA).append($("<div>").addClass(CLASS_NAME_CONTAINER_DATA_MARK_COUNTER), $("<div>").addClass(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST), $("<div>").append($("<input>").addClass(CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT).attr({
         placeholder: CAL.msg("enter-name"),
         type: "text",
-        value: CAL.isSearchMode ? mw.util.getParamValue("search") ?? "" : ""
+        value: CAL.isSearchMode ? (_mw$util$getParamValu = mw.util.getParamValue("search")) !== null && _mw$util$getParamValu !== void 0 ? _mw$util$getParamValu : "" : ""
       }).on("keydown", (event) => {
         const $element = $(event.currentTarget);
         if (event.key === "Enter") {
-          const cat = `${$element.val()}`.trim() ?? "";
+          var _trim;
+          const cat = (_trim = `${$element.val()}`.trim()) !== null && _trim !== void 0 ? _trim : "";
           if (cat) {
             this.updateCats(cat);
           }
@@ -524,14 +512,16 @@ var catALot = async ($body) => {
       });
     }
     static initSettings() {
-      let catALotPrefs = window.CatALotPrefs ?? {};
+      var _window$CatALotPrefs;
+      let catALotPrefs = (_window$CatALotPrefs = window.CatALotPrefs) !== null && _window$CatALotPrefs !== void 0 ? _window$CatALotPrefs : {};
       const typeOfCatALotPrefs = typeof catALotPrefs;
       if (typeOfCatALotPrefs === "object" && !Array.isArray(catALotPrefs) || typeOfCatALotPrefs !== "object") {
         catALotPrefs = {};
       }
       for (const settingKey of Object.keys(CAL.DEFAULT_SETTING)) {
+        var _catALotPrefs$setting;
         const setting = CAL.DEFAULT_SETTING[settingKey];
-        CAL.settings[settingKey] = catALotPrefs[settingKey] ?? setting.default;
+        CAL.settings[settingKey] = (_catALotPrefs$setting = catALotPrefs[settingKey]) !== null && _catALotPrefs$setting !== void 0 ? _catALotPrefs$setting : setting.default;
         if (!setting.select_i18n) {
           continue;
         }
@@ -766,7 +756,7 @@ var catALot = async ($body) => {
       }
     }
     async editCategories(result, markedLabel, targetCategory, mode) {
-      var _page$revisions;
+      var _page$revisions, _page$starttimestamp, _revision$timestamp;
       const [markedLabelTitle, $markedLabel] = markedLabel;
       if (!(result !== null && result !== void 0 && result["query"])) {
         CAL.connectionError.push(markedLabelTitle);
@@ -786,15 +776,15 @@ var catALot = async ($body) => {
         throw new Error("[Cat-a-lot] No revision returned for the page");
       }
       originText = revision.slots.main.content;
-      starttimestamp = page.starttimestamp ?? 0;
-      timestamp = revision.timestamp ?? 0;
+      starttimestamp = (_page$starttimestamp = page.starttimestamp) !== null && _page$starttimestamp !== void 0 ? _page$starttimestamp : 0;
+      timestamp = (_revision$timestamp = revision.timestamp) !== null && _revision$timestamp !== void 0 ? _revision$timestamp : 0;
       const sourcecat = CAL.CURRENT_CATEGROY;
       const targeRegExp = await CAL.regexBuilder(targetCategory);
       const sourceCatRegExp = await CAL.regexBuilder(sourcecat);
       const matchedSource = CAL.findCategorySpelling(originText, sourceCatRegExp);
       const matchedTarget = CAL.findCategorySpelling(originText, targeRegExp);
-      const effectiveSource = matchedSource ?? sourcecat;
-      const effectiveTarget = matchedTarget ?? targetCategory;
+      const effectiveSource = matchedSource !== null && matchedSource !== void 0 ? matchedSource : sourcecat;
+      const effectiveTarget = matchedTarget !== null && matchedTarget !== void 0 ? matchedTarget : targetCategory;
       if (mode !== "remove" && targeRegExp.test(originText) && mode !== "move") {
         CAL.alreadyThere.push(markedLabelTitle);
         this.updateCounter();
@@ -836,7 +826,7 @@ var catALot = async ($body) => {
       }
       if (text === originText) {
         if (markedLabelTitle.startsWith("Template:") && (mode === "move" || mode === "copy")) {
-          var _docPage$revisions;
+          var _docPage$revisions$0$, _docPage$revisions, _CAL$findCategorySpel;
           const docTitle = `${markedLabelTitle}/doc`;
           const docResult = await CAL.doAPICallAsync({
             action: "query",
@@ -862,11 +852,11 @@ var catALot = async ($body) => {
             pages: docPages = []
           } = query;
           const [docPage] = docPages;
-          const docOriginText = (docPage === null || docPage === void 0 || (_docPage$revisions = docPage.revisions) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions[0]) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions.slots) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions.main) === null || _docPage$revisions === void 0 ? void 0 : _docPage$revisions.content) ?? "";
+          const docOriginText = (_docPage$revisions$0$ = docPage === null || docPage === void 0 || (_docPage$revisions = docPage.revisions) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions[0]) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions.slots) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions.main) === null || _docPage$revisions === void 0 ? void 0 : _docPage$revisions.content) !== null && _docPage$revisions$0$ !== void 0 ? _docPage$revisions$0$ : "";
           let docText = docOriginText;
           const docSourceCatRegExp = await CAL.regexBuilder(sourcecat);
           const docSourceSpelling = CAL.findCategorySpelling(docText, docSourceCatRegExp);
-          const docTargetSpelling = CAL.findCategorySpelling(docText, targeRegExp) ?? effectiveTarget;
+          const docTargetSpelling = (_CAL$findCategorySpel = CAL.findCategorySpelling(docText, targeRegExp)) !== null && _CAL$findCategorySpel !== void 0 ? _CAL$findCategorySpel : effectiveTarget;
           if (docSourceSpelling !== null) {
             if ((mode === "move" || mode === "copy") && await CAL.areSameCategoryVariant(sourcecat, targetCategory)) {
               CAL.alreadyThere.push(markedLabelTitle);
@@ -881,10 +871,10 @@ var catALot = async ($body) => {
             }
           }
           if (docText !== docOriginText) {
-            var _docPage$revisions2;
+            var _docPage$starttimesta, _docPage$revisions$0$2, _docPage$revisions2;
             text = docText;
-            const docStarttimestamp = (docPage === null || docPage === void 0 ? void 0 : docPage.starttimestamp) ?? 0;
-            const docTimestamp = (docPage === null || docPage === void 0 || (_docPage$revisions2 = docPage.revisions) === null || _docPage$revisions2 === void 0 || (_docPage$revisions2 = _docPage$revisions2[0]) === null || _docPage$revisions2 === void 0 ? void 0 : _docPage$revisions2.timestamp) ?? 0;
+            const docStarttimestamp = (_docPage$starttimesta = docPage === null || docPage === void 0 ? void 0 : docPage.starttimestamp) !== null && _docPage$starttimesta !== void 0 ? _docPage$starttimesta : 0;
+            const docTimestamp = (_docPage$revisions$0$2 = docPage === null || docPage === void 0 || (_docPage$revisions2 = docPage.revisions) === null || _docPage$revisions2 === void 0 || (_docPage$revisions2 = _docPage$revisions2[0]) === null || _docPage$revisions2 === void 0 ? void 0 : _docPage$revisions2.timestamp) !== null && _docPage$revisions$0$2 !== void 0 ? _docPage$revisions$0$2 : 0;
             try {
               await CAL.doAPICallAsync({
                 action: "edit",
@@ -962,8 +952,8 @@ var catALot = async ($body) => {
     }
     static getTitleFromLink(href) {
       try {
-        var _decodeURIComponent$m;
-        return (((_decodeURIComponent$m = decodeURIComponent(href ?? "").match(/wiki\/(.+?)(?:#.+)?$/)) === null || _decodeURIComponent$m === void 0 ? void 0 : _decodeURIComponent$m[1]) ?? "").replace(/_/g, " ");
+        var _decodeURIComponent$m, _decodeURIComponent$m2;
+        return ((_decodeURIComponent$m = (_decodeURIComponent$m2 = decodeURIComponent(href !== null && href !== void 0 ? href : "").match(/wiki\/(.+?)(?:#.+)?$/)) === null || _decodeURIComponent$m2 === void 0 ? void 0 : _decodeURIComponent$m2[1]) !== null && _decodeURIComponent$m !== void 0 ? _decodeURIComponent$m : "").replace(/_/g, " ");
       } catch {
         return "";
       }
@@ -1043,6 +1033,7 @@ var catALot = async ($body) => {
       }
     }
     showCategoryList() {
+      var _this$$container$widt, _$$width;
       this.$body.css("cursor", "");
       const currentCategories = [CAL.currentCategory];
       this.$resultList.empty();
@@ -1052,7 +1043,7 @@ var catALot = async ($body) => {
       this.createCatLinks("↓", CAL.subCats);
       this.$container.width("");
       this.$container.height("");
-      this.$container.width(Math.min((this.$container.width() ?? 0) * 1.1 + 15, ($(window).width() ?? 0) - 10));
+      this.$container.width(Math.min(((_this$$container$widt = this.$container.width()) !== null && _this$$container$widt !== void 0 ? _this$$container$widt : 0) * 1.1 + 15, ((_$$width = $(window).width()) !== null && _$$width !== void 0 ? _$$width : 0) - 10));
       this.$resultList.css({
         "max-height": `${CAL.dialogHeight}px`,
         height: ""
@@ -1199,6 +1190,38 @@ var catALot = async ($body) => {
       };
     }
   }
+  _CAL = CAL;
+  _defineProperty(CAL, "isSearchMode", false);
+  _defineProperty(CAL, "MESSAGES", DEFAULT_MESSAGES);
+  _defineProperty(CAL, "DEFAULT_SETTING", DEFAULT_SETTING);
+  _defineProperty(CAL, "API_TAG", apiTag);
+  _defineProperty(CAL, "TARGET_NAMESPACE", targetNamespace);
+  _defineProperty(CAL, "CURRENT_CATEGROY", wgTitle);
+  _defineProperty(CAL, "wgFormattedNamespaces", wgFormattedNamespaces);
+  _defineProperty(CAL, "wgNamespaceIds", wgNamespaceIds);
+  _defineProperty(CAL, "api", api);
+  _defineProperty(CAL, "alreadyThere", []);
+  _defineProperty(CAL, "connectionError", []);
+  _defineProperty(CAL, "notFound", []);
+  _defineProperty(CAL, "counterCurrent", 0);
+  _defineProperty(CAL, "counterNeeded", 0);
+  _defineProperty(CAL, "counterCat", 0);
+  _defineProperty(CAL, "currentCategory", "");
+  _defineProperty(CAL, "dialogHeight", 450);
+  _defineProperty(CAL, "editToken", "");
+  _defineProperty(CAL, "localCatName", wgFormattedNamespaces[_CAL.TARGET_NAMESPACE]);
+  _defineProperty(CAL, "parentCats", []);
+  _defineProperty(CAL, "subCats", []);
+  _defineProperty(CAL, "settings", {});
+  _defineProperty(CAL, "variantCache", {});
+  _defineProperty(CAL, "requestDelay", 1e3);
+  _defineProperty(CAL, "requestQueue", []);
+  _defineProperty(CAL, "processingQueue", false);
+  _defineProperty(CAL, "lastStart", 0);
+  _defineProperty(CAL, "$counter", $());
+  _defineProperty(CAL, "$progressDialog", $());
+  _defineProperty(CAL, "$labels", $());
+  _defineProperty(CAL, "$selectedLabels", $());
   if (wgNamespaceNumber === -1 && wgCanonicalSpecialPageName === "Search" || wgNamespaceNumber === targetNamespace) {
     if (wgNamespaceNumber === -1) {
       CAL.isSearchMode = true;

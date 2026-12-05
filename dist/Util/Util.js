@@ -191,21 +191,23 @@ var getHeadingId = (heading) => {
   return heading.id || ((_heading$querySelecto = heading.querySelector(".mw-headline")) === null || _heading$querySelecto === void 0 ? void 0 : _heading$querySelecto.id) || "";
 };
 var getHeadingEditSection = (heading) => {
+  var _heading$closest, _wrapper$querySelecto;
   const own = heading.querySelector(".mw-editsection");
   if (own) {
     return own;
   }
-  const wrapper = heading.closest(".mw-heading") ?? heading.parentElement;
-  return (wrapper === null || wrapper === void 0 ? void 0 : wrapper.querySelector(":scope > .mw-editsection")) ?? null;
+  const wrapper = (_heading$closest = heading.closest(".mw-heading")) !== null && _heading$closest !== void 0 ? _heading$closest : heading.parentElement;
+  return (_wrapper$querySelecto = wrapper === null || wrapper === void 0 ? void 0 : wrapper.querySelector(":scope > .mw-editsection")) !== null && _wrapper$querySelecto !== void 0 ? _wrapper$querySelecto : null;
 };
 var getNearestPrecedingHeading = (element) => {
   for (let current = element; current && current !== document.body; current = current.parentElement) {
     let sibling = current.previousElementSibling;
     while (sibling) {
+      var _at;
       if (sibling.matches(HEADINGS)) {
         return sibling;
       }
-      const nested = [...sibling.querySelectorAll(HEADINGS)].at(-1) ?? null;
+      const nested = (_at = [...sibling.querySelectorAll(HEADINGS)].at(-1)) !== null && _at !== void 0 ? _at : null;
       if (nested) {
         return nested;
       }
@@ -216,13 +218,14 @@ var getNearestPrecedingHeading = (element) => {
 };
 //! src/Util/modules/actionParse.ts
 var getLegacyParserParams = () => {
+  var _match$, _match$2;
   const version = mw.config.get("wgVersion");
   const match = /^(\d+)\.(\d+)/.exec(version);
   if (!match) {
     return {};
   }
-  const major = Number(match[1] ?? 0);
-  const minor = Number(match[2] ?? 0);
+  const major = Number((_match$ = match[1]) !== null && _match$ !== void 0 ? _match$ : 0);
+  const minor = Number((_match$2 = match[2]) !== null && _match$2 !== void 0 ? _match$2 : 0);
   return major > 1 || major === 1 && minor >= 45 ? {
     parser: "legacy"
   } : {};

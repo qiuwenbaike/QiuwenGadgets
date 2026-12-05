@@ -209,9 +209,10 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         group,
         text
       }) => {
+        var _GROUP_ICONS$group;
         return {
           group,
-          icon: GROUP_ICONS[group] ?? UNKNOWN_GROUP_ICON,
+          icon: (_GROUP_ICONS$group = GROUP_ICONS[group]) !== null && _GROUP_ICONS$group !== void 0 ? _GROUP_ICONS$group : UNKNOWN_GROUP_ICON,
           text,
           tone: TONE_MAP[group]
         };
@@ -407,6 +408,7 @@ var getMessage = (key) => {
 //! src/MarkRights-Userpage/modules/getPermissions.ts
 var import_ext_gadget3 = require("ext.gadget.Util");
 var buildIndicators = async (wgRelevantUserName) => {
+  var _localGroupsMap$wgRel, _globalGroupsMap$wgRe;
   if (SYSTEM_SCRIPT_LIST.includes(wgRelevantUserName)) {
     return [];
   }
@@ -417,9 +419,9 @@ var buildIndicators = async (wgRelevantUserName) => {
     }];
   }
   const localGroupsMap = await (0, import_ext_gadget2.getLocalUserGroups)([wgRelevantUserName]);
-  const localGroups = localGroupsMap[wgRelevantUserName] ?? [];
+  const localGroups = (_localGroupsMap$wgRel = localGroupsMap[wgRelevantUserName]) !== null && _localGroupsMap$wgRel !== void 0 ? _localGroupsMap$wgRel : [];
   const globalGroupsMap = await (0, import_ext_gadget2.getGlobalUserGroups)([wgRelevantUserName]);
-  const globalGroups = globalGroupsMap[wgRelevantUserName] ?? [];
+  const globalGroups = (_globalGroupsMap$wgRe = globalGroupsMap[wgRelevantUserName]) !== null && _globalGroupsMap$wgRe !== void 0 ? _globalGroupsMap$wgRe : [];
   return (0, import_ext_gadget3.uniqueArray)([...localGroups, ...globalGroups]).filter((group) => {
     return !IMPLICIT_GROUPS.includes(group);
   }).map((group) => {

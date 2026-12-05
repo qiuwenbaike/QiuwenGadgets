@@ -371,7 +371,8 @@ var getUserLinks = (content) => {
   const userRegex = new RegExp(`((User|User[_ ]talk)|(${localizedUserNamespace}|${localizedUserTalkNamespace})):(.*?)(?=&|$)`);
   const namespaceRegex = new RegExp(`^((User|User[_ ]talk)|(${localizedUserNamespace}|${localizedUserTalkNamespace})):`, "i");
   for (const element of content.querySelectorAll(selector)) {
-    const href = decodeURI(element.getAttribute("href") ?? "");
+    var _element$getAttribute, _userLinks$userName;
+    const href = decodeURI((_element$getAttribute = element.getAttribute("href")) !== null && _element$getAttribute !== void 0 ? _element$getAttribute : "");
     const userNameMatchArray = href.match(userRegex);
     if (!userNameMatchArray) {
       continue;
@@ -381,7 +382,7 @@ var getUserLinks = (content) => {
     if (userName.includes("/")) {
       continue;
     }
-    const elements = userLinks[userName] ?? [];
+    const elements = (_userLinks$userName = userLinks[userName]) !== null && _userLinks$userName !== void 0 ? _userLinks$userName : [];
     elements[elements.length] = element;
     userLinks[userName] = elements;
   }

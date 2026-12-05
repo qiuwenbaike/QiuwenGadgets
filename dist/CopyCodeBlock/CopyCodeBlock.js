@@ -219,6 +219,7 @@ var import_vue3 = require("vue");
 var import_ext_gadget2 = require("ext.gadget.Tippy");
 var addButton = ($pres) => {
   for (const pre of $pres) {
+    var _pre$textContent;
     pre.classList.add(codeBlock);
     if (pre.querySelector(`.${button}`)) {
       continue;
@@ -227,7 +228,7 @@ var addButton = ($pres) => {
     wrapper.className = button;
     pre.append(wrapper);
     const app = (0, import_vue3.createApp)(App_default2, {
-      text: pre.textContent ?? ""
+      text: (_pre$textContent = pre.textContent) !== null && _pre$textContent !== void 0 ? _pre$textContent : ""
     });
     app.mount(wrapper);
     (0, import_ext_gadget2.tippy)(wrapper, {

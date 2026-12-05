@@ -49,6 +49,23 @@
 
 // dist/HotCat/HotCat.js
 //! src/HotCat/modules/check.ts
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/HotCat/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
@@ -508,7 +525,8 @@ var createCategoryTextTools = (HC, wikiTextBlank, wikiTextBlankRE, wikiTextBlank
         after = after.replace(matchesArray.re, "");
       }
       if (toAdd && key === null) {
-        key = firstMatch[2] ?? null;
+        var _firstMatch$;
+        key = (_firstMatch$ = firstMatch[2]) !== null && _firstMatch$ !== void 0 ? _firstMatch$ : null;
       }
       let i = before.length - 1;
       while (i >= 0 && before.charAt(i) !== "\n" && before.slice(i, i + 1).search(/\s/) >= 0) {
@@ -684,10 +702,12 @@ var createHotCatConfig = (conf) => {
 };
 //! src/HotCat/modules/utilities.ts
 var createHotCatUtilities = (conf, HC) => {
+  var _conf$wgFormattedName2;
   const wikiTextBlank = String.raw`[\t _\xA0\u1680\u180E\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]+`;
   const wikiTextBlankRE = new RegExp(wikiTextBlank, "g");
   const wikiTextBlankOrBidi = String.raw`[\t _\xA0\u1680\u180E\u2000-\u200B\u200E\u200F\u2028-\u202F\u205F\u3000]*`;
   const autoLocalize = (namespaceNumber, fallback) => {
+    var _conf$wgFormattedName;
     const createRegexpStr = (name) => {
       if (!name || name.length === 0) {
         return "";
@@ -702,7 +722,7 @@ var createHotCatUtilities = (conf, HC) => {
       return regex_name.replace(/([$()*+.?\\^])/g, String.raw`\$1`).replace(wikiTextBlankRE, wikiTextBlank);
     };
     fallback = fallback.toLowerCase();
-    const canonical = (conf.wgFormattedNamespaces[String(namespaceNumber)] ?? "").toLowerCase();
+    const canonical = ((_conf$wgFormattedName = conf.wgFormattedNamespaces[String(namespaceNumber)]) !== null && _conf$wgFormattedName !== void 0 ? _conf$wgFormattedName : "").toLowerCase();
     let regexp = createRegexpStr(canonical);
     if (fallback && canonical !== fallback) {
       regexp += `|${createRegexpStr(fallback)}`;
@@ -714,7 +734,7 @@ var createHotCatUtilities = (conf, HC) => {
     }
     return regexp;
   };
-  HC.category_canonical = conf.wgFormattedNamespaces["14"] ?? "";
+  HC.category_canonical = (_conf$wgFormattedName2 = conf.wgFormattedNamespaces["14"]) !== null && _conf$wgFormattedName2 !== void 0 ? _conf$wgFormattedName2 : "";
   HC.category_regexp = autoLocalize(14, "category");
   if (conf.wgFormattedNamespaces["10"]) {
     HC.template_regexp = autoLocalize(10, "template");
@@ -806,7 +826,7 @@ var createHotCatUtilities = (conf, HC) => {
       rbrace: "]"
     });
     return (str, map) => {
-      const s = replaceHash(str, map ?? void 0);
+      const s = replaceHash(str, map !== null && map !== void 0 ? map : void 0);
       return HC.capitalizePageNames ? capitalize(s) : s;
     };
   })();
@@ -878,9 +898,10 @@ var createSuggestionData = (HC) => {
     exists: {
       uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=query&prop=info&titles=Category:$1`,
       handler: (queryResult, queryKey) => {
+        var _queryResult$query2;
         const {
           pages
-        } = (queryResult === null || queryResult === void 0 ? void 0 : queryResult.query) ?? {};
+        } = (_queryResult$query2 = queryResult === null || queryResult === void 0 ? void 0 : queryResult.query) !== null && _queryResult$query2 !== void 0 ? _queryResult$query2 : {};
         if (!pages || pages["-1"]) {
           return null;
         }
@@ -903,17 +924,18 @@ var createSuggestionData = (HC) => {
     subcategories: {
       uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=query&list=categorymembers&cmtype=subcat&cmlimit=max&cmtitle=Category:$1`,
       handler: (queryResult) => {
-        var _queryResult$query2;
-        const categorymembers = queryResult === null || queryResult === void 0 || (_queryResult$query2 = queryResult.query) === null || _queryResult$query2 === void 0 ? void 0 : _queryResult$query2.categorymembers;
+        var _queryResult$query3;
+        const categorymembers = queryResult === null || queryResult === void 0 || (_queryResult$query3 = queryResult.query) === null || _queryResult$query3 === void 0 ? void 0 : _queryResult$query3.categorymembers;
         return categorymembers ? toCategoryTitles(categorymembers) : null;
       }
     },
     parentcategories: {
       uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=query&prop=categories&titles=Category:$1&cllimit=max`,
       handler: (queryResult) => {
+        var _queryResult$query4;
         const {
           pages
-        } = (queryResult === null || queryResult === void 0 ? void 0 : queryResult.query) ?? {};
+        } = (_queryResult$query4 = queryResult === null || queryResult === void 0 ? void 0 : queryResult.query) !== null && _queryResult$query4 !== void 0 ? _queryResult$query4 : {};
         if (!pages) {
           return null;
         }
@@ -1026,7 +1048,7 @@ void (0, import_ext_gadget3.getBody)().then(function hotCat($body) {
       ctrlKey,
       metaKey,
       shiftKey
-    } = event ?? {};
+    } = event !== null && event !== void 0 ? event : {};
     let code = 0;
     if (ctrlKey) {
       if (ctrlKey || metaKey) {
@@ -1075,6 +1097,7 @@ void (0, import_ext_gadget3.getBody)().then(function hotCat($body) {
   const setPage = (data) => {
     let startTime = null;
     if (data && data.query) {
+      var _data$query$userinfo;
       if (data.query.pages) {
         const [page] = data.query.pages;
         if (page) {
@@ -1088,7 +1111,8 @@ void (0, import_ext_gadget3.getBody)().then(function hotCat($body) {
               pageTextRevId = latestRevision.revid;
             }
             if (page.revisions.length > 1 && conflictingRevision) {
-              conflictingUser = conflictingRevision.user ?? null;
+              var _conflictingRevision$;
+              conflictingUser = (_conflictingRevision$ = conflictingRevision.user) !== null && _conflictingRevision$ !== void 0 ? _conflictingRevision$ : null;
             }
           }
           if (page.lastrevid) {
@@ -1123,7 +1147,7 @@ void (0, import_ext_gadget3.getBody)().then(function hotCat($body) {
       serverTime = startTime;
       const {
         options
-      } = data.query.userinfo ?? {};
+      } = (_data$query$userinfo = data.query.userinfo) !== null && _data$query$userinfo !== void 0 ? _data$query$userinfo : {};
       if (options) {
         watchCreate = !HC.dont_add_to_watchlist && options.watchcreations === "1";
         watchEdit = !HC.dont_add_to_watchlist && options.watchdefault === "1";
@@ -1148,7 +1172,7 @@ void (0, import_ext_gadget3.getBody)().then(function hotCat($body) {
     const fail = (message) => {
       saveInProgress = false;
       if (commitButton) {
-        commitButton.disabled = oldButtonState ?? false;
+        commitButton.disabled = oldButtonState !== null && oldButtonState !== void 0 ? oldButtonState : false;
       }
       failure(message);
     };
@@ -1177,8 +1201,8 @@ void (0, import_ext_gadget3.getBody)().then(function hotCat($body) {
       const {
         status,
         statusText
-      } = error ?? {};
-      fail(`${status ?? ""} ${statusText ?? ""}`);
+      } = error !== null && error !== void 0 ? error : {};
+      fail(`${status !== null && status !== void 0 ? status : ""} ${statusText !== null && statusText !== void 0 ? statusText : ""}`);
     });
   };
   const multiChangeMsg = (count) => {
@@ -1593,67 +1617,69 @@ ${result.text}`;
   const DEL = 46;
   const IME = 229;
   class CategoryEditor {
-    isCompositionStart = false;
-    isAddCategory = false;
-    catLink = null;
-    originalCategory = "";
-    originalKey = null;
-    originalExists = false;
-    originalHidden;
-    originalState = UNCHANGED;
-    linkSpan;
-    normalLinks = null;
-    undelLink = null;
-    upDownLinks;
-    undoLink = null;
-    line = null;
-    span;
-    engine = "";
-    engineName = null;
-    engineSelector;
-    form;
-    text;
-    icon;
-    list = null;
-    ok;
-    cancelButton;
-    currentCategory = "";
-    currentExists = false;
-    currentHidden;
-    currentKey = null;
-    state = UNCHANGED;
-    lastSavedState = UNCHANGED;
-    lastSavedCategory = "";
-    lastSavedKey = null;
-    lastSavedExists = false;
-    lastSavedHidden;
-    lastInput = "";
-    lastRealInput = "";
-    lastSelection;
-    lastQuery = null;
-    showsList = false;
-    inputExists = false;
-    ime = false;
-    usesComposition = false;
-    lastKey = 0;
-    keyCount = 0;
-    dab = null;
-    dabInput;
-    dabInputCleaned;
-    callbackObj = null;
-    is_active = false;
-    noCommit = false;
     constructor(line, span, after, key, is_hidden) {
+      _defineProperty(this, "isCompositionStart", false);
+      _defineProperty(this, "isAddCategory", false);
+      _defineProperty(this, "catLink", null);
+      _defineProperty(this, "originalCategory", "");
+      _defineProperty(this, "originalKey", null);
+      _defineProperty(this, "originalExists", false);
+      _defineProperty(this, "originalHidden", void 0);
+      _defineProperty(this, "originalState", UNCHANGED);
+      _defineProperty(this, "linkSpan", void 0);
+      _defineProperty(this, "normalLinks", null);
+      _defineProperty(this, "undelLink", null);
+      _defineProperty(this, "upDownLinks", void 0);
+      _defineProperty(this, "undoLink", null);
+      _defineProperty(this, "line", null);
+      _defineProperty(this, "span", void 0);
+      _defineProperty(this, "engine", "");
+      _defineProperty(this, "engineName", null);
+      _defineProperty(this, "engineSelector", void 0);
+      _defineProperty(this, "form", void 0);
+      _defineProperty(this, "text", void 0);
+      _defineProperty(this, "icon", void 0);
+      _defineProperty(this, "list", null);
+      _defineProperty(this, "ok", void 0);
+      _defineProperty(this, "cancelButton", void 0);
+      _defineProperty(this, "currentCategory", "");
+      _defineProperty(this, "currentExists", false);
+      _defineProperty(this, "currentHidden", void 0);
+      _defineProperty(this, "currentKey", null);
+      _defineProperty(this, "state", UNCHANGED);
+      _defineProperty(this, "lastSavedState", UNCHANGED);
+      _defineProperty(this, "lastSavedCategory", "");
+      _defineProperty(this, "lastSavedKey", null);
+      _defineProperty(this, "lastSavedExists", false);
+      _defineProperty(this, "lastSavedHidden", void 0);
+      _defineProperty(this, "lastInput", "");
+      _defineProperty(this, "lastRealInput", "");
+      _defineProperty(this, "lastSelection", void 0);
+      _defineProperty(this, "lastQuery", null);
+      _defineProperty(this, "showsList", false);
+      _defineProperty(this, "inputExists", false);
+      _defineProperty(this, "ime", false);
+      _defineProperty(this, "usesComposition", false);
+      _defineProperty(this, "lastKey", 0);
+      _defineProperty(this, "keyCount", 0);
+      _defineProperty(this, "dab", null);
+      _defineProperty(this, "dabInput", void 0);
+      _defineProperty(this, "dabInputCleaned", void 0);
+      _defineProperty(this, "callbackObj", null);
+      _defineProperty(this, "is_active", false);
+      _defineProperty(this, "noCommit", false);
       this.initialize(line, span, after, key, is_hidden);
     }
     initialize(line, span, after, key, is_hidden) {
+      var _after$2;
       if (span) {
+        var _after$;
         if (is_rtl) {
           span.dir = "rtl";
         }
         this.isAddCategory = false;
         this.catLink = span.firstChild;
-        this.originalCategory = Array.isArray(after) ? after[0] ?? "" : after ?? "";
+        this.originalCategory = Array.isArray(after) ? (_after$ = after[0]) !== null && _after$ !== void 0 ? _after$ : "" : after !== null && after !== void 0 ? after : "";
         this.originalKey = typeof key === "string" && key.length > 1 ? key.slice(1) : null;
         this.originalExists = !hasClass(this.catLink, "new");
         this.makeLinkSpan();
@@ -1711,7 +1737,7 @@ ${result.text}`;
       this.line = line;
       this.engine = HC.suggestions;
       this.span = span;
-      this.currentCategory = Array.isArray(after) ? after[1] ?? this.originalCategory : this.originalCategory;
+      this.currentCategory = Array.isArray(after) ? (_after$2 = after[1]) !== null && _after$2 !== void 0 ? _after$2 : this.originalCategory : this.originalCategory;
       this.currentExists = this.originalExists;
       this.currentHidden = this.originalHidden;
       this.currentKey = this.originalKey;
@@ -2014,7 +2040,7 @@ ${result.text}`;
         return result;
       }
       this.text.readOnly = !!readOnly;
-      this.engine = engine ?? "";
+      this.engine = engine !== null && engine !== void 0 ? engine : "";
       this.textchange(false, true);
       return result;
     }
@@ -2458,7 +2484,7 @@ ${result.text}`;
         this.inputExists = true;
         return;
       }
-      this.engineName = engineName ?? null;
+      this.engineName = engineName !== null && engineName !== void 0 ? engineName : null;
       if (engineName) {
         if (!this.engineSelector) {
           this.engineName = null;
@@ -2483,8 +2509,8 @@ ${result.text}`;
       const knownToExist = titles && titles.exists;
       let i;
       if (titles) {
-        if (titles.normalized && categoryName.indexOf(queryKey ?? "") === 0) {
-          vNormalized = titles.normalized + categoryName.slice((queryKey ?? "").length);
+        if (titles.normalized && categoryName.indexOf(queryKey !== null && queryKey !== void 0 ? queryKey : "") === 0) {
+          vNormalized = titles.normalized + categoryName.slice((queryKey !== null && queryKey !== void 0 ? queryKey : "").length);
         }
         const vLow = vNormalized.toLowerCase();
         if (HC.blacklist) {
@@ -2740,8 +2766,9 @@ ${result.text}`;
       let to = 0;
       if (!this.text.value) {
       } else if (this.text.selectionStart !== null) {
+        var _this$text$selectionE;
         from = this.text.selectionStart;
-        to = this.text.selectionEnd ?? to;
+        to = (_this$text$selectionE = this.text.selectionEnd) !== null && _this$text$selectionE !== void 0 ? _this$text$selectionE : to;
       }
       return {
         start: from,
@@ -2863,13 +2890,14 @@ ${result.text}`;
       const catRegExp = new RegExp(`^\\[\\[(${HC.category_regexp}):`);
       let oldTxt = "";
       const isMinorChange = () => {
+        var _oldTxt$match, _newTxt$match;
         const textbox = eForm === null || eForm === void 0 ? void 0 : eForm.wpTextbox1;
         if (!textbox) {
           return;
         }
         const newTxt = textbox.value;
-        const oldLines = oldTxt.match(/^.*$/gm) ?? [];
-        const newLines = newTxt.match(/^.*$/gm) ?? [];
+        const oldLines = (_oldTxt$match = oldTxt.match(/^.*$/gm)) !== null && _oldTxt$match !== void 0 ? _oldTxt$match : [];
+        const newLines = (_newTxt$match = newTxt.match(/^.*$/gm)) !== null && _newTxt$match !== void 0 ? _newTxt$match : [];
         const except = (aArr, bArr) => {
           const result = [];
           let lArr;
@@ -2908,14 +2936,14 @@ ${result.text}`;
         const sum = eForm.wpSummary;
         const sumA = eForm.wpAutoSummary;
         if (sum.value && sumA && sumA.value === HC.changeTag) {
-          var _eForm$wpTextbox;
+          var _eForm$wpTextbox1$val, _eForm$wpTextbox;
           sumA.value = sumA.value.replace(HC.changeTag, "d41d8cd98f00b204e9800998ecf8427e");
           const $ct = $("<input>").attr({
             type: "hidden",
             name: "wpChangeTags"
           }).val(HC.changeTag);
           $(eForm).append($ct);
-          oldTxt = ((_eForm$wpTextbox = eForm.wpTextbox1) === null || _eForm$wpTextbox === void 0 ? void 0 : _eForm$wpTextbox.value) ?? "";
+          oldTxt = (_eForm$wpTextbox1$val = (_eForm$wpTextbox = eForm.wpTextbox1) === null || _eForm$wpTextbox === void 0 ? void 0 : _eForm$wpTextbox.value) !== null && _eForm$wpTextbox1$val !== void 0 ? _eForm$wpTextbox1$val : "";
           $body.find("input[name=wpSave]").one("click", () => {
             if ($ct.val()) {
               sum.value = sum.value.replace(getMessage("messages-using") || getMessage("messages-prefix"), "");
@@ -2990,8 +3018,9 @@ ${result.text}`;
     }
   };
   const setup_upload = () => {
+    var _document$querySelect, _document$querySelect2;
     onUpload = true;
-    let ip = document.querySelector("#mw-htmlform-description") ?? document.querySelector("input[name=wpDestFile]");
+    let ip = (_document$querySelect = document.querySelector("#mw-htmlform-description")) !== null && _document$querySelect !== void 0 ? _document$querySelect : document.querySelector("input[name=wpDestFile]");
     if (!ip) {
       ip = document.querySelector("input[name=wpDestFile]");
       while (ip && ip.nodeName.toLowerCase() !== "table") {
@@ -3026,14 +3055,15 @@ ${result.text}`;
     labelCell.className = "mw-label";
     labelCell.style.textAlign = "right";
     labelCell.style.verticalAlign = "middle";
-    const form = document.querySelector("#upload") ?? document.querySelector("#mw-upload-form");
+    const form = (_document$querySelect2 = document.querySelector("#upload")) !== null && _document$querySelect2 !== void 0 ? _document$querySelect2 : document.querySelector("#mw-upload-form");
     if (form) {
       const newRow = ip.insertRow(-1);
       newRow.append(labelCell);
       newRow.append(lineCell);
       form.addEventListener("submit", () => {
+        var _document$querySelect3;
         closeForm();
-        const eb = document.querySelector("textarea[name=wpUploadDescription]") ?? document.querySelector("#wpDesc");
+        const eb = (_document$querySelect3 = document.querySelector("textarea[name=wpUploadDescription]")) !== null && _document$querySelect3 !== void 0 ? _document$querySelect3 : document.querySelector("#wpDesc");
         if (!eb) {
           return true;
         }
@@ -3112,6 +3142,7 @@ ${new_cat}`;
     catLine || (catLine = document.querySelector("#mw-normal-catlinks"));
     const hiddenCats = document.querySelector("#mw-hidden-catlinks");
     if (!catLine) {
+      var _hiddenCats$parentNod;
       let footer = null;
       if (!hiddenCats) {
         footer = findByClass(document, "div", "printfooter");
@@ -3128,7 +3159,7 @@ ${new_cat}`;
       label.append(make(getMessage("categories"), true));
       catLine.append(label);
       catLine.append(make(":", true));
-      let container = (hiddenCats === null || hiddenCats === void 0 ? void 0 : hiddenCats.parentNode) ?? document.querySelector("#catlinks");
+      let container = (_hiddenCats$parentNod = hiddenCats === null || hiddenCats === void 0 ? void 0 : hiddenCats.parentNode) !== null && _hiddenCats$parentNod !== void 0 ? _hiddenCats$parentNod : document.querySelector("#catlinks");
       if (!container) {
         container = make("div");
         container.id = "catlinks";
@@ -3222,9 +3253,10 @@ ${new_cat}`;
         converttitles: true
       };
       api.get(params).done((json) => {
+        var _json$query;
         const {
           converted
-        } = json.query ?? {};
+        } = (_json$query = json.query) !== null && _json$query !== void 0 ? _json$query : {};
         if (!converted) {
           return;
         }

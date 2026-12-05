@@ -42,21 +42,23 @@
 "use strict";
 
 // dist/VariantAllyDialog/VariantAllyDialog.js
+var _mw$config$get;
 var import_vue19 = require("vue");
 var import_ext_gadget = require("ext.gadget.VariantAlly");
 //! src/VariantAllyDialog/modules/utils.ts
 var import_vue = require("vue");
 var VALID_VARIANTS = ["zh-cn", "zh-sg", "zh-my", "zh-tw", "zh-hk", "zh-mo"];
-var wgUserVariant = (0, import_vue.ref)(mw.config.get("wgUserVariant") ?? "");
+var wgUserVariant = (0, import_vue.ref)((_mw$config$get = mw.config.get("wgUserVariant")) !== null && _mw$config$get !== void 0 ? _mw$config$get : "");
 function isMobileDevice() {
   return matchMedia("(hover: none), (pointer: coarse)").matches;
 }
 function getMountPoint() {
+  var _document$querySelect, _document$querySelect2;
   switch (mw.config.get("skin")) {
     case "vector-2022":
-      return document.querySelectorAll(".mw-page-container")[0] ?? document.body;
+      return (_document$querySelect = document.querySelectorAll(".mw-page-container")[0]) !== null && _document$querySelect !== void 0 ? _document$querySelect : document.body;
     case "gongbi":
-      return document.querySelector("#mw-content-block") ?? document.body;
+      return (_document$querySelect2 = document.querySelector("#mw-content-block")) !== null && _document$querySelect2 !== void 0 ? _document$querySelect2 : document.body;
     default:
       return document.body;
   }
@@ -122,8 +124,9 @@ var i18nVariant = (0, import_vue2.computed)(() => {
   return "hans";
 });
 function useI18n(key) {
+  var _currentMsgsGroup$key;
   const currentMsgsGroup = messages_default[i18nVariant.value];
-  return currentMsgsGroup[key] ?? key;
+  return (_currentMsgsGroup$key = currentMsgsGroup[key]) !== null && _currentMsgsGroup$key !== void 0 ? _currentMsgsGroup$key : key;
 }
 var import_vue5 = require("vue");
 var import_vue3 = require("vue");
@@ -336,8 +339,9 @@ function useShuffledVariant(isFreezed) {
   let id;
   (0, import_vue10.watch)(isFreezed, (newValue) => {
     if (newValue) {
+      var _inferredVariant$valu;
       clearInterval(id);
-      result.value = inferredVariant.value ?? shuffleVariant();
+      result.value = (_inferredVariant$valu = inferredVariant.value) !== null && _inferredVariant$valu !== void 0 ? _inferredVariant$valu : shuffleVariant();
     } else {
       id = window.setInterval(() => {
         result.value = shuffleVariant(result.value);
@@ -635,7 +639,10 @@ var VAVariantPromptMobile_default = /* @__PURE__ */ (0, import_vue16.defineCompo
     const emit = __emit;
     const prompt = (0, import_vue17.ref)(null);
     const titleId = useUniqueId_default();
-    const selectedVariant = useDefault_default(() => inferredVariant.value ?? shuffleVariant());
+    const selectedVariant = useDefault_default(() => {
+      var _inferredVariant$valu2;
+      return (_inferredVariant$valu2 = inferredVariant.value) !== null && _inferredVariant$valu2 !== void 0 ? _inferredVariant$valu2 : shuffleVariant();
+    });
     const isOpen = useModelWrapper_default(props, emit, "open");
     const isDisabled = useModelWrapper_default(props, emit, "disabled");
     function optOutAndClose() {

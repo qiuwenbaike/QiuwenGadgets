@@ -85,8 +85,8 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     const setPanelContainer = (id, element) => {
       if (element instanceof HTMLElement) {
         panelContainers.set(id, element);
-        for (const contentElement of ((_props$panels$find = props.panels.find((panel) => panel.id === id)) === null || _props$panels$find === void 0 ? void 0 : _props$panels$find.content) ?? []) {
-          var _props$panels$find;
+        for (const contentElement of (_props$panels$find$co = (_props$panels$find = props.panels.find((panel) => panel.id === id)) === null || _props$panels$find === void 0 ? void 0 : _props$panels$find.content) !== null && _props$panels$find$co !== void 0 ? _props$panels$find$co : []) {
+          var _props$panels$find$co, _props$panels$find;
           element.append(contentElement);
         }
       } else {
@@ -100,8 +100,8 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       }
     };
     (0, import_vue2.onMounted)(async () => {
-      var _props$panels$;
-      activeId.value = ((_props$panels$ = props.panels[0]) === null || _props$panels$ === void 0 ? void 0 : _props$panels$.id) ?? "";
+      var _props$panels$0$id, _props$panels$;
+      activeId.value = (_props$panels$0$id = (_props$panels$ = props.panels[0]) === null || _props$panels$ === void 0 ? void 0 : _props$panels$.id) !== null && _props$panels$0$id !== void 0 ? _props$panels$0$id : "";
       await (0, import_vue2.nextTick)();
       setFromHash();
       window.addEventListener("hashchange", setFromHash);

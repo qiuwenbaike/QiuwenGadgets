@@ -126,7 +126,8 @@ var generateSummaryDropdown = ($wpSummary) => {
     label: COMMON_SUMMARIES_LABEL,
     summaries,
     onSelect: (summary) => {
-      const originSummary = $wpSummary.val() ?? "";
+      var _$wpSummary$val;
+      const originSummary = (_$wpSummary$val = $wpSummary.val()) !== null && _$wpSummary$val !== void 0 ? _$wpSummary$val : "";
       $wpSummary.val(originSummary.trim() ? `${originSummary} ${summary}` : summary).trigger("change");
     }
   }).mount(root);

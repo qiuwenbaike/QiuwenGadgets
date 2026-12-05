@@ -351,6 +351,7 @@ var only_for = (userLanguage) => {
   return userLanguage === wgUserLanguage2;
 };
 var matchCriteria = ($notice) => {
+  var _$notice$data;
   const cache = $notice.data("asn-cache");
   if (cache !== void 0) {
     return cache;
@@ -363,7 +364,7 @@ var matchCriteria = ($notice) => {
     }
   };
   let result = false;
-  const criteriaData = ($notice.data("asn-criteria") ?? "").trim();
+  const criteriaData = ((_$notice$data = $notice.data("asn-criteria")) !== null && _$notice$data !== void 0 ? _$notice$data : "").trim();
   if (criteriaData) {
     try {
       result = testCriteria(decodeURIComponent(criteriaData.replace(/\+/g, "%20")));
@@ -474,10 +475,11 @@ function dismissNotice() {
   });
 }
 var showNotices = ($mountPoint, index, remoteNotices) => {
+  var _remoteNotices$versio, _$notice$data2;
   if (closed) {
     return;
   }
-  currentVersion = (remoteNotices === null || remoteNotices === void 0 ? void 0 : remoteNotices.version) ?? currentVersion;
+  currentVersion = (_remoteNotices$versio = remoteNotices === null || remoteNotices === void 0 ? void 0 : remoteNotices.version) !== null && _remoteNotices$versio !== void 0 ? _remoteNotices$versio : currentVersion;
   if (currentVersion === localVersion) {
     return;
   }
@@ -514,7 +516,7 @@ var showNotices = ($mountPoint, index, remoteNotices) => {
     $notice.data("asn-style", null);
   }
   const noticeHtml = $notice.data("asn-html-raw") || $notice.html();
-  const noticeStyleId = $notice.data("asn-style-id") ?? -1;
+  const noticeStyleId = (_$notice$data2 = $notice.data("asn-style-id")) !== null && _$notice$data2 !== void 0 ? _$notice$data2 : -1;
   if (!noticeRoot) {
     noticeRoot = document.createElement("div");
     $mountPoint.append(noticeRoot);

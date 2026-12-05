@@ -9,6 +9,7 @@ const {
 	build: isBuild,
 	deploy: isDeploy,
 	'format-json': isFormatJSON,
+	proxy: isProxy,
 	'skip-ask': isSkipAsk,
 	test: isTest,
 	gadget: gadgetNames,
@@ -17,6 +18,7 @@ const {
 	build?: boolean;
 	deploy?: boolean;
 	'format-json'?: boolean;
+	proxy?: boolean | string;
 	'skip-ask'?: boolean;
 	test: boolean;
 	gadget?: string | boolean;
@@ -44,7 +46,7 @@ if (isBuild) {
 }
 
 if (isDeploy) {
-	await deploy(isSkipAsk, isTest, gadgetFilter);
+	await deploy(isSkipAsk, isTest, gadgetFilter, isProxy);
 }
 
 if (isFormatJSON) {

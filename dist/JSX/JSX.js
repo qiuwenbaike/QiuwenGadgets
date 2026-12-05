@@ -173,6 +173,24 @@ var require_proxy_min = __commonJS({
 
 // dist/JSX/JSX.js
 require_proxy_min();
+var _Class;
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -247,8 +265,8 @@ function isObject(val) {
 function isFunction(val) {
   return typeof val === "function";
 }
-function isComponentClass(Component2) {
-  return !!(Component2 && Component2.isComponent);
+function isComponentClass(Component22) {
+  return !!(Component22 && Component22.isComponent);
 }
 function isArrayLike(obj) {
   return isObject(obj) && typeof obj.length === "number" && typeof obj.nodeType !== "number";
@@ -427,15 +445,14 @@ function Fragment(attr2) {
   appendChild(attr2.children, fragment);
   return fragment;
 }
-var Component = class {
-  static isComponent = true;
+var Component = (_Class = class Component2 {
   constructor(props) {
     this.props = props;
   }
   render() {
     return null;
   }
-};
+}, _defineProperty(_Class, "isComponent", true), _Class);
 function initComponentClass(Class, attr2, children) {
   attr2 = {
     ...attr2,
@@ -745,7 +762,7 @@ function forwardRef(render) {
       ref,
       ...props
     } = _ref;
-    return render(props, ref ?? createRef());
+    return render(props, ref !== null && ref !== void 0 ? ref : createRef());
   };
 }
 function useImperativeHandle(ref, init) {

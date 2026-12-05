@@ -204,10 +204,10 @@ var getSettings = () => {
     secDel
   } = dataset;
   return {
-    arcLevel: arcLevel ?? "2",
-    arcLoc: arcLoc ?? "",
-    secArc: secArc ?? "1",
-    secDel: secDel ?? "1"
+    arcLevel: arcLevel !== null && arcLevel !== void 0 ? arcLevel : "2",
+    arcLoc: arcLoc !== null && arcLoc !== void 0 ? arcLoc : "",
+    secArc: secArc !== null && secArc !== void 0 ? secArc : "1",
+    secDel: secDel !== null && secDel !== void 0 ? secDel : "1"
   };
 };
 var import_vue3 = require("vue");
@@ -216,11 +216,14 @@ var import_ext_gadget = require("ext.gadget.Util");
 var api = (0, import_ext_gadget.initMwApi)(`EasyArchive/${version}`);
 //! src/EasyArchive/modules/util/getSection.ts
 var tocDataUnsupported = false;
-var normalizeSection = (section) => ({
-  level: String(section.level ?? ""),
-  index: String(section.index ?? ""),
-  anchor: section.anchor ?? ""
-});
+var normalizeSection = (section) => {
+  var _section$level, _section$index, _section$anchor;
+  return {
+    level: String((_section$level = section.level) !== null && _section$level !== void 0 ? _section$level : ""),
+    index: String((_section$index = section.index) !== null && _section$index !== void 0 ? _section$index : ""),
+    anchor: (_section$anchor = section.anchor) !== null && _section$anchor !== void 0 ? _section$anchor : ""
+  };
+};
 var getSections = async (title) => {
   if (!tocDataUnsupported) {
     try {
@@ -236,11 +239,15 @@ var getSections = async (title) => {
       } = await api.get(params2);
       const tocData = parse2.tocdata;
       if (tocData) {
-        return (tocData.sections ?? []).map((section) => normalizeSection({
-          level: section.hLevel ?? "",
-          index: section.index ?? "",
-          anchor: section.anchor ?? ""
-        })).filter((section) => !section.index.startsWith("T-"));
+        var _tocData$sections;
+        return ((_tocData$sections = tocData.sections) !== null && _tocData$sections !== void 0 ? _tocData$sections : []).map((section) => {
+          var _section$hLevel, _section$index2, _section$anchor2;
+          return normalizeSection({
+            level: (_section$hLevel = section.hLevel) !== null && _section$hLevel !== void 0 ? _section$hLevel : "",
+            index: (_section$index2 = section.index) !== null && _section$index2 !== void 0 ? _section$index2 : "",
+            anchor: (_section$anchor2 = section.anchor) !== null && _section$anchor2 !== void 0 ? _section$anchor2 : ""
+          });
+        }).filter((section) => !section.index.startsWith("T-"));
       }
     } catch {
     }
@@ -281,7 +288,7 @@ var getSectionContent = async ({
   title,
   section
 }) => {
-  var _response$query$pages;
+  var _response$query$pages, _response$query$pages2;
   const params = {
     action: "query",
     prop: "revisions",
@@ -293,7 +300,7 @@ var getSectionContent = async ({
     rvslots: "main"
   };
   const response = await api.get(params);
-  return ((_response$query$pages = response["query"].pages[0]) === null || _response$query$pages === void 0 || (_response$query$pages = _response$query$pages.revisions) === null || _response$query$pages === void 0 ? void 0 : _response$query$pages[0].slots.main.content) ?? null;
+  return (_response$query$pages = (_response$query$pages2 = response["query"].pages[0]) === null || _response$query$pages2 === void 0 || (_response$query$pages2 = _response$query$pages2.revisions) === null || _response$query$pages2 === void 0 ? void 0 : _response$query$pages2[0].slots.main.content) !== null && _response$query$pages !== void 0 ? _response$query$pages : null;
 };
 //! src/EasyArchive/modules/i18n.ts
 var import_ext_gadget2 = require("ext.gadget.i18n");
@@ -491,7 +498,7 @@ var removeSection = async ({
     return {
       section: index,
       text: "",
-      summary: summary ?? getMessage("Delete summary"),
+      summary: summary !== null && summary !== void 0 ? summary : getMessage("Delete summary"),
       minor: true
     };
   });

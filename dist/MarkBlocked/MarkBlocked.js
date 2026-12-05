@@ -145,7 +145,7 @@ var markLocalBlocks = ({
     }
     let tip = getMessage("Blocked").replace("$1", blockTime).replace("$2", block.by).replace("$3", block.reason).replace("$4", inHours(Date.now() - parseTS(block.timestamp)));
     tip = isPartialBlcok ? tip.replace("$5", getMessage("partial")) : tip.replace("$5", "");
-    const $links = userLinks[bkip ?? block.user];
+    const $links = userLinks[bkip !== null && bkip !== void 0 ? bkip : block.user];
     if (!$links) {
       continue;
     }
@@ -175,7 +175,7 @@ var markGlobalBlocks = ({
     }
     let tip = getMessage("Globally Blocked").replace("$1", blockTime).replace("$2", block.by).replace("$3", block.reason).replace("$4", inHours(Date.now() - parseTS(block.timestamp)));
     tip = tip.replace("$5", "");
-    const $links = userLinks[bkip ?? block.target];
+    const $links = userLinks[bkip !== null && bkip !== void 0 ? bkip : block.target];
     if (!$links) {
       continue;
     }
@@ -464,7 +464,7 @@ var scriptRegex = new RegExp(`^${wgScript}\\?title=([^#&]+)`);
 var generateUserLinks = ($content) => {
   const userLinks = {};
   for (const element of $content.find("a")) {
-    var _user;
+    var _user, _userLinks$_user;
     const $element = $(element);
     if ($element.hasClass("mw-changeslist-date") || $element.hasClass("ext-discussiontools-init-timestamplink") || $element.parent("span").hasClass("mw-history-undo") || $element.parent("span").hasClass("mw-rollback-link")) {
       continue;
@@ -511,7 +511,7 @@ var generateUserLinks = ($content) => {
     if (mw.util.isIPv6Address(user)) {
       user = user.toUpperCase();
     }
-    userLinks[_user = user] ?? (userLinks[_user] = []);
+    (_userLinks$_user = userLinks[_user = user]) !== null && _userLinks$_user !== void 0 ? _userLinks$_user : userLinks[_user] = [];
     userLinks[user][userLinks[user].length] = $element;
   }
   return userLinks;

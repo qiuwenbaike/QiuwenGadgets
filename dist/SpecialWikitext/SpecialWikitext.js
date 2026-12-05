@@ -224,9 +224,9 @@ var luaGetObjText = (inputString) => {
   return wikitext.trim();
 };
 var luaGetCSSwikitext = (inputString) => {
-  var _document$querySelect;
+  var _ref, _document$querySelect;
   let wikitext = "";
-  const cssText = (inputString || ((_document$querySelect = document.querySelector("textarea[name=wpTextbox1]")) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.value)) ?? "";
+  const cssText = (_ref = inputString || ((_document$querySelect = document.querySelector("textarea[name=wpTextbox1]")) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.value)) !== null && _ref !== void 0 ? _ref : "";
   if (!cssText.trim()) {
     return "";
   }
@@ -235,9 +235,9 @@ var luaGetCSSwikitext = (inputString) => {
   return wikitext.trim();
 };
 var luaGetJSONwikitext = (inputString) => {
-  var _document$querySelect2;
+  var _ref2, _document$querySelect2;
   let wikitext = "";
-  const JSONText = (inputString || ((_document$querySelect2 = document.querySelector("textarea[name=wpTextbox1]")) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.value)) ?? "";
+  const JSONText = (_ref2 = inputString || ((_document$querySelect2 = document.querySelector("textarea[name=wpTextbox1]")) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.value)) !== null && _ref2 !== void 0 ? _ref2 : "";
   if (!JSONText.trim()) {
     return "";
   }
@@ -261,9 +261,9 @@ var luaGetJSONwikitext = (inputString) => {
   return wikitext.trim();
 };
 var luaGetJSwikitext = (inputString) => {
-  var _document$querySelect3;
+  var _ref3, _document$querySelect3;
   let wikitext = "";
-  const jsText = (inputString || ((_document$querySelect3 = document.querySelector("textarea[name=wpTextbox1]")) === null || _document$querySelect3 === void 0 ? void 0 : _document$querySelect3.value)) ?? "";
+  const jsText = (_ref3 = inputString || ((_document$querySelect3 = document.querySelector("textarea[name=wpTextbox1]")) === null || _document$querySelect3 === void 0 ? void 0 : _document$querySelect3.value)) !== null && _ref3 !== void 0 ? _ref3 : "";
   if (!jsText.trim()) {
     return "";
   }
@@ -501,8 +501,8 @@ var {
 var mwAddPreview = ($body) => {
   if (checkMwConfig("wgPageContentModel", ["javascript", "js", "json", "text", "css", "sanitized-css"])) {
     if (checkElementExist(".previewnote")) {
-      var _mw$util$getUrl$match;
-      const pathPath = decodeURI(mw.util.getUrl(wgPageName)).replace(new RegExp(`^\\/?${((_mw$util$getUrl$match = mw.util.getUrl("").match(/[a-z]+/)) === null || _mw$util$getUrl$match === void 0 ? void 0 : _mw$util$getUrl$match[0]) ?? ""}\\/`), "");
+      var _mw$util$getUrl$match, _mw$util$getUrl$match2;
+      const pathPath = decodeURI(mw.util.getUrl(wgPageName)).replace(new RegExp(`^\\/?${(_mw$util$getUrl$match = (_mw$util$getUrl$match2 = mw.util.getUrl("").match(/[a-z]+/)) === null || _mw$util$getUrl$match2 === void 0 ? void 0 : _mw$util$getUrl$match2[0]) !== null && _mw$util$getUrl$match !== void 0 ? _mw$util$getUrl$match : ""}\\/`), "");
       if (pathPath !== wgPageName) {
         return;
       }
@@ -533,15 +533,17 @@ var mwAddPreview = ($body) => {
       return;
     }
     if (checkElementExist("textarea[name=wpTextbox1]") && checkElementExist("table.diff") && !checkElementExist(".previewnote") && !checkMwConfig("wgAction", "view")) {
+      var _$body$find$val;
       $(noticeLoadingElement).insertAfter("#wikiDiff");
-      void mwAddLuaText($body.find("textarea[name=wpTextbox1]").val() ?? "", wgPageName, true);
+      void mwAddLuaText((_$body$find$val = $body.find("textarea[name=wpTextbox1]").val()) !== null && _$body$find$val !== void 0 ? _$body$find$val : "", wgPageName, true);
     }
   } else if (checkElementExist(".mw-undelete-revision")) {
     if (!checkNeedPreview()) {
       return;
     }
     if (checkElementExist([".mw-highlight", "pre", ".mw-json"])) {
-      const textareaContent = $body.find("textarea").val() ?? "";
+      var _$body$find$val2;
+      const textareaContent = (_$body$find$val2 = $body.find("textarea").val()) !== null && _$body$find$val2 !== void 0 ? _$body$find$val2 : "";
       let wikitext = luaGetJSONwikitext(textareaContent);
       wikitext || (wikitext = luaGetCSSwikitext(textareaContent));
       if (wikitext) {
@@ -575,7 +577,7 @@ var wikitextPreviewTestcase = async (isPreview) => {
   }
   const testcaseDataList = [];
   for (const testcaseItem of testcaseList) {
-    var _codeElement$textCont;
+    var _exec, _codeId$toLowerCase, _codeElement$textCont, _codeElement$textCont2;
     const element = testcaseItem;
     if (!element) {
       continue;
@@ -590,15 +592,15 @@ var wikitextPreviewTestcase = async (isPreview) => {
     if (!className) {
       continue;
     }
-    const [, codeId] = /mw-highlight-lang-(\S+)/.exec(className) ?? [];
+    const [, codeId] = (_exec = /mw-highlight-lang-(\S+)/.exec(className)) !== null && _exec !== void 0 ? _exec : [];
     const {
       length
     } = testcaseDataList;
     element.setAttribute("preview-id", length.toString());
     testcaseDataList[length] = {
       element,
-      lang: (codeId === null || codeId === void 0 ? void 0 : codeId.toLowerCase()) ?? "",
-      code: ((_codeElement$textCont = codeElement.textContent) === null || _codeElement$textCont === void 0 ? void 0 : _codeElement$textCont.trim()) ?? ""
+      lang: (_codeId$toLowerCase = codeId === null || codeId === void 0 ? void 0 : codeId.toLowerCase()) !== null && _codeId$toLowerCase !== void 0 ? _codeId$toLowerCase : "",
+      code: (_codeElement$textCont = (_codeElement$textCont2 = codeElement.textContent) === null || _codeElement$textCont2 === void 0 ? void 0 : _codeElement$textCont2.trim()) !== null && _codeElement$textCont !== void 0 ? _codeElement$textCont : ""
     };
   }
   let packageWikitext = "";

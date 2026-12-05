@@ -35,6 +35,7 @@ var checkRedirect = () => {
     const titles = [];
     (0, import_ext_gadget.forEachTopLevelParagraph)($content, (paragraph) => {
       for (let element = paragraph.firstElementChild; element; element = element.nextElementSibling) {
+        var _previousNode$textCon, _previousNode$textCon2;
         if (!element.matches('[lang="la"], i')) {
           continue;
         }
@@ -44,10 +45,10 @@ var checkRedirect = () => {
         let {
           previousSibling: previousNode
         } = element;
-        if (previousNode && REGEX_COLON.test(previousNode.textContent ?? "")) {
+        if (previousNode && REGEX_COLON.test((_previousNode$textCon = previousNode.textContent) !== null && _previousNode$textCon !== void 0 ? _previousNode$textCon : "")) {
           previousNode = previousNode.previousSibling;
         }
-        if (previousNode && REGEX_PREFIX.test(previousNode.textContent ?? "")) {
+        if (previousNode && REGEX_PREFIX.test((_previousNode$textCon2 = previousNode.textContent) !== null && _previousNode$textCon2 !== void 0 ? _previousNode$textCon2 : "")) {
           const title = textContent === null || textContent === void 0 ? void 0 : textContent.trim();
           if (!title) {
             continue;

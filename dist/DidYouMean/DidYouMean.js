@@ -46,11 +46,12 @@ var getMessage = (key) => {
 //! src/DidYouMean/DidYouMean.ts
 var import_ext_gadget3 = require("ext.gadget.Toastify");
 void (0, import_ext_gadget2.getBody)().then(function didYouMean($body) {
+  var _$element$attr;
   const $element = $body.find(targetSelector);
   if (!$element.length) {
     return;
   }
-  const href = $element.attr("href") ?? "";
+  const href = (_$element$attr = $element.attr("href")) !== null && _$element$attr !== void 0 ? _$element$attr : "";
   if (!href) {
     return;
   }

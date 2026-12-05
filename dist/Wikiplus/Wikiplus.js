@@ -38,6 +38,23 @@
 "use strict";
 
 // dist/Wikiplus/Wikiplus.js
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res, err) => function __init() {
   if (err) throw err[0];
@@ -58,8 +75,11 @@ var constants_default;
 var init_constants = __esm({
   "src/Wikiplus/modules/utils/constants.ts"() {
     "use strict";
-    Constants = class {
-      version = "4.1.0";
+    Constants = class Constants {
+      constructor() {
+        _defineProperty(this, "version", "4.1.0");
+        _defineProperty(this, "userAgent", `Qiuwen/1.1 Wikiplus/${this.version} (${this.wikiId})`);
+      }
       get isArticle() {
         return window.mw.config.get("wgIsArticle");
       }
@@ -93,7 +113,6 @@ var init_constants = __esm({
       get wikiId() {
         return window.mw.config.get("wgWikiID");
       }
-      userAgent = `Qiuwen/1.1 Wikiplus/${this.version} (${this.wikiId})`;
     };
     constants_default = new Constants();
   }
@@ -468,11 +487,11 @@ var init_i18n = __esm({
     init_en_us();
     init_zh_cn();
     init_zh_tw();
-    I18n = class {
-      language;
-      i18nData = {};
-      languageRetryAt = /* @__PURE__ */ new Map();
+    I18n = class I18n {
       constructor() {
+        _defineProperty(this, "language", void 0);
+        _defineProperty(this, "i18nData", {});
+        _defineProperty(this, "languageRetryAt", /* @__PURE__ */ new Map());
         let language;
         try {
           var _JSON$parse, _window;
@@ -539,7 +558,8 @@ var init_i18n = __esm({
         return result;
       }
       async loadLanguage(language) {
-        if (!language || Date.now() < (this.languageRetryAt.get(language) ?? 0)) {
+        var _this$languageRetryAt;
+        if (!language || Date.now() < ((_this$languageRetryAt = this.languageRetryAt.get(language)) !== null && _this$languageRetryAt !== void 0 ? _this$languageRetryAt : 0)) {
           return;
         }
         this.languageRetryAt.set(language, Infinity);
@@ -582,10 +602,10 @@ var init_log = __esm({
   "src/Wikiplus/modules/utils/log.ts"() {
     "use strict";
     init_i18n();
-    WikiplusError = class extends Error {
-      code;
+    WikiplusError = class WikiplusError extends Error {
       constructor(message, code) {
         super(message);
+        _defineProperty(this, "code", void 0);
         this.code = code;
       }
     };
@@ -755,8 +775,10 @@ var init_wiki = __esm({
     init_i18n();
     init_requests();
     init_unwrap();
-    Wiki = class {
-      pageInfoCache = {};
+    Wiki = class Wiki {
+      constructor() {
+        _defineProperty(this, "pageInfoCache", {});
+      }
       /**
        * 获得 Edit Token
        * Get Edit Token
@@ -993,15 +1015,7 @@ var init_page = __esm({
     "use strict";
     init_log();
     init_wiki();
-    Page = class {
-      timestamp = "";
-      editToken = "";
-      title;
-      revisionId;
-      inited = false;
-      isNewPage = false;
-      contentmodel = "wikitext";
-      sectionCache = {};
+    Page = class Page {
       /**
        * @param {Object} params
        * @param {string} params.title 页面标题 Page Name (optional)
@@ -1011,6 +1025,14 @@ var init_page = __esm({
         title,
         revisionId = 0
       }) {
+        _defineProperty(this, "timestamp", "");
+        _defineProperty(this, "editToken", "");
+        _defineProperty(this, "title", void 0);
+        _defineProperty(this, "revisionId", void 0);
+        _defineProperty(this, "inited", false);
+        _defineProperty(this, "isNewPage", false);
+        _defineProperty(this, "contentmodel", "wikitext");
+        _defineProperty(this, "sectionCache", {});
         this.title = title;
         this.revisionId = revisionId;
         this.isNewPage = !revisionId;
@@ -1191,6 +1213,7 @@ var init_settings = __esm({
 });
 //! src/Wikiplus/modules/utils/helpers.ts
 function parseEditUrl(url, articlePath) {
+  var _parsed$searchParams$, _section$replace;
   let parsed;
   try {
     parsed = new URL(url, location.href);
@@ -1198,7 +1221,7 @@ function parseEditUrl(url, articlePath) {
     return null;
   }
   const action = parsed.searchParams.get("action");
-  const section = parsed.searchParams.get("section") ?? parsed.searchParams.get("vesection");
+  const section = (_parsed$searchParams$ = parsed.searchParams.get("section")) !== null && _parsed$searchParams$ !== void 0 ? _parsed$searchParams$ : parsed.searchParams.get("vesection");
   let title = parsed.searchParams.get("title");
   if (!title && articlePath) {
     try {
@@ -1218,7 +1241,7 @@ function parseEditUrl(url, articlePath) {
   return {
     action,
     title,
-    section: (section === null || section === void 0 ? void 0 : section.replace(/^T-/i, "")) ?? null,
+    section: (_section$replace = section === null || section === void 0 ? void 0 : section.replace(/^T-/i, "")) !== null && _section$replace !== void 0 ? _section$replace : null,
     origin: parsed.origin
   };
 }
@@ -1253,9 +1276,11 @@ var init_ui = __esm({
     init_i18n();
     init_helpers();
     init_sleep();
-    UI = class {
-      quickEditPanelVisible = false;
-      scrollTop = 0;
+    UI = class UI {
+      constructor() {
+        _defineProperty(this, "quickEditPanelVisible", false);
+        _defineProperty(this, "scrollTop", 0);
+      }
       /**
        * 创建居中对话框
        *
@@ -1438,9 +1463,10 @@ var init_ui = __esm({
               href: "javascript:void(0)",
               class: "Wikiplus-Edit-EveryWhereBtn"
             }).text(`(${i18n_default.translate("quickedit_sectionbtn")})`).on("click", () => {
+              var _Number$parseInt;
               onClick({
                 targetPageName: parsed["title"],
-                sectionNumber: Number.parseInt(parsed["section"], 10) ?? -1
+                sectionNumber: (_Number$parseInt = Number.parseInt(parsed["section"], 10)) !== null && _Number$parseInt !== void 0 ? _Number$parseInt : -1
               });
             }));
           }

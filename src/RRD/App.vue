@@ -63,11 +63,7 @@ const submitDialog = (): void => {
 	const shouldHideUsername = hideUsername.value;
 	const shouldHideSummary = hideSummary.value;
 	const rrdReason = reason.value || undefined;
-	let rrdOtherReasons = otherReasons.value || undefined;
-
-	if (rrdOtherReasons && rrdReason) {
-		rrdOtherReasons = `，${rrdOtherReasons}`;
-	}
+	const rrdOtherReasons = otherReasons.value || undefined;
 
 	const toHide: string[] = [];
 	if (shouldHideContent) {

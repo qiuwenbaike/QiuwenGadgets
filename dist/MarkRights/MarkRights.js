@@ -111,6 +111,7 @@ var getLocalUserGroups = async (ususers) => {
       users: queryUsers
     } = response["query"];
     for (const user of queryUsers) {
+      var _userGroups$name;
       if (!(user !== null && user !== void 0 && user.name) || !(user !== null && user !== void 0 && user.groups)) {
         continue;
       }
@@ -118,7 +119,7 @@ var getLocalUserGroups = async (ususers) => {
         name,
         groups
       } = user;
-      userGroups[name] ?? (userGroups[name] = []);
+      (_userGroups$name = userGroups[name]) !== null && _userGroups$name !== void 0 ? _userGroups$name : userGroups[name] = [];
       userGroups[name] = [...userGroups[name], ...groups.filter((element) => {
         return element !== "*";
       })];
@@ -139,6 +140,7 @@ var getGlobalUserGroups = async (ususers) => {
   });
   for (const user of ususers) {
     try {
+      var _userGroups$user;
       const response = await queryGlobalUserGroups(user);
       const {
         globaluserinfo
@@ -149,7 +151,7 @@ var getGlobalUserGroups = async (ususers) => {
       const {
         groups
       } = globaluserinfo;
-      userGroups[user] ?? (userGroups[user] = []);
+      (_userGroups$user = userGroups[user]) !== null && _userGroups$user !== void 0 ? _userGroups$user : userGroups[user] = [];
       userGroups[user] = [...userGroups[user], ...groups];
       mw.storage.setObject(storageKeyGlobal + user, userGroups[user], 60 * 60);
     } catch (error) {
@@ -267,12 +269,12 @@ var getMessage = (key) => {
 var import_ext_gadget3 = require("ext.gadget.Util");
 var supContainerCache = /* @__PURE__ */ new WeakMap();
 var getSupContainer = ($element, user) => {
-  var _supContainerCache$ge, _cached$;
+  var _element$closest, _supContainerCache$ge, _cached$;
   const element = $element[0];
   if (!element) {
     return null;
   }
-  const container = element.closest("li") ?? element.parentElement;
+  const container = (_element$closest = element.closest("li")) !== null && _element$closest !== void 0 ? _element$closest : element.parentElement;
   if (!container) {
     return null;
   }
@@ -301,12 +303,14 @@ var appendUserRightsMark = (userLinks, userGroups) => {
         continue;
       }
       if (!$sups) {
+        var _element$closest2;
         const element = $element[0];
         $sups = $("<span>").addClass("gadgets-markrights").attr("data-user", user);
         $element.after($sups);
-        const container = element ? element.closest("li") ?? element.parentElement : null;
+        const container = element ? (_element$closest2 = element.closest("li")) !== null && _element$closest2 !== void 0 ? _element$closest2 : element.parentElement : null;
         if (container) {
-          const containers = supContainerCache.get(container) ?? /* @__PURE__ */ new Map();
+          var _supContainerCache$ge2;
+          const containers = (_supContainerCache$ge2 = supContainerCache.get(container)) !== null && _supContainerCache$ge2 !== void 0 ? _supContainerCache$ge2 : /* @__PURE__ */ new Map();
           containers.set(user, $sups);
           supContainerCache.set(container, containers);
         }
@@ -330,7 +334,7 @@ var generateUserLinks = ($content) => {
   const userLinks = {};
   const $elements = $content.find("a.mw-userlink:not(.mw-anonuserlink)");
   for (const element of $elements) {
-    var _element$nextElementS;
+    var _element$nextElementS, _userLinks$user;
     const $element = $(element);
     if ((_element$nextElementS = element.nextElementSibling) !== null && _element$nextElementS !== void 0 && _element$nextElementS.classList.contains("gadgets-markrights")) {
       continue;
@@ -345,7 +349,7 @@ var generateUserLinks = ($content) => {
     if (mw.util.isIPv4Address(user) || mw.util.isIPv6Address(user)) {
       continue;
     }
-    userLinks[user] ?? (userLinks[user] = []);
+    (_userLinks$user = userLinks[user]) !== null && _userLinks$user !== void 0 ? _userLinks$user : userLinks[user] = [];
     userLinks[user][userLinks[user].length] = $element;
   }
   return userLinks;

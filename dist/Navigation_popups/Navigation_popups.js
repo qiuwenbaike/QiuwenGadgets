@@ -27,11 +27,30 @@
 
 // dist/Navigation_popups/Navigation_popups.js
 //! src/Navigation_popups/modules/domdrag.ts
-var Drag = class {
-  obj = null;
-  startCondition;
-  endHook;
+var _Navpopup2;
+var _Title2;
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
+var Drag = class Drag2 {
   constructor() {
+    _defineProperty(this, "obj", null);
+    _defineProperty(this, "startCondition", void 0);
+    _defineProperty(this, "endHook", void 0);
     this.startCondition = null;
     this.endHook = null;
   }
@@ -131,18 +150,18 @@ var Drag = class {
   }
 };
 //! src/Navigation_popups/modules/navpopup.ts
-var Mousetracker = class {
-  loopDelay;
-  timer;
-  active;
-  dirty;
-  hooks;
-  x;
-  y;
-  lastHook_x;
-  lastHook_y;
-  savedListener;
+var Mousetracker = class Mousetracker2 {
   constructor() {
+    _defineProperty(this, "loopDelay", void 0);
+    _defineProperty(this, "timer", void 0);
+    _defineProperty(this, "active", void 0);
+    _defineProperty(this, "dirty", void 0);
+    _defineProperty(this, "hooks", void 0);
+    _defineProperty(this, "x", void 0);
+    _defineProperty(this, "y", void 0);
+    _defineProperty(this, "lastHook_x", void 0);
+    _defineProperty(this, "lastHook_y", void 0);
+    _defineProperty(this, "savedListener", void 0);
     this.loopDelay = 400;
     this.timer = null;
     this.active = false;
@@ -289,44 +308,40 @@ var Mousetracker = class {
     this.active = false;
   }
 };
-var Navpopup = class _Navpopup {
-  uid;
-  visible;
-  noshow;
-  hooks;
-  hookIds;
-  downloads;
-  pending;
-  fuzz;
-  constrained;
-  width;
-  height;
-  mainDiv;
-  /* 由外部代码动态附加的属性 */
-  left;
-  top;
-  tooWide;
-  maxWidth;
-  stable_x;
-  stable_y;
-  showSoonStableTimer;
-  className;
-  idNumber;
-  delay;
-  hasPopupMenu;
-  parentAnchor;
-  parentPopup;
-  article;
-  redir;
-  originalArticle;
-  redirTarget;
-  mouseLeavingTime;
-  stopPopupTimer;
-  diffData;
-  static uid = 0;
-  static highest = 1e3;
-  static tracker = new Mousetracker();
+var Navpopup = (_Navpopup2 = class _Navpopup {
   constructor() {
+    _defineProperty(this, "uid", void 0);
+    _defineProperty(this, "visible", void 0);
+    _defineProperty(this, "noshow", void 0);
+    _defineProperty(this, "hooks", void 0);
+    _defineProperty(this, "hookIds", void 0);
+    _defineProperty(this, "downloads", void 0);
+    _defineProperty(this, "pending", void 0);
+    _defineProperty(this, "fuzz", void 0);
+    _defineProperty(this, "constrained", void 0);
+    _defineProperty(this, "width", void 0);
+    _defineProperty(this, "height", void 0);
+    _defineProperty(this, "mainDiv", void 0);
+    _defineProperty(this, "left", void 0);
+    _defineProperty(this, "top", void 0);
+    _defineProperty(this, "tooWide", void 0);
+    _defineProperty(this, "maxWidth", void 0);
+    _defineProperty(this, "stable_x", void 0);
+    _defineProperty(this, "stable_y", void 0);
+    _defineProperty(this, "showSoonStableTimer", void 0);
+    _defineProperty(this, "className", void 0);
+    _defineProperty(this, "idNumber", void 0);
+    _defineProperty(this, "delay", void 0);
+    _defineProperty(this, "hasPopupMenu", void 0);
+    _defineProperty(this, "parentAnchor", void 0);
+    _defineProperty(this, "parentPopup", void 0);
+    _defineProperty(this, "article", void 0);
+    _defineProperty(this, "redir", void 0);
+    _defineProperty(this, "originalArticle", void 0);
+    _defineProperty(this, "redirTarget", void 0);
+    _defineProperty(this, "mouseLeavingTime", void 0);
+    _defineProperty(this, "stopPopupTimer", void 0);
+    _defineProperty(this, "diffData", void 0);
     this.uid = _Navpopup.uid++;
     this.visible = false;
     this.noshow = false;
@@ -535,6 +550,7 @@ var Navpopup = class _Navpopup {
    * @private
    */
   createMainDiv() {
+    var _this$className;
     if (this.mainDiv) {
       return;
     }
@@ -544,7 +560,7 @@ var Navpopup = class _Navpopup {
     mainDiv.onclick = () => {
       self.onclickListener();
     };
-    mainDiv.className = this.className ?? "navpopup_maindiv";
+    mainDiv.className = (_this$className = this.className) !== null && _this$className !== void 0 ? _this$className : "navpopup_maindiv";
     mainDiv.id = mainDiv.className + this.uid;
     mainDiv.style.position = "absolute";
     mainDiv.style.minWidth = "350px";
@@ -685,7 +701,7 @@ var Navpopup = class _Navpopup {
     }
     this.downloads = [];
   }
-};
+}, _defineProperty(_Navpopup2, "uid", 0), _defineProperty(_Navpopup2, "highest", 1e3), _defineProperty(_Navpopup2, "tracker", new Mousetracker()), _Navpopup2);
 //! src/Navigation_popups/modules/tools.ts
 var getJsObj = (json) => {
   try {
@@ -1350,9 +1366,10 @@ var tprintf = (str, subs) => {
   return simplePrintf(popupString(str), list);
 };
 //! src/Navigation_popups/modules/titles.ts
-var Stringwrapper = class {
-  // null 表示“未设置/已失效”（fromURL 失败、toTalkPage 转换失败等），其余为标题字符串
-  value = null;
+var Stringwrapper = class Stringwrapper2 {
+  constructor() {
+    _defineProperty(this, "value", null);
+  }
   /**
    * Wrapper for this.toString().indexOf()
    *
@@ -1403,23 +1420,13 @@ var Stringwrapper = class {
     return this.toString().replace(x, y);
   }
 };
-var Title = class _Title extends Stringwrapper {
-  anchor;
-  ns;
-  oldid;
-  // 目前全仓库无写入点，读取点（diffpreview 的 fromtitle 分支）恒为 undefined
-  title;
-  static fromURL = (h) => {
-    return new _Title().fromURL(h);
-  };
-  static fromAnchor = (a) => {
-    return new _Title().fromAnchor(a);
-  };
-  static fromWikiText = (txt) => {
-    return new _Title().fromWikiText(txt);
-  };
+var Title = (_Title2 = class _Title extends Stringwrapper {
   constructor(val) {
     super();
+    _defineProperty(this, "anchor", void 0);
+    _defineProperty(this, "ns", void 0);
+    _defineProperty(this, "oldid", void 0);
+    _defineProperty(this, "title", void 0);
     this.value = null;
     this.anchor = "";
     this.setUtf(val);
@@ -1639,8 +1646,8 @@ var Title = class _Title extends Stringwrapper {
     return this;
   }
   isIpUser() {
-    var _this$userName;
-    return pg.re.ipUser.test(((_this$userName = this.userName()) === null || _this$userName === void 0 ? void 0 : _this$userName.toString()) ?? "");
+    var _this$userName$toStri, _this$userName;
+    return pg.re.ipUser.test((_this$userName$toStri = (_this$userName = this.userName()) === null || _this$userName === void 0 ? void 0 : _this$userName.toString()) !== null && _this$userName$toStri !== void 0 ? _this$userName$toStri : "");
   }
   stripNamespace() {
     const value = this.value;
@@ -1655,7 +1662,8 @@ var Title = class _Title extends Stringwrapper {
     return value.slice(Math.max(0, n + 1));
   }
   setUtf(value) {
-    const val = typeof value === "string" ? value : (value === null || value === void 0 ? void 0 : value.toString()) ?? "";
+    var _value$toString;
+    const val = typeof value === "string" ? value : (_value$toString = value === null || value === void 0 ? void 0 : value.toString()) !== null && _value$toString !== void 0 ? _value$toString : "";
     if (!val) {
       this.value = "";
       return;
@@ -1695,7 +1703,13 @@ var Title = class _Title extends Stringwrapper {
   toUrl() {
     return pg.wiki.titlebase + this.urlString();
   }
-};
+}, _defineProperty(_Title2, "fromURL", (h) => {
+  return new _Title2().fromURL(h);
+}), _defineProperty(_Title2, "fromAnchor", (a) => {
+  return new _Title2().fromAnchor(a);
+}), _defineProperty(_Title2, "fromWikiText", (txt) => {
+  return new _Title2().fromWikiText(txt);
+}), _Title2);
 var parseParams = (url) => {
   const specialDiff = pg.re.specialdiff.exec(url);
   if (specialDiff) {
@@ -1934,7 +1948,8 @@ var getPageInfo = (data, download) => {
   const pageInfoArray = runPopupFilters([...popupFilters, ...extraPopupFilters], data, download);
   let pageInfo = pageInfoArray.join(", ");
   if (pageInfo !== "") {
-    pageInfo = upcaseFirst(pageInfo) ?? pageInfo;
+    var _upcaseFirst;
+    pageInfo = (_upcaseFirst = upcaseFirst(pageInfo)) !== null && _upcaseFirst !== void 0 ? _upcaseFirst : pageInfo;
   }
   return pageInfo;
 };
@@ -1968,9 +1983,9 @@ var formatBytes = (num) => {
 };
 //! src/Navigation_popups/modules/options.ts
 var defaultize = (x) => {
-  var _pg$option;
+  var _pg$option, _pg$option$x;
   const userValue = window[x];
-  (_pg$option = pg.option)[x] ?? (_pg$option[x] = userValue === void 0 ? pg.optionDefault[x] : userValue);
+  (_pg$option$x = (_pg$option = pg.option)[x]) !== null && _pg$option$x !== void 0 ? _pg$option$x : _pg$option[x] = userValue === void 0 ? pg.optionDefault[x] : userValue;
 };
 var newOption = (x, def) => {
   pg.optionDefault[x] = def;
@@ -2179,10 +2194,11 @@ var setInterwiki = () => {
 var nsRe = (namespaceId) => {
   const imageNamespaceVariants = [];
   for (const [_localizedNamespaceLc, _namespaceId] of Object.entries(mw.config.get("wgNamespaceIds"))) {
+    var _upcaseFirst2;
     if (_namespaceId !== namespaceId) {
       continue;
     }
-    const localizedNamespaceLc = upcaseFirst(_localizedNamespaceLc) ?? "";
+    const localizedNamespaceLc = (_upcaseFirst2 = upcaseFirst(_localizedNamespaceLc)) !== null && _upcaseFirst2 !== void 0 ? _upcaseFirst2 : "";
     imageNamespaceVariants.push(mw.util.escapeRegExp(localizedNamespaceLc).split(" ").join("[ _]"), mw.util.escapeRegExp(encodeURI(localizedNamespaceLc)));
   }
   return `(?:${imageNamespaceVariants.join("|")})`;
@@ -2737,12 +2753,13 @@ var addPopupShortcuts = () => {
   document.onkeypress = popupHandleKeypress;
 };
 var rmPopupShortcuts = () => {
+  var _document$oldPopupOnk;
   lastPopupLinkSelected = null;
   if (document.oldPopupOnkeypress && document.oldPopupOnkeypress === popupHandleKeypress) {
     document.onkeypress = null;
     return;
   }
-  document.onkeypress = document.oldPopupOnkeypress ?? null;
+  document.onkeypress = (_document$oldPopupOnk = document.oldPopupOnkeypress) !== null && _document$oldPopupOnk !== void 0 ? _document$oldPopupOnk : null;
 };
 var addLinkProperty = (html, property) => {
   const i = html.indexOf(">");
@@ -2847,20 +2864,19 @@ var runStopPopupTimer = (navpop) => {
   }
 };
 //! src/Navigation_popups/modules/downloader.ts
-var Downloader = class {
-  http;
-  url;
-  id = null;
-  lastModified;
-  callbackFunction = null;
-  onFailure = null;
-  aborted = false;
-  method = "GET";
-  async = true;
-  // f 回调路径中 http 恒存在，getData 的 null 分支运行时不可达，故以 undefined 归一
-  data;
-  owner;
+var Downloader = class Downloader2 {
   constructor(url) {
+    _defineProperty(this, "http", void 0);
+    _defineProperty(this, "url", void 0);
+    _defineProperty(this, "id", null);
+    _defineProperty(this, "lastModified", void 0);
+    _defineProperty(this, "callbackFunction", null);
+    _defineProperty(this, "onFailure", null);
+    _defineProperty(this, "aborted", false);
+    _defineProperty(this, "method", "GET");
+    _defineProperty(this, "async", true);
+    _defineProperty(this, "data", void 0);
+    _defineProperty(this, "owner", void 0);
     this.http = new XMLHttpRequest();
     this.url = url;
     this.id = null;
@@ -2970,15 +2986,17 @@ var newDownload = function newDownload2(url, id, callback, onfailure) {
   if (!d.http) {
     return "ohdear";
   }
-  d.id = id ?? null;
+  d.id = id !== null && id !== void 0 ? id : null;
   d.setTarget();
   onfailure || (onfailure = 2);
   const f = function f2() {
     if (d.getReadyState() === 4) {
-      delete pg.misc.downloadsInProgress[this.id ?? ""];
+      var _this$id;
+      delete pg.misc.downloadsInProgress[(_this$id = this.id) !== null && _this$id !== void 0 ? _this$id : ""];
       try {
         if (d.getStatus() === 200) {
-          d.data = d.getData() ?? void 0;
+          var _d$getData;
+          d.data = (_d$getData = d.getData()) !== null && _d$getData !== void 0 ? _d$getData : void 0;
           d.lastModified = d.getLastModifiedDate();
           callback === null || callback === void 0 || callback(d);
         } else if (typeof onfailure === "number") {
@@ -2986,7 +3004,7 @@ var newDownload = function newDownload2(url, id, callback, onfailure) {
             newDownload2(url, id, callback, onfailure - 1);
           }
         } else if (typeof onfailure === "function") {
-          onfailure(d, url, id ?? null, callback);
+          onfailure(d, url, id !== null && id !== void 0 ? id : null, callback);
         }
       } catch {
       }
@@ -2998,7 +3016,7 @@ var newDownload = function newDownload2(url, id, callback, onfailure) {
 var fakeDownload = (url, id, callback, data, lastModified, owner) => {
   const d = newDownload(url, void 0, callback);
   d.owner = owner;
-  d.id = id ?? null;
+  d.id = id !== null && id !== void 0 ? id : null;
   d.data = data;
   d.lastModified = lastModified;
   return callback(d);
@@ -3299,11 +3317,12 @@ var popupMenuLink = (l) => {
   });
 };
 var specialLink = (l) => {
+  var _l$sep;
   if (l.specialpage === void 0 || !l.specialpage) {
     return null;
   }
   const base = `${pg.wiki.titlebase + mw.config.get("wgFormattedNamespaces")[pg.nsSpecialId]}:${l.specialpage}`;
-  l.sep ?? (l.sep = "&target=");
+  (_l$sep = l.sep) !== null && _l$sep !== void 0 ? _l$sep : l.sep = "&target=";
   let article = l.article.urlString({
     keepSpaces: l.specialpage === "Search"
   });
@@ -3772,29 +3791,28 @@ var navlinkStringToHTML = (s, article, params) => {
   }
   return html;
 };
-var navlinkTag = class {
-  type;
-  id;
-  text;
-  title;
-  shortcut;
-  article;
-  // print 回调以 NavlinkPrintArgs（links.ts 的字段视图）为签名，各 print 函数可直接赋入
-  print;
-  specialpage;
-  sep;
-  action;
-  oldid;
-  rcid;
-  diff;
-  newWin;
-  noPopup;
-  from;
-  to;
-  actionName;
-  className;
-  onclick;
+var navlinkTag = class navlinkTag2 {
   constructor() {
+    _defineProperty(this, "type", void 0);
+    _defineProperty(this, "id", void 0);
+    _defineProperty(this, "text", void 0);
+    _defineProperty(this, "title", void 0);
+    _defineProperty(this, "shortcut", void 0);
+    _defineProperty(this, "article", void 0);
+    _defineProperty(this, "print", void 0);
+    _defineProperty(this, "specialpage", void 0);
+    _defineProperty(this, "sep", void 0);
+    _defineProperty(this, "action", void 0);
+    _defineProperty(this, "oldid", void 0);
+    _defineProperty(this, "rcid", void 0);
+    _defineProperty(this, "diff", void 0);
+    _defineProperty(this, "newWin", void 0);
+    _defineProperty(this, "noPopup", void 0);
+    _defineProperty(this, "from", void 0);
+    _defineProperty(this, "to", void 0);
+    _defineProperty(this, "actionName", void 0);
+    _defineProperty(this, "className", void 0);
+    _defineProperty(this, "onclick", void 0);
     this.type = "navlinkTag";
   }
   html() {
@@ -4008,7 +4026,8 @@ var navlinkTag = class {
         }
         this.print = titledWikiLink;
         if (this.title === void 0 && pg.current.link && pg.current.link.href !== void 0) {
-          this.title = safeDecodeURI(pg.current.link.originalTitle ?? this.article.toString());
+          var _pg$current$link$orig;
+          this.title = safeDecodeURI((_pg$current$link$orig = pg.current.link.originalTitle) !== null && _pg$current$link$orig !== void 0 ? _pg$current$link$orig : this.article.toString());
           if (this.oldid !== void 0 && this.oldid) {
             this.title = tprintf("Revision %s of %s", [this.oldid, this.title]);
           }
@@ -4272,7 +4291,7 @@ var getPgStructures = () => {
 //! src/Navigation_popups/modules/htmloutput.ts
 pg.structures = getPgStructures();
 var setPopupHTML = function setPopupHTML2(str, elementId, popupId, onSuccess, append) {
-  const id = popupId ?? pg.idNumber;
+  const id = popupId !== null && popupId !== void 0 ? popupId : pg.idNumber;
   const popupElement = document.getElementById(`${elementId}${id}`);
   if (popupElement) {
     if (!append) {
@@ -4681,7 +4700,8 @@ var makeFixDab = (data, navpop) => {
 };
 var makeFixDabs = (wikiText, navpop) => {
   if (getValueOf("popupFixDabs") && isDisambig(wikiText, navpop.article) && Title.fromURL(location.href).namespaceId() !== pg.nsSpecialId && navpop.article.talkPage()) {
-    setPopupHTML(makeFixDab(wikiText, navpop) ?? "", "popupFixDab", navpop.idNumber);
+    var _makeFixDab;
+    setPopupHTML((_makeFixDab = makeFixDab(wikiText, navpop)) !== null && _makeFixDab !== void 0 ? _makeFixDab : "", "popupFixDab", navpop.idNumber);
   }
 };
 var popupRedlinkHTML = (article) => {
@@ -4696,15 +4716,15 @@ var popupRedlinkHTML = (article) => {
 };
 //! src/Navigation_popups/modules/previewmaker.ts
 var Previewmaker = class _Previewmaker {
-  originalData;
-  baseUrl;
-  owner;
-  maxCharacters;
-  maxSentences;
-  fullLength;
-  data;
-  html;
   constructor(wikiText, baseUrl, owner) {
+    _defineProperty(this, "originalData", void 0);
+    _defineProperty(this, "baseUrl", void 0);
+    _defineProperty(this, "owner", void 0);
+    _defineProperty(this, "maxCharacters", void 0);
+    _defineProperty(this, "maxSentences", void 0);
+    _defineProperty(this, "fullLength", void 0);
+    _defineProperty(this, "data", void 0);
+    _defineProperty(this, "html", void 0);
     this.originalData = wikiText;
     this.baseUrl = baseUrl;
     this.owner = owner;
@@ -4816,9 +4836,10 @@ var Previewmaker = class _Previewmaker {
     if (isString(x)) {
       reStr = prefix + literalizeRegex(x) + suffix;
     } else if (isRegExp(x)) {
+      var _sp$at;
       let s = x.toString().slice(1);
       const sp = s.split("/");
-      flags = sp.at(-1) ?? "";
+      flags = (_sp$at = sp.at(-1)) !== null && _sp$at !== void 0 ? _sp$at : "";
       sp[sp.length - 1] = "";
       s = sp.join("/");
       s = s.slice(0, Math.max(0, s.length - 1));
@@ -5012,7 +5033,8 @@ var Previewmaker = class _Previewmaker {
     let result = "";
     let postfixIndex = 0;
     while ((match = reLinks.exec(data)) !== null) {
-      result += `${pg.escapeQuotesHTML(data.substring(postfixIndex, match.index))}<a href="${Insta.conf.paths.articles}${pg.escapeQuotesHTML(match[1])}">${pg.escapeQuotesHTML((match[2] ?? match[1]) + match[3])}</a>`;
+      var _match$;
+      result += `${pg.escapeQuotesHTML(data.substring(postfixIndex, match.index))}<a href="${Insta.conf.paths.articles}${pg.escapeQuotesHTML(match[1])}">${pg.escapeQuotesHTML(((_match$ = match[2]) !== null && _match$ !== void 0 ? _match$ : match[1]) + match[3])}</a>`;
       postfixIndex = reLinks.lastIndex;
     }
     result += pg.escapeQuotesHTML(data.slice(Math.max(0, postfixIndex)));
@@ -5173,18 +5195,18 @@ var mainSlotOf = (revision) => {
   return revision === null || revision === void 0 || (_revision$slots = revision.slots) === null || _revision$slots === void 0 ? void 0 : _revision$slots["main"];
 };
 var getRevisionContent = (revision) => {
-  var _mainSlotOf;
-  const content = ((_mainSlotOf = mainSlotOf(revision)) === null || _mainSlotOf === void 0 ? void 0 : _mainSlotOf.content) ?? (revision === null || revision === void 0 ? void 0 : revision.content);
+  var _mainSlotOf$content, _mainSlotOf;
+  const content = (_mainSlotOf$content = (_mainSlotOf = mainSlotOf(revision)) === null || _mainSlotOf === void 0 ? void 0 : _mainSlotOf.content) !== null && _mainSlotOf$content !== void 0 ? _mainSlotOf$content : revision === null || revision === void 0 ? void 0 : revision.content;
   return typeof content === "string" ? content : null;
 };
 var getRevisionContentModel = (revision) => {
-  var _mainSlotOf2;
-  const contentmodel = ((_mainSlotOf2 = mainSlotOf(revision)) === null || _mainSlotOf2 === void 0 ? void 0 : _mainSlotOf2.contentmodel) ?? (revision === null || revision === void 0 ? void 0 : revision.contentmodel);
+  var _mainSlotOf$contentmo, _mainSlotOf2;
+  const contentmodel = (_mainSlotOf$contentmo = (_mainSlotOf2 = mainSlotOf(revision)) === null || _mainSlotOf2 === void 0 ? void 0 : _mainSlotOf2.contentmodel) !== null && _mainSlotOf$contentmo !== void 0 ? _mainSlotOf$contentmo : revision === null || revision === void 0 ? void 0 : revision.contentmodel;
   return typeof contentmodel === "string" ? contentmodel : null;
 };
 //! src/Navigation_popups/modules/querypreview.ts
 var loadAPIPreview = (queryType, article, navpop) => {
-  var _Title$userName;
+  var _Title$userName$toStr, _Title$userName;
   const art = new Title(article).urlString();
   let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
   let htmlGenerator = () => {
@@ -5205,14 +5227,15 @@ var loadAPIPreview = (queryType, article, navpop) => {
       htmlGenerator = APIcategoryPreviewHTML;
       break;
     case "userinfo": {
+      var _username$toString, _username$toString2;
       const username = new Title(article).userName();
-      usernameart = encodeURIComponent((username === null || username === void 0 ? void 0 : username.toString()) ?? "");
-      url += pg.re.ipUser.test((username === null || username === void 0 ? void 0 : username.toString()) ?? "") ? `list=blocks&bkprop=range|restrictions&bkip=${usernameart}` : `list=users|usercontribs&usprop=blockinfo|groups|editcount|registration|gender&ususers=${usernameart}&meta=globaluserinfo&guiprop=groups|unattached&guiuser=${usernameart}&uclimit=1&ucprop=timestamp&ucuser=${usernameart}`;
+      usernameart = encodeURIComponent((_username$toString = username === null || username === void 0 ? void 0 : username.toString()) !== null && _username$toString !== void 0 ? _username$toString : "");
+      url += pg.re.ipUser.test((_username$toString2 = username === null || username === void 0 ? void 0 : username.toString()) !== null && _username$toString2 !== void 0 ? _username$toString2 : "") ? `list=blocks&bkprop=range|restrictions&bkip=${usernameart}` : `list=users|usercontribs&usprop=blockinfo|groups|editcount|registration|gender&ususers=${usernameart}&meta=globaluserinfo&guiprop=groups|unattached&guiuser=${usernameart}&uclimit=1&ucprop=timestamp&ucuser=${usernameart}`;
       htmlGenerator = APIuserInfoPreviewHTML;
       break;
     }
     case "contribs":
-      usernameart = encodeURIComponent(((_Title$userName = new Title(article).userName()) === null || _Title$userName === void 0 ? void 0 : _Title$userName.toString()) ?? "");
+      usernameart = encodeURIComponent((_Title$userName$toStr = (_Title$userName = new Title(article).userName()) === null || _Title$userName === void 0 ? void 0 : _Title$userName.toString()) !== null && _Title$userName$toStr !== void 0 ? _Title$userName$toStr : "");
       url += `list=usercontribs&ucuser=${usernameart}&uclimit=${getValueOf("popupContribsPreviewLimit")}`;
       htmlGenerator = APIcontribsPreviewHTML;
       break;
@@ -5301,7 +5324,8 @@ var useTimeOffset = () => {
 };
 var getLocales = () => {
   if (!pg.user.locales) {
-    let userLanguage = document.querySelector("html").getAttribute("lang") ?? "";
+    var _document$querySelect;
+    let userLanguage = (_document$querySelect = document.querySelector("html").getAttribute("lang")) !== null && _document$querySelect !== void 0 ? _document$querySelect : "";
     if (getValueOf("popupLocale")) {
       userLanguage = getValueOf("popupLocale");
     } else if (userLanguage === "en") {
@@ -5362,7 +5386,7 @@ var editPreviewTable = (article, h, reallyContribs) => {
     let col3txt = "";
     if (reallyContribs) {
       col3url = pg.wiki.titlebase + curart.urlString();
-      col3txt = pg.escapeQuotesHTML(page ?? "");
+      col3txt = pg.escapeQuotesHTML(page !== null && page !== void 0 ? page : "");
     } else {
       const {
         user
@@ -5371,8 +5395,8 @@ var editPreviewTable = (article, h, reallyContribs) => {
         col3url = getValueOf("popupRevDelUrl");
         col3txt = pg.escapeQuotesHTML(popupString("revdel"));
       } else {
-        col3url = pg.re.ipUser.test(user ?? "") ? `${pg.wiki.titlebase + mw.config.get("wgFormattedNamespaces")[pg.nsSpecialId]}:Contributions&target=${new Title(user).urlString()}` : `${pg.wiki.titlebase + mw.config.get("wgFormattedNamespaces")[pg.nsUserId]}:${new Title(user).urlString()}`;
-        col3txt = pg.escapeQuotesHTML(user ?? "");
+        col3url = pg.re.ipUser.test(user !== null && user !== void 0 ? user : "") ? `${pg.wiki.titlebase + mw.config.get("wgFormattedNamespaces")[pg.nsSpecialId]}:Contributions&target=${new Title(user).urlString()}` : `${pg.wiki.titlebase + mw.config.get("wgFormattedNamespaces")[pg.nsUserId]}:${new Title(user).urlString()}`;
+        col3txt = pg.escapeQuotesHTML(user !== null && user !== void 0 ? user : "");
       }
     }
     html.push(`<td>${reallyContribs ? minor : ""}<a href="${col3url}">${col3txt}</a></td>`);
@@ -5475,7 +5499,7 @@ var showAPIPreview = (queryType, html, id, navpop, download) => {
       }
       return;
   }
-  setPopupTipsAndHTML(html ?? "", target, id);
+  setPopupTipsAndHTML(html !== null && html !== void 0 ? html : "", target, id);
 };
 var APIrevisionPreviewHTML = (_article, download) => {
   try {
@@ -5686,7 +5710,8 @@ var APIuserInfoPreviewHTML = (_article, download) => {
       }
     }
     if (user.registration) {
-      ret.push(pg.escapeQuotesHTML((user.editcount ?? "0") + popupString(" edits since: ") + (user.registration ? formattedDate(new Date(user.registration)) : "")));
+      var _user$editcount;
+      ret.push(pg.escapeQuotesHTML(((_user$editcount = user.editcount) !== null && _user$editcount !== void 0 ? _user$editcount : "0") + popupString(" edits since: ") + (user.registration ? formattedDate(new Date(user.registration)) : "")));
     }
   }
   if (queryobj.usercontribs && queryobj.usercontribs.length > 0) {
@@ -5847,12 +5872,12 @@ diffBugAlert.list = {};
 var makeDiffHashtable = (src) => {
   const ret = {};
   for (let i = 0; i < src.length; i++) {
-    var _src$i;
+    var _src$i, _ret$_src$i;
     const key = src[i];
     if (jsReservedProperties.test(key)) {
       src[i] = `${key}<!-- -->`;
     }
-    ret[_src$i = src[i]] ?? (ret[_src$i] = []);
+    (_ret$_src$i = ret[_src$i = src[i]]) !== null && _ret$_src$i !== void 0 ? _ret$_src$i : ret[_src$i] = [];
     try {
       ret[src[i]].push(i);
     } catch {
@@ -6047,7 +6072,8 @@ var doneDiff = (download) => {
       pages
     } = getJsObj(download.data).query);
     for (const page of pages) {
-      revisions = [...revisions, ...page.revisions ?? []];
+      var _page$revisions5;
+      revisions = [...revisions, ...(_page$revisions5 = page.revisions) !== null && _page$revisions5 !== void 0 ? _page$revisions5 : []];
     }
     for (const revision of revisions) {
       if (revision.revid === navpop.diffData.oldRev.revid) {
@@ -6374,6 +6400,7 @@ var isCorrectModifier = (_a, evt) => {
   return action === "enable" && modifierPressed(evt) || action === "disable" && !modifierPressed(evt);
 };
 var mouseOverWikiLink2 = (a, evt) => {
+  var _pg$timer$checkPopupP;
   if (!isCorrectModifier(a, evt)) {
     return;
   }
@@ -6398,7 +6425,7 @@ var mouseOverWikiLink2 = (a, evt) => {
     simplePopupContent(a, article);
   }
   a.navpopup.showSoonIfStable(a.navpopup.delay);
-  clearInterval(pg.timer.checkPopupPosition ?? void 0);
+  clearInterval((_pg$timer$checkPopupP = pg.timer.checkPopupPosition) !== null && _pg$timer$checkPopupP !== void 0 ? _pg$timer$checkPopupP : void 0);
   pg.timer.checkPopupPosition = setInterval(checkPopupPosition, 600);
   if (getValueOf("simplePopups") && getValueOf("popupPreviewButton") && !a.simpleNoMore) {
     const d = document.createElement("div");
@@ -6443,11 +6470,11 @@ var debugData = (navpopup) => {
   }
 };
 var newNavpopup = (a, article) => {
-  var _a$popData;
+  var _pg$idNumber, _a$popData;
   const navpopup = new Navpopup();
   navpopup.fuzz = 5;
   navpopup.delay = getValueOf("popupDelay") * 1e3;
-  pg.idNumber = (pg.idNumber ?? 0) + 1;
+  pg.idNumber = ((_pg$idNumber = pg.idNumber) !== null && _pg$idNumber !== void 0 ? _pg$idNumber : 0) + 1;
   navpopup.idNumber = pg.idNumber;
   navpopup.parentAnchor = a;
   if ((_a$popData = a.popData) !== null && _a$popData !== void 0 && _a$popData.owner) {
@@ -6509,10 +6536,11 @@ var nonsimplePopupContent = (a, article) => {
   }
 };
 var pendingNavpopTask = (navpop) => {
+  var _navpop$pending;
   if (navpop && navpop.pending === null) {
     navpop.pending = 0;
   }
-  navpop.pending = (navpop.pending ?? 0) + 1;
+  navpop.pending = ((_navpop$pending = navpop.pending) !== null && _navpop$pending !== void 0 ? _navpop$pending : 0) + 1;
   debugData(navpop);
 };
 var completedNavpopTask = (navpop) => {
@@ -6586,10 +6614,11 @@ var insertPreview = (download) => {
   }
 };
 var insertPreviewNow = (download) => {
+  var _download$data;
   if (!download.owner) {
     return;
   }
-  const wikiText = download.data ?? "";
+  const wikiText = (_download$data = download.data) !== null && _download$data !== void 0 ? _download$data : "";
   const navpop = download.owner;
   const art = navpop.redirTarget || navpop.originalArticle;
   makeFixDabs(wikiText, navpop);
@@ -6681,10 +6710,11 @@ var selectDelegatedAnchor = (event) => {
   return isPopupLink(anchor) ? anchor : null;
 };
 var installDelegatedTooltips = () => {
+  var _document$getElementB;
   if (delegatedTooltipsInstalled) {
     return;
   }
-  const container = document.getElementById("mw-content-text") ?? document.body;
+  const container = (_document$getElementB = document.getElementById("mw-content-text")) !== null && _document$getElementB !== void 0 ? _document$getElementB : document.body;
   if (!container) {
     return;
   }
@@ -6879,8 +6909,9 @@ var setupPopups = function setupPopups2(callback) {
 };
 //! src/Navigation_popups/modules/autoedit.ts
 var substitute = (data, cmdBody) => {
-  const fromRe = new RegExp(cmdBody.from ?? "", cmdBody.flags);
-  return data.replace(fromRe, cmdBody.to ?? "");
+  var _cmdBody$from, _cmdBody$to;
+  const fromRe = new RegExp((_cmdBody$from = cmdBody.from) !== null && _cmdBody$from !== void 0 ? _cmdBody$from : "", cmdBody.flags);
+  return data.replace(fromRe, (_cmdBody$to = cmdBody.to) !== null && _cmdBody$to !== void 0 ? _cmdBody$to : "");
 };
 var execCmds = (data, cmdList) => {
   for (const element of cmdList) {
@@ -6999,7 +7030,8 @@ var autoEdit = function autoEdit2() {
       return false;
     }
     if (mw.util.getParamValue("autowatchlist") && mw.util.getParamValue("actoken") === autoClickToken()) {
-      pg.fn.modifyWatchlist(mw.util.getParamValue("title") ?? "", mw.util.getParamValue("action") ?? "");
+      var _mw$util$getParamValu, _mw$util$getParamValu2;
+      pg.fn.modifyWatchlist((_mw$util$getParamValu = mw.util.getParamValue("title")) !== null && _mw$util$getParamValu !== void 0 ? _mw$util$getParamValu : "", (_mw$util$getParamValu2 = mw.util.getParamValue("action")) !== null && _mw$util$getParamValu2 !== void 0 ? _mw$util$getParamValu2 : "");
     }
     if (!document.editform) {
       return false;
@@ -7033,7 +7065,8 @@ var autoEdit = function autoEdit2() {
   });
 };
 var autoEdit22 = (d) => {
-  let summary = mw.util.getParamValue("autosummary") ?? "";
+  var _mw$util$getParamValu3;
+  let summary = (_mw$util$getParamValu3 = mw.util.getParamValue("autosummary")) !== null && _mw$util$getParamValu3 !== void 0 ? _mw$util$getParamValu3 : "";
   let summaryprompt = Boolean(mw.util.getParamValue("autosummaryprompt"));
   let summarynotice = "";
   if (d !== null && d !== void 0 && d.data && mw.util.getParamValue("autorv")) {

@@ -52,7 +52,7 @@ var import_ext_gadget = require("ext.gadget.Util");
 var REGEX_URL = /\b((?:https?:\/\/|www\d{0,3}[.]|[a-z0-9.-]+[.][a-z]{2,4}\/)(?:[^\s()<>]+|\(([^\s()<>]+|(\([^\s()<>]+\)))*\))+(?:\(([^\s()<>]+|(\([^\s()<>]+\)))*\)|[^\s`!()[\]{};:'".,<>?«»“”‘’]))/i;
 //! src/CodeLinks/modules/processComment.ts
 var processComment = (element) => {
-  var _ref;
+  var _index, _ref;
   const {
     firstChild
   } = element;
@@ -74,7 +74,7 @@ var processComment = (element) => {
   const link = document.createElement("a");
   link.className = "code-link";
   let linkText = "";
-  let start = ((_ref = wikilinkMatch || templateMatch || urlMatch) === null || _ref === void 0 ? void 0 : _ref.index) ?? 0;
+  let start = (_index = (_ref = wikilinkMatch || templateMatch || urlMatch) === null || _ref === void 0 ? void 0 : _ref.index) !== null && _index !== void 0 ? _index : 0;
   if (urlMatch) {
     const [url] = urlMatch;
     linkText = url;

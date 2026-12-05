@@ -123,11 +123,11 @@ var processVisualEditor = ($body) => {
   }
   mw.config.set(configKeyVe, true);
   const onChange = (selected) => {
-    var _saveFields$wpChangeT;
+    var _saveFields$wpChangeT, _saveFields$wpChangeT2;
     const {
       saveFields
     } = window.ve.init.target;
-    const originalChangeTags = ((_saveFields$wpChangeT = saveFields.wpChangeTags) === null || _saveFields$wpChangeT === void 0 ? void 0 : _saveFields$wpChangeT.call(saveFields)) ?? "";
+    const originalChangeTags = (_saveFields$wpChangeT = (_saveFields$wpChangeT2 = saveFields.wpChangeTags) === null || _saveFields$wpChangeT2 === void 0 ? void 0 : _saveFields$wpChangeT2.call(saveFields)) !== null && _saveFields$wpChangeT !== void 0 ? _saveFields$wpChangeT : "";
     saveFields.wpChangeTags = () => generateChangeTags({
       selected,
       originalChangeTags,
@@ -174,10 +174,10 @@ var processWikiEditor = ({
     $body.find("#editform").append($wpChangeTags);
   }
   const onChange = (selected) => {
-    var _$wpChangeTags$val;
+    var _$wpChangeTags$val$to, _$wpChangeTags$val;
     $wpChangeTags.val(generateChangeTags({
       selected,
-      originalChangeTags: ((_$wpChangeTags$val = $wpChangeTags.val()) === null || _$wpChangeTags$val === void 0 ? void 0 : _$wpChangeTags$val.toString()) ?? "",
+      originalChangeTags: (_$wpChangeTags$val$to = (_$wpChangeTags$val = $wpChangeTags.val()) === null || _$wpChangeTags$val === void 0 ? void 0 : _$wpChangeTags$val.toString()) !== null && _$wpChangeTags$val$to !== void 0 ? _$wpChangeTags$val$to : "",
       changeTag
     }));
   };

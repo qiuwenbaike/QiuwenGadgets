@@ -238,10 +238,11 @@ var AttributionForm_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       label
     })));
     (0, import_vue2.watch)([source, license], ([newSource, newLicense]) => {
-      props.onChange(newSource, newLicense ?? "");
+      props.onChange(newSource, newLicense !== null && newLicense !== void 0 ? newLicense : "");
     });
     const addToSummary = () => {
-      if (props.onAdd(source.value, license.value ?? "")) {
+      var _license$value;
+      if (props.onAdd(source.value, (_license$value = license.value) !== null && _license$value !== void 0 ? _license$value : "")) {
         source.value = "";
         license.value = null;
       }
@@ -337,7 +338,8 @@ var appendTextToSummary = ({
   customSummary,
   $wpSummary
 }) => {
-  const originSummary = $wpSummary.val() ?? "";
+  var _$wpSummary$val;
+  const originSummary = (_$wpSummary$val = $wpSummary.val()) !== null && _$wpSummary$val !== void 0 ? _$wpSummary$val : "";
   $wpSummary.val(originSummary.trim() ? `${originSummary} ${customSummary}` : customSummary);
 };
 //! src/Editform_Attribution/modules/util/mountAttributionForm.ts

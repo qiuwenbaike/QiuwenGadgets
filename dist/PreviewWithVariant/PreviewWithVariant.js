@@ -131,7 +131,10 @@ var VariantControls_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         props.onVariantChange(variant);
       }
     });
-    const getSelectedVariant = () => enabled.value ? selectedVariant.value ?? void 0 : void 0;
+    const getSelectedVariant = () => {
+      var _selectedVariant$valu;
+      return enabled.value ? (_selectedVariant$valu = selectedVariant.value) !== null && _selectedVariant$valu !== void 0 ? _selectedVariant$valu : void 0 : void 0;
+    };
     __expose({
       getSelectedVariant
     });

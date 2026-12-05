@@ -258,6 +258,7 @@ var addPortletLink = ({
   defaultTextArrayIndex,
   isPermaLink
 }) => {
+  var _element$firstElement;
   let element = document.querySelector("#t-difflink");
   if (!element) {
     const portletId = document.querySelector("#p-cactions") ? "p-cactions" : "p-tb";
@@ -280,7 +281,7 @@ var addPortletLink = ({
   };
   eventListener.remove();
   eventListener = (0, import_ext_gadget2.addEventListenerWithRemover)({
-    target: element.firstElementChild ?? element,
+    target: (_element$firstElement = element.firstElementChild) !== null && _element$firstElement !== void 0 ? _element$firstElement : element,
     type: "click",
     listener: clickListener
   });
@@ -380,9 +381,9 @@ mw.hook("wikipage.content").add(function diffLink($content) {
     wgRevisionId
   } = mw.config.get();
   processId(isRevisionPage, {
-    diffId: wgDiffNewId ?? null,
-    oldId: wgDiffOldId ?? null,
-    revisionId: wgRevisionId ?? null
+    diffId: wgDiffNewId !== null && wgDiffNewId !== void 0 ? wgDiffNewId : null,
+    oldId: wgDiffOldId !== null && wgDiffOldId !== void 0 ? wgDiffOldId : null,
+    revisionId: wgRevisionId !== null && wgRevisionId !== void 0 ? wgRevisionId : null
   });
 });
 

@@ -197,7 +197,10 @@ var submit = async (ids, toHide, reason, otherReasons) => {
       break;
     }
   }
-  const rrdArr = ["{{Revdel", "|status = ", `|article = ${wgPageName}`, `|set = ${toHide}`, `|reason = ${reason}${otherReasons}`];
+  const rrdArr = ["{{Revdel", "|status = ", `|article = ${wgPageName}`, `|set = ${toHide}`, `|reason = ${reason}`];
+  if (otherReasons) {
+    rrdArr[rrdArr.length] = `|reason2 = ${otherReasons}`;
+  }
   for (const [index, id] of (0, import_ext_gadget3.uniqueArray)(ids).entries()) {
     rrdArr[rrdArr.length] = `|id${index + 1} = ${id}`;
   }
@@ -262,14 +265,15 @@ var App_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
   setup(__props, {
     expose: __expose
   }) {
+    var _config$others$rrdRea, _config$others$rrdOth;
     __expose();
     const props = __props;
     const open = (0, import_vue5.ref)(true);
     const hideContent = (0, import_vue5.ref)(Boolean(config.checkboxes.rrdHideContent));
     const hideUsername = (0, import_vue5.ref)(Boolean(config.checkboxes.rrdHideUsername));
     const hideSummary = (0, import_vue5.ref)(Boolean(config.checkboxes.rrdHideSummary));
-    const reason = (0, import_vue5.ref)(config.others.rrdReason ?? "");
-    const otherReasons = (0, import_vue5.ref)(config.others.rrdOtherReasons ?? "");
+    const reason = (0, import_vue5.ref)((_config$others$rrdRea = config.others.rrdReason) !== null && _config$others$rrdRea !== void 0 ? _config$others$rrdRea : "");
+    const otherReasons = (0, import_vue5.ref)((_config$others$rrdOth = config.others.rrdOtherReasons) !== null && _config$others$rrdOth !== void 0 ? _config$others$rrdOth : "");
     const reasonItems = (0, import_vue5.computed)(() => [{
       value: getMessage("hideReasonRD1"),
       label: getMessage("hideReasonRD1")
@@ -309,13 +313,14 @@ var App_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
       label: getMessage("dialogButtonCancel")
     }));
     (0, import_vue5.watch)(() => [hideContent.value, hideUsername.value, hideSummary.value, reason.value, otherReasons.value], () => {
+      var _hideContent$value, _hideUsername$value, _hideSummary$value, _reason$value, _otherReasons$value;
       applyConfig({
-        rrdHideContent: hideContent.value ?? false,
-        rrdHideUsername: hideUsername.value ?? false,
-        rrdHideSummary: hideSummary.value ?? false
+        rrdHideContent: (_hideContent$value = hideContent.value) !== null && _hideContent$value !== void 0 ? _hideContent$value : false,
+        rrdHideUsername: (_hideUsername$value = hideUsername.value) !== null && _hideUsername$value !== void 0 ? _hideUsername$value : false,
+        rrdHideSummary: (_hideSummary$value = hideSummary.value) !== null && _hideSummary$value !== void 0 ? _hideSummary$value : false
       }, {
-        rrdReason: reason.value ?? "",
-        rrdOtherReasons: otherReasons.value ?? ""
+        rrdReason: (_reason$value = reason.value) !== null && _reason$value !== void 0 ? _reason$value : "",
+        rrdOtherReasons: (_otherReasons$value = otherReasons.value) !== null && _otherReasons$value !== void 0 ? _otherReasons$value : ""
       });
     }, {
       deep: true
@@ -325,10 +330,7 @@ var App_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
       const shouldHideUsername = hideUsername.value;
       const shouldHideSummary = hideSummary.value;
       const rrdReason = reason.value || void 0;
-      let rrdOtherReasons = otherReasons.value || void 0;
-      if (rrdOtherReasons && rrdReason) {
-        rrdOtherReasons = `，${rrdOtherReasons}`;
-      }
+      const rrdOtherReasons = otherReasons.value || void 0;
       const toHide = [];
       if (shouldHideContent) {
         toHide.push(isSpecialLog() ? getMessage("hideLog") : getMessage("hideContent"));
@@ -352,16 +354,17 @@ var App_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
       }
       if (cont) {
         open.value = false;
-        void submit(props.ids, toHide.join("、"), rrdReason ?? "", rrdOtherReasons ?? "");
+        void submit(props.ids, toHide.join("、"), rrdReason !== null && rrdReason !== void 0 ? rrdReason : "", rrdOtherReasons !== null && rrdOtherReasons !== void 0 ? rrdOtherReasons : "");
         props.onClose();
       }
     };
     const closeDialog = () => {
+      var _hideContent$value2, _hideUsername$value2, _hideSummary$value2;
       open.value = false;
       applyConfig({
-        rrdHideContent: hideContent.value ?? false,
-        rrdHideUsername: hideUsername.value ?? false,
-        rrdHideSummary: hideSummary.value ?? false
+        rrdHideContent: (_hideContent$value2 = hideContent.value) !== null && _hideContent$value2 !== void 0 ? _hideContent$value2 : false,
+        rrdHideUsername: (_hideUsername$value2 = hideUsername.value) !== null && _hideUsername$value2 !== void 0 ? _hideUsername$value2 : false,
+        rrdHideSummary: (_hideSummary$value2 = hideSummary.value) !== null && _hideSummary$value2 !== void 0 ? _hideSummary$value2 : false
       }, {
         rrdReason: reason.value || "",
         rrdOtherReasons: otherReasons.value || ""

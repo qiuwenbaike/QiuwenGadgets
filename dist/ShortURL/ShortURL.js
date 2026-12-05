@@ -285,6 +285,7 @@ var addPortletLink = (link, permaLink) => {
   let portletLink = document.querySelector("#t-shortlink");
   portletLink || (portletLink = mw.util.addPortletLink(portletId, "#", getMessage("Share URL for the page"), "t-shortlink", getMessage("Show URL")));
   if (portletLink) {
+    var _portletLink$firstEle;
     const portletLinkClickListener = (event) => {
       event.preventDefault();
       const items = [{
@@ -306,7 +307,7 @@ var addPortletLink = (link, permaLink) => {
     };
     portletLinkEventListener.remove();
     portletLinkEventListener = (0, import_ext_gadget3.addEventListenerWithRemover)({
-      target: portletLink.firstElementChild ?? portletLink,
+      target: (_portletLink$firstEle = portletLink.firstElementChild) !== null && _portletLink$firstEle !== void 0 ? _portletLink$firstEle : portletLink,
       type: "click",
       listener: portletLinkClickListener
     });

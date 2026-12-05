@@ -25,6 +25,28 @@
 
 // dist/morebits/morebits.js
 //! src/morebits/utils/useUls.ts
+var _QuickFormElement2;
+var _QuickForm2;
+var _Class2;
+var _Status2;
+var _SimpleWindow2;
+function _defineProperty(e, r, t) {
+  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
+}
+function _toPropertyKey(t) {
+  var i = _toPrimitive(t, "string");
+  return "symbol" == typeof i ? i : i + "";
+}
+function _toPrimitive(t, e) {
+  if ("object" != typeof t || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != typeof i) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
 var import_ext_gadget = require("ext.gadget.i18n");
 var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
   "zh-hans": hans,
@@ -48,9 +70,10 @@ var l10n = {
    * which can be passed to Date.UTC()
    */
   signatureTimestampFormat: (str) => {
+    var _rgxUTC$exec;
     const rgxUTC = /(\d{4})年(\d{1,2})月(\d{1,2})日 \(.\) (\d{2}):(\d{2}) \(UTC\)/;
     const rgxCST = /(\d{4})年(\d{1,2})月(\d{1,2})日 \(.\) (\d{2}):(\d{2}) \(CST\)/;
-    const match = rgxUTC.exec(str) ?? rgxCST.exec(str);
+    const match = (_rgxUTC$exec = rgxUTC.exec(str)) !== null && _rgxUTC$exec !== void 0 ? _rgxUTC$exec : rgxCST.exec(str);
     const matchCST = rgxCST.exec(str);
     if (!match) {
       return null;
@@ -64,8 +87,9 @@ var l10n = {
 };
 Morebits.l10n = l10n;
 Morebits.userIsInGroup = (group) => {
-  const userGroups = mw.config.get("wgUserGroups") ?? [];
-  const globalGroups = mw.config.get("wgGlobalGroups") ?? [];
+  var _mw$config$get, _mw$config$get2;
+  const userGroups = (_mw$config$get = mw.config.get("wgUserGroups")) !== null && _mw$config$get !== void 0 ? _mw$config$get : [];
+  const globalGroups = (_mw$config$get2 = mw.config.get("wgGlobalGroups")) !== null && _mw$config$get2 !== void 0 ? _mw$config$get2 : [];
   return userGroups.includes(group) || globalGroups.includes(group);
 };
 Morebits.userIsSysop = Morebits.userIsInGroup("sysop") || Morebits.userIsInGroup("steward") || Morebits.userIsInGroup("qiuwen");
@@ -98,7 +122,8 @@ var createHtml = (input) => {
     if (element instanceof Node) {
       fragment.appendChild(element);
     } else {
-      for (const node of $.parseHTML(createHtml.renderWikilinks(element)) ?? []) {
+      for (const node of (_$$parseHTML = $.parseHTML(createHtml.renderWikilinks(element))) !== null && _$$parseHTML !== void 0 ? _$$parseHTML : []) {
+        var _$$parseHTML;
         fragment.appendChild(node);
       }
     }
@@ -116,6 +141,7 @@ createHtml.renderWikilinks = (text) => {
   return ub.rebind();
 };
 Morebits.namespaceRegex = (namespaces) => {
+  var _aliases$;
   const namespaceList = [].concat(namespaces);
   const aliases = [];
   let regex;
@@ -129,7 +155,7 @@ Morebits.namespaceRegex = (namespaces) => {
       regex = "";
       break;
     case 1:
-      regex = aliases[0] ?? "";
+      regex = (_aliases$ = aliases[0]) !== null && _aliases$ !== void 0 ? _aliases$ : "";
       break;
     default:
       regex = `(?:${aliases.join("|")})`;
@@ -137,15 +163,10 @@ Morebits.namespaceRegex = (namespaces) => {
   }
   return regex;
 };
-var QuickFormElement = class _QuickFormElement {
-  data;
-  childs;
-  /**
-   * @memberof Morebits.quickForm.element
-   * @type {number}
-   */
-  static id = 0;
+var QuickFormElement = (_QuickFormElement2 = class _QuickFormElement {
   constructor(data) {
+    _defineProperty(this, "data", void 0);
+    _defineProperty(this, "childs", void 0);
     this.data = data;
     this.childs = [];
   }
@@ -658,53 +679,52 @@ var QuickFormElement = class _QuickFormElement {
    * @param {HTMLElement} node - The HTML element beside which a tooltip is to be generated.
    * @param {QuickFormData} data - Tooltip-related configuration data.
    */
-  static generateTooltip = (node, data) => {
-    const tooltipText = data.tooltip;
-    if (!tooltipText) {
-      return;
+}, _defineProperty(_QuickFormElement2, "id", 0), _defineProperty(_QuickFormElement2, "generateTooltip", (node, data) => {
+  const tooltipText = data.tooltip;
+  if (!tooltipText) {
+    return;
+  }
+  const tooltipButton = node.appendChild(document.createElement("span"));
+  tooltipButton.className = "morebits-tooltipButton";
+  tooltipButton.setAttribute("aria-label", tooltipText);
+  tooltipButton.appendChild(document.createTextNode("?"));
+  let timer = 0;
+  let tooltip = null;
+  const removeTooltip = () => {
+    window.clearTimeout(timer);
+    if (tooltip) {
+      tooltip.remove();
+      tooltip = null;
     }
-    const tooltipButton = node.appendChild(document.createElement("span"));
-    tooltipButton.className = "morebits-tooltipButton";
-    tooltipButton.setAttribute("aria-label", tooltipText);
-    tooltipButton.appendChild(document.createTextNode("?"));
-    let timer = 0;
-    let tooltip = null;
-    const removeTooltip = () => {
-      window.clearTimeout(timer);
-      if (tooltip) {
-        tooltip.remove();
-        tooltip = null;
-      }
-    };
-    const showTooltip = () => {
-      removeTooltip();
-      const element = document.createElement("div");
-      element.className = "morebits-ui-tooltip";
-      element.textContent = tooltipText;
-      document.body.appendChild(element);
-      const buttonRect = tooltipButton.getBoundingClientRect();
-      const tooltipRect = element.getBoundingClientRect();
-      let top = buttonRect.bottom + 4;
-      if (top + tooltipRect.height > window.innerHeight - 5) {
-        top = Math.max(5, buttonRect.top - tooltipRect.height - 4);
-      }
-      const left = Math.min(Math.max(5, buttonRect.left + buttonRect.width / 2), window.innerWidth - tooltipRect.width - 5);
-      element.style.left = `${left}px`;
-      element.style.top = `${top}px`;
-      tooltip = element;
-    };
-    $(tooltipButton).on({
-      mouseenter: () => {
-        timer = window.setTimeout(showTooltip, 400);
-      },
-      mouseleave: removeTooltip,
-      click: removeTooltip
-    });
   };
-};
-var QuickForm = class _QuickForm {
-  root;
+  const showTooltip = () => {
+    removeTooltip();
+    const element = document.createElement("div");
+    element.className = "morebits-ui-tooltip";
+    element.textContent = tooltipText;
+    document.body.appendChild(element);
+    const buttonRect = tooltipButton.getBoundingClientRect();
+    const tooltipRect = element.getBoundingClientRect();
+    let top = buttonRect.bottom + 4;
+    if (top + tooltipRect.height > window.innerHeight - 5) {
+      top = Math.max(5, buttonRect.top - tooltipRect.height - 4);
+    }
+    const left = Math.min(Math.max(5, buttonRect.left + buttonRect.width / 2), window.innerWidth - tooltipRect.width - 5);
+    element.style.left = `${left}px`;
+    element.style.top = `${top}px`;
+    tooltip = element;
+  };
+  $(tooltipButton).on({
+    mouseenter: () => {
+      timer = window.setTimeout(showTooltip, 400);
+    },
+    mouseleave: removeTooltip,
+    click: removeTooltip
+  });
+}), _QuickFormElement2);
+var QuickForm = (_QuickForm2 = class _QuickForm {
   constructor(event, eventType) {
+    _defineProperty(this, "root", void 0);
     this.root = new QuickFormElement({
       type: "form",
       event,
@@ -731,193 +751,105 @@ var QuickForm = class _QuickForm {
   append(data) {
     return this.root.append(data);
   }
-  static element = QuickFormElement;
-  // Some utility methods for manipulating quickForms after their creation:
-  // (None of these work for "dyninput" type fields at present)
-  /**
-   * Returns an object containing all filled form data entered by the user, with the object
-   * keys being the form element names. Disabled fields will be ignored, but not hidden fields.
-   *
-   * @param {HTMLFormElement} form
-   * @returns {Record<string, string | boolean | string[]>} With field names as keys, input data as values.
-   */
-  static getInputData = (form) => {
-    const result = {};
-    for (const field of Array.from(form.elements)) {
-      if (field.disabled || !field.name || !field.type || field.type === "submit" || field.type === "button") {
-        continue;
-      }
-      const fieldNameNorm = field.name.slice(field.name.indexOf(".") + 1);
-      switch (field.type) {
-        case "radio":
+}, _defineProperty(_QuickForm2, "element", QuickFormElement), _defineProperty(_QuickForm2, "getInputData", (form) => {
+  const result = {};
+  for (const field of Array.from(form.elements)) {
+    if (field.disabled || !field.name || !field.type || field.type === "submit" || field.type === "button") {
+      continue;
+    }
+    const fieldNameNorm = field.name.slice(field.name.indexOf(".") + 1);
+    switch (field.type) {
+      case "radio":
+        if (field.checked) {
+          result[fieldNameNorm] = field.value;
+        }
+        break;
+      case "checkbox":
+        if (field.dataset["single"]) {
+          result[fieldNameNorm] = field.checked;
+        } else {
+          result[fieldNameNorm] || (result[fieldNameNorm] = []);
           if (field.checked) {
-            result[fieldNameNorm] = field.value;
+            const group = result[fieldNameNorm];
+            group[group.length] = field.value;
           }
-          break;
-        case "checkbox":
-          if (field.dataset["single"]) {
-            result[fieldNameNorm] = field.checked;
-          } else {
-            result[fieldNameNorm] || (result[fieldNameNorm] = []);
-            if (field.checked) {
-              const group = result[fieldNameNorm];
-              group[group.length] = field.value;
-            }
-          }
-          break;
-        case "select-multiple":
-          result[fieldNameNorm] = $(field).val();
-          break;
-        case "text":
-        // falls through
-        case "textarea":
-          result[fieldNameNorm] = field.value.trim();
-          break;
-        default:
-          if (field.value) {
-            result[fieldNameNorm] = field.value;
-          }
-          break;
-      }
+        }
+        break;
+      case "select-multiple":
+        result[fieldNameNorm] = $(field).val();
+        break;
+      case "text":
+      // falls through
+      case "textarea":
+        result[fieldNameNorm] = field.value.trim();
+        break;
+      default:
+        if (field.value) {
+          result[fieldNameNorm] = field.value;
+        }
+        break;
     }
-    return result;
-  };
-  /**
-   * Returns all form elements with a given field name or ID.
-   *
-   * @param {HTMLElement} form
-   * @param {string} fieldName - The name or id of the fields.
-   * @returns {HTMLElement[]} - Array of matching form elements.
-   */
-  static getElements = (form, fieldName) => {
-    const $form = $(form);
-    fieldName = $.escapeSelector(fieldName);
-    let $elements = $form.find(`[name="${fieldName}"]`);
-    if ($elements.length > 0) {
-      return $elements.toArray();
-    }
-    $elements = $form.find(`#${fieldName}`);
+  }
+  return result;
+}), _defineProperty(_QuickForm2, "getElements", (form, fieldName) => {
+  const $form = $(form);
+  fieldName = $.escapeSelector(fieldName);
+  let $elements = $form.find(`[name="${fieldName}"]`);
+  if ($elements.length > 0) {
     return $elements.toArray();
-  };
-  /**
-   * Searches the array of elements for a checkbox or radio button with a certain
-   * `value` attribute, and returns the first such element. Returns null if not found.
-   *
-   * @param {HTMLInputElement[]} elementArray - Array of checkbox or radio elements.
-   * @param {string} value - Value to search for.
-   * @returns {HTMLInputElement | null}
-   */
-  static getCheckboxOrRadio = (elementArray, value) => {
-    const found = elementArray.filter((element) => {
-      return element.value === value;
-    });
-    if (found.length > 0) {
-      return found[0];
-    }
+  }
+  $elements = $form.find(`#${fieldName}`);
+  return $elements.toArray();
+}), _defineProperty(_QuickForm2, "getCheckboxOrRadio", (elementArray, value) => {
+  const found = elementArray.filter((element) => {
+    return element.value === value;
+  });
+  if (found.length > 0) {
+    return found[0];
+  }
+  return null;
+}), _defineProperty(_QuickForm2, "getElementContainer", (element) => {
+  if (element instanceof HTMLFieldSetElement || element instanceof HTMLDivElement || element instanceof HTMLHeadingElement) {
+    return element;
+  }
+  return element.parentNode;
+}), _defineProperty(_QuickForm2, "getElementLabelObject", (element) => {
+  if (element.type === "button" || element.type === "submit" || element instanceof HTMLDivElement || element instanceof HTMLHeadingElement) {
+    return element;
+  } else if (element instanceof HTMLFieldSetElement) {
+    return element.querySelector("legend");
+  } else if (element instanceof HTMLTextAreaElement) {
+    return element.parentNode.querySelector("h5");
+  }
+  return element.parentNode.querySelector("label");
+}), _defineProperty(_QuickForm2, "getElementLabel", (element) => {
+  const labelElement = _QuickForm2.getElementLabelObject(element);
+  if (!labelElement) {
     return null;
-  };
-  /**
-   * Returns the &lt;div> containing the form element, or the form element itself
-   * May not work as expected on checkboxes or radios.
-   *
-   * @param {HTMLElement} element
-   * @returns {HTMLElement}
-   */
-  static getElementContainer = (element) => {
-    if (element instanceof HTMLFieldSetElement || element instanceof HTMLDivElement || element instanceof HTMLHeadingElement) {
-      return element;
-    }
-    return element.parentNode;
-  };
-  /**
-   * Gets the HTML element that contains the label of the given form element
-   * (mainly for internal use).
-   *
-   * @param {(HTMLElement | QuickFormElement)} element
-   * @returns {HTMLElement | null}
-   */
-  static getElementLabelObject = (element) => {
-    if (element.type === "button" || element.type === "submit" || element instanceof HTMLDivElement || element instanceof HTMLHeadingElement) {
-      return element;
-    } else if (element instanceof HTMLFieldSetElement) {
-      return element.querySelector("legend");
-    } else if (element instanceof HTMLTextAreaElement) {
-      return element.parentNode.querySelector("h5");
-    }
-    return element.parentNode.querySelector("label");
-  };
-  /**
-   * Gets the label text of the element.
-   *
-   * @param {(HTMLElement | QuickFormElement)} element
-   * @returns {string | null}
-   */
-  static getElementLabel = (element) => {
-    const labelElement = _QuickForm.getElementLabelObject(element);
-    if (!labelElement) {
-      return null;
-    }
-    return labelElement.firstChild.textContent;
-  };
-  /**
-   * Sets the label of the element to the given text.
-   *
-   * @param {(HTMLElement | QuickFormElement)} element
-   * @param {string} labelText
-   * @returns {boolean} True if succeeded, false if the label element is unavailable.
-   */
-  static setElementLabel = (element, labelText) => {
-    const labelElement = _QuickForm.getElementLabelObject(element);
-    if (!labelElement) {
-      return false;
-    }
-    labelElement.firstChild.textContent = labelText;
-    return true;
-  };
-  /**
-   * Stores the element's current label, and temporarily sets the label to the given text.
-   *
-   * @param {(HTMLElement | QuickFormElement)} element
-   * @param {string} temporaryLabelText
-   * @returns {boolean} `true` if succeeded, `false` if the label element is unavailable.
-   */
-  static overrideElementLabel = (element, temporaryLabelText) => {
-    if (!element.hasAttribute("data-oldlabel")) {
-      element.setAttribute("data-oldlabel", _QuickForm.getElementLabel(element));
-    }
-    return _QuickForm.setElementLabel(element, temporaryLabelText);
-  };
-  /**
-   * Restores the label stored by overrideElementLabel.
-   *
-   * @param {(HTMLElement | QuickFormElement)} element
-   * @returns {boolean | null} True if succeeded, false if the label element is unavailable.
-   */
-  static resetElementLabel = (element) => {
-    if (element.hasAttribute("data-oldlabel")) {
-      return _QuickForm.setElementLabel(element, element.getAttribute("data-oldlabel"));
-    }
-    return null;
-  };
-  /**
-   * Shows or hides a form element plus its label and tooltip.
-   *
-   * @param {(HTMLElement | JQuery | string)} element - HTML/jQuery element, or jQuery selector string.
-   * @param {boolean} [visibility] - Skip this to toggle visibility.
-   */
-  static setElementVisibility = (element, visibility) => {
-    $(element).toggle(visibility);
-  };
-  /**
-   * Shows or hides the question mark icon (which displays the tooltip) next to a form element.
-   *
-   * @param {(HTMLElement | JQuery)} element
-   * @param {boolean} [visibility] - Skip this to toggle visibility.
-   */
-  static setElementTooltipVisibility = (element, visibility) => {
-    $(_QuickForm.getElementContainer(element)).find(".morebits-tooltipButton").toggle(visibility);
-  };
-};
+  }
+  return labelElement.firstChild.textContent;
+}), _defineProperty(_QuickForm2, "setElementLabel", (element, labelText) => {
+  const labelElement = _QuickForm2.getElementLabelObject(element);
+  if (!labelElement) {
+    return false;
+  }
+  labelElement.firstChild.textContent = labelText;
+  return true;
+}), _defineProperty(_QuickForm2, "overrideElementLabel", (element, temporaryLabelText) => {
+  if (!element.hasAttribute("data-oldlabel")) {
+    element.setAttribute("data-oldlabel", _QuickForm2.getElementLabel(element));
+  }
+  return _QuickForm2.setElementLabel(element, temporaryLabelText);
+}), _defineProperty(_QuickForm2, "resetElementLabel", (element) => {
+  if (element.hasAttribute("data-oldlabel")) {
+    return _QuickForm2.setElementLabel(element, element.getAttribute("data-oldlabel"));
+  }
+  return null;
+}), _defineProperty(_QuickForm2, "setElementVisibility", (element, visibility) => {
+  $(element).toggle(visibility);
+}), _defineProperty(_QuickForm2, "setElementTooltipVisibility", (element, visibility) => {
+  $(_QuickForm2.getElementContainer(element)).find(".morebits-tooltipButton").toggle(visibility);
+}), _QuickForm2);
 Morebits.quickForm = QuickForm;
 HTMLFormElement.prototype.getChecked = function(name, type) {
   const elements = this.elements[name];
@@ -1358,18 +1290,14 @@ var array = {
   }
 };
 Morebits.array = array;
-var Unbinder = class {
-  /** The text being processed. */
-  content;
-  prefix;
-  // %UNIQ::0.5955981644938324::
-  postfix;
-  // ::UNIQ%
-  counter;
-  // 0++
-  history;
+var Unbinder = class Unbinder2 {
   // {}
   constructor(string2) {
+    _defineProperty(this, "content", void 0);
+    _defineProperty(this, "prefix", void 0);
+    _defineProperty(this, "postfix", void 0);
+    _defineProperty(this, "counter", void 0);
+    _defineProperty(this, "history", void 0);
     if (typeof string2 !== "string") {
       throw new TypeError("not a string");
     }
@@ -1426,61 +1354,10 @@ var Unbinder = class {
   }
 };
 Morebits.unbinder = Unbinder;
-var MorebitsDate = class {
-  _d;
-  /**
-   * Localized strings for date processing.
-   *
-   * @memberof Morebits.date
-   * @type {object.<string, string>}
-   * @property {string[]} months
-   * @property {string[]} monthsShort
-   * @property {string[]} days
-   * @property {string[]} daysShort
-   * @property {object.<string, string>} relativeTimes
-   * @private
-   */
-  static localeData = {
-    // message names here correspond to MediaWiki message names
-    // No i18n at this time
-    months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
-    monthsShort: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
-    days: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
-    daysShort: ["日", "一", "二", "三", "四", "五", "六"],
-    relativeTimes: {
-      thisDay: "[今天]A hh:mm",
-      prevDay: "[昨天]A hh:mm",
-      nextDay: "[明天]A hh:mm",
-      thisWeek: "ddddA hh:mm",
-      pastWeek: "[上]ddddA hh:mm",
-      other: "YYYY-MM-DD"
-    }
-  };
-  /**
-   * Map units with getter/setter function names, for `add` and `subtract`
-   * methods.
-   *
-   * @memberof Morebits.date
-   * @type {object.<string, string>}
-   * @property {string} seconds
-   * @property {string} minutes
-   * @property {string} hours
-   * @property {string} days
-   * @property {string} weeks
-   * @property {string} months
-   * @property {string} years
-   */
-  static unitMap = {
-    seconds: "Seconds",
-    minutes: "Minutes",
-    hours: "Hours",
-    days: "Date",
-    weeks: "Week",
-    // Not a function but handled in `add` through cunning use of multiplication
-    months: "Month",
-    years: "FullYear"
-  };
+var MorebitsDate = (_Class2 = class MorebitsDate2 {
   constructor(...args) {
+    var _this$_d;
+    _defineProperty(this, "_d", void 0);
     if (args.length === 1) {
       const [param] = args;
       if (/^\d{14}$/.test(String(param))) {
@@ -1495,7 +1372,7 @@ var MorebitsDate = class {
         }
       }
     }
-    this._d ?? (this._d = new Date(...args));
+    (_this$_d = this._d) !== null && _this$_d !== void 0 ? _this$_d : this._d = new Date(...args);
     if (!this.isValid()) {
       mw.log.warn("Invalid Morebits.date initialisation:", args);
     }
@@ -1520,35 +1397,43 @@ var MorebitsDate = class {
   }
   /** @returns {string} */
   getUTCMonthName() {
-    return Morebits.date.localeData.months[this.getUTCMonth()] ?? "";
+    var _Morebits$date$locale;
+    return (_Morebits$date$locale = Morebits.date.localeData.months[this.getUTCMonth()]) !== null && _Morebits$date$locale !== void 0 ? _Morebits$date$locale : "";
   }
   /** @returns {string} */
   getUTCMonthNameAbbrev() {
-    return Morebits.date.localeData.monthsShort[this.getUTCMonth()] ?? "";
+    var _Morebits$date$locale2;
+    return (_Morebits$date$locale2 = Morebits.date.localeData.monthsShort[this.getUTCMonth()]) !== null && _Morebits$date$locale2 !== void 0 ? _Morebits$date$locale2 : "";
   }
   /** @returns {string} */
   getMonthName() {
-    return Morebits.date.localeData.months[this.getMonth()] ?? "";
+    var _Morebits$date$locale3;
+    return (_Morebits$date$locale3 = Morebits.date.localeData.months[this.getMonth()]) !== null && _Morebits$date$locale3 !== void 0 ? _Morebits$date$locale3 : "";
   }
   /** @returns {string} */
   getMonthNameAbbrev() {
-    return Morebits.date.localeData.monthsShort[this.getMonth()] ?? "";
+    var _Morebits$date$locale4;
+    return (_Morebits$date$locale4 = Morebits.date.localeData.monthsShort[this.getMonth()]) !== null && _Morebits$date$locale4 !== void 0 ? _Morebits$date$locale4 : "";
   }
   /** @returns {string} */
   getUTCDayName() {
-    return Morebits.date.localeData.days[this.getUTCDay()] ?? "";
+    var _Morebits$date$locale5;
+    return (_Morebits$date$locale5 = Morebits.date.localeData.days[this.getUTCDay()]) !== null && _Morebits$date$locale5 !== void 0 ? _Morebits$date$locale5 : "";
   }
   /** @returns {string} */
   getUTCDayNameAbbrev() {
-    return Morebits.date.localeData.daysShort[this.getUTCDay()] ?? "";
+    var _Morebits$date$locale6;
+    return (_Morebits$date$locale6 = Morebits.date.localeData.daysShort[this.getUTCDay()]) !== null && _Morebits$date$locale6 !== void 0 ? _Morebits$date$locale6 : "";
   }
   /** @returns {string} */
   getDayName() {
-    return Morebits.date.localeData.days[this.getDay()] ?? "";
+    var _Morebits$date$locale7;
+    return (_Morebits$date$locale7 = Morebits.date.localeData.days[this.getDay()]) !== null && _Morebits$date$locale7 !== void 0 ? _Morebits$date$locale7 : "";
   }
   /** @returns {string} */
   getDayNameAbbrev() {
-    return Morebits.date.localeData.daysShort[this.getDay()] ?? "";
+    var _Morebits$date$locale8;
+    return (_Morebits$date$locale8 = Morebits.date.localeData.daysShort[this.getDay()]) !== null && _Morebits$date$locale8 !== void 0 ? _Morebits$date$locale8 : "";
   }
   /**
    * Add a given number of minutes, hours, days, weeks, months, or years to the date.
@@ -1688,7 +1573,8 @@ var MorebitsDate = class {
        */
       /H{1,2}|h{1,2}|m{1,2}|s{1,2}|SSS|d(d{2,3})?|D{1,2}|M{1,4}|Y{1,2}(Y{2})?|A/g,
       (match) => {
-        return String(replacementMap[match] ?? match);
+        var _replacementMap$match;
+        return String((_replacementMap$match = replacementMap[match]) !== null && _replacementMap$match !== void 0 ? _replacementMap$match : match);
       }
     );
     return unbinder.rebind().replace(/\[(.*?)\]/g, "$1");
@@ -1744,7 +1630,31 @@ var MorebitsDate = class {
     }
     return text;
   }
-};
+}, _defineProperty(_Class2, "localeData", {
+  // message names here correspond to MediaWiki message names
+  // No i18n at this time
+  months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+  monthsShort: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+  days: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+  daysShort: ["日", "一", "二", "三", "四", "五", "六"],
+  relativeTimes: {
+    thisDay: "[今天]A hh:mm",
+    prevDay: "[昨天]A hh:mm",
+    nextDay: "[明天]A hh:mm",
+    thisWeek: "ddddA hh:mm",
+    pastWeek: "[上]ddddA hh:mm",
+    other: "YYYY-MM-DD"
+  }
+}), _defineProperty(_Class2, "unitMap", {
+  seconds: "Seconds",
+  minutes: "Minutes",
+  hours: "Hours",
+  days: "Date",
+  weeks: "Week",
+  // Not a function but handled in `add` through cunning use of multiplication
+  months: "Month",
+  years: "FullYear"
+}), _Class2);
 var delegatedDateProto = {};
 for (const func of Object.getOwnPropertyNames(Date.prototype)) {
   if (func !== "constructor" && !["add", "getDayName", "getMonthName"].includes(func)) {
@@ -1794,27 +1704,21 @@ Morebits.wiki.removeCheckpoint = () => {
     Morebits.wiki.actionCompleted.event();
   }
 };
-var WikiApi = class {
-  currentAction;
-  onSuccess;
-  onError;
-  parent = window;
-  // use global context if there is no parent object
-  query;
-  response = null;
-  responseXML = null;
-  // use `response` instead; retained for backwards compatibility
-  statelem;
-  // this non-standard name kept for backwards compatibility
-  statusText = null;
-  // result received from the API, normally "success" or "error"
-  errorCode = null;
-  // short text error code, if any, as documented in the MediaWiki API
-  errorText = null;
-  // full error description, if any
-  badtokenRetry = false;
+var WikiApi = class WikiApi2 {
   constructor(currentAction, query, onSuccess, statusElement, onError) {
     var _this$query;
+    _defineProperty(this, "currentAction", void 0);
+    _defineProperty(this, "onSuccess", void 0);
+    _defineProperty(this, "onError", void 0);
+    _defineProperty(this, "parent", window);
+    _defineProperty(this, "query", void 0);
+    _defineProperty(this, "response", null);
+    _defineProperty(this, "responseXML", null);
+    _defineProperty(this, "statelem", void 0);
+    _defineProperty(this, "statusText", null);
+    _defineProperty(this, "errorCode", null);
+    _defineProperty(this, "errorText", null);
+    _defineProperty(this, "badtokenRetry", false);
     this.currentAction = currentAction;
     this.query = query;
     this.query.assert = "user";
@@ -1824,8 +1728,8 @@ var WikiApi = class {
     (_this$query = this.query).uselang || (_this$query.uselang = "content");
     this.query.errorlang = "uselang";
     this.query.errorsuselocal = 1;
-    this.onSuccess = onSuccess ?? null;
-    this.onError = onError ?? null;
+    this.onSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
+    this.onError = onError !== null && onError !== void 0 ? onError : null;
     if (statusElement) {
       this.setStatusElement(statusElement);
     } else {
@@ -1892,18 +1796,19 @@ var WikiApi = class {
         this.response = response;
         this.responseXML = response;
         if (this.query.format === "json") {
-          var _jsonResponse$errors;
+          var _jsonResponse$errors$, _jsonResponse$errors;
           const jsonResponse = response;
-          this.errorCode = ((_jsonResponse$errors = jsonResponse.errors) === null || _jsonResponse$errors === void 0 || (_jsonResponse$errors = _jsonResponse$errors[0]) === null || _jsonResponse$errors === void 0 ? void 0 : _jsonResponse$errors.code) ?? null;
+          this.errorCode = (_jsonResponse$errors$ = (_jsonResponse$errors = jsonResponse.errors) === null || _jsonResponse$errors === void 0 || (_jsonResponse$errors = _jsonResponse$errors[0]) === null || _jsonResponse$errors === void 0 ? void 0 : _jsonResponse$errors.code) !== null && _jsonResponse$errors$ !== void 0 ? _jsonResponse$errors$ : null;
           if (this.query.errorformat === "html") {
-            var _jsonResponse$errors2;
-            this.errorText = ((_jsonResponse$errors2 = jsonResponse.errors) === null || _jsonResponse$errors2 === void 0 || (_jsonResponse$errors2 = _jsonResponse$errors2[0]) === null || _jsonResponse$errors2 === void 0 ? void 0 : _jsonResponse$errors2.html) ?? null;
+            var _jsonResponse$errors$2, _jsonResponse$errors2;
+            this.errorText = (_jsonResponse$errors$2 = (_jsonResponse$errors2 = jsonResponse.errors) === null || _jsonResponse$errors2 === void 0 || (_jsonResponse$errors2 = _jsonResponse$errors2[0]) === null || _jsonResponse$errors2 === void 0 ? void 0 : _jsonResponse$errors2.html) !== null && _jsonResponse$errors$2 !== void 0 ? _jsonResponse$errors$2 : null;
           } else if (this.query.errorformat === "wikitext" || this.query.errorformat === "plaintext") {
-            var _jsonResponse$errors3;
-            this.errorText = ((_jsonResponse$errors3 = jsonResponse.errors) === null || _jsonResponse$errors3 === void 0 || (_jsonResponse$errors3 = _jsonResponse$errors3[0]) === null || _jsonResponse$errors3 === void 0 ? void 0 : _jsonResponse$errors3.text) ?? null;
+            var _jsonResponse$errors$3, _jsonResponse$errors3;
+            this.errorText = (_jsonResponse$errors$3 = (_jsonResponse$errors3 = jsonResponse.errors) === null || _jsonResponse$errors3 === void 0 || (_jsonResponse$errors3 = _jsonResponse$errors3[0]) === null || _jsonResponse$errors3 === void 0 ? void 0 : _jsonResponse$errors3.text) !== null && _jsonResponse$errors$3 !== void 0 ? _jsonResponse$errors$3 : null;
           }
         } else {
-          this.errorCode = $(response).find("errors error").eq(0).attr("code") ?? null;
+          var _$$find$eq$attr;
+          this.errorCode = (_$$find$eq$attr = $(response).find("errors error").eq(0).attr("code")) !== null && _$$find$eq$attr !== void 0 ? _$$find$eq$attr : null;
           this.errorText = $(response).find("errors error").eq(0).text();
         }
         if (typeof this.errorCode === "string") {
@@ -2013,9 +1918,652 @@ var morebitsWikiApiUserAgent = "Qiuwen/1.1 (morebits.js)";
 var morebitsWikiChangeTag = "";
 var emptyFunction = () => {
 };
-var WikiPage = class {
-  ctx;
+var WikiPage = class WikiPage2 {
   constructor(pageName, status) {
+    _defineProperty(this, "ctx", void 0);
+    _defineProperty(this, "fnCanUseMwUserToken", (action) => {
+      action || (action = "edit");
+      if (this.ctx.watchlistExpiry && !Morebits.string.isInfinity(String(this.ctx.watchlistExpiry))) {
+        return false;
+      }
+      if (this.ctx.followRedirect) {
+        if (!this.ctx.followCrossNsRedirect) {
+          return false;
+        }
+        if (action !== "edit" || this.ctx.editMode === "all" || this.ctx.editMode === "revert") {
+          return false;
+        }
+      }
+      if (Morebits.userIsSysop && !this.ctx.suppressProtectWarning) {
+        if (new mw.Title(Morebits.pageNameNorm).getPrefixedText() !== new mw.Title(this.ctx.pageName).getPrefixedText()) {
+          return false;
+        }
+        const editRestriction = mw.config.get("wgRestrictionEdit");
+        if (!editRestriction || editRestriction.includes("sysop")) {
+          return false;
+        }
+      }
+      return !!mw.user.tokens.get("csrfToken");
+    });
+    _defineProperty(this, "fnNeedTokenInfoQuery", (action) => {
+      const query = {
+        action: "query",
+        meta: "tokens",
+        type: "csrf",
+        titles: this.ctx.pageName,
+        prop: "info",
+        inprop: "watched",
+        format: "json"
+      };
+      if (action !== "move" || Morebits.userIsSysop) {
+        query.inprop += "|protection";
+      }
+      if (this.ctx.followRedirect && action !== "undelete") {
+        query.redirects = "";
+      }
+      return query;
+    });
+    _defineProperty(this, "fnAutoSave", (pageobj) => {
+      pageobj.save(this.ctx.onSaveSuccess, this.ctx.onSaveFailure);
+    });
+    _defineProperty(this, "fnLoadSuccess", () => {
+      var _page$lastrevid;
+      const response = this.ctx.loadApi.getResponse().query;
+      if (!this.fnCheckPageName(response, this.ctx.onLoadFailure)) {
+        return;
+      }
+      const [page] = response.pages;
+      let rev;
+      this.ctx.pageExists = !page.missing;
+      if (this.ctx.pageExists) {
+        [rev] = page.revisions;
+        this.ctx.lastEditTime = rev.timestamp;
+        this.ctx.pageText = rev.content;
+        this.ctx.pageID = page.pageid;
+      } else {
+        this.ctx.pageText = "";
+        this.ctx.pageID = 0;
+      }
+      this.ctx.csrfToken = response.tokens.csrftoken;
+      if (!this.ctx.csrfToken) {
+        this.ctx.statusElement.error(uls("未能获取编辑令牌。", "未能取得編輯權杖。"));
+        this.ctx.onLoadFailure(this);
+        return;
+      }
+      this.ctx.loadTime = this.ctx.loadApi.getResponse().curtimestamp;
+      if (!this.ctx.loadTime) {
+        this.ctx.statusElement.error(uls("未能获取当前时间戳。", "未能取得當前時間戳。"));
+        this.ctx.onLoadFailure(this);
+        return;
+      }
+      this.ctx.contentModel = page.contentmodel;
+      this.ctx.watched = page.watchlistexpiry || page.watched || false;
+      if (Morebits.userIsSysop) {
+        const editProt = page.protection.findLast((pr) => {
+          return pr.type === "edit" && pr.level === "sysop";
+        });
+        if (editProt) {
+          this.ctx.fullyProtected = editProt.expiry;
+        } else {
+          this.ctx.fullyProtected = false;
+        }
+      }
+      this.ctx.revertCurID = (_page$lastrevid = page.lastrevid) !== null && _page$lastrevid !== void 0 ? _page$lastrevid : null;
+      const testactions = page.actions;
+      this.ctx.testActions = [];
+      for (const action of Object.keys(testactions !== null && testactions !== void 0 ? testactions : {})) {
+        if (testactions !== null && testactions !== void 0 && testactions[action]) {
+          this.ctx.testActions[this.ctx.testActions.length] = action;
+        }
+      }
+      if (this.ctx.editMode === "revert") {
+        this.ctx.revertCurID = rev && rev.revid || null;
+        if (!this.ctx.revertCurID) {
+          this.ctx.statusElement.error(uls("未能获取当前修订版本ID。", "未能取得目前修訂版本ID。"));
+          this.ctx.onLoadFailure(this);
+          return;
+        }
+        this.ctx.revertUser = rev && rev.user || null;
+        if (!this.ctx.revertUser) {
+          if (rev && rev.userhidden) {
+            this.ctx.revertUser = uls("<用户名已隐藏>", "<使用者名稱已隱藏>");
+          } else {
+            this.ctx.statusElement.error(uls("未能获取此修订版本的编辑者。", "未能取得此修訂版本的編輯者。"));
+            this.ctx.onLoadFailure(this);
+            return;
+          }
+        }
+        this.ctx.editSummary = `[[QW:UNDO|撤销]]由 ${this.ctx.revertUser} 所做出的${uls("修订 ", "修訂 ")}${this.ctx.revertOldID}：${this.ctx.editSummary}`;
+      }
+      this.ctx.pageLoaded = true;
+      this.ctx.onLoadSuccess(this);
+    });
+    _defineProperty(this, "fnCheckPageName", (response, onFailure) => {
+      const page = response.pages && response.pages[0];
+      if (page) {
+        if (page.invalid) {
+          this.ctx.statusElement.error(uls("标题不合法：", `標題不合法：${this.ctx.pageName}`));
+          onFailure(this);
+          return false;
+        }
+        const resolvedName = page.title;
+        if (response.redirects) {
+          const origNs = new mw.Title(this.ctx.pageName).getNamespaceId();
+          const newNs = new mw.Title(resolvedName).getNamespaceId();
+          if (origNs !== newNs && !this.ctx.followCrossNsRedirect) {
+            this.ctx.statusElement.error(this.ctx.pageName + uls("是跨命名空间重定向到", "是跨命名空間重新導向到") + resolvedName + uls("，略过", "，略過"));
+            onFailure(this);
+            return false;
+          }
+          new Morebits.status(uls("信息", "資訊"), uls("从 ", "從 ") + this.ctx.pageName + uls(" 重定向到 ", " 重新導向到 ") + resolvedName);
+        }
+        this.ctx.pageName = resolvedName;
+      } else {
+        this.ctx.statusElement.error(uls("不能解析页面的重定向：", "不能解析頁面的重新導向：") + this.ctx.pageName);
+        onFailure(this);
+        ++Morebits.wiki.numberOfActionsLeft;
+        return false;
+      }
+      return true;
+    });
+    _defineProperty(this, "fnApplyWatchlistExpiry", () => {
+      if (this.ctx.watchlistExpiry) {
+        if (!this.ctx.watched || Morebits.string.isInfinity(String(this.ctx.watchlistExpiry))) {
+          return true;
+        } else if (typeof this.ctx.watched === "string") {
+          let newExpiry;
+          const rel = String(this.ctx.watchlistExpiry).split(" ");
+          try {
+            var _rel$, _rel$2;
+            newExpiry = new Morebits.date().add((_rel$ = rel[0]) !== null && _rel$ !== void 0 ? _rel$ : "", (_rel$2 = rel[1]) !== null && _rel$2 !== void 0 ? _rel$2 : "");
+          } catch {
+            newExpiry = new Morebits.date(this.ctx.watchlistExpiry);
+          }
+          if (newExpiry.isValid()) {
+            if (newExpiry.isAfter(new Morebits.date(this.ctx.watched))) {
+              return true;
+            }
+          } else {
+            return true;
+          }
+        }
+      }
+      return false;
+    });
+    _defineProperty(this, "fnSaveSuccess", () => {
+      this.ctx.editMode = "all";
+      const response = this.ctx.saveApi.getResponse();
+      if (response.edit.result === "Success") {
+        const link = document.createElement("a");
+        link.setAttribute("href", mw.util.getUrl(this.ctx.pageName));
+        link.appendChild(document.createTextNode(this.ctx.pageName));
+        this.ctx.statusElement.info(["完成（", link, "）"]);
+        if (this.ctx.onSaveSuccess) {
+          this.ctx.onSaveSuccess(this);
+        }
+        return;
+      }
+      if (response.edit.captcha) {
+        this.ctx.statusElement.error(uls("不能保存页面，因服务器要求您输入验证码。", "不能儲存頁面，因伺服器要求您輸入驗證碼。"));
+      } else {
+        this.ctx.statusElement.error(uls("保存页面时由API得到未知错误", "儲存頁面時由API得到未知錯誤"));
+      }
+      ++Morebits.wiki.numberOfActionsLeft;
+      this.ctx.onSaveFailure(this);
+    });
+    _defineProperty(this, "fnSaveError", () => {
+      const errorCode = this.ctx.saveApi.getErrorCode();
+      if (errorCode === "editconflict" && this.ctx.conflictRetries++ < this.ctx.maxConflictRetries) {
+        const purgeQuery = {
+          action: "purge",
+          titles: this.ctx.pageName
+          // redirects are already resolved
+        };
+        const purgeApi = new Morebits.wiki.api(uls("检测到编辑冲突，正在更新服务器缓存", "檢測到編輯衝突，正在更新伺服器快取"), purgeQuery, () => {
+          --Morebits.wiki.numberOfActionsLeft;
+          this.ctx.statusElement.info(uls("检测到编辑冲突，重试修改", "檢測到編輯衝突，重試修改"));
+          if (this.fnCanUseMwUserToken("edit")) {
+            this.ctx.saveApi.post();
+          } else {
+            this.ctx.loadApi.post();
+          }
+        }, this.ctx.statusElement);
+        purgeApi.post();
+      } else if ((errorCode === null || errorCode === void 0) && this.ctx.retries++ < this.ctx.maxRetries) {
+        this.ctx.statusElement.info(uls("保存失败，在2秒后重试……", "儲存失敗，在2秒後重試……"));
+        --Morebits.wiki.numberOfActionsLeft;
+        this.sleep(2e3).then(() => {
+          this.ctx.saveApi.post();
+        });
+      } else {
+        const response = this.ctx.saveApi.getResponse();
+        const errorData = response.error || // bc error format
+        response.errors[0].data;
+        switch (errorCode) {
+          case "protectedpage":
+            this.ctx.statusElement.error(uls("不能保存修改：页面被保护", "不能儲存修改：頁面被保護"));
+            break;
+          case "abusefilter-disallowed":
+            this.ctx.statusElement.error(uls("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「") + errorData.abusefilter.description + uls("”阻止。若您认为您的该次编辑是有意义的，请至 Qiuwen_talk:管理员告示板 提报。", "」阻止。若您認為您的該次編輯是有意義的，請至 Qiuwen_talk:管理員告示板 提報。"));
+            break;
+          case "abusefilter-warning":
+            this.ctx.statusElement.error([uls("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「"), errorData.abusefilter.description, uls("”警告，若您仍希望做出该编辑，请尝试重新提交，根据过滤器的设置您可能可以作出此编辑。", "」警告，若您仍希望做出該編輯，請嘗試重新提交，根據過濾器的設定您可能可以作出此編輯。")]);
+            break;
+          case "spamblacklist": {
+            const [spam] = errorData.spamblacklist.matches;
+            this.ctx.statusElement.error(uls("不能保存页面，因URL ", "不能儲存頁面，因URL ") + spam + uls(" 在垃圾链接黑名单中。", " 在垃圾連結黑名單中。"));
+            break;
+          }
+          default:
+            this.ctx.statusElement.error(uls("不能保存修改：", "不能儲存修改：") + this.ctx.saveApi.getErrorText());
+        }
+        this.ctx.editMode = "all";
+        if (this.ctx.onSaveFailure) {
+          this.ctx.onSaveFailure(this);
+        }
+      }
+    });
+    _defineProperty(this, "isTextRedirect", (text) => {
+      if (!text) {
+        return false;
+      }
+      return Morebits.l10n.redirectTagAliases.some((tag) => {
+        return new RegExp(`^\\s*${tag}\\W`, "i").test(text);
+      });
+    });
+    _defineProperty(this, "fnLookupCreationSuccess", () => {
+      const response = this.ctx.lookupCreationApi.getResponse().query;
+      if (!this.fnCheckPageName(response, this.ctx.onLookupCreationFailure)) {
+        return;
+      }
+      const rev = response.pages[0].revisions && response.pages[0].revisions[0];
+      if (!rev) {
+        this.ctx.statusElement.error(uls("无法找到", "無法找到") + this.ctx.pageName + uls("的任何修订版本", "的任何修訂版本"));
+        this.ctx.onLookupCreationFailure(this);
+        return;
+      }
+      if (!this.ctx.lookupNonRedirectCreator || !this.isTextRedirect(rev.content)) {
+        this.ctx.creator = rev.user;
+        if (!this.ctx.creator) {
+          this.ctx.statusElement.error(uls("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
+          this.ctx.onLookupCreationFailure(this);
+          return;
+        }
+        this.ctx.timestamp = rev.timestamp;
+        if (!this.ctx.timestamp) {
+          this.ctx.statusElement.error(uls("无法获取页面创建时间", "無法取得頁面建立時間"));
+          this.ctx.onLookupCreationFailure(this);
+          return;
+        }
+        this.ctx.statusElement.info(uls("已获取页面创建信息", "已取得頁面建立資訊"));
+        this.ctx.onLookupCreationSuccess(this);
+      } else {
+        this.ctx.lookupCreationApi.query["rvlimit"] = 50;
+        this.ctx.lookupCreationApi.query["titles"] = this.ctx.pageName;
+        this.ctx.lookupCreationApi = new Morebits.wiki.api(uls("获取页面创建信息", "取得頁面建立資訊"), this.ctx.lookupCreationApi.query, this.fnLookupNonRedirectCreator, this.ctx.statusElement, this.ctx.onLookupCreationFailure);
+        this.ctx.lookupCreationApi.setParent(this);
+        this.ctx.lookupCreationApi.post();
+      }
+    });
+    _defineProperty(this, "fnLookupNonRedirectCreator", () => {
+      const response = this.ctx.lookupCreationApi.getResponse().query;
+      const revs = response.pages[0].revisions;
+      for (const rev of revs) {
+        if (!this.isTextRedirect(rev.content)) {
+          this.ctx.creator = rev.user;
+          this.ctx.timestamp = rev.timestamp;
+          break;
+        }
+      }
+      if (!this.ctx.creator) {
+        this.ctx.creator = revs[0].user;
+        this.ctx.timestamp = revs[0].timestamp;
+        if (!this.ctx.creator) {
+          this.ctx.statusElement.error(uls("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
+          this.ctx.onLookupCreationFailure(this);
+          return;
+        }
+      }
+      if (!this.ctx.timestamp) {
+        this.ctx.statusElement.error(uls("无法获取页面创建时间", "無法取得頁面建立時間"));
+        this.ctx.onLookupCreationFailure(this);
+        return;
+      }
+      this.ctx.statusElement.info(uls("已获取页面创建信息", "已取得頁面建立資訊"));
+      this.ctx.onLookupCreationSuccess(this);
+    });
+    _defineProperty(this, "fnPreflightChecks", (action, onFailure) => {
+      if (!Morebits.userIsSysop && action !== "move") {
+        this.ctx.statusElement.error(uls("无法对页面进行“", "無法對頁面進行「") + action + uls("”操作：只有管理员可以进行此操作", "」操作：只有管理員可以進行此操作"));
+        onFailure(this);
+        return false;
+      }
+      if (!this.ctx.editSummary) {
+        this.ctx.statusElement.error(`Internal error: ${action} reason not set (use setEditSummary function)!`);
+        onFailure(this);
+        return false;
+      }
+      return true;
+    });
+    _defineProperty(this, "fnProcessChecks", (action, onFailure, response) => {
+      const [{
+        missing
+      }] = response.pages;
+      const actionMissing = missing && ["delete", "move"].includes(action);
+      const protectMissing = action === "protect" && missing && (this.ctx.protectEdit || this.ctx.protectMove);
+      const saltMissing = action === "protect" && !missing && this.ctx.protectCreate;
+      if (actionMissing || protectMissing || saltMissing) {
+        this.ctx.statusElement.error(`${uls("无法对页面进行“", "無法對頁面進行「") + action + uls("”操作，因为页面", "」操作，因為頁面") + (missing ? "已不" : uls("已经", "已經"))}存在`);
+        onFailure(this);
+        return false;
+      }
+      let editprot;
+      if (action === "undelete") {
+        editprot = response.pages[0].protection.findLast((pr) => {
+          return pr.type === "create" && pr.level === "sysop";
+        });
+      } else if (action === "delete" || action === "move") {
+        editprot = response.pages[0].protection.findLast((pr) => {
+          return pr.type === "edit" && pr.level === "sysop";
+        });
+      }
+      if (editprot && !this.ctx.suppressProtectWarning && !confirm(uls("您即将对全保护页面“", "您即將對全保護頁面「") + this.ctx.pageName + (editprot.expiry === "infinity" ? uls("”（永久）", "」（永久）") : `${uls("”（到期：", "」（到期：") + new Morebits.date(editprot.expiry).calendar("utc")} (UTC)）`) + uls("”进行“", "」進行「") + action + uls("”操作", "」操作") + uls("。\n\n单击确定以继续操作，或单击取消以取消操作。", "。\n\n點擊確定以繼續操作，或點擊取消以取消操作。"))) {
+        this.ctx.statusElement.error(uls("已取消对全保护页面的操作。", "已取消對全保護頁面的操作。"));
+        onFailure(this);
+        return false;
+      }
+      if (!response.tokens.csrftoken) {
+        this.ctx.statusElement.error(uls("无法获取令牌。", "無法取得權杖。"));
+        onFailure(this);
+        return false;
+      }
+      return true;
+    });
+    _defineProperty(this, "fnProcessMove", () => {
+      let pageTitle;
+      let token;
+      if (this.fnCanUseMwUserToken("move")) {
+        token = mw.user.tokens.get("csrfToken");
+        pageTitle = this.ctx.pageName;
+      } else {
+        const response = this.ctx.moveApi.getResponse().query;
+        if (!this.fnProcessChecks("move", this.ctx.onMoveFailure, response)) {
+          return;
+        }
+        token = response.tokens.csrftoken;
+        const [page] = response.pages;
+        pageTitle = page.title;
+        this.ctx.watched = page.watchlistexpiry || page.watched || false;
+      }
+      const query = {
+        action: "move",
+        from: pageTitle,
+        to: this.ctx.moveDestination,
+        token,
+        reason: this.ctx.editSummary,
+        watchlist: this.ctx.watchlistOption,
+        format: "json"
+      };
+      if (this.ctx.changeTags) {
+        query.tags = this.ctx.changeTags;
+      }
+      if (this.fnApplyWatchlistExpiry()) {
+        query.watchlistexpiry = this.ctx.watchlistExpiry;
+      }
+      if (this.ctx.moveTalkPage) {
+        query.movetalk = "true";
+      }
+      if (this.ctx.moveSubpages) {
+        query.movesubpages = "true";
+      }
+      if (this.ctx.moveSuppressRedirect) {
+        query.noredirect = "true";
+      }
+      this.ctx.moveProcessApi = new Morebits.wiki.api(uls("移动页面……", "移動頁面……"), query, this.ctx.onMoveSuccess, this.ctx.statusElement, this.ctx.onMoveFailure);
+      this.ctx.moveProcessApi.setParent(this);
+      this.ctx.moveProcessApi.post();
+    });
+    _defineProperty(this, "fnProcessPatrol", () => {
+      const query = {
+        action: "patrol",
+        format: "json"
+      };
+      if (this.ctx.rcid) {
+        query.rcid = this.ctx.rcid;
+        query.token = mw.user.tokens.get("patrolToken");
+      } else {
+        const response = this.ctx.patrolApi.getResponse().query;
+        if (!response.recentchanges[0].unpatrolled) {
+          return;
+        }
+        const [{
+          lastrevid
+        }] = response.pages;
+        if (!lastrevid) {
+          return;
+        }
+        query.revid = lastrevid;
+        const token = response.tokens.csrftoken;
+        if (!token) {
+          return;
+        }
+        query.token = token;
+      }
+      if (this.ctx.changeTags) {
+        query.tags = this.ctx.changeTags;
+      }
+      const patrolStat = new Morebits.status(uls("标记页面为已巡查", "標記頁面為已巡查"));
+      this.ctx.patrolProcessApi = new Morebits.wiki.api(uls("巡查页面……", "巡查頁面……"), query, null, patrolStat);
+      this.ctx.patrolProcessApi.setParent(this);
+      this.ctx.patrolProcessApi.post();
+    });
+    _defineProperty(this, "fnProcessDelete", () => {
+      let pageTitle;
+      let token;
+      if (this.fnCanUseMwUserToken("delete")) {
+        token = mw.user.tokens.get("csrfToken");
+        pageTitle = this.ctx.pageName;
+      } else {
+        const response = this.ctx.deleteApi.getResponse().query;
+        if (!this.fnProcessChecks("delete", this.ctx.onDeleteFailure, response)) {
+          return;
+        }
+        token = response.tokens.csrftoken;
+        const [page] = response.pages;
+        pageTitle = page.title;
+        this.ctx.watched = page.watchlistexpiry || page.watched || false;
+      }
+      const query = {
+        action: "delete",
+        title: pageTitle,
+        token,
+        reason: this.ctx.editSummary,
+        watchlist: this.ctx.watchlistOption,
+        format: "json"
+      };
+      if (this.ctx.changeTags) {
+        query.tags = this.ctx.changeTags;
+      }
+      if (this.fnApplyWatchlistExpiry()) {
+        query.watchlistexpiry = this.ctx.watchlistExpiry;
+      }
+      this.ctx.deleteProcessApi = new Morebits.wiki.api(uls("删除页面……", "刪除頁面……"), query, this.ctx.onDeleteSuccess, this.ctx.statusElement, this.fnProcessDeleteError);
+      this.ctx.deleteProcessApi.setParent(this);
+      this.ctx.deleteProcessApi.post();
+    });
+    _defineProperty(this, "fnProcessDeleteError", () => {
+      const errorCode = this.ctx.deleteProcessApi.getErrorCode();
+      if (errorCode === "internal_api_error_DBQueryError" && this.ctx.retries++ < this.ctx.maxRetries) {
+        this.ctx.statusElement.info(uls("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
+        --Morebits.wiki.numberOfActionsLeft;
+        this.ctx.deleteProcessApi.post();
+      } else if (errorCode === "missingtitle") {
+        this.ctx.statusElement.error(uls("不能删除页面，因其已不存在", "不能刪除頁面，因其已不存在"));
+        if (this.ctx.onDeleteFailure) {
+          this.ctx.onDeleteFailure.call(this, this.ctx.deleteProcessApi);
+        }
+      } else {
+        this.ctx.statusElement.error(uls("无法删除页面：", "無法刪除頁面：") + this.ctx.deleteProcessApi.getErrorText());
+        if (this.ctx.onDeleteFailure) {
+          this.ctx.onDeleteFailure.call(this, this.ctx.deleteProcessApi);
+        }
+      }
+    });
+    _defineProperty(this, "fnProcessUndelete", () => {
+      let pageTitle;
+      let token;
+      if (this.fnCanUseMwUserToken("undelete")) {
+        token = mw.user.tokens.get("csrfToken");
+        pageTitle = this.ctx.pageName;
+      } else {
+        const response = this.ctx.undeleteApi.getResponse().query;
+        if (!this.fnProcessChecks("undelete", this.ctx.onUndeleteFailure, response)) {
+          return;
+        }
+        token = response.tokens.csrftoken;
+        const [page] = response.pages;
+        pageTitle = page.title;
+        this.ctx.watched = page.watchlistexpiry || page.watched || false;
+      }
+      const query = {
+        action: "undelete",
+        title: pageTitle,
+        token,
+        reason: this.ctx.editSummary,
+        watchlist: this.ctx.watchlistOption,
+        format: "json"
+      };
+      if (this.ctx.changeTags) {
+        query.tags = this.ctx.changeTags;
+      }
+      if (this.fnApplyWatchlistExpiry()) {
+        query.watchlistexpiry = this.ctx.watchlistExpiry;
+      }
+      this.ctx.undeleteProcessApi = new Morebits.wiki.api(uls("还原页面……", "還原頁面……"), query, this.ctx.onUndeleteSuccess, this.ctx.statusElement, this.fnProcessUndeleteError);
+      this.ctx.undeleteProcessApi.setParent(this);
+      this.ctx.undeleteProcessApi.post();
+    });
+    _defineProperty(this, "fnProcessUndeleteError", () => {
+      const errorCode = this.ctx.undeleteProcessApi.getErrorCode();
+      if (errorCode === "internal_api_error_DBQueryError") {
+        if (this.ctx.retries++ < this.ctx.maxRetries) {
+          this.ctx.statusElement.info(uls("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
+          --Morebits.wiki.numberOfActionsLeft;
+          this.ctx.undeleteProcessApi.post();
+        } else {
+          this.ctx.statusElement.error(uls("持续的数据库查询错误，重新加载页面并重试", "持續的資料庫查詢錯誤，重新載入頁面並重試"));
+          if (this.ctx.onUndeleteFailure) {
+            this.ctx.onUndeleteFailure.call(this, this.ctx.undeleteProcessApi);
+          }
+        }
+      } else if (errorCode === "cantundelete") {
+        this.ctx.statusElement.error(uls("无法还原删除页面，因没有版本供还原或已被还原", "無法還原刪除頁面，因沒有版本供還原或已被還原"));
+        if (this.ctx.onUndeleteFailure) {
+          this.ctx.onUndeleteFailure.call(this, this.ctx.undeleteProcessApi);
+        }
+      } else {
+        this.ctx.statusElement.error(uls("无法还原页面：", "無法還原頁面：") + this.ctx.undeleteProcessApi.getErrorText());
+        if (this.ctx.onUndeleteFailure) {
+          this.ctx.onUndeleteFailure.call(this, this.ctx.undeleteProcessApi);
+        }
+      }
+    });
+    _defineProperty(this, "fnProcessProtect", () => {
+      const response = this.ctx.protectApi.getResponse().query;
+      if (!this.fnProcessChecks("protect", this.ctx.onProtectFailure, response)) {
+        return;
+      }
+      const token = response.tokens.csrftoken;
+      const [page] = response.pages;
+      const pageTitle = page.title;
+      this.ctx.watched = page.watchlistexpiry || page.watched || false;
+      const prs = response.pages[0].protection;
+      let editprot;
+      let moveprot;
+      let createprot;
+      for (const pr of prs) {
+        if (pr.type === "edit" && !pr.source) {
+          editprot = pr;
+        } else if (pr.type === "move") {
+          moveprot = pr;
+        } else if (pr.type === "create") {
+          createprot = pr;
+        }
+      }
+      if (!this.ctx.protectEdit && editprot) {
+        this.ctx.protectEdit = {
+          level: editprot.level,
+          expiry: editprot.expiry
+        };
+      }
+      if (!this.ctx.protectMove && moveprot) {
+        this.ctx.protectMove = {
+          level: moveprot.level,
+          expiry: moveprot.expiry
+        };
+      }
+      if (!this.ctx.protectCreate && createprot) {
+        this.ctx.protectCreate = {
+          level: createprot.level,
+          expiry: createprot.expiry
+        };
+      }
+      if (this.ctx.protectCascade === null) {
+        this.ctx.protectCascade = !!prs.filter((pr) => {
+          return pr.cascade;
+        }).length;
+      }
+      if (this.ctx.protectCascade) {
+        if ((!this.ctx.protectEdit || this.ctx.protectEdit.level !== "sysop" || !this.ctx.protectMove || this.ctx.protectMove.level !== "sysop") && !confirm(uls("您已对“", "您已對「") + this.ctx.pageName + uls("”启用了连锁保护", "」啟用了連鎖保護") + uls("，但没有设置仅管理员的保护级别。\n\n", "，但沒有設定僅管理員的保護級別。\n\n") + uls("单击确认以自动调整并继续连锁全保护，单击取消以跳过此操作", "點擊確認以自動調整並繼續連鎖全保護，點擊取消以跳過此操作"))) {
+          this.ctx.statusElement.error(uls("连锁保护已取消。", "連鎖保護已取消。"));
+          this.ctx.onProtectFailure(this);
+          return;
+        }
+        this.ctx.protectEdit.level = "sysop";
+        this.ctx.protectMove.level = "sysop";
+      }
+      const protections = [];
+      const expirys = [];
+      if (this.ctx.protectEdit) {
+        protections[protections.length] = `edit=${this.ctx.protectEdit.level}`;
+        expirys[expirys.length] = this.ctx.protectEdit.expiry;
+      }
+      if (this.ctx.protectMove) {
+        protections[protections.length] = `move=${this.ctx.protectMove.level}`;
+        expirys[expirys.length] = this.ctx.protectMove.expiry;
+      }
+      if (this.ctx.protectCreate) {
+        protections[protections.length] = `create=${this.ctx.protectCreate.level}`;
+        expirys[expirys.length] = this.ctx.protectCreate.expiry;
+      }
+      const query = {
+        action: "protect",
+        title: pageTitle,
+        token,
+        protections: protections.join("|"),
+        expiry: expirys.join("|"),
+        reason: this.ctx.editSummary,
+        watchlist: this.ctx.watchlistOption,
+        format: "json"
+      };
+      if (this.ctx.changeTags) {
+        query.tags = this.ctx.changeTags;
+      }
+      if (this.fnApplyWatchlistExpiry()) {
+        query.watchlistexpiry = this.ctx.watchlistExpiry;
+      }
+      if (this.ctx.protectCascade) {
+        query.cascade = "true";
+      }
+      this.ctx.protectProcessApi = new Morebits.wiki.api(uls("保护页面……", "保護頁面……"), query, this.ctx.onProtectSuccess, this.ctx.statusElement, this.ctx.onProtectFailure);
+      this.ctx.protectProcessApi.setParent(this);
+      this.ctx.protectProcessApi.post();
+    });
+    _defineProperty(this, "sleep", (milliseconds) => {
+      const deferred = $.Deferred();
+      setTimeout(deferred.resolve, milliseconds);
+      return deferred;
+    });
     status || (status = uls("打开页面“", "打開頁面「") + pageName + uls("”", "」"));
     this.ctx = {
       // backing fields for public properties
@@ -2116,7 +2664,7 @@ var WikiPage = class {
    * @param {Function} [onFailure] - Callback function which is called when the load fails.
    */
   load(onSuccess, onFailure) {
-    this.ctx.onLoadSuccess = onSuccess ?? null;
+    this.ctx.onLoadSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onLoadFailure = onFailure || emptyFunction;
     if (!onSuccess) {
       this.ctx.statusElement.error("Internal error: no onSuccess callback provided to load()!");
@@ -2170,7 +2718,7 @@ var WikiPage = class {
    * @param {Function} [onFailure] - Callback function which is called when the save fails.
    */
   save(onSuccess, onFailure) {
-    this.ctx.onSaveSuccess = onSuccess ?? null;
+    this.ctx.onSaveSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onSaveFailure = onFailure || emptyFunction;
     const canUseMwUserToken = this.fnCanUseMwUserToken("edit");
     if (!this.ctx.pageLoaded && !canUseMwUserToken) {
@@ -2286,7 +2834,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
     if (this.fnCanUseMwUserToken("edit")) {
       this.save(onSuccess, onFailure);
     } else {
-      this.ctx.onSaveSuccess = onSuccess ?? null;
+      this.ctx.onSaveSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
       this.ctx.onSaveFailure = onFailure || emptyFunction;
       this.load(this.fnAutoSave, this.ctx.onSaveFailure);
     }
@@ -2304,7 +2852,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
     if (this.fnCanUseMwUserToken("edit")) {
       this.save(onSuccess, onFailure);
     } else {
-      this.ctx.onSaveSuccess = onSuccess ?? null;
+      this.ctx.onSaveSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
       this.ctx.onSaveFailure = onFailure || emptyFunction;
       this.load(this.fnAutoSave, this.ctx.onSaveFailure);
     }
@@ -2325,7 +2873,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
     if (this.fnCanUseMwUserToken("edit")) {
       this.save(onSuccess, onFailure);
     } else {
-      this.ctx.onSaveSuccess = onSuccess ?? null;
+      this.ctx.onSaveSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
       this.ctx.onSaveFailure = onFailure || emptyFunction;
       this.load(this.fnAutoSave, this.ctx.onSaveFailure);
     }
@@ -2395,7 +2943,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
    * in the moment between loading the page and saving the edit (default).
    */
   setCreateOption(createOption) {
-    this.ctx.createOption = createOption ?? null;
+    this.ctx.createOption = createOption !== null && createOption !== void 0 ? createOption : null;
   }
   /** @param {boolean} minorEdit - Set true to mark the edit as a minor edit. */
   setMinorEdit(minorEdit) {
@@ -2553,7 +3101,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
       this.ctx.statusElement.error("Internal error: cannot change redirect setting after the page has been loaded!");
       return;
     }
-    this.ctx.followRedirect = followRedirect ?? false;
+    this.ctx.followRedirect = followRedirect !== null && followRedirect !== void 0 ? followRedirect : false;
     this.ctx.followCrossNsRedirect = followCrossNsRedirect === void 0 ? this.ctx.followCrossNsRedirect : followCrossNsRedirect;
   }
   // lookup-creation setter function
@@ -2735,7 +3283,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
    * the lookup fails
    */
   lookupCreation(onSuccess, onFailure) {
-    this.ctx.onLookupCreationSuccess = onSuccess ?? null;
+    this.ctx.onLookupCreationSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onLookupCreationFailure = onFailure || emptyFunction;
     if (!onSuccess) {
       this.ctx.statusElement.error("Internal error: no onSuccess callback provided to lookupCreation()!");
@@ -2769,7 +3317,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
    * @param {Function} [onFailure] - Callback function to run on failure.
    */
   revert(onSuccess, onFailure) {
-    this.ctx.onSaveSuccess = onSuccess ?? null;
+    this.ctx.onSaveSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onSaveFailure = onFailure || emptyFunction;
     if (!this.ctx.revertOldID) {
       this.ctx.statusElement.error("Internal error: revision ID to revert to was not set before revert!");
@@ -2786,7 +3334,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
    * @param {Function} [onFailure] - Callback function to run on failure.
    */
   move(onSuccess, onFailure) {
-    this.ctx.onMoveSuccess = onSuccess ?? null;
+    this.ctx.onMoveSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onMoveFailure = onFailure || emptyFunction;
     if (!this.fnPreflightChecks("move", this.ctx.onMoveFailure)) {
       return;
@@ -2851,7 +3399,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
    * @param {Function} [onFailure] - Callback function to run on failure.
    */
   deletePage(onSuccess, onFailure) {
-    this.ctx.onDeleteSuccess = onSuccess ?? null;
+    this.ctx.onDeleteSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onDeleteFailure = onFailure || emptyFunction;
     if (!this.fnPreflightChecks("delete", this.ctx.onDeleteFailure)) {
       return;
@@ -2872,7 +3420,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
    * @param {Function} [onFailure] - Callback function to run on failure.
    */
   undeletePage(onSuccess, onFailure) {
-    this.ctx.onUndeleteSuccess = onSuccess ?? null;
+    this.ctx.onUndeleteSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onUndeleteFailure = onFailure || emptyFunction;
     if (!this.fnPreflightChecks("undelete", this.ctx.onUndeleteFailure)) {
       return;
@@ -2893,7 +3441,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
    * @param {Function} [onFailure] - Callback function to run on failure.
    */
   protect(onSuccess, onFailure) {
-    this.ctx.onProtectSuccess = onSuccess ?? null;
+    this.ctx.onProtectSuccess = onSuccess !== null && onSuccess !== void 0 ? onSuccess : null;
     this.ctx.onProtectFailure = onFailure || emptyFunction;
     if (!this.fnPreflightChecks("protect", this.ctx.onProtectFailure)) {
       return;
@@ -2908,730 +3456,13 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
     this.ctx.protectApi.setParent(this);
     this.ctx.protectApi.post();
   }
-  /*
-   * Private member functions
-   * These are not exposed outside
-   */
-  /**
-   * Determines whether we can save an API call by using the csrf token
-   * sent with the page HTML, or whether we need to ask the server for
-   * more info (e.g. protection or watchlist expiry).
-   *
-   * Currently used for `append`, `prepend`, `newSection`, `move`,
-   * `deletePage`, and `undeletePage`. Not used for `protect`
-   * since it always needs to request protection status.
-   *
-   * @param {string} [action=edit] - The action being undertaken, e.g.
-   * "edit" or "delete". In practice, only "edit" or "notedit" matters.
-   * @returns {boolean}
-   */
-  fnCanUseMwUserToken = (action) => {
-    action || (action = "edit");
-    if (this.ctx.watchlistExpiry && !Morebits.string.isInfinity(String(this.ctx.watchlistExpiry))) {
-      return false;
-    }
-    if (this.ctx.followRedirect) {
-      if (!this.ctx.followCrossNsRedirect) {
-        return false;
-      }
-      if (action !== "edit" || this.ctx.editMode === "all" || this.ctx.editMode === "revert") {
-        return false;
-      }
-    }
-    if (Morebits.userIsSysop && !this.ctx.suppressProtectWarning) {
-      if (new mw.Title(Morebits.pageNameNorm).getPrefixedText() !== new mw.Title(this.ctx.pageName).getPrefixedText()) {
-        return false;
-      }
-      const editRestriction = mw.config.get("wgRestrictionEdit");
-      if (!editRestriction || editRestriction.includes("sysop")) {
-        return false;
-      }
-    }
-    return !!mw.user.tokens.get("csrfToken");
-  };
-  /**
-   * When functions can't use
-   * {@link Morebits.wiki.page~fnCanUseMwUserToken|fnCanUseMwUserToken}
-   * or require checking protection or watched status, maintain the query
-   * in one place. Used for {@link Morebits.wiki.page#deletePage|delete},
-   * {@link Morebits.wiki.page#undeletePage|undelete},
-   * {@link* Morebits.wiki.page#protect|protect},
-   * and {@link Morebits.wiki.page#move|move}
-   * (basically, just not {@link Morebits.wiki.page#load|load}).
-   *
-   * @param {string} action - The action being undertaken, e.g. "edit" or
-   * "delete".
-   * @returns {Object} Appropriate query.
-   */
-  fnNeedTokenInfoQuery = (action) => {
-    const query = {
-      action: "query",
-      meta: "tokens",
-      type: "csrf",
-      titles: this.ctx.pageName,
-      prop: "info",
-      inprop: "watched",
-      format: "json"
-    };
-    if (action !== "move" || Morebits.userIsSysop) {
-      query.inprop += "|protection";
-    }
-    if (this.ctx.followRedirect && action !== "undelete") {
-      query.redirects = "";
-    }
-    return query;
-  };
-  // callback from loadSuccess() for append(), prepend(), and newSection() threads
-  fnAutoSave = (pageobj) => {
-    pageobj.save(this.ctx.onSaveSuccess, this.ctx.onSaveFailure);
-  };
-  // callback from loadApi.post()
-  fnLoadSuccess = () => {
-    const response = this.ctx.loadApi.getResponse().query;
-    if (!this.fnCheckPageName(response, this.ctx.onLoadFailure)) {
-      return;
-    }
-    const [page] = response.pages;
-    let rev;
-    this.ctx.pageExists = !page.missing;
-    if (this.ctx.pageExists) {
-      [rev] = page.revisions;
-      this.ctx.lastEditTime = rev.timestamp;
-      this.ctx.pageText = rev.content;
-      this.ctx.pageID = page.pageid;
-    } else {
-      this.ctx.pageText = "";
-      this.ctx.pageID = 0;
-    }
-    this.ctx.csrfToken = response.tokens.csrftoken;
-    if (!this.ctx.csrfToken) {
-      this.ctx.statusElement.error(uls("未能获取编辑令牌。", "未能取得編輯權杖。"));
-      this.ctx.onLoadFailure(this);
-      return;
-    }
-    this.ctx.loadTime = this.ctx.loadApi.getResponse().curtimestamp;
-    if (!this.ctx.loadTime) {
-      this.ctx.statusElement.error(uls("未能获取当前时间戳。", "未能取得當前時間戳。"));
-      this.ctx.onLoadFailure(this);
-      return;
-    }
-    this.ctx.contentModel = page.contentmodel;
-    this.ctx.watched = page.watchlistexpiry || page.watched || false;
-    if (Morebits.userIsSysop) {
-      const editProt = page.protection.findLast((pr) => {
-        return pr.type === "edit" && pr.level === "sysop";
-      });
-      if (editProt) {
-        this.ctx.fullyProtected = editProt.expiry;
-      } else {
-        this.ctx.fullyProtected = false;
-      }
-    }
-    this.ctx.revertCurID = page.lastrevid ?? null;
-    const testactions = page.actions;
-    this.ctx.testActions = [];
-    for (const action of Object.keys(testactions ?? {})) {
-      if (testactions !== null && testactions !== void 0 && testactions[action]) {
-        this.ctx.testActions[this.ctx.testActions.length] = action;
-      }
-    }
-    if (this.ctx.editMode === "revert") {
-      this.ctx.revertCurID = rev && rev.revid || null;
-      if (!this.ctx.revertCurID) {
-        this.ctx.statusElement.error(uls("未能获取当前修订版本ID。", "未能取得目前修訂版本ID。"));
-        this.ctx.onLoadFailure(this);
-        return;
-      }
-      this.ctx.revertUser = rev && rev.user || null;
-      if (!this.ctx.revertUser) {
-        if (rev && rev.userhidden) {
-          this.ctx.revertUser = uls("<用户名已隐藏>", "<使用者名稱已隱藏>");
-        } else {
-          this.ctx.statusElement.error(uls("未能获取此修订版本的编辑者。", "未能取得此修訂版本的編輯者。"));
-          this.ctx.onLoadFailure(this);
-          return;
-        }
-      }
-      this.ctx.editSummary = `[[QW:UNDO|撤销]]由 ${this.ctx.revertUser} 所做出的${uls("修订 ", "修訂 ")}${this.ctx.revertOldID}：${this.ctx.editSummary}`;
-    }
-    this.ctx.pageLoaded = true;
-    this.ctx.onLoadSuccess(this);
-  };
-  // helper function to parse the page name returned from the API
-  fnCheckPageName = (response, onFailure) => {
-    const page = response.pages && response.pages[0];
-    if (page) {
-      if (page.invalid) {
-        this.ctx.statusElement.error(uls("标题不合法：", `標題不合法：${this.ctx.pageName}`));
-        onFailure(this);
-        return false;
-      }
-      const resolvedName = page.title;
-      if (response.redirects) {
-        const origNs = new mw.Title(this.ctx.pageName).getNamespaceId();
-        const newNs = new mw.Title(resolvedName).getNamespaceId();
-        if (origNs !== newNs && !this.ctx.followCrossNsRedirect) {
-          this.ctx.statusElement.error(this.ctx.pageName + uls("是跨命名空间重定向到", "是跨命名空間重新導向到") + resolvedName + uls("，略过", "，略過"));
-          onFailure(this);
-          return false;
-        }
-        new Morebits.status(uls("信息", "資訊"), uls("从 ", "從 ") + this.ctx.pageName + uls(" 重定向到 ", " 重新導向到 ") + resolvedName);
-      }
-      this.ctx.pageName = resolvedName;
-    } else {
-      this.ctx.statusElement.error(uls("不能解析页面的重定向：", "不能解析頁面的重新導向：") + this.ctx.pageName);
-      onFailure(this);
-      ++Morebits.wiki.numberOfActionsLeft;
-      return false;
-    }
-    return true;
-  };
-  /**
-   * Determine whether we should provide a watchlist expiry.  Will not
-   * do so if the page is currently permanently watched, or the current
-   * expiry is *after* the new, provided expiry.  Only handles strings
-   * recognized by {@link Morebits.date} or relative timeframes with
-   * unit it can process.  Relies on the fact that fnCanUseMwUserToken
-   * requires page loading if a watchlistexpiry is provided, so we are
-   * ensured of knowing the watch status by the use of this.
-   *
-   * @returns {boolean}
-   */
-  fnApplyWatchlistExpiry = () => {
-    if (this.ctx.watchlistExpiry) {
-      if (!this.ctx.watched || Morebits.string.isInfinity(String(this.ctx.watchlistExpiry))) {
-        return true;
-      } else if (typeof this.ctx.watched === "string") {
-        let newExpiry;
-        const rel = String(this.ctx.watchlistExpiry).split(" ");
-        try {
-          newExpiry = new Morebits.date().add(rel[0] ?? "", rel[1] ?? "");
-        } catch {
-          newExpiry = new Morebits.date(this.ctx.watchlistExpiry);
-        }
-        if (newExpiry.isValid()) {
-          if (newExpiry.isAfter(new Morebits.date(this.ctx.watched))) {
-            return true;
-          }
-        } else {
-          return true;
-        }
-      }
-    }
-    return false;
-  };
-  // callback from saveApi.post()
-  fnSaveSuccess = () => {
-    this.ctx.editMode = "all";
-    const response = this.ctx.saveApi.getResponse();
-    if (response.edit.result === "Success") {
-      const link = document.createElement("a");
-      link.setAttribute("href", mw.util.getUrl(this.ctx.pageName));
-      link.appendChild(document.createTextNode(this.ctx.pageName));
-      this.ctx.statusElement.info(["完成（", link, "）"]);
-      if (this.ctx.onSaveSuccess) {
-        this.ctx.onSaveSuccess(this);
-      }
-      return;
-    }
-    if (response.edit.captcha) {
-      this.ctx.statusElement.error(uls("不能保存页面，因服务器要求您输入验证码。", "不能儲存頁面，因伺服器要求您輸入驗證碼。"));
-    } else {
-      this.ctx.statusElement.error(uls("保存页面时由API得到未知错误", "儲存頁面時由API得到未知錯誤"));
-    }
-    ++Morebits.wiki.numberOfActionsLeft;
-    this.ctx.onSaveFailure(this);
-  };
-  // callback from saveApi.post()
-  fnSaveError = () => {
-    const errorCode = this.ctx.saveApi.getErrorCode();
-    if (errorCode === "editconflict" && this.ctx.conflictRetries++ < this.ctx.maxConflictRetries) {
-      const purgeQuery = {
-        action: "purge",
-        titles: this.ctx.pageName
-        // redirects are already resolved
-      };
-      const purgeApi = new Morebits.wiki.api(uls("检测到编辑冲突，正在更新服务器缓存", "檢測到編輯衝突，正在更新伺服器快取"), purgeQuery, () => {
-        --Morebits.wiki.numberOfActionsLeft;
-        this.ctx.statusElement.info(uls("检测到编辑冲突，重试修改", "檢測到編輯衝突，重試修改"));
-        if (this.fnCanUseMwUserToken("edit")) {
-          this.ctx.saveApi.post();
-        } else {
-          this.ctx.loadApi.post();
-        }
-      }, this.ctx.statusElement);
-      purgeApi.post();
-    } else if ((errorCode === null || errorCode === void 0) && this.ctx.retries++ < this.ctx.maxRetries) {
-      this.ctx.statusElement.info(uls("保存失败，在2秒后重试……", "儲存失敗，在2秒後重試……"));
-      --Morebits.wiki.numberOfActionsLeft;
-      this.sleep(2e3).then(() => {
-        this.ctx.saveApi.post();
-      });
-    } else {
-      const response = this.ctx.saveApi.getResponse();
-      const errorData = response.error || // bc error format
-      response.errors[0].data;
-      switch (errorCode) {
-        case "protectedpage":
-          this.ctx.statusElement.error(uls("不能保存修改：页面被保护", "不能儲存修改：頁面被保護"));
-          break;
-        case "abusefilter-disallowed":
-          this.ctx.statusElement.error(uls("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「") + errorData.abusefilter.description + uls("”阻止。若您认为您的该次编辑是有意义的，请至 Qiuwen_talk:管理员告示板 提报。", "」阻止。若您認為您的該次編輯是有意義的，請至 Qiuwen_talk:管理員告示板 提報。"));
-          break;
-        case "abusefilter-warning":
-          this.ctx.statusElement.error([uls("编辑被防滥用过滤器规则“", "編輯被防濫用過濾器規則「"), errorData.abusefilter.description, uls("”警告，若您仍希望做出该编辑，请尝试重新提交，根据过滤器的设置您可能可以作出此编辑。", "」警告，若您仍希望做出該編輯，請嘗試重新提交，根據過濾器的設定您可能可以作出此編輯。")]);
-          break;
-        case "spamblacklist": {
-          const [spam] = errorData.spamblacklist.matches;
-          this.ctx.statusElement.error(uls("不能保存页面，因URL ", "不能儲存頁面，因URL ") + spam + uls(" 在垃圾链接黑名单中。", " 在垃圾連結黑名單中。"));
-          break;
-        }
-        default:
-          this.ctx.statusElement.error(uls("不能保存修改：", "不能儲存修改：") + this.ctx.saveApi.getErrorText());
-      }
-      this.ctx.editMode = "all";
-      if (this.ctx.onSaveFailure) {
-        this.ctx.onSaveFailure(this);
-      }
-    }
-  };
-  isTextRedirect = (text) => {
-    if (!text) {
-      return false;
-    }
-    return Morebits.l10n.redirectTagAliases.some((tag) => {
-      return new RegExp(`^\\s*${tag}\\W`, "i").test(text);
-    });
-  };
-  fnLookupCreationSuccess = () => {
-    const response = this.ctx.lookupCreationApi.getResponse().query;
-    if (!this.fnCheckPageName(response, this.ctx.onLookupCreationFailure)) {
-      return;
-    }
-    const rev = response.pages[0].revisions && response.pages[0].revisions[0];
-    if (!rev) {
-      this.ctx.statusElement.error(uls("无法找到", "無法找到") + this.ctx.pageName + uls("的任何修订版本", "的任何修訂版本"));
-      this.ctx.onLookupCreationFailure(this);
-      return;
-    }
-    if (!this.ctx.lookupNonRedirectCreator || !this.isTextRedirect(rev.content)) {
-      this.ctx.creator = rev.user;
-      if (!this.ctx.creator) {
-        this.ctx.statusElement.error(uls("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
-        this.ctx.onLookupCreationFailure(this);
-        return;
-      }
-      this.ctx.timestamp = rev.timestamp;
-      if (!this.ctx.timestamp) {
-        this.ctx.statusElement.error(uls("无法获取页面创建时间", "無法取得頁面建立時間"));
-        this.ctx.onLookupCreationFailure(this);
-        return;
-      }
-      this.ctx.statusElement.info(uls("已获取页面创建信息", "已取得頁面建立資訊"));
-      this.ctx.onLookupCreationSuccess(this);
-    } else {
-      this.ctx.lookupCreationApi.query["rvlimit"] = 50;
-      this.ctx.lookupCreationApi.query["titles"] = this.ctx.pageName;
-      this.ctx.lookupCreationApi = new Morebits.wiki.api(uls("获取页面创建信息", "取得頁面建立資訊"), this.ctx.lookupCreationApi.query, this.fnLookupNonRedirectCreator, this.ctx.statusElement, this.ctx.onLookupCreationFailure);
-      this.ctx.lookupCreationApi.setParent(this);
-      this.ctx.lookupCreationApi.post();
-    }
-  };
-  fnLookupNonRedirectCreator = () => {
-    const response = this.ctx.lookupCreationApi.getResponse().query;
-    const revs = response.pages[0].revisions;
-    for (const rev of revs) {
-      if (!this.isTextRedirect(rev.content)) {
-        this.ctx.creator = rev.user;
-        this.ctx.timestamp = rev.timestamp;
-        break;
-      }
-    }
-    if (!this.ctx.creator) {
-      this.ctx.creator = revs[0].user;
-      this.ctx.timestamp = revs[0].timestamp;
-      if (!this.ctx.creator) {
-        this.ctx.statusElement.error(uls("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
-        this.ctx.onLookupCreationFailure(this);
-        return;
-      }
-    }
-    if (!this.ctx.timestamp) {
-      this.ctx.statusElement.error(uls("无法获取页面创建时间", "無法取得頁面建立時間"));
-      this.ctx.onLookupCreationFailure(this);
-      return;
-    }
-    this.ctx.statusElement.info(uls("已获取页面创建信息", "已取得頁面建立資訊"));
-    this.ctx.onLookupCreationSuccess(this);
-  };
-  /**
-   * Common checks for action methods. Used for move, undelete, delete,
-   * protect.
-   *
-   * @param {string} action - The action being checked.
-   * @param {string} onFailure - Failure callback.
-   * @returns {boolean}
-   */
-  fnPreflightChecks = (action, onFailure) => {
-    if (!Morebits.userIsSysop && action !== "move") {
-      this.ctx.statusElement.error(uls("无法对页面进行“", "無法對頁面進行「") + action + uls("”操作：只有管理员可以进行此操作", "」操作：只有管理員可以進行此操作"));
-      onFailure(this);
-      return false;
-    }
-    if (!this.ctx.editSummary) {
-      this.ctx.statusElement.error(`Internal error: ${action} reason not set (use setEditSummary function)!`);
-      onFailure(this);
-      return false;
-    }
-    return true;
-  };
-  /**
-   * Common checks for fnProcess functions (`fnProcessDelete`, `fnProcessMove`, etc.
-   * Used for move, undelete, delete, protect.
-   *
-   * @param {string} action - The action being checked.
-   * @param {string} onFailure - Failure callback.
-   * @param {string} response - The response document from the API call.
-   * @returns {boolean}
-   */
-  fnProcessChecks = (action, onFailure, response) => {
-    const [{
-      missing
-    }] = response.pages;
-    const actionMissing = missing && ["delete", "move"].includes(action);
-    const protectMissing = action === "protect" && missing && (this.ctx.protectEdit || this.ctx.protectMove);
-    const saltMissing = action === "protect" && !missing && this.ctx.protectCreate;
-    if (actionMissing || protectMissing || saltMissing) {
-      this.ctx.statusElement.error(`${uls("无法对页面进行“", "無法對頁面進行「") + action + uls("”操作，因为页面", "」操作，因為頁面") + (missing ? "已不" : uls("已经", "已經"))}存在`);
-      onFailure(this);
-      return false;
-    }
-    let editprot;
-    if (action === "undelete") {
-      editprot = response.pages[0].protection.findLast((pr) => {
-        return pr.type === "create" && pr.level === "sysop";
-      });
-    } else if (action === "delete" || action === "move") {
-      editprot = response.pages[0].protection.findLast((pr) => {
-        return pr.type === "edit" && pr.level === "sysop";
-      });
-    }
-    if (editprot && !this.ctx.suppressProtectWarning && !confirm(uls("您即将对全保护页面“", "您即將對全保護頁面「") + this.ctx.pageName + (editprot.expiry === "infinity" ? uls("”（永久）", "」（永久）") : `${uls("”（到期：", "」（到期：") + new Morebits.date(editprot.expiry).calendar("utc")} (UTC)）`) + uls("”进行“", "」進行「") + action + uls("”操作", "」操作") + uls("。\n\n单击确定以继续操作，或单击取消以取消操作。", "。\n\n點擊確定以繼續操作，或點擊取消以取消操作。"))) {
-      this.ctx.statusElement.error(uls("已取消对全保护页面的操作。", "已取消對全保護頁面的操作。"));
-      onFailure(this);
-      return false;
-    }
-    if (!response.tokens.csrftoken) {
-      this.ctx.statusElement.error(uls("无法获取令牌。", "無法取得權杖。"));
-      onFailure(this);
-      return false;
-    }
-    return true;
-  };
-  fnProcessMove = () => {
-    let pageTitle;
-    let token;
-    if (this.fnCanUseMwUserToken("move")) {
-      token = mw.user.tokens.get("csrfToken");
-      pageTitle = this.ctx.pageName;
-    } else {
-      const response = this.ctx.moveApi.getResponse().query;
-      if (!this.fnProcessChecks("move", this.ctx.onMoveFailure, response)) {
-        return;
-      }
-      token = response.tokens.csrftoken;
-      const [page] = response.pages;
-      pageTitle = page.title;
-      this.ctx.watched = page.watchlistexpiry || page.watched || false;
-    }
-    const query = {
-      action: "move",
-      from: pageTitle,
-      to: this.ctx.moveDestination,
-      token,
-      reason: this.ctx.editSummary,
-      watchlist: this.ctx.watchlistOption,
-      format: "json"
-    };
-    if (this.ctx.changeTags) {
-      query.tags = this.ctx.changeTags;
-    }
-    if (this.fnApplyWatchlistExpiry()) {
-      query.watchlistexpiry = this.ctx.watchlistExpiry;
-    }
-    if (this.ctx.moveTalkPage) {
-      query.movetalk = "true";
-    }
-    if (this.ctx.moveSubpages) {
-      query.movesubpages = "true";
-    }
-    if (this.ctx.moveSuppressRedirect) {
-      query.noredirect = "true";
-    }
-    this.ctx.moveProcessApi = new Morebits.wiki.api(uls("移动页面……", "移動頁面……"), query, this.ctx.onMoveSuccess, this.ctx.statusElement, this.ctx.onMoveFailure);
-    this.ctx.moveProcessApi.setParent(this);
-    this.ctx.moveProcessApi.post();
-  };
-  fnProcessPatrol = () => {
-    const query = {
-      action: "patrol",
-      format: "json"
-    };
-    if (this.ctx.rcid) {
-      query.rcid = this.ctx.rcid;
-      query.token = mw.user.tokens.get("patrolToken");
-    } else {
-      const response = this.ctx.patrolApi.getResponse().query;
-      if (!response.recentchanges[0].unpatrolled) {
-        return;
-      }
-      const [{
-        lastrevid
-      }] = response.pages;
-      if (!lastrevid) {
-        return;
-      }
-      query.revid = lastrevid;
-      const token = response.tokens.csrftoken;
-      if (!token) {
-        return;
-      }
-      query.token = token;
-    }
-    if (this.ctx.changeTags) {
-      query.tags = this.ctx.changeTags;
-    }
-    const patrolStat = new Morebits.status(uls("标记页面为已巡查", "標記頁面為已巡查"));
-    this.ctx.patrolProcessApi = new Morebits.wiki.api(uls("巡查页面……", "巡查頁面……"), query, null, patrolStat);
-    this.ctx.patrolProcessApi.setParent(this);
-    this.ctx.patrolProcessApi.post();
-  };
-  fnProcessDelete = () => {
-    let pageTitle;
-    let token;
-    if (this.fnCanUseMwUserToken("delete")) {
-      token = mw.user.tokens.get("csrfToken");
-      pageTitle = this.ctx.pageName;
-    } else {
-      const response = this.ctx.deleteApi.getResponse().query;
-      if (!this.fnProcessChecks("delete", this.ctx.onDeleteFailure, response)) {
-        return;
-      }
-      token = response.tokens.csrftoken;
-      const [page] = response.pages;
-      pageTitle = page.title;
-      this.ctx.watched = page.watchlistexpiry || page.watched || false;
-    }
-    const query = {
-      action: "delete",
-      title: pageTitle,
-      token,
-      reason: this.ctx.editSummary,
-      watchlist: this.ctx.watchlistOption,
-      format: "json"
-    };
-    if (this.ctx.changeTags) {
-      query.tags = this.ctx.changeTags;
-    }
-    if (this.fnApplyWatchlistExpiry()) {
-      query.watchlistexpiry = this.ctx.watchlistExpiry;
-    }
-    this.ctx.deleteProcessApi = new Morebits.wiki.api(uls("删除页面……", "刪除頁面……"), query, this.ctx.onDeleteSuccess, this.ctx.statusElement, this.fnProcessDeleteError);
-    this.ctx.deleteProcessApi.setParent(this);
-    this.ctx.deleteProcessApi.post();
-  };
-  // callback from deleteProcessApi.post()
-  fnProcessDeleteError = () => {
-    const errorCode = this.ctx.deleteProcessApi.getErrorCode();
-    if (errorCode === "internal_api_error_DBQueryError" && this.ctx.retries++ < this.ctx.maxRetries) {
-      this.ctx.statusElement.info(uls("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
-      --Morebits.wiki.numberOfActionsLeft;
-      this.ctx.deleteProcessApi.post();
-    } else if (errorCode === "missingtitle") {
-      this.ctx.statusElement.error(uls("不能删除页面，因其已不存在", "不能刪除頁面，因其已不存在"));
-      if (this.ctx.onDeleteFailure) {
-        this.ctx.onDeleteFailure.call(this, this.ctx.deleteProcessApi);
-      }
-    } else {
-      this.ctx.statusElement.error(uls("无法删除页面：", "無法刪除頁面：") + this.ctx.deleteProcessApi.getErrorText());
-      if (this.ctx.onDeleteFailure) {
-        this.ctx.onDeleteFailure.call(this, this.ctx.deleteProcessApi);
-      }
-    }
-  };
-  fnProcessUndelete = () => {
-    let pageTitle;
-    let token;
-    if (this.fnCanUseMwUserToken("undelete")) {
-      token = mw.user.tokens.get("csrfToken");
-      pageTitle = this.ctx.pageName;
-    } else {
-      const response = this.ctx.undeleteApi.getResponse().query;
-      if (!this.fnProcessChecks("undelete", this.ctx.onUndeleteFailure, response)) {
-        return;
-      }
-      token = response.tokens.csrftoken;
-      const [page] = response.pages;
-      pageTitle = page.title;
-      this.ctx.watched = page.watchlistexpiry || page.watched || false;
-    }
-    const query = {
-      action: "undelete",
-      title: pageTitle,
-      token,
-      reason: this.ctx.editSummary,
-      watchlist: this.ctx.watchlistOption,
-      format: "json"
-    };
-    if (this.ctx.changeTags) {
-      query.tags = this.ctx.changeTags;
-    }
-    if (this.fnApplyWatchlistExpiry()) {
-      query.watchlistexpiry = this.ctx.watchlistExpiry;
-    }
-    this.ctx.undeleteProcessApi = new Morebits.wiki.api(uls("还原页面……", "還原頁面……"), query, this.ctx.onUndeleteSuccess, this.ctx.statusElement, this.fnProcessUndeleteError);
-    this.ctx.undeleteProcessApi.setParent(this);
-    this.ctx.undeleteProcessApi.post();
-  };
-  // callback from undeleteProcessApi.post()
-  fnProcessUndeleteError = () => {
-    const errorCode = this.ctx.undeleteProcessApi.getErrorCode();
-    if (errorCode === "internal_api_error_DBQueryError") {
-      if (this.ctx.retries++ < this.ctx.maxRetries) {
-        this.ctx.statusElement.info(uls("数据库查询错误，重试", "資料庫查詢錯誤，重試"));
-        --Morebits.wiki.numberOfActionsLeft;
-        this.ctx.undeleteProcessApi.post();
-      } else {
-        this.ctx.statusElement.error(uls("持续的数据库查询错误，重新加载页面并重试", "持續的資料庫查詢錯誤，重新載入頁面並重試"));
-        if (this.ctx.onUndeleteFailure) {
-          this.ctx.onUndeleteFailure.call(this, this.ctx.undeleteProcessApi);
-        }
-      }
-    } else if (errorCode === "cantundelete") {
-      this.ctx.statusElement.error(uls("无法还原删除页面，因没有版本供还原或已被还原", "無法還原刪除頁面，因沒有版本供還原或已被還原"));
-      if (this.ctx.onUndeleteFailure) {
-        this.ctx.onUndeleteFailure.call(this, this.ctx.undeleteProcessApi);
-      }
-    } else {
-      this.ctx.statusElement.error(uls("无法还原页面：", "無法還原頁面：") + this.ctx.undeleteProcessApi.getErrorText());
-      if (this.ctx.onUndeleteFailure) {
-        this.ctx.onUndeleteFailure.call(this, this.ctx.undeleteProcessApi);
-      }
-    }
-  };
-  fnProcessProtect = () => {
-    const response = this.ctx.protectApi.getResponse().query;
-    if (!this.fnProcessChecks("protect", this.ctx.onProtectFailure, response)) {
-      return;
-    }
-    const token = response.tokens.csrftoken;
-    const [page] = response.pages;
-    const pageTitle = page.title;
-    this.ctx.watched = page.watchlistexpiry || page.watched || false;
-    const prs = response.pages[0].protection;
-    let editprot;
-    let moveprot;
-    let createprot;
-    for (const pr of prs) {
-      if (pr.type === "edit" && !pr.source) {
-        editprot = pr;
-      } else if (pr.type === "move") {
-        moveprot = pr;
-      } else if (pr.type === "create") {
-        createprot = pr;
-      }
-    }
-    if (!this.ctx.protectEdit && editprot) {
-      this.ctx.protectEdit = {
-        level: editprot.level,
-        expiry: editprot.expiry
-      };
-    }
-    if (!this.ctx.protectMove && moveprot) {
-      this.ctx.protectMove = {
-        level: moveprot.level,
-        expiry: moveprot.expiry
-      };
-    }
-    if (!this.ctx.protectCreate && createprot) {
-      this.ctx.protectCreate = {
-        level: createprot.level,
-        expiry: createprot.expiry
-      };
-    }
-    if (this.ctx.protectCascade === null) {
-      this.ctx.protectCascade = !!prs.filter((pr) => {
-        return pr.cascade;
-      }).length;
-    }
-    if (this.ctx.protectCascade) {
-      if ((!this.ctx.protectEdit || this.ctx.protectEdit.level !== "sysop" || !this.ctx.protectMove || this.ctx.protectMove.level !== "sysop") && !confirm(uls("您已对“", "您已對「") + this.ctx.pageName + uls("”启用了连锁保护", "」啟用了連鎖保護") + uls("，但没有设置仅管理员的保护级别。\n\n", "，但沒有設定僅管理員的保護級別。\n\n") + uls("单击确认以自动调整并继续连锁全保护，单击取消以跳过此操作", "點擊確認以自動調整並繼續連鎖全保護，點擊取消以跳過此操作"))) {
-        this.ctx.statusElement.error(uls("连锁保护已取消。", "連鎖保護已取消。"));
-        this.ctx.onProtectFailure(this);
-        return;
-      }
-      this.ctx.protectEdit.level = "sysop";
-      this.ctx.protectMove.level = "sysop";
-    }
-    const protections = [];
-    const expirys = [];
-    if (this.ctx.protectEdit) {
-      protections[protections.length] = `edit=${this.ctx.protectEdit.level}`;
-      expirys[expirys.length] = this.ctx.protectEdit.expiry;
-    }
-    if (this.ctx.protectMove) {
-      protections[protections.length] = `move=${this.ctx.protectMove.level}`;
-      expirys[expirys.length] = this.ctx.protectMove.expiry;
-    }
-    if (this.ctx.protectCreate) {
-      protections[protections.length] = `create=${this.ctx.protectCreate.level}`;
-      expirys[expirys.length] = this.ctx.protectCreate.expiry;
-    }
-    const query = {
-      action: "protect",
-      title: pageTitle,
-      token,
-      protections: protections.join("|"),
-      expiry: expirys.join("|"),
-      reason: this.ctx.editSummary,
-      watchlist: this.ctx.watchlistOption,
-      format: "json"
-    };
-    if (this.ctx.changeTags) {
-      query.tags = this.ctx.changeTags;
-    }
-    if (this.fnApplyWatchlistExpiry()) {
-      query.watchlistexpiry = this.ctx.watchlistExpiry;
-    }
-    if (this.ctx.protectCascade) {
-      query.cascade = "true";
-    }
-    this.ctx.protectProcessApi = new Morebits.wiki.api(uls("保护页面……", "保護頁面……"), query, this.ctx.onProtectSuccess, this.ctx.statusElement, this.ctx.onProtectFailure);
-    this.ctx.protectProcessApi.setParent(this);
-    this.ctx.protectProcessApi.post();
-  };
-  sleep = (milliseconds) => {
-    const deferred = $.Deferred();
-    setTimeout(deferred.resolve, milliseconds);
-    return deferred;
-  };
 };
 Morebits.wiki.page = WikiPage;
-var WikiPreview = class {
-  previewbox;
-  /**
-   * Displays the preview box, and begins an asynchronous attempt
-   * to render the specified wikitext.
-   *
-   * @param {string} wikitext - Wikitext to render; most things should work, including `subst:` and `~~~~`.
-   * @param {string} [pageTitle] - Optional parameter for the page this should be rendered as being on, if omitted it is taken as the current page.
-   * @param {string} [sectionTitle] - If provided, render the text as a new section using this as the title.
-   * @returns {jQuery.promise}
-   */
-  beginRender;
-  /** Hides the preview box and clears it. */
-  closePreview;
+var WikiPreview = class WikiPreview2 {
   constructor(previewbox) {
+    _defineProperty(this, "previewbox", void 0);
+    _defineProperty(this, "beginRender", void 0);
+    _defineProperty(this, "closePreview", void 0);
     this.previewbox = previewbox;
     $(previewbox).addClass("morebits-previewbox").hide();
     this.beginRender = (wikitext2, pageTitle, sectionTitle) => {
@@ -3760,9 +3591,9 @@ var parseTemplate = (text, start) => {
   }
   return result;
 };
-var WikiTextPage = class {
-  text;
+var WikiTextPage = class WikiTextPage2 {
   constructor(text) {
+    _defineProperty(this, "text", void 0);
     this.text = text;
   }
   /**
@@ -3922,29 +3753,12 @@ var wikitext = {
   page: WikiTextPage
 };
 Morebits.wikitext = wikitext;
-var UserspaceLogger = class {
-  /**
-   * The text to prefix the log with upon creation, defaults to empty.
-   *
-   * @type {string}
-   */
-  initialText;
-  /**
-   * The header level to use for months, defaults to 3 (`===`).
-   *
-   * @type {number}
-   */
-  headerLevel;
-  changeTags;
-  /**
-   * Log the entry.
-   *
-   * @param {string} logText - Doesn't include leading `#` or `*`.
-   * @param {string} summaryText - Edit summary.
-   * @returns {JQuery.Promise}
-   */
-  log;
+var UserspaceLogger = class UserspaceLogger2 {
   constructor(logPageName) {
+    _defineProperty(this, "initialText", void 0);
+    _defineProperty(this, "headerLevel", void 0);
+    _defineProperty(this, "changeTags", void 0);
+    _defineProperty(this, "log", void 0);
     if (!logPageName) {
       throw new Error("no log page name specified");
     }
@@ -3958,8 +3772,9 @@ var UserspaceLogger = class {
       }
       const page = new Morebits.wiki.page(`User:${mw.config.get("wgUserName")}/${logPageName}`, uls("将项目加入到用户空间日志", "將項目加入到使用者空間日誌"));
       page.load((pageobj) => {
+        var _pageobj$getLoadTime;
         let text = pageobj.getPageText() || this.initialText;
-        const date = new Morebits.date(pageobj.getLoadTime() ?? "");
+        const date = new Morebits.date((_pageobj$getLoadTime = pageobj.getLoadTime()) !== null && _pageobj$getLoadTime !== void 0 ? _pageobj$getLoadTime : "");
         if (!date.monthHeaderRegex().exec(text)) {
           text += `
 
@@ -3977,16 +3792,16 @@ ${logText}`);
   }
 };
 Morebits.userspaceLogger = UserspaceLogger;
-var Status = class _Status {
-  stat = null;
-  statRaw = null;
-  text;
-  textRaw;
-  type;
-  target;
-  node;
-  linked = false;
+var Status = (_Status2 = class _Status {
   constructor(text, stat, type) {
+    _defineProperty(this, "stat", null);
+    _defineProperty(this, "statRaw", null);
+    _defineProperty(this, "text", void 0);
+    _defineProperty(this, "textRaw", void 0);
+    _defineProperty(this, "type", void 0);
+    _defineProperty(this, "target", void 0);
+    _defineProperty(this, "node", void 0);
+    _defineProperty(this, "linked", false);
     this.textRaw = text;
     this.text = Morebits.createHtml(text);
     this.type = type || "status";
@@ -4012,7 +3827,6 @@ var Status = class _Status {
     Morebits.status.root = root;
     Morebits.status.errorEvent = null;
   }
-  static root = null;
   /**
    * @memberof Morebits.status
    * @param {Function} handler - Function to execute on error.
@@ -4025,7 +3839,6 @@ var Status = class _Status {
       throw new TypeError("Morebits.status.onError: handler is not a function");
     }
   }
-  static errorEvent = null;
   /** Add the status element node to the DOM. */
   link() {
     if (!this.linked && Morebits.status.root) {
@@ -4161,7 +3974,7 @@ var Status = class _Status {
     p.appendChild(div);
     Morebits.status.root.appendChild(p);
   }
-};
+}, _defineProperty(_Status2, "root", null), _defineProperty(_Status2, "errorEvent", null), _Status2);
 Morebits.status = Status;
 Morebits.htmlNode = (type, content, color) => {
   const node = document.createElement(type);
@@ -4217,9 +4030,106 @@ Morebits.checkboxShiftClickSupport = (jQuerySelector, jQueryContext) => {
   };
   $(jQuerySelector, jQueryContext).on("click", clickHandler);
 };
-var BatchOperation = class {
-  ctx;
+var BatchOperation = class BatchOperation2 {
   constructor(currentAction) {
+    _defineProperty(this, "ctx", void 0);
+    _defineProperty(this, "getStatusElement", () => {
+      return this.ctx.statusElement;
+    });
+    _defineProperty(this, "setPageList", (pageList) => {
+      this.ctx.pageList = pageList;
+    });
+    _defineProperty(this, "setOption", (optionName, optionValue) => {
+      const options = this.ctx.options;
+      options[optionName] = optionValue;
+    });
+    _defineProperty(this, "run", (worker, postFinish) => {
+      if (this.ctx.running) {
+        this.ctx.statusElement.error(uls("批量操作已在运行", "批次操作已在執行"));
+        return;
+      }
+      this.ctx.running = true;
+      this.ctx.worker = worker;
+      this.ctx.postFinish = postFinish;
+      this.ctx.countStarted = 0;
+      this.ctx.countFinished = 0;
+      this.ctx.countFinishedSuccess = 0;
+      this.ctx.currentChunkIndex = -1;
+      this.ctx.pageChunks = [];
+      const total = this.ctx.pageList.length;
+      if (!total) {
+        this.ctx.statusElement.info(uls("没有指定页面", "沒有指定頁面"));
+        this.ctx.running = false;
+        if (this.ctx.postFinish) {
+          this.ctx.postFinish();
+        }
+        return;
+      }
+      this.ctx.pageChunks = Morebits.array.chunk(this.ctx.pageList, this.ctx.options.chunkSize);
+      Morebits.wiki.addCheckpoint();
+      this.ctx.statusElement.status("0%");
+      this.fnStartNewChunk();
+    });
+    _defineProperty(this, "workerSuccess", (arg) => {
+      if (arg instanceof Morebits.wiki.api || arg instanceof Morebits.wiki.page) {
+        const statelem = arg.getStatusElement();
+        if (this.ctx.options.preserveIndividualStatusLines) {
+          const argWithPageInfo = arg;
+          if (argWithPageInfo.getPageName || argWithPageInfo.pageName || argWithPageInfo.query && argWithPageInfo.query.title) {
+            const pageName = argWithPageInfo.getPageName ? argWithPageInfo.getPageName() : argWithPageInfo.pageName || argWithPageInfo.query.title;
+            statelem.info(`完成（[[${pageName}]]）`);
+          } else {
+            statelem.info("完成");
+          }
+        } else {
+          statelem.unlink();
+        }
+      } else if (typeof arg === "string" && this.ctx.options.preserveIndividualStatusLines) {
+        new Morebits.status(arg, `完成（[[${arg}]]）`);
+      }
+      this.ctx.countFinishedSuccess++;
+      this.fnDoneOne();
+    });
+    _defineProperty(this, "workerFailure", () => {
+      this.fnDoneOne();
+    });
+    _defineProperty(this, "fnStartNewChunk", () => {
+      const chunk = this.ctx.pageChunks[++this.ctx.currentChunkIndex];
+      if (!chunk) {
+        return;
+      }
+      this.ctx.countStarted += chunk.length;
+      for (const page of chunk) {
+        this.ctx.worker(page, this);
+      }
+    });
+    _defineProperty(this, "fnDoneOne", () => {
+      this.ctx.countFinished++;
+      const total = this.ctx.pageList.length;
+      if (this.ctx.countFinished < total) {
+        const progress = Math.round(100 * this.ctx.countFinished / total);
+        this.ctx.statusElement.status(`${progress}%`);
+        if (this.ctx.countFinished >= this.ctx.countStarted - Math.max(this.ctx.options.chunkSize / 10, 2) && Math.floor(this.ctx.countFinished / this.ctx.options.chunkSize) > this.ctx.currentChunkIndex) {
+          this.fnStartNewChunk();
+        }
+      } else if (this.ctx.countFinished === total) {
+        const statusString = `完成（${this.ctx.countFinishedSuccess}/${this.ctx.countFinished}操作成功完成）`;
+        if (this.ctx.countFinishedSuccess < this.ctx.countFinished) {
+          this.ctx.statusElement.warn(statusString);
+        } else {
+          this.ctx.statusElement.info(statusString);
+        }
+        if (this.ctx.postFinish) {
+          this.ctx.postFinish();
+        }
+        Morebits.wiki.removeCheckpoint();
+        this.ctx.running = false;
+      } else {
+        this.ctx.statusElement.warn(`${uls("完成（多执行了", "完成（多執行了") + (this.ctx.countFinished - total)}次）`);
+        Morebits.wiki.removeCheckpoint();
+        this.ctx.running = false;
+      }
+    });
     this.ctx = {
       // backing fields for public properties
       pageList: null,
@@ -4241,162 +4151,23 @@ var BatchOperation = class {
       running: false
     };
   }
-  // shouldn't be needed by external users, but provided anyway for maximum flexibility
-  getStatusElement = () => {
-    return this.ctx.statusElement;
-  };
-  /**
-   * Sets the list of pages to work on.
-   *
-   * @param {Array} pageList - Array of objects over which you wish to execute the worker function
-   * This is usually the list of page names (strings).
-   */
-  setPageList = (pageList) => {
-    this.ctx.pageList = pageList;
-  };
-  /**
-   * Sets a known option.
-   *
-   * @param {string} optionName - Name of the option:
-   * - chunkSize (integer): The size of chunks to break the array into
-   * (default 50). Setting this to a small value (<5) can cause problems.
-   * - preserveIndividualStatusLines (boolean): Keep each page's status
-   * element visible when worker is complete?
-   * @param {number|boolean} optionValue - Value to which the option is
-   * to be set. Should be an integer for chunkSize and a boolean for
-   * preserveIndividualStatusLines.
-   */
-  setOption = (optionName, optionValue) => {
-    const options = this.ctx.options;
-    options[optionName] = optionValue;
-  };
-  /**
-   * Runs the first callback for each page in the list.
-   * The callback must call workerSuccess when succeeding, or workerFailure when failing.
-   * Runs the optional second callback when the whole batch has been processed.
-   *
-   * @param {Function} worker
-   * @param {Function} [postFinish]
-   */
-  run = (worker, postFinish) => {
-    if (this.ctx.running) {
-      this.ctx.statusElement.error(uls("批量操作已在运行", "批次操作已在執行"));
-      return;
-    }
-    this.ctx.running = true;
-    this.ctx.worker = worker;
-    this.ctx.postFinish = postFinish;
-    this.ctx.countStarted = 0;
-    this.ctx.countFinished = 0;
-    this.ctx.countFinishedSuccess = 0;
-    this.ctx.currentChunkIndex = -1;
-    this.ctx.pageChunks = [];
-    const total = this.ctx.pageList.length;
-    if (!total) {
-      this.ctx.statusElement.info(uls("没有指定页面", "沒有指定頁面"));
-      this.ctx.running = false;
-      if (this.ctx.postFinish) {
-        this.ctx.postFinish();
-      }
-      return;
-    }
-    this.ctx.pageChunks = Morebits.array.chunk(this.ctx.pageList, this.ctx.options.chunkSize);
-    Morebits.wiki.addCheckpoint();
-    this.ctx.statusElement.status("0%");
-    this.fnStartNewChunk();
-  };
-  /**
-   * To be called by worker before it terminates successfully.
-   *
-   * @param {(Morebits.wiki.page|Morebits.wiki.api|string)} arg -
-   * This should be the `Morebits.wiki.page` or `Morebits.wiki.api` object used by worker
-   * (for the adjustment of status lines emitted by them).
-   * If no Morebits.wiki.* object is used (e.g. you're using `mw.Api()` or something else), and
-   * `preserveIndividualStatusLines` option is on, give the page name (string) as argument.
-   */
-  workerSuccess = (arg) => {
-    if (arg instanceof Morebits.wiki.api || arg instanceof Morebits.wiki.page) {
-      const statelem = arg.getStatusElement();
-      if (this.ctx.options.preserveIndividualStatusLines) {
-        const argWithPageInfo = arg;
-        if (argWithPageInfo.getPageName || argWithPageInfo.pageName || argWithPageInfo.query && argWithPageInfo.query.title) {
-          const pageName = argWithPageInfo.getPageName ? argWithPageInfo.getPageName() : argWithPageInfo.pageName || argWithPageInfo.query.title;
-          statelem.info(`完成（[[${pageName}]]）`);
-        } else {
-          statelem.info("完成");
-        }
-      } else {
-        statelem.unlink();
-      }
-    } else if (typeof arg === "string" && this.ctx.options.preserveIndividualStatusLines) {
-      new Morebits.status(arg, `完成（[[${arg}]]）`);
-    }
-    this.ctx.countFinishedSuccess++;
-    this.fnDoneOne();
-  };
-  workerFailure = () => {
-    this.fnDoneOne();
-  };
-  // private functions
-  fnStartNewChunk = () => {
-    const chunk = this.ctx.pageChunks[++this.ctx.currentChunkIndex];
-    if (!chunk) {
-      return;
-    }
-    this.ctx.countStarted += chunk.length;
-    for (const page of chunk) {
-      this.ctx.worker(page, this);
-    }
-  };
-  fnDoneOne = () => {
-    this.ctx.countFinished++;
-    const total = this.ctx.pageList.length;
-    if (this.ctx.countFinished < total) {
-      const progress = Math.round(100 * this.ctx.countFinished / total);
-      this.ctx.statusElement.status(`${progress}%`);
-      if (this.ctx.countFinished >= this.ctx.countStarted - Math.max(this.ctx.options.chunkSize / 10, 2) && Math.floor(this.ctx.countFinished / this.ctx.options.chunkSize) > this.ctx.currentChunkIndex) {
-        this.fnStartNewChunk();
-      }
-    } else if (this.ctx.countFinished === total) {
-      const statusString = `完成（${this.ctx.countFinishedSuccess}/${this.ctx.countFinished}操作成功完成）`;
-      if (this.ctx.countFinishedSuccess < this.ctx.countFinished) {
-        this.ctx.statusElement.warn(statusString);
-      } else {
-        this.ctx.statusElement.info(statusString);
-      }
-      if (this.ctx.postFinish) {
-        this.ctx.postFinish();
-      }
-      Morebits.wiki.removeCheckpoint();
-      this.ctx.running = false;
-    } else {
-      this.ctx.statusElement.warn(`${uls("完成（多执行了", "完成（多執行了") + (this.ctx.countFinished - total)}次）`);
-      Morebits.wiki.removeCheckpoint();
-      this.ctx.running = false;
-    }
-  };
 };
 Morebits.batchOperation = BatchOperation;
-var SimpleWindow = class _SimpleWindow {
-  content;
-  buttons = [];
-  height;
-  hasFooterLinks = false;
-  scriptName = null;
-  frame;
-  overlay = null;
-  modal = false;
-  static zIndexCounter = 200;
-  static setButtonsEnabled = (enabled) => {
-    const $body = $("body");
-    $body.find(".morebits-dialog-buttons button").prop("disabled", !enabled);
-  };
+var SimpleWindow = (_SimpleWindow2 = class _SimpleWindow {
   constructor(width, height) {
+    _defineProperty(this, "content", void 0);
+    _defineProperty(this, "buttons", []);
+    _defineProperty(this, "height", void 0);
+    _defineProperty(this, "hasFooterLinks", false);
+    _defineProperty(this, "scriptName", null);
+    _defineProperty(this, "frame", void 0);
+    _defineProperty(this, "overlay", null);
+    _defineProperty(this, "modal", false);
     const content = document.createElement("div");
     this.content = content;
     content.className = "morebits-dialog-content";
     content.id = `morebits-dialog-content-${Math.round(Math.random() * 1e15)}`;
-    this.height = height ?? 600;
+    this.height = height !== null && height !== void 0 ? height : 600;
     const widthNum = Math.min(window.innerWidth, Number.parseInt(String(width || 800), 10));
     this.frame = this.buildFrame();
     this.frame.style.width = `${widthNum}px`;
@@ -4623,7 +4394,8 @@ var SimpleWindow = class _SimpleWindow {
       value.style.display = "none";
       const button = document.createElement("button");
       if (value.hasAttribute("value")) {
-        button.textContent = value.getAttribute("value") ?? "";
+        var _value$getAttribute;
+        button.textContent = (_value$getAttribute = value.getAttribute("value")) !== null && _value$getAttribute !== void 0 ? _value$getAttribute : "";
       } else if (value.textContent) {
         button.textContent = value.textContent;
       } else {
@@ -4712,7 +4484,10 @@ var SimpleWindow = class _SimpleWindow {
     this.modal = modal;
     return this;
   }
-};
+}, _defineProperty(_SimpleWindow2, "zIndexCounter", 200), _defineProperty(_SimpleWindow2, "setButtonsEnabled", (enabled) => {
+  const $body = $("body");
+  $body.find(".morebits-dialog-buttons button").prop("disabled", !enabled);
+}), _SimpleWindow2);
 Morebits.simpleWindow = SimpleWindow;
 
 })();

@@ -124,7 +124,8 @@ function isExtVariant(str) {
   return EXT_VARIANTS.includes(str);
 }
 function normalizeVariant(extVariant) {
-  return EXT_MAPPING[extVariant] ?? extVariant;
+  var _EXT_MAPPING$extVaria;
+  return (_EXT_MAPPING$extVaria = EXT_MAPPING[extVariant]) !== null && _EXT_MAPPING$extVaria !== void 0 ? _EXT_MAPPING$extVaria : extVariant;
 }
 function getPageVariant() {
   const result = mw.config.get("wgUserVariant");
@@ -145,18 +146,20 @@ function getLocalVariant() {
   return normalizeVariant(result);
 }
 function getBrowserVariant() {
-  return navigator.languages.map((lang) => {
+  var _navigator$languages$;
+  return (_navigator$languages$ = navigator.languages.map((lang) => {
     return lang.toLowerCase();
-  }).filter(isExtVariant).map(normalizeVariant).find(isVariant) ?? null;
+  }).filter(isExtVariant).map(normalizeVariant).find(isVariant)) !== null && _navigator$languages$ !== void 0 ? _navigator$languages$ : null;
 }
 function getMediaWikiVariant() {
-  return getAccountVariant() ?? getBrowserVariant();
+  var _getAccountVariant;
+  return (_getAccountVariant = getAccountVariant()) !== null && _getAccountVariant !== void 0 ? _getAccountVariant : getBrowserVariant();
 }
 function calculatePreferredVariant() {
   return [getAccountVariant(), getBrowserVariant(), getLocalVariant()].map((variant) => {
     return variant !== null && isValidVariant(variant) ? variant : null;
   }).reduce((prev, curr) => {
-    return prev ?? curr;
+    return prev !== null && prev !== void 0 ? prev : curr;
   });
 }
 function setLocalVariant(variant) {
@@ -217,7 +220,8 @@ function rewriteLink(link, variant) {
   }
 }
 function redirect(preferredVariant, options = {}) {
-  const origLink = options.link ?? location.href;
+  var _options$link;
+  const origLink = (_options$link = options.link) !== null && _options$link !== void 0 ? _options$link : location.href;
   const newLink = rewriteLink(origLink, preferredVariant);
   if (options.forced || newLink !== location.href) {
     location.replace(newLink);
@@ -286,7 +290,8 @@ function rewriteNavigation(variant) {
     if (target instanceof HTMLFormElement) {
       const submitUrl = target.getAttribute("action");
       if (submitUrl && isEligibleForRewriting(submitUrl)) {
-        const method = target.getAttribute("method") ?? "get";
+        var _target$getAttribute;
+        const method = (_target$getAttribute = target.getAttribute("method")) !== null && _target$getAttribute !== void 0 ? _target$getAttribute : "get";
         if (method === "get") {
           for (const elem of target.querySelectorAll('input[name="variant"]')) elem.remove();
           const variantInput = document.createElement("input");

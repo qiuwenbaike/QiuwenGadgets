@@ -87,7 +87,8 @@ var s;
     }
   }), i.sleep = (e) => new Promise((n) => setTimeout(n, e));
   function t(e) {
-    const n = (e === null || e === void 0 ? void 0 : e.name) ?? "";
+    var _e$name;
+    const n = (_e$name = e === null || e === void 0 ? void 0 : e.name) !== null && _e$name !== void 0 ? _e$name : "";
     return n === "AbortError" || n === "InvalidStateError" || n === "TransactionInactiveError" || n === "UnknownError";
   }
   i.shouldReconnect = t;
@@ -140,9 +141,10 @@ var s;
     const d = e.version + 1;
     e.close();
     const u = await o(e.name, d, (l, p) => {
+      var _r$keyPath;
       let g;
       l.objectStoreNames.contains(n) ? g = p.objectStore(n) : g = l.createObjectStore(n, {
-        keyPath: (r === null || r === void 0 ? void 0 : r.keyPath) ?? void 0,
+        keyPath: (_r$keyPath = r === null || r === void 0 ? void 0 : r.keyPath) !== null && _r$keyPath !== void 0 ? _r$keyPath : void 0,
         autoIncrement: !!(r !== null && r !== void 0 && r.autoIncrement)
       });
       for (const m of y) g.indexNames.contains(m.name) || g.createIndex(m.name, m.keyPath, m.options);
@@ -179,7 +181,13 @@ var s;
   i.asyncRequest = v;
   function S(e) {
     return new Promise((n, r) => {
-      e.oncomplete = () => n(), e.onabort = () => r(e.error ?? new DOMException("Aborted", "AbortError")), e.onerror = () => r(e.error ?? new DOMException("TransactionError", "UnknownError"));
+      e.oncomplete = () => n(), e.onabort = () => {
+        var _e$error;
+        return r((_e$error = e.error) !== null && _e$error !== void 0 ? _e$error : new DOMException("Aborted", "AbortError"));
+      }, e.onerror = () => {
+        var _e$error2;
+        return r((_e$error2 = e.error) !== null && _e$error2 !== void 0 ? _e$error2 : new DOMException("TransactionError", "UnknownError"));
+      };
     });
   }
   i.waitTx = S;
@@ -197,13 +205,15 @@ var x = class {
     this.dbName = t, this.storeName = a, this.options = o;
   }
   get _iterBatch() {
-    return this.options.iterBatch ?? s.defaults.iterBatch;
+    var _this$options$iterBat;
+    return (_this$options$iterBat = this.options.iterBatch) !== null && _this$options$iterBat !== void 0 ? _this$options$iterBat : s.defaults.iterBatch;
   }
   get _retryCfg() {
-    const t = this.options.retry ?? s.defaults.retry;
+    var _this$options$retry, _t$attempts, _t$baseDelayMs;
+    const t = (_this$options$retry = this.options.retry) !== null && _this$options$retry !== void 0 ? _this$options$retry : s.defaults.retry;
     return {
-      attempts: t.attempts ?? 3,
-      baseDelayMs: t.baseDelayMs ?? 16
+      attempts: (_t$attempts = t.attempts) !== null && _t$attempts !== void 0 ? _t$attempts : 3,
+      baseDelayMs: (_t$baseDelayMs = t.baseDelayMs) !== null && _t$baseDelayMs !== void 0 ? _t$baseDelayMs : 16
     };
   }
   async _withStore(t, a) {
@@ -248,7 +258,10 @@ var x = class {
     return await this.get(t) !== void 0;
   }
   async count() {
-    return this._withStore("readonly", async (t) => await s.asyncRequest(t.count()) ?? 0);
+    return this._withStore("readonly", async (t) => {
+      var _await$s$asyncRequest;
+      return (_await$s$asyncRequest = await s.asyncRequest(t.count())) !== null && _await$s$asyncRequest !== void 0 ? _await$s$asyncRequest : 0;
+    });
   }
   async *_iterateEntries() {
     let t = null, a = false;
