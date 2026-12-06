@@ -1,2 +1,1 @@
-cd "$(git rev-parse --show-toplevel)" || exit 1
-node node_modules/@commitlint/cli/cli.js --edit "${1}"
+npx --no -- commitlint --edit ${1}
