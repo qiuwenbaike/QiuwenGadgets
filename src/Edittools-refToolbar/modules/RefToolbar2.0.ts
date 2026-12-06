@@ -244,41 +244,29 @@ const refToolbar2 = ($body: JQuery<HTMLBodyElement>): void => {
 			res += '>';
 		}
 		let content = `{{${templatename}`;
-		for (const group of Object.values(template.incrementables)) {
-			for (let i = 1; i <= group.val; i++) {
-				for (const fieldobj of group.fields) {
-					const fieldname = fieldobj.field;
-					const fieldid = fieldname.replace('<N>', i.toString());
-					const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldid}`).val();
-					if (field) {
-						content += ` |${fieldid}=`;
-						content += String(field).trim();
-					}
+		// 严格按 RefToolbarConfig 中字段的先后顺序输出参数，
+		// 增量字段（如 author<N>）在其定义位置按 1..N 就地展开
+		const appendField = (fieldobj: CiteField): void => {
+			const fieldname = fieldobj.field;
+			const incrementable = fieldobj.increment_group
+				? template.incrementables[fieldobj.increment_group]
+				: undefined;
+			const count = incrementable ? incrementable.val : 1;
+			for (let i = 1; i <= count; i++) {
+				const fieldid = fieldname.replace('<N>', i.toString());
+				const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldid}`).val();
+				if (field) {
+					content += ` |${fieldid}=`;
+					content += String(field).trim();
 				}
 			}
-		}
+		};
 		for (const fieldobj of template.basic) {
-			if (fieldobj.increment_group) {
-				continue;
-			}
-			const fieldname = fieldobj.field;
-			const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldname}`).val();
-			if (field) {
-				content += ` |${fieldname}=`;
-				content += String(field).trim();
-			}
+			appendField(fieldobj);
 		}
 		if ($body.find('#cite-form-status').val() !== 'closed') {
 			for (const fieldobj of template.extra) {
-				if (fieldobj.increment_group) {
-					continue;
-				}
-				const fieldname = fieldobj.field;
-				const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldname}`).val();
-				if (field) {
-					content += ` |${fieldname}=`;
-					content += String(field).trim();
-				}
+				appendField(fieldobj);
 			}
 		}
 		content += '}}';
