@@ -212,12 +212,16 @@ var refToolbarConfig = () => {
       autofillid: "url"
     },
     {
+      field: "publisher",
+      autofillprop: "publisher"
+    },
+    {
       field: "website",
       autofillprop: "journal"
     },
     {
-      field: "publisher",
-      autofillprop: "publisher"
+      field: "date",
+      autofillprop: "date"
     },
     {
       field: "accessdate"
@@ -247,6 +251,9 @@ var refToolbarConfig = () => {
       autofillprop: "first-incr",
       increment_group: "author",
       increment_button: true
+    },
+    {
+      field: "editor"
     },
     {
       field: "location"
@@ -273,10 +280,6 @@ var refToolbarConfig = () => {
       autofillprop: "doi"
     },
     {
-      field: "date",
-      autofillprop: "date"
-    },
-    {
       field: "quote"
     }
   ]);
@@ -296,15 +299,9 @@ var refToolbarConfig = () => {
       autofillid: "url"
     },
     {
-      field: "accessdate"
-    },
-    {
       field: "work",
       tooltip: "cite-work-tooltip",
       autofillprop: "journal"
-    },
-    {
-      field: "agency"
     },
     {
       field: "issue"
@@ -314,8 +311,14 @@ var refToolbarConfig = () => {
       autofillprop: "publisher"
     },
     {
+      field: "agency"
+    },
+    {
       field: "date",
       autofillprop: "date"
+    },
+    {
+      field: "accessdate"
     },
     {
       field: "ref",
@@ -342,6 +345,9 @@ var refToolbarConfig = () => {
       autofillprop: "first-incr",
       increment_group: "author",
       increment_button: true
+    },
+    {
+      field: "editor"
     },
     {
       field: "location"
@@ -390,8 +396,8 @@ var refToolbarConfig = () => {
       autofillprop: "title"
     },
     {
-      field: "date",
-      autofillprop: "year"
+      field: "url",
+      autofillid: "url"
     },
     {
       field: "publisher",
@@ -400,11 +406,6 @@ var refToolbarConfig = () => {
     {
       field: "location",
       autofillprop: "location"
-    },
-    {
-      field: "isbn",
-      /* "autofillid":"isbn", */
-      autofillprop: "isbn"
     },
     {
       field: "page",
@@ -420,11 +421,16 @@ var refToolbarConfig = () => {
       autofillprop: "edition"
     },
     {
-      field: "url",
-      autofillid: "url"
+      field: "date",
+      autofillprop: "year"
     },
     {
       field: "accessdate"
+    },
+    {
+      field: "isbn",
+      /* "autofillid":"isbn", */
+      autofillprop: "isbn"
     },
     {
       field: "ref",
@@ -491,6 +497,9 @@ var refToolbarConfig = () => {
     {
       field: "coauthors",
       autofillprop: "coauthors"
+    },
+    {
+      field: "editor"
     },
     {
       field: "title",
@@ -1047,41 +1056,25 @@ var refToolbar2 = ($body) => {
       res += ">";
     }
     let content = `{{${templatename}`;
-    for (const group of Object.values(template.incrementables)) {
-      for (let i = 1; i <= group.val; i++) {
-        for (const fieldobj of group.fields) {
-          const fieldname = fieldobj.field;
-          const fieldid = fieldname.replace("<N>", i.toString());
-          const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldid}`).val();
-          if (field) {
-            content += ` |${fieldid}=`;
-            content += String(field).trim();
-          }
+    const appendField = (fieldobj) => {
+      const fieldname = fieldobj.field;
+      const incrementable = fieldobj.increment_group ? template.incrementables[fieldobj.increment_group] : void 0;
+      const count = incrementable ? incrementable.val : 1;
+      for (let i = 1; i <= count; i++) {
+        const fieldid = fieldname.replace("<N>", i.toString());
+        const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldid}`).val();
+        if (field) {
+          content += ` |${fieldid}=`;
+          content += String(field).trim();
         }
       }
-    }
+    };
     for (const fieldobj of template.basic) {
-      if (fieldobj.increment_group) {
-        continue;
-      }
-      const fieldname = fieldobj.field;
-      const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldname}`).val();
-      if (field) {
-        content += ` |${fieldname}=`;
-        content += String(field).trim();
-      }
+      appendField(fieldobj);
     }
     if ($body.find("#cite-form-status").val() !== "closed") {
       for (const fieldobj of template.extra) {
-        if (fieldobj.increment_group) {
-          continue;
-        }
-        const fieldname = fieldobj.field;
-        const field = $(`#cite-${CiteTB.escStr(template.shortform)}-${fieldname}`).val();
-        if (field) {
-          content += ` |${fieldname}=`;
-          content += String(field).trim();
-        }
+        appendField(fieldobj);
       }
     }
     content += "}}";
