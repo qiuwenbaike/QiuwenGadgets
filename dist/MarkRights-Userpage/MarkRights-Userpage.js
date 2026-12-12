@@ -454,7 +454,7 @@ var getPermissions = async (wgRelevantUserName) => {
   if (mw.util.isIPv4Address(wgRelevantUserName) || mw.util.isIPv6Address(wgRelevantUserName)) {
     return;
   }
-  const relevantUserPageName = new mw.Title(wgRelevantUserName, userNameSpaceNumber).toText();
+  const relevantUserPageName = new mw.Title(wgRelevantUserName, wgNamespaceNumber).toText();
   const pageName = new mw.Title(wgPageName).toText();
   if (pageName !== relevantUserPageName) {
     return;
