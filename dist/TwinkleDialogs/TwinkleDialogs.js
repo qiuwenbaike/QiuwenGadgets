@@ -15141,10 +15141,11 @@ ${text}`));
         return;
       }
       const date = new Morebits.date();
+      const logDate = date.format("YYYY/MM/DD", 8 * 60);
       switch (params.category) {
         case "afd": {
           var _mw$config$get13;
-          params.logpage = `Qiuwen_talk:存废讨论/记录/${date.format("YYYY/MM/DD", "utc")}`;
+          params.logpage = `Qiuwen_talk:存废讨论/记录/${logDate}`;
           params.lognomination = Twinkle.getPref("logXfdNominations") === true && !Twinkle.getPref("noLogOnXfdNomination").includes(params.xfdcat);
           Morebits.wiki.addCheckpoint();
           Morebits.wiki.actionCompleted.redirect = params.logpage;
@@ -15160,7 +15161,7 @@ ${text}`));
         }
         case "ffd": {
           var _mw$config$get14;
-          params.logpage = `Qiuwen_talk:存废讨论/记录/${date.format("YYYY/MM/DD", "utc")}`;
+          params.logpage = `Qiuwen_talk:存废讨论/记录/${logDate}`;
           params.lognomination = Twinkle.getPref("logXfdNominations") === true && !Twinkle.getPref("noLogOnXfdNomination").includes("ffd");
           Morebits.wiki.addCheckpoint();
           Morebits.wiki.actionCompleted.redirect = params.logpage;
