@@ -3,5 +3,6 @@
 	"description": "<span id=\"Gadget-InPageEdit-v2\"></span> [[zhqiuwenbaike:Help:InPageEdit|InPageEdit v2]] <small>已过时版本</small>",
 	"section": "edit",
 	"excludeSites": ["loginwiki"],
+	"dependencies": ["ext.gadget.Util"],
 	"rights": ["skipcaptcha"]
 }
