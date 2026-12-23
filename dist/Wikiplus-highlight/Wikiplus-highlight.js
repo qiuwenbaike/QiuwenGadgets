@@ -61,7 +61,7 @@ var init_styles = __esm({
 var getObject;
 var isGlobal;
 var init_dist = __esm({
-  "node_modules/.pnpm/@bhsd+browser@2.4.0_culori@4.0.2/node_modules/@bhsd/browser/dist/index.js"() {
+  "node_modules/.pnpm/@bhsd+browser@2.4.1_culori@4.0.2/node_modules/@bhsd/browser/dist/index.js"() {
     getObject = (key) => JSON.parse(String(localStorage.getItem(key)));
     isGlobal = (prop) => Object.hasOwn(globalThis, prop);
   }
