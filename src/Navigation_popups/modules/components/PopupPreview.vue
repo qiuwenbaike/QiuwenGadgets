@@ -1,50 +1,94 @@
-<script setup lang="ts">
+<script lang="ts">
+import type {PreviewBlock, UserInfoEntry} from '../popupState';
+import {type PropType, type VNodeChild, defineComponent, h} from 'vue';
 import PopupDiff from './PopupDiff.vue';
 import PopupHistoryTable from './PopupHistoryTable.vue';
 import PopupHtml from './PopupHtml.vue';
 import PopupLink from './PopupLink.vue';
-import type {PreviewBlock} from '../popupState';
 
-defineProps<{
-	blocks: PreviewBlock[] | null | undefined;
-}>();
+const renderEntry = (entryText: UserInfoEntry): VNodeChild => {
+	let content: VNodeChild = entryText.text;
+	if (entryText.italic) {
+		content = h('i', content);
+	}
+	if (entryText.bold) {
+		content = h('b', content);
+	}
+	return content;
+};
+
+const renderBlock = (block: PreviewBlock, key: number): VNodeChild[] => {
+	const nodes: VNodeChild[] = [];
+	if (block.hrBefore) {
+		nodes.push(h('hr', {key: `hr-${key}`}));
+	}
+	switch (block.kind) {
+		case 'html':
+			nodes.push(h(PopupHtml, {key, htmlContent: block.htmlContent}));
+			break;
+		case 'text':
+			nodes.push(h('div', {key, class: 'popup-text'}, block.text));
+			break;
+		case 'links': {
+			const links: VNodeChild[] = block.heading ? [h('h2', block.heading)] : [];
+			block.links.forEach((link, linkIndex) => {
+				links.push(h(PopupLink, {key: linkIndex, link}));
+				if (linkIndex < block.links.length - 1) {
+					links.push(', ');
+				}
+			});
+			if (block.suffix) {
+				links.push(block.suffix);
+			}
+			nodes.push(h('div', {key, class: 'popup-links-block'}, links));
+			break;
+		}
+		case 'history':
+			nodes.push(h(PopupHistoryTable, {key, rows: block.rows}));
+			break;
+		case 'userinfo': {
+			const entries: VNodeChild[] = [];
+			block.entries.forEach((entry, entryIndex) => {
+				entries.push(renderEntry(entry));
+				if (entryIndex < block.entries.length - 1) {
+					entries.push(', ');
+				}
+			});
+			nodes.push(h('div', {key, class: 'popup-userinfo'}, entries));
+			break;
+		}
+		case 'diff':
+			nodes.push(h(PopupDiff, {key, block}));
+			break;
+		case 'alt':
+			nodes.push(h('div', {key, class: 'popup-alt'}, [h('b', block.label), ' ', block.text]));
+			break;
+		case 'shared':
+			nodes.push(h('div', {key, class: 'popup-shared'}, [block.label, ': ', h(PopupLink, {link: block.link})]));
+			break;
+	}
+	return nodes;
+};
+
+export default defineComponent({
+	name: 'PopupPreview',
+	props: {
+		blocks: {type: Array as PropType<PreviewBlock[] | null | undefined>, default: null},
+	},
+	setup(props) {
+		return () => {
+			if (!props.blocks || props.blocks.length === 0) {
+				return null;
+			}
+			const children: VNodeChild[] = [];
+			props.blocks.forEach((block, index) => {
+				children.push(...renderBlock(block, index));
+			});
+			return h('div', {class: 'popupPreview'}, children);
+		};
+	},
+});
 </script>
-
-<template>
-	<div v-if="blocks && blocks.length" class="popupPreview">
-		<template v-for="(block, index) in blocks" :key="index">
-			<hr v-if="block.hrBefore" />
-			<PopupHtml v-if="block.kind === 'html'" :html-content="block.htmlContent" />
-			<div v-else-if="block.kind === 'text'" class="popup-text">{{ block.text }}</div>
-			<div v-else-if="block.kind === 'links'" class="popup-links-block">
-				<h2 v-if="block.heading">{{ block.heading }}</h2>
-				<template v-for="(link, linkIndex) in block.links" :key="linkIndex">
-					<PopupLink :link="link" /><template v-if="linkIndex < block.links.length - 1">, </template>
-				</template>
-				<span v-if="block.suffix">{{ block.suffix }}</span>
-			</div>
-			<PopupHistoryTable v-else-if="block.kind === 'history'" :rows="block.rows" />
-			<div v-else-if="block.kind === 'userinfo'" class="popup-userinfo">
-				<template v-for="(entry, entryIndex) in block.entries" :key="entryIndex">
-					<b v-if="entry.bold"
-						><i v-if="entry.italic">{{ entry.text }}</i
-						><template v-else>{{ entry.text }}</template></b
-					>
-					<i v-else-if="entry.italic">{{ entry.text }}</i>
-					<template v-else>{{ entry.text }}</template>
-					<template v-if="entryIndex < block.entries.length - 1">, </template>
-				</template>
-			</div>
-			<PopupDiff v-else-if="block.kind === 'diff'" :block="block" />
-			<div v-else-if="block.kind === 'alt'" class="popup-alt">
-				<b>{{ block.label }}</b> {{ block.text }}
-			</div>
-			<div v-else-if="block.kind === 'shared'" class="popup-shared">
-				{{ block.label }}: <PopupLink :link="block.link" />
-			</div>
-		</template>
-	</div>
-</template>
 
 <style scoped lang="less">
 .popupPreview {

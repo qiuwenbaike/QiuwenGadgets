@@ -1,92 +1,113 @@
-<script setup lang="ts">
+<script lang="ts">
 import {CdxButton, CdxIcon} from '@wikimedia/codex';
-import {computed, onBeforeUnmount, onMounted, ref} from 'vue';
+import {type PropType, type VNodeChild, defineComponent, h, onBeforeUnmount, onMounted, ref} from 'vue';
 import type {NavMenuNode} from '../popupState';
-import PopupLink from './PopupLink.vue';
 import {cdxIconDownTriangle} from '../icons';
+import {renderNavNode} from './navRender';
 
-const props = defineProps<{
-	menu: NavMenuNode;
-}>();
-
-const open = ref(false);
-const root = ref<HTMLElement | null>(null);
 const downIcon = {path: cdxIconDownTriangle};
 
-const setOpen = (value: boolean): void => {
-	open.value = value;
-};
+export default defineComponent({
+	name: 'PopupMenu',
+	props: {
+		menu: {type: Object as PropType<NavMenuNode>, required: true},
+	},
+	setup(props) {
+		const open = ref(false);
+		const root = ref<HTMLElement | null>(null);
 
-const toggle = (): void => {
-	open.value = !open.value;
-};
+		const setOpen = (value: boolean): void => {
+			open.value = value;
+		};
+		const toggle = (): void => {
+			open.value = !open.value;
+		};
+		const closeOnOutsideClick = (event: MouseEvent): void => {
+			const rootElement = root.value;
+			if (rootElement && event.target instanceof Node && !rootElement.contains(event.target)) {
+				open.value = false;
+			}
+		};
+		const onKeydown = (event: KeyboardEvent): void => {
+			if (event.key === 'Escape') {
+				open.value = false;
+			}
+		};
 
-const closeOnOutsideClick = (event: MouseEvent): void => {
-	const rootElement = root.value;
-	if (!rootElement || !(event.target instanceof Node)) {
-		return;
-	}
-	if (!rootElement.contains(event.target)) {
-		open.value = false;
-	}
-};
+		onMounted(() => {
+			document.addEventListener('click', closeOnOutsideClick);
+		});
+		onBeforeUnmount(() => {
+			document.removeEventListener('click', closeOnOutsideClick);
+		});
 
-const onKeydown = (event: KeyboardEvent): void => {
-	if (event.key === 'Escape') {
-		open.value = false;
-	}
-};
-
-const triggerLabel = computed(() => {
-	return props.menu.title ?? '';
-});
-
-onMounted(() => {
-	document.addEventListener('click', closeOnOutsideClick);
-});
-
-onBeforeUnmount(() => {
-	document.removeEventListener('click', closeOnOutsideClick);
+		return () => {
+			const items: VNodeChild[] = props.menu.items.map((item, index) => {
+				if (item.type === 'hr') {
+					return h('li', {key: index, class: 'popup-menu__divider', role: 'separator'});
+				}
+				const rowNodes = item.nodes.map((node, nodeIndex) => {
+					return renderNavNode(node, nodeIndex);
+				});
+				return h(
+					'li',
+					{
+						key: index,
+						class: ['popup-menu__row', {'popup-menu__row--inline': item.inline}],
+						role: 'none',
+					},
+					rowNodes
+				);
+			});
+			return h(
+				'span',
+				{
+					ref: root,
+					class: 'popup-menu-wrapper',
+					onMouseenter: () => {
+						setOpen(true);
+					},
+					onMouseleave: () => {
+						setOpen(false);
+					},
+					onKeydown,
+				},
+				[
+					h(
+						CdxButton,
+						{
+							class: 'popup-menu-trigger',
+							weight: 'quiet',
+							size: 'small',
+							'aria-expanded': open.value,
+							'aria-haspopup': 'true',
+							onClick: (event: MouseEvent) => {
+								event.stopPropagation();
+								toggle();
+							},
+						},
+						{
+							default: () => [
+								h('span', props.menu.title ?? ''),
+								h(CdxIcon, {icon: downIcon, size: 'x-small'}),
+							],
+						}
+					),
+					h(
+						'ul',
+						{
+							class: 'popup-menu',
+							role: 'menu',
+							style: open.value ? undefined : {display: 'none'},
+						},
+						items
+					),
+				]
+			);
+		};
+	},
 });
 </script>
-
-<template>
-	<span
-		ref="root"
-		class="popup-menu-wrapper"
-		@mouseenter="setOpen(true)"
-		@mouseleave="setOpen(false)"
-		@keydown="onKeydown"
-	>
-		<CdxButton
-			class="popup-menu-trigger"
-			weight="quiet"
-			size="small"
-			:aria-expanded="open"
-			aria-haspopup="true"
-			@click.stop="toggle"
-		>
-			<span>{{ triggerLabel }}</span>
-			<CdxIcon :icon="downIcon" size="x-small" />
-		</CdxButton>
-		<ul v-show="open" class="popup-menu" role="menu">
-			<template v-for="(item, index) in menu.items" :key="index">
-				<li v-if="item.type === 'hr'" class="popup-menu__divider" role="separator"></li>
-				<li v-else class="popup-menu__row" :class="{'popup-menu__row--inline': item.inline}" role="none">
-					<template v-for="(node, nodeIndex) in item.nodes" :key="nodeIndex">
-						<template v-if="node.type === 'link'">
-							<b v-if="node.bold"><PopupLink :link="node.link" /></b>
-							<PopupLink v-else :link="node.link" />
-						</template>
-						<b v-else-if="node.type === 'text' && node.bold">{{ node.text }}</b>
-						<span v-else-if="node.type === 'text'">{{ node.text }}</span>
-						<br v-else-if="node.type === 'break'" />
-					</template>
-				</li>
-			</template>
-		</ul>
-	</span>
-</template>
 
 <style scoped lang="less">
 @import (reference) '../../../variables.less';

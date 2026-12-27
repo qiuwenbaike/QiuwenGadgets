@@ -25,14 +25,8 @@ const message: {[key: string]: string} = {
 	seconds: '秒',
 	week: '周',
 	weeks: '周',
-	month: '月',
-	months: '月',
-	year: '年',
-	years: '年',
 	search: uls('搜索', '搜尋'),
 	SearchHint: uls('搜索包含 %s 的页面', '搜尋包含 %s 的頁面'),
-	web: 'Bing',
-	global: '全域',
 	'more...': '更多……',
 	// article-related actions and info
 	// (some actions also apply to user pages)
@@ -46,7 +40,6 @@ const message: {[key: string]: string} = {
 	disable: '禁用 Popups',
 	disablePopupsHint: uls('在本页禁用 Popups，刷新页面以重新启用。', '在本頁禁用 Popups，重新整理頁面以重新啟用。'),
 	purgePopupsHint: uls('复位 Popups，清除所有缓存数据。', '複位 Popups，清除所有快取資料。'),
-	PopupsHint: uls('复位 Popups，清除所有缓存数据。', '複位 Popups，清除所有快取資料。'),
 	spacebar: '空格',
 	view: uls('查看', '檢視'),
 	'view article': uls('查看条目', '檢視條目'),
@@ -82,8 +75,6 @@ const message: {[key: string]: string} = {
 	new: uls('新', '新'),
 	'new topic': uls('新话题', '新話題'),
 	newSectionHint: uls('在 %s 增加新的讨论话题', '在 %s 增加新的討論話題'),
-	'null edit': uls('空编辑', '空編輯'),
-	nullEditHint: uls('进行一次对 %s 的空编辑', '製造一次對 %s 的空編輯'),
 	hist: uls('历史', '歷史'),
 	// /// history, diffs, editors, related
 	history: uls('历史', '歷史'),
@@ -104,10 +95,6 @@ const message: {[key: string]: string} = {
 	oldEdit: uls('旧编辑', '舊編輯'),
 	purge: uls('清除缓存', '清除快取'),
 	purgeHint: uls('清除服务器中 %s 的缓存', '清除伺服器中 %s 的快取'),
-	raw: uls('源代码', '原始碼'),
-	rawHint: uls('查看 %s 的源代码', '檢視 %s 的原始碼'),
-	render: uls('仅正文', '僅正文'),
-	renderHint: uls('显示 %s 的纯HTML解析（仅正文内容）', '顯示 %s 的純HTML解析（僅正文內容）'),
 	'Show the edit made to get revision': uls('显示编辑以得到修订版本', '顯示編輯以得到修訂版本'),
 	sinceMe: uls('自我', '自我'),
 	'changes since mine': uls('自我修订的差异', '自我修訂的差異'),
@@ -159,7 +146,6 @@ const message: {[key: string]: string} = {
 	// " to ": uls( "到","到" ),
 	// as in Redirects to ...
 	'Bypass redirect': uls('忽略重定向', '忽略重新導向'),
-	'Fix this redirect': uls('修复重定向', '修復重新導向'),
 	disambig: uls('消歧义', '消歧義'),
 	// /// add or remove dab etc.
 	disambigHint: uls('消歧义这个链接到 [[%s]]', '消歧義這個連結到 [[%s]]'),
@@ -191,24 +177,15 @@ const message: {[key: string]: string} = {
 		'%s 看上去是 %s 这页的最后一位编者',
 		'%s 看上去是 %s 這頁的最後一位編者'
 	),
-	rss: uls('RSS', 'RSS'),
 	// diff previews
 	'Diff truncated for performance reasons': uls('出于性能考虑，差异已被截断', '出於效能考慮，差異已被截斷'),
 	'Old revision': uls('旧版本', '舊版本'),
 	'New revision': uls('新版本', '新版本'),
-	'Something went wrong :-(': uls('出问题了 :-(', '出問題了 :-('),
-	'Empty revision, maybe non-existent': uls('空的修订，可能并不存在', '空的修訂，可能並不存在'),
-	'Unknown date': uls('未知日期', '未知日期'),
 	// other special previews
 	'Empty category': uls('空的分类', '空的分類'),
 	'Category members (%s shown)': uls('分类成员（%s 显示）', '分類成員（%s 顯示）'),
 	'No image links found': uls('未找到文件链接', '未找到檔案連結'),
 	'File links': uls('文件链接', '檔案連結'),
-	'not commons': uls('维基共享中无此名称的文件。', '維基共享中無此名稱的檔案。'),
-	'commons only': uls('此文件来自维基共享。', '此檔案來自維基共享。'),
-	'No image found': uls('找不到文件', '找不到檔案'),
-	'commons dupe': uls('维基共享中存在此文件的副本。', '維基共享中存在此檔案的副本。'),
-	'commons conflict': uls('维基共享中存在此文件名称不同的副本。', '維基共享中存在此檔名稱不同的副本。'),
 	// user-related actions and info
 	user: uls('用户', '使用者'),
 	// /// user page, talk, email, space
@@ -218,20 +195,14 @@ const message: {[key: string]: string} = {
 	'leave comment': uls('留言', '留言'),
 	email: uls('电邮', '電郵'),
 	'email user': uls('电邮用户', '電郵使用者'),
-	EmailuserHint: uls('给 %s 发送电子邮件', '給 %s 發送電子郵件'),
 	space: uls('子页面', '子頁面'),
-	// short form for userSpace link
-	PrefixindexHint: uls('显示 %s 的用户页子页面', '顯示 %s 的使用者頁子頁面'),
 	count: uls('统计', '統計'),
 	// /// contributions, tree, log
 	'edit counter': uls('编辑次数', '編輯次數'),
-	katelinkHint: uls('%s 的编辑次数', '%s 的編輯次數'),
 	contribs: uls('贡献', '貢獻'),
 	contributions: uls('贡献', '貢獻'),
 	deletedContribs: uls('已删除的贡献', '已刪除的貢獻'),
 	ContributionsHint: uls('%s 的用户贡献', '%s 的使用者貢獻'),
-	tree: uls('树', '樹'),
-	contribsTreeHint: uls('根据名字空间查看 %s 的贡献', '根據命名空間檢視 %s 的貢獻'),
 	log: uls('日志', '日誌'),
 	'user log': uls('用户日志', '使用者日誌'),
 	userLogHint: uls('显示 %s 的用户日志', '顯示 %s 的使用者日誌'),
@@ -245,8 +216,6 @@ const message: {[key: string]: string} = {
 	protectLogHint: uls('显示 %s 的保护日志', '顯示 %s 的保護日誌'),
 	pageLogHint: uls('显示 %s 的日志', '顯示 %s 的日誌'),
 	deleteLogHint: uls('显示 %s 的删除日志', '顯示 %s 的刪除日誌'),
-	'Invalid %s %s': uls('选项 %s 不可用：%s', '選項 %s 不可用：%s'),
-	m: '小',
 	// Autoediting
 	'Enter a non-empty edit summary or press cancel to abort': uls(
 		'输入编辑摘要，或按取消中止操作',
@@ -267,10 +236,8 @@ const message: {[key: string]: string} = {
 	// Popups setup
 	'Open full-size image': uls('查看全尺寸图像', '檢視全尺寸影像'),
 	// 以下内容由 AnnAngela 补正
-	bingSearchHint: uls('在 Bing 上搜索“%s”', '在 bing 上搜尋「%s」'),
 	'enable previews': uls('启用预览', '啟用預覽'),
 	'show preview': uls('禁用预览', '禁用預覽'),
-	historyfeedHint: uls('该页面的近期更改 RSS feed', '該頁面的近期更改 RSS feed'),
 	'send thanks': uls('发送感谢', '傳送感謝'),
 	ThanksHint: uls('向该用户发送一封感谢消息', '向該使用者傳送一封感謝訊息'),
 	'mark patrolled': uls('标记为已巡查', '標記為已巡查'),
@@ -284,7 +251,6 @@ const message: {[key: string]: string} = {
 	DeletedcontributionsHint: uls('用户%s的被删除编辑次数', '使用者%s的被刪除編輯次數'),
 	'No backlinks found': uls('找不到链入页面', '找不到鏈入頁面'),
 	' and more': uls('以及其他页面', '以及其他頁面'),
-	'Download preview data': uls('下载预览数据', '下載預覽資料'),
 	'Not a registered username': uls('非已注册的用户', '非已註冊的使用者'),
 	BLOCKED: uls('被封禁', '被封鎖'),
 	'Has blocks': uls('被部分封禁', '被部分封鎖'),
@@ -293,21 +259,18 @@ const message: {[key: string]: string} = {
 	EmailUserHint: uls('给 %s 发送电子邮件', '給 %s 發送電子郵件'),
 	RANGEBLOCKED: uls('IP段被封禁', 'IP段被封鎖'),
 	'IP user': uls('IP用户', 'IP使用者'),
-	'♀': '♀',
-	'♂': '♂',
 	HIDDEN: uls('全域隐藏', '全域隱藏'),
 	LOCKED: uls('全域锁定', '全域鎖定'),
 	'Invalid user': uls('非法用户名', '非法使用者名稱'),
 	diff: uls('差异', '差異'),
 	' to ': '至',
-
+	arin: 'ARIN lookup',
+	editCounterLinkHint: 'Count the contributions made by %s',
+	'Look up %s in ARIN whois database': 'Look up %s in the ARIN whois database',
+	'he/him': 'he/him',
+	'she/her': 'she/her',
 	autoedit_version: 'np20140416',
 	PrefixIndexHint: uls('显示用户%s的子页面', '顯示使用者%s的子頁面'),
-	nullEditSummary: uls('进行一次零编辑', '進行一次零編輯'),
-	// 用户组名称从系统消息获取
-	'group-no-autoconfirmed': uls('非自动确认用户', '非自動確認使用者'),
-	separator: '、',
-	comma: '，',
 };
 
 export {message};

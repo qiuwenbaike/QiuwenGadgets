@@ -1,25 +1,27 @@
-<script setup lang="ts">
+<script lang="ts">
+import {Fragment, type PropType, type VNodeChild, defineComponent, h} from 'vue';
 import type {NavNode} from '../popupState';
-import PopupLink from './PopupLink.vue';
 import PopupMenu from './PopupMenu.vue';
+import {renderNavNode} from './navRender';
 
-defineProps<{
-	nodes: NavNode[] | null | undefined;
-}>();
+export default defineComponent({
+	name: 'PopupNav',
+	props: {
+		nodes: {type: Array as PropType<NavNode[] | null | undefined>, default: null},
+	},
+	setup(props) {
+		return () => {
+			if (!props.nodes) {
+				return null;
+			}
+			const children: VNodeChild[] = props.nodes.map((node, index) => {
+				if (node.type === 'menu') {
+					return h(PopupMenu, {key: index, menu: node});
+				}
+				return renderNavNode(node, index);
+			});
+			return h(Fragment, children);
+		};
+	},
+});
 </script>
-
-<template>
-	<template v-if="nodes">
-		<template v-for="(node, index) in nodes" :key="index">
-			<template v-if="node.type === 'link'">
-				<b v-if="node.bold"><PopupLink :link="node.link" /></b>
-				<PopupLink v-else :link="node.link" />
-			</template>
-			<b v-else-if="node.type === 'text' && node.bold">{{ node.text }}</b>
-			<span v-else-if="node.type === 'text'">{{ node.text }}</span>
-			<br v-else-if="node.type === 'break'" />
-			<hr v-else-if="node.type === 'hr'" />
-			<PopupMenu v-else-if="node.type === 'menu'" :menu="node" />
-		</template>
-	</template>
-</template>

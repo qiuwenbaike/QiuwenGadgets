@@ -1,12 +1,20 @@
 // 编辑框选区预览（原 selpop.js）：以 Vue 组件挂载到 #selectionPreview。
-import {type App as VueApp, createApp, reactive} from 'vue';
-import {mouseOverWikiLink2, newNavpopup, prepPreviewmaker, setupTooltips} from './actions';
-import SelectionPreview from './components/SelectionPreview.vue';
-import type {SelectionPreviewState} from './popupState';
-import {Title} from './titles';
-import {getValueOf} from './options';
-import {pg} from './pg';
-import {runStopPopupTimer} from './mouseout';
+import {type App as VueApp, createApp, h, reactive} from 'vue';
+import type {SelectionPreviewState} from '../../Navigation_popups/modules/popupState';
+import type {Title} from '../../Navigation_popups/modules/titles';
+import {prepPreviewmaker} from './previewmaker';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {
+	getValueOf,
+	mouseOverWikiLink2,
+	newNavpopup,
+	pg,
+	PopupPreview,
+	runStopPopupTimer,
+	setupTooltips,
+	Title: TitleClass,
+} = runtime;
 
 let selectionApp: VueApp<Element> | null = null;
 let selectionState: SelectionPreviewState | null = null;
@@ -37,7 +45,7 @@ const doSelectionPopup = () => {
 	if ((pipe !== -1 && open > pipe) || (close !== -1 && open > close)) {
 		return;
 	}
-	const article = new Title(sel.substring(open + 2, pipe < 0 ? close : pipe));
+	const article = new TitleClass(sel.substring(open + 2, pipe < 0 ? close : pipe));
 	if (getValueOf('popupOnEditSelection') === 'boxpreview') {
 		return doSeparateSelectionPopup(sel, article);
 	}
@@ -73,7 +81,11 @@ const doSeparateSelectionPopup = (str: string, article: Title) => {
 	p.makePreview();
 	if (!selectionApp || !selectionState || selectionRoot !== div || !div.isConnected) {
 		selectionState = reactive<SelectionPreviewState>({blocks: null});
-		selectionApp = createApp(SelectionPreview, {state: selectionState});
+		selectionApp = createApp({
+			setup: () => {
+				return () => h(PopupPreview, {blocks: selectionState?.blocks ?? null});
+			},
+		});
 		selectionApp.mount(div);
 		selectionRoot = div;
 		setupTooltips(div);

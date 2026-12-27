@@ -1,10 +1,37 @@
 // 弹窗结构定义（原 structures.js）：生成 NavNode 视图模型，由 Vue 组件渲染。
-import type {PgStructureArgs, PgStructures} from './types';
+import type {LayoutItem, PgStructureArgs, PgStructures} from './types';
 import {navLinksModel, navlinkStringToModel} from './navlinks';
 import type {NavNode} from './popupState';
 import {getValueOf} from './options';
 import {pg} from './pg';
 import {popupString} from './strings';
+
+const MAINLINK_TITLE = '<b><<mainlink>></b>';
+const EDIT_LINK = '<<edit|shortcut=e>>';
+const EDIT_OLDID_LINKS = `if(oldid){<<editOld|shortcut=e>>|<<revert|shortcut=v|rv>>|<<edit|cur>>}else{${EDIT_LINK}}`;
+const WATCH_LINKS = '<<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>>';
+const REDIR_LAYOUT: LayoutItem[] = [
+	'popupRedir',
+	['popupWarnRedir', 'popupRedirTopLinks', 'popupRedirTitle', 'popupRedirData', 'popupRedirOtherLinks'],
+];
+const PREVIEW_LAYOUT: LayoutItem[] = [
+	'popupMiscTools',
+	['popupRedlink'],
+	'popupPrePreviewSep',
+	'popupPreview',
+	'popupSecondPreview',
+	'popupPreviewMore',
+	'popupPostPreview',
+	'popupFixDab',
+];
+const REDIR_SPANS = [
+	'popupRedir',
+	'popupWarnRedir',
+	'popupRedirTopLinks',
+	'popupRedirTitle',
+	'popupRedirData',
+	'popupRedirOtherLinks',
+];
 
 pg.structures.original = {};
 pg.structures.original.popupLayout = () => {
@@ -16,32 +43,17 @@ pg.structures.original.popupLayout = () => {
 		'popupUserData',
 		'popupData',
 		'popupOtherLinks',
-		'popupRedir',
-		['popupWarnRedir', 'popupRedirTopLinks', 'popupRedirTitle', 'popupRedirData', 'popupRedirOtherLinks'],
-		'popupMiscTools',
-		['popupRedlink'],
-		'popupPrePreviewSep',
-		'popupPreview',
-		'popupSecondPreview',
-		'popupPreviewMore',
-		'popupPostPreview',
-		'popupFixDab',
+		...REDIR_LAYOUT,
+		...PREVIEW_LAYOUT,
 	];
 };
 pg.structures.original.popupRedirSpans = () => {
-	return [
-		'popupRedir',
-		'popupWarnRedir',
-		'popupRedirTopLinks',
-		'popupRedirTitle',
-		'popupRedirData',
-		'popupRedirOtherLinks',
-	];
+	return REDIR_SPANS;
 };
 pg.structures.original.popupTitle = (x: PgStructureArgs): NavNode[] | null => {
 	log('defaultstructure.popupTitle');
 	if (!getValueOf('popupNavLinks')) {
-		return navlinkStringToModel('<b><<mainlink>></b>', x.article, x.params);
+		return navlinkStringToModel(MAINLINK_TITLE, x.article, x.params);
 	}
 	return null;
 };
@@ -76,18 +88,15 @@ pg.structures.nostalgia.popupTopLinks = (x: PgStructureArgs): NavNode[] | null =
 	// editing links
 	// talkpage   -> edit|new - history - un|watch - article|edit
 	// other page -> edit - history - un|watch - talk|edit|new
-	const editstr = '<<edit|shortcut=e>>';
-	const editOldidStr = `if(oldid){<<editOld|shortcut=e>>|<<revert|shortcut=v|rv>>|<<edit|cur>>}else{${editstr}}`;
 	const historystr = '<<history|shortcut=h>>';
-	const watchstr = '<<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>>';
 	str +=
-		`<br>if(talk){${editOldidStr}|<<new|shortcut=+>>` +
-		`*${historystr}*${watchstr}*` +
+		`<br>if(talk){${EDIT_OLDID_LINKS}|<<new|shortcut=+>>` +
+		`*${historystr}*${WATCH_LINKS}*` +
 		'<b><<article|shortcut=a>></b>|<<editArticle|edit>>' +
 		`}else{${
 			// not a talk page
-			editOldidStr
-		}*${historystr}*${watchstr}*` +
+			EDIT_OLDID_LINKS
+		}*${historystr}*${WATCH_LINKS}*` +
 		'<b><<talk|shortcut=t>></b>|<<editTalk|edit>>|<<newTalk|shortcut=+|new>>}';
 	// misc links
 	str += '<br><<whatLinksHere|shortcut=l>>*<<relatedChanges|shortcut=r>>';
@@ -101,18 +110,17 @@ pg.structures.nostalgia.popupTopLinks = (x: PgStructureArgs): NavNode[] | null =
 pg.structures.nostalgia.popupRedirTopLinks = pg.structures.nostalgia.popupTopLinks;
 copyStructure('original', 'fancy');
 pg.structures.fancy.popupTitle = (x: PgStructureArgs): NavNode[] | null => {
-	return navlinkStringToModel('<b><<mainlink>></b>', x.article, x.params);
+	return navlinkStringToModel(MAINLINK_TITLE, x.article, x.params);
 };
 pg.structures.fancy.popupTopLinks = (x: PgStructureArgs): NavNode[] | null => {
 	const hist = '<<history|shortcut=h|hist>>|<<lastEdit|shortcut=/|last>>|<<editors|shortcut=E|eds>>';
-	const watch = '<<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>>';
 	const move = '<<move|shortcut=m|move>>';
 	return navlinkStringToModel(
 		'if(talk){' +
 			`<<edit|shortcut=e>>|<<new|shortcut=+|+>>*${hist}*` +
 			'<<article|shortcut=a>>|<<editArticle|edit>>' +
-			`*${watch}*${move}}else{<<edit|shortcut=e>>*${hist}*<<talk|shortcut=t|>>|<<editTalk|edit>>|<<newTalk|shortcut=+|new>>` +
-			`*${watch}*${move}}<br>`,
+			`*${WATCH_LINKS}*${move}}else{<<edit|shortcut=e>>*${hist}*<<talk|shortcut=t|>>|<<editTalk|edit>>|<<newTalk|shortcut=+|new>>` +
+			`*${WATCH_LINKS}*${move}}<br>`,
 		x.article,
 		x.params
 	);
@@ -155,16 +163,8 @@ pg.structures.fancy2.popupLayout = () => {
 		'popupData',
 		'popupTopLinks',
 		'popupOtherLinks',
-		'popupRedir',
-		['popupWarnRedir', 'popupRedirTopLinks', 'popupRedirTitle', 'popupRedirData', 'popupRedirOtherLinks'],
-		'popupMiscTools',
-		['popupRedlink'],
-		'popupPrePreviewSep',
-		'popupPreview',
-		'popupSecondPreview',
-		'popupPreviewMore',
-		'popupPostPreview',
-		'popupFixDab',
+		...REDIR_LAYOUT,
+		...PREVIEW_LAYOUT,
 	];
 };
 copyStructure('original', 'menus');
@@ -175,18 +175,10 @@ pg.structures.menus.popupLayout = () => {
 		'popupTopLinks',
 		'popupTitle',
 		'popupOtherLinks',
-		'popupRedir',
-		['popupWarnRedir', 'popupRedirTopLinks', 'popupRedirTitle', 'popupRedirData', 'popupRedirOtherLinks'],
+		...REDIR_LAYOUT,
 		'popupUserData',
 		'popupData',
-		'popupMiscTools',
-		['popupRedlink'],
-		'popupPrePreviewSep',
-		'popupPreview',
-		'popupSecondPreview',
-		'popupPreviewMore',
-		'popupPostPreview',
-		'popupFixDab',
+		...PREVIEW_LAYOUT,
 	];
 };
 pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): NavNode[] | null => {
@@ -194,7 +186,7 @@ pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): Nav
 	const s: string[] = [];
 	let hist = '<<history|shortcut=h>>';
 	if (!shorter) {
-		hist = `<menurow>${hist}|<<historyfeed|rss>>|<<editors|shortcut=E>></menurow>`;
+		hist = `<menurow>${hist}|<<editors|shortcut=E>></menurow>`;
 	}
 	const lastedit = '<<lastEdit|shortcut=/|show last edit>>';
 	const thank = 'if(diff){<<thank|send thanks>>}';
@@ -206,8 +198,6 @@ pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): Nav
 	const protect = '<menurow><<unprotect|unprotectShort>>|<<protect|shortcut=p>>|<<protectlog|log>></menurow>';
 	const del = '<menurow><<undelete|undeleteShort>>|<<delete|shortcut=d>>|<<deletelog|log>></menurow>';
 	const move = '<<move|shortcut=m|move page>>';
-	const nullPurge = '<menurow><<nullEdit|shortcut=n|null edit>>|<<purge|shortcut=P>></menurow>';
-	const viewOptions = '<menurow><<view|shortcut=v>>|<<render|shortcut=S>>|<<raw>></menurow>';
 	const editRow =
 		'if(oldid){' +
 		'<menurow><<edit|shortcut=e>>|<<editOld|shortcut=e|this&nbsp;revision>></menurow>' +
@@ -227,10 +217,10 @@ pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): Nav
 	}
 	s.push(move + linkshere + related);
 	if (!shorter) {
-		s.push(nullPurge + search);
+		s.push('<<purge|shortcut=P>>', search);
 	}
 	if (!shorter) {
-		s.push(viewOptions);
+		s.push('<<view|shortcut=v>>');
 	}
 	s.push(
 		`<hr>${watch}${protectDelete}`,

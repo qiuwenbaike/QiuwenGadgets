@@ -3,19 +3,16 @@ import type {Dow, PopData} from './types';
 import {Title, anchorContainsImage, isPopupLink, parseParams} from './titles';
 import {addPopupShortcuts, rmPopupShortcuts} from './shortcutkeys';
 import {checkPopupPosition, mouseOutWikiLink} from './mouseout';
-import {entify, joinPath, literalizeRegex} from './tools';
+import {doSelectionPopup, loadAPIPreview, loadDiff, withLazy} from './lazy';
 import {getValidImageFromWikiText, loadImage} from './images';
 import {getValueOf, setDefault} from './options';
 import {makeFixDabs, popupRedlinkModel} from './dab';
 import {registerPopupState, resetPopupState} from './popupState';
 import {Navpopup} from './navpopup';
-import {Previewmaker} from './previewmaker';
 import {abortAllDownloads} from './downloader';
-import {doSelectionPopup} from './selpop';
+import {entify} from './tools';
 import {fillPopupSections} from './htmloutput';
 import {getPageInfo} from './pageinfo';
-import {loadAPIPreview} from './querypreview';
-import {loadDiff} from './diffpreview';
 import {pg} from './pg';
 import {popupString} from './strings';
 import {redirLink} from './links';
@@ -432,56 +429,17 @@ const insertPreviewNow = (download: Dow) => {
 };
 const insertArticlePreview = (download: Dow, art: Title, navpop: Navpopup) => {
 	if (download && typeof download.data === 'string') {
+		const data = download.data;
 		if (art.namespaceId() === pg.nsTemplateId && getValueOf('popupPreviewRawTemplates')) {
 			// FIXME compare/consolidate with diff escaping code for wikitext
-			const htmlContent = `<span class="popup-template-source">${entify(download.data)
-				.split('\n')
-				.join('<br>')}</span>`;
+			const htmlContent = `<span class="popup-template-source">${entify(data).split('\n').join('<br>')}</span>`;
 			navpop.ui.preview = [{kind: 'html', htmlContent, hrBefore: true}];
 		} else {
-			const p = prepPreviewmaker(download.data, art, navpop);
-			p.showPreview();
+			void withLazy(({prepPreviewmaker}) => {
+				prepPreviewmaker(data, art, navpop).showPreview();
+			});
 		}
 	}
-};
-const prepPreviewmaker = (data: string, article: Title, navpop: Navpopup) => {
-	// deal with tricksy anchors
-	const d = anchorize(data, article.anchorString());
-	const urlBase = joinPath([pg.wiki.articlebase, article.urlString()]);
-	const p = new Previewmaker(d, urlBase, navpop);
-	return p;
-};
-const anchorize = (d: string, anch: string) => {
-	if (!anch) {
-		return d;
-	}
-	const anchRe = new RegExp(
-		`(?:=+\\s*${literalizeRegex(anch).replace(/[ _]/g, '[_ ]')}\\s*=+|\\{\\{\\s*${getValueOf(
-			'popupAnchorRegexp'
-		)}\\s*(?:\\|[^|}]*)*?\\s*${literalizeRegex(anch)}\\s*(?:\\|[^}]*)?}})`
-	);
-	const match = d.match(anchRe);
-	if (match && match.length > 0 && match[0]) {
-		return d.slice(Math.max(0, d.indexOf(match[0])));
-	}
-	// now try to deal with === foo [[bar|baz]] boom === -> #foo_baz_boom
-	const lines = d.split('\n');
-	for (let i = 0; i < lines.length; ++i) {
-		const line = lines[i]!;
-		const cleaned = line
-			.replace(/\[{2}([^\]|]*?\|)?(.*?)]{2}/g, '$2')
-			.replace(/'''([^'])/g, '$1')
-			.replace(/''([^'])/g, '$1');
-		lines[i] = cleaned;
-		if (anchRe.test(cleaned)) {
-			return d
-				.split('\n')
-				.slice(i)
-				.join('\n')
-				.replace(/^[^=]*/, '');
-		}
-	}
-	return d;
 };
 // this 声明为 GlobalEventHandlers | undefined：兼容委托的 mousedown 绑定与 shortcutkeys 的裸调用
 const killPopup = function killPopup(this: GlobalEventHandlers | undefined) {
@@ -613,7 +571,6 @@ const removeDelegatedTooltips = (): void => {
 };
 
 export {
-	anchorize,
 	completedNavpopTask,
 	debugData,
 	defaultPopupsContainer,
@@ -632,7 +589,6 @@ export {
 	newNavpopup,
 	nonsimplePopupContent,
 	pendingNavpopTask,
-	prepPreviewmaker,
 	registerHooks,
 	removeModifierKeyListener,
 	removeTitle,

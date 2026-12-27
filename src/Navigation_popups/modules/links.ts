@@ -3,11 +3,10 @@ import type {Dow, WikiParams} from './types';
 import type {NavNode, PopupLinkModel} from './popupState';
 import {Title, parseParams, safeDecodeURI} from './titles';
 import {abortAllDownloads, startDownload} from './downloader';
-import {anyChild, decodeEntities, getJsObj, simplePrintf} from './tools';
+import {anyChild, autoClickToken, decodeEntities, getJsObj, simplePrintf} from './tools';
 import {getMwApi, setupCache} from './init';
 import {popupString, tprintf} from './strings';
 import type {Navpopup} from './navpopup';
-import {autoClickToken} from './autoedit';
 import {getValueOf} from './options';
 import type {navlinkTag} from './navlinks';
 import {pg} from './pg';
@@ -157,7 +156,7 @@ const wikiLink = (l: WikiLinkArgs): PopupLinkModel | null => {
 		l.oldid = null;
 	}
 	const savedOldid = l.oldid;
-	if (!/^(edit|view|revert|render)$|^raw/.test(l.action)) {
+	if (!/^(edit|view|revert)$/.test(l.action)) {
 		l.oldid = null;
 	}
 	let hint = popupString(`${l.action}Hint`); // revertHint etc etc etc
@@ -177,9 +176,6 @@ const wikiLink = (l: WikiLinkArgs): PopupLinkModel | null => {
 			}
 			hint = popupString('undoHint');
 			break;
-		case 'raw&ctype=text/css':
-			hint = popupString('rawHint');
-			break;
 		case 'revert': {
 			const p = parseParams(pg.current.link!.href);
 			l.action = `edit&autoclick=wpSave&actoken=${autoClickToken()}&autoimpl=${popupString(
@@ -198,14 +194,6 @@ const wikiLink = (l: WikiLinkArgs): PopupLinkModel | null => {
 			log(`revisionString is now ${revisionString}`);
 			break;
 		}
-		case 'nullEdit':
-			l.action = `edit&autoclick=wpSave&actoken=${autoClickToken()}&autoimpl=${popupString(
-				'autoedit_version'
-			)}&autosummary=null`;
-			break;
-		case 'historyfeed':
-			l.action = 'history&feed=rss';
-			break;
 		case 'markpatrolled':
 			l.action = `markpatrolled&rcid=${l.rcid}`;
 	}

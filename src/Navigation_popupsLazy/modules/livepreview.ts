@@ -1,5 +1,7 @@
 // 本文件由 Navigation_popups 原版 core.js 的 livepreview.js 段落拆分而来，保留原有实现。
-import {pg} from './pg';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {pg} = runtime;
 
 // Insta（内嵌 wiki→HTML 转换器）的配置
 interface InstaConf {

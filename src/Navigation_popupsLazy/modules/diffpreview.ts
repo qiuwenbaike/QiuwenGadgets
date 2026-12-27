@@ -1,20 +1,26 @@
 // 本文件由 Navigation_popups 原版 core.js 的 diffpreview.js 段落拆分而来，保留原有实现。
 import {type DiffRow, countCrossings, diff, diffString, isPairedRow, shortenDiffString} from './diff';
-import type {Dow, Revision, WikiParams} from './types';
-import {completedNavpopTask, pendingNavpopTask} from './actions';
-import {popupString, tprintf} from './strings';
+import type {Dow, Revision, WikiParams} from '../../Navigation_popups/modules/types';
 import type {ApiResponse} from 'types-mediawiki/mw/Api';
-import type {DiffDateRow} from './popupState';
-import type {Navpopup} from './navpopup';
-import type {Title} from './titles';
-import {formattedDateTime} from './querypreview';
-import {generalLink} from './links';
-import {getJsObj} from './tools';
-import {getMwApi} from './init';
-import {getPageWithCaching} from './getpage';
-import {getRevisionContent} from './revisionContent';
-import {getValueOf} from './options';
-import {pg} from './pg';
+import type {DiffDateRow} from '../../Navigation_popups/modules/popupState';
+import type {Navpopup} from '../../Navigation_popups/modules/navpopup';
+import type {Title} from '../../Navigation_popups/modules/titles';
+import {formatDateTime} from './querypreview';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {
+	completedNavpopTask,
+	generalLink,
+	getJsObj,
+	getMwApi,
+	getPageWithCaching,
+	getRevisionContent,
+	getValueOf,
+	pendingNavpopTask,
+	pg,
+	popupString,
+	tprintf,
+} = runtime;
 
 // action=compare 响应（本模块消费的最小结构）
 interface CompareResponse {
@@ -346,7 +352,7 @@ const diffDatesTable = (navpop: Navpopup): DiffDateRow[] => {
 const diffDatesTableRow = (revision: Revision, label: string): DiffDateRow => {
 	let txt = '';
 	const lastModifiedDate = new Date(revision.timestamp);
-	txt = formattedDateTime(lastModifiedDate);
+	txt = formatDateTime(lastModifiedDate, 'datetime');
 	const revlink = generalLink({
 		url: `${mw.config.get('wgScript')}?oldid=${revision.revid}`,
 		text: label,

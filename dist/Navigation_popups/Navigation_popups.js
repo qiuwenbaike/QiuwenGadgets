@@ -26,7 +26,6 @@
 "use strict";
 
 // dist/Navigation_popups/Navigation_popups.js
-//! src/Navigation_popups/modules/popupState.ts
 var _Title2;
 var _Navpopup2;
 function _defineProperty(e, r, t) {
@@ -41,6 +40,35 @@ function _toPrimitive(t, e) {
   for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
   throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all) __defProp(target, name, {
+    get: all[name],
+    enumerable: true
+  });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+      get: () => from[key],
+      enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+    });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", {
+  value: true
+}), mod);
+//! src/Navigation_popups/Navigation_popups.ts
+var Navigation_popups_exports = {};
+__export(Navigation_popups_exports, {
+  runtime: () => runtime
+});
+module.exports = __toCommonJS(Navigation_popups_exports);
+//! src/Navigation_popups/modules/popupState.ts
 var import_vue = require("vue");
 var createRedirState = () => {
   return {
@@ -109,7 +137,7 @@ var getPopupStateById = (idNumber) => {
   return popupStates.get(idNumber);
 };
 //! src/Navigation_popups/modules/navpopup.ts
-var import_vue28 = require("vue");
+var import_vue21 = require("vue");
 //! src/Navigation_popups/modules/domdrag.ts
 var Drag = class Drag2 {
   constructor() {
@@ -214,9 +242,9 @@ var Drag = class Drag2 {
     }
   }
 };
-var import_vue25 = require("vue");
-var import_vue23 = require("vue");
-var import_vue20 = require("vue");
+var import_vue18 = require("vue");
+var import_vue16 = require("vue");
+var import_vue15 = require("vue");
 var import_codex2 = require("@wikimedia/codex");
 var import_vue2 = require("vue");
 var PopupHtml_default = /* @__PURE__ */ (0, import_vue2.defineComponent)({
@@ -411,30 +439,57 @@ PopupLink_default.render = render3;
 PopupLink_default.__file = "src\\Navigation_popups\\modules\\components\\PopupLink.vue";
 PopupLink_default.__scopeId = "data-v-f68fc605";
 var PopupLink_default2 = PopupLink_default;
-var import_vue12 = require("vue");
-var import_vue9 = require("vue");
+var import_vue11 = require("vue");
 var import_codex = require("@wikimedia/codex");
 var import_vue10 = require("vue");
 //! src/Navigation_popups/modules/icons.ts
 var cdxIconDownTriangle = "M5 8h10v1l-5 5-5-5z";
-var PopupMenu_default = /* @__PURE__ */ (0, import_vue9.defineComponent)({
-  __name: "PopupMenu",
+//! src/Navigation_popups/modules/components/navRender.ts
+var import_vue9 = require("vue");
+var renderNavNode = (node, key) => {
+  if (node.type === "link") {
+    return node.bold ? (0, import_vue9.h)("b", {
+      key
+    }, (0, import_vue9.h)(PopupLink_default2, {
+      link: node.link
+    })) : (0, import_vue9.h)(PopupLink_default2, {
+      key,
+      link: node.link
+    });
+  }
+  if (node.type === "text") {
+    return node.bold ? (0, import_vue9.h)("b", {
+      key
+    }, node.text) : (0, import_vue9.h)("span", {
+      key
+    }, node.text);
+  }
+  if (node.type === "break") {
+    return (0, import_vue9.h)("br", {
+      key
+    });
+  }
+  if (node.type === "hr") {
+    return (0, import_vue9.h)("hr", {
+      key
+    });
+  }
+  return null;
+};
+var downIcon = {
+  path: cdxIconDownTriangle
+};
+var PopupMenu_default = (0, import_vue10.defineComponent)({
+  name: "PopupMenu",
   props: {
     menu: {
       type: Object,
       required: true
     }
   },
-  setup(__props, {
-    expose: __expose
-  }) {
-    __expose();
-    const props = __props;
+  setup(props) {
     const open = (0, import_vue10.ref)(false);
     const root = (0, import_vue10.ref)(null);
-    const downIcon = {
-      path: cdxIconDownTriangle
-    };
     const setOpen = (value) => {
       open.value = value;
     };
@@ -443,10 +498,7 @@ var PopupMenu_default = /* @__PURE__ */ (0, import_vue9.defineComponent)({
     };
     const closeOnOutsideClick = (event) => {
       const rootElement = root.value;
-      if (!rootElement || !(event.target instanceof Node)) {
-        return;
-      }
-      if (!rootElement.contains(event.target)) {
+      if (rootElement && event.target instanceof Node && !rootElement.contains(event.target)) {
         open.value = false;
       }
     };
@@ -455,725 +507,324 @@ var PopupMenu_default = /* @__PURE__ */ (0, import_vue9.defineComponent)({
         open.value = false;
       }
     };
-    const triggerLabel = (0, import_vue10.computed)(() => {
-      var _props$menu$title;
-      return (_props$menu$title = props.menu.title) !== null && _props$menu$title !== void 0 ? _props$menu$title : "";
-    });
     (0, import_vue10.onMounted)(() => {
       document.addEventListener("click", closeOnOutsideClick);
     });
     (0, import_vue10.onBeforeUnmount)(() => {
       document.removeEventListener("click", closeOnOutsideClick);
     });
-    const __returned__ = {
-      props,
-      open,
-      root,
-      downIcon,
-      setOpen,
-      toggle,
-      closeOnOutsideClick,
-      onKeydown,
-      triggerLabel,
-      get CdxButton() {
-        return import_codex.CdxButton;
-      },
-      get CdxIcon() {
-        return import_codex.CdxIcon;
-      },
-      PopupLink: PopupLink_default2
+    return () => {
+      const items = props.menu.items.map((item, index) => {
+        if (item.type === "hr") {
+          return (0, import_vue10.h)("li", {
+            key: index,
+            class: "popup-menu__divider",
+            role: "separator"
+          });
+        }
+        const rowNodes = item.nodes.map((node, nodeIndex) => {
+          return renderNavNode(node, nodeIndex);
+        });
+        return (0, import_vue10.h)("li", {
+          key: index,
+          class: ["popup-menu__row", {
+            "popup-menu__row--inline": item.inline
+          }],
+          role: "none"
+        }, rowNodes);
+      });
+      return (0, import_vue10.h)("span", {
+        ref: root,
+        class: "popup-menu-wrapper",
+        onMouseenter: () => {
+          setOpen(true);
+        },
+        onMouseleave: () => {
+          setOpen(false);
+        },
+        onKeydown
+      }, [(0, import_vue10.h)(import_codex.CdxButton, {
+        class: "popup-menu-trigger",
+        weight: "quiet",
+        size: "small",
+        "aria-expanded": open.value,
+        "aria-haspopup": "true",
+        onClick: (event) => {
+          event.stopPropagation();
+          toggle();
+        }
+      }, {
+        default: () => {
+          var _props$menu$title;
+          return [(0, import_vue10.h)("span", (_props$menu$title = props.menu.title) !== null && _props$menu$title !== void 0 ? _props$menu$title : ""), (0, import_vue10.h)(import_codex.CdxIcon, {
+            icon: downIcon,
+            size: "x-small"
+          })];
+        }
+      }), (0, import_vue10.h)("ul", {
+        class: "popup-menu",
+        role: "menu",
+        style: open.value ? void 0 : {
+          display: "none"
+        }
+      }, items)]);
     };
-    Object.defineProperty(__returned__, "__isScriptSetup", {
-      enumerable: false,
-      value: true
-    });
-    return __returned__;
   }
 });
-var import_vue11 = require("vue");
-var _hoisted_14 = {
-  class: "popup-menu",
-  role: "menu"
-};
-var _hoisted_22 = {
-  key: 0,
-  class: "popup-menu__divider",
-  role: "separator"
-};
-var _hoisted_32 = {
-  key: 0
-};
-var _hoisted_42 = {
-  key: 1
-};
-var _hoisted_52 = {
-  key: 2
-};
-var _hoisted_6 = {
-  key: 3
-};
-function render4(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)(
-    "span",
-    {
-      ref: "root",
-      class: "popup-menu-wrapper",
-      onMouseenter: _cache[0] || (_cache[0] = ($event) => $setup.setOpen(true)),
-      onMouseleave: _cache[1] || (_cache[1] = ($event) => $setup.setOpen(false)),
-      onKeydown: $setup.onKeydown
-    },
-    [(0, import_vue11.createVNode)($setup["CdxButton"], {
-      class: "popup-menu-trigger",
-      weight: "quiet",
-      size: "small",
-      "aria-expanded": $setup.open,
-      "aria-haspopup": "true",
-      onClick: (0, import_vue11.withModifiers)($setup.toggle, ["stop"])
-    }, {
-      default: (0, import_vue11.withCtx)(() => [(0, import_vue11.createElementVNode)(
-        "span",
-        null,
-        (0, import_vue11.toDisplayString)($setup.triggerLabel),
-        1
-        /* TEXT */
-      ), (0, import_vue11.createVNode)($setup["CdxIcon"], {
-        icon: $setup.downIcon,
-        size: "x-small"
-      })]),
-      _: 1
-      /* STABLE */
-    }, 8, ["aria-expanded"]), (0, import_vue11.withDirectives)((0, import_vue11.createElementVNode)(
-      "ul",
-      _hoisted_14,
-      [((0, import_vue11.openBlock)(true), (0, import_vue11.createElementBlock)(
-        import_vue11.Fragment,
-        null,
-        (0, import_vue11.renderList)($props.menu.items, (item, index) => {
-          return (0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)(
-            import_vue11.Fragment,
-            {
-              key: index
-            },
-            [item.type === "hr" ? ((0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)("li", _hoisted_22)) : ((0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)(
-              "li",
-              {
-                key: 1,
-                class: (0, import_vue11.normalizeClass)(["popup-menu__row", {
-                  "popup-menu__row--inline": item.inline
-                }]),
-                role: "none"
-              },
-              [((0, import_vue11.openBlock)(true), (0, import_vue11.createElementBlock)(
-                import_vue11.Fragment,
-                null,
-                (0, import_vue11.renderList)(item.nodes, (node, nodeIndex) => {
-                  return (0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)(
-                    import_vue11.Fragment,
-                    {
-                      key: nodeIndex
-                    },
-                    [node.type === "link" ? ((0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)(
-                      import_vue11.Fragment,
-                      {
-                        key: 0
-                      },
-                      [node.bold ? ((0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)("b", _hoisted_32, [(0, import_vue11.createVNode)($setup["PopupLink"], {
-                        link: node.link
-                      }, null, 8, ["link"])])) : ((0, import_vue11.openBlock)(), (0, import_vue11.createBlock)($setup["PopupLink"], {
-                        key: 1,
-                        link: node.link
-                      }, null, 8, ["link"]))],
-                      64
-                      /* STABLE_FRAGMENT */
-                    )) : node.type === "text" && node.bold ? ((0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)(
-                      "b",
-                      _hoisted_42,
-                      (0, import_vue11.toDisplayString)(node.text),
-                      1
-                      /* TEXT */
-                    )) : node.type === "text" ? ((0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)(
-                      "span",
-                      _hoisted_52,
-                      (0, import_vue11.toDisplayString)(node.text),
-                      1
-                      /* TEXT */
-                    )) : node.type === "break" ? ((0, import_vue11.openBlock)(), (0, import_vue11.createElementBlock)("br", _hoisted_6)) : (0, import_vue11.createCommentVNode)("v-if", true)],
-                    64
-                    /* STABLE_FRAGMENT */
-                  );
-                }),
-                128
-                /* KEYED_FRAGMENT */
-              ))],
-              2
-              /* CLASS */
-            ))],
-            64
-            /* STABLE_FRAGMENT */
-          );
-        }),
-        128
-        /* KEYED_FRAGMENT */
-      ))],
-      512
-      /* NEED_PATCH */
-    ), [[import_vue11.vShow, $setup.open]])],
-    544
-    /* NEED_HYDRATION, NEED_PATCH */
-  );
-}
 //! src/Navigation_popups/modules/components/PopupMenu.vue
-PopupMenu_default.render = render4;
 PopupMenu_default.__file = "src\\Navigation_popups\\modules\\components\\PopupMenu.vue";
 PopupMenu_default.__scopeId = "data-v-40ab75e9";
 var PopupMenu_default2 = PopupMenu_default;
-var PopupNav_default = /* @__PURE__ */ (0, import_vue12.defineComponent)({
-  __name: "PopupNav",
+var PopupNav_default = (0, import_vue11.defineComponent)({
+  name: "PopupNav",
   props: {
     nodes: {
-      type: null,
-      required: true
+      type: Array,
+      default: null
     }
   },
-  setup(__props, {
-    expose: __expose
-  }) {
-    __expose();
-    const __returned__ = {
-      PopupLink: PopupLink_default2,
-      PopupMenu: PopupMenu_default2
+  setup(props) {
+    return () => {
+      if (!props.nodes) {
+        return null;
+      }
+      const children = props.nodes.map((node, index) => {
+        if (node.type === "menu") {
+          return (0, import_vue11.h)(PopupMenu_default2, {
+            key: index,
+            menu: node
+          });
+        }
+        return renderNavNode(node, index);
+      });
+      return (0, import_vue11.h)(import_vue11.Fragment, children);
     };
-    Object.defineProperty(__returned__, "__isScriptSetup", {
-      enumerable: false,
-      value: true
-    });
-    return __returned__;
   }
 });
-var import_vue13 = require("vue");
-var _hoisted_15 = {
-  key: 0
-};
-var _hoisted_23 = {
-  key: 1
-};
-var _hoisted_33 = {
-  key: 2
-};
-var _hoisted_43 = {
-  key: 3
-};
-var _hoisted_53 = {
-  key: 4
-};
-function render5(_ctx, _cache, $props, $setup, $data, $options) {
-  return $props.nodes ? ((0, import_vue13.openBlock)(true), (0, import_vue13.createElementBlock)(
-    import_vue13.Fragment,
-    {
-      key: 0
-    },
-    (0, import_vue13.renderList)($props.nodes, (node, index) => {
-      return (0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)(
-        import_vue13.Fragment,
-        {
-          key: index
-        },
-        [node.type === "link" ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)(
-          import_vue13.Fragment,
-          {
-            key: 0
-          },
-          [node.bold ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)("b", _hoisted_15, [(0, import_vue13.createVNode)($setup["PopupLink"], {
-            link: node.link
-          }, null, 8, ["link"])])) : ((0, import_vue13.openBlock)(), (0, import_vue13.createBlock)($setup["PopupLink"], {
-            key: 1,
-            link: node.link
-          }, null, 8, ["link"]))],
-          64
-          /* STABLE_FRAGMENT */
-        )) : node.type === "text" && node.bold ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)(
-          "b",
-          _hoisted_23,
-          (0, import_vue13.toDisplayString)(node.text),
-          1
-          /* TEXT */
-        )) : node.type === "text" ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)(
-          "span",
-          _hoisted_33,
-          (0, import_vue13.toDisplayString)(node.text),
-          1
-          /* TEXT */
-        )) : node.type === "break" ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)("br", _hoisted_43)) : node.type === "hr" ? ((0, import_vue13.openBlock)(), (0, import_vue13.createElementBlock)("hr", _hoisted_53)) : node.type === "menu" ? ((0, import_vue13.openBlock)(), (0, import_vue13.createBlock)($setup["PopupMenu"], {
-          key: 5,
-          menu: node
-        }, null, 8, ["menu"])) : (0, import_vue13.createCommentVNode)("v-if", true)],
-        64
-        /* STABLE_FRAGMENT */
-      );
-    }),
-    128
-    /* KEYED_FRAGMENT */
-  )) : (0, import_vue13.createCommentVNode)("v-if", true);
-}
 //! src/Navigation_popups/modules/components/PopupNav.vue
-PopupNav_default.render = render5;
 PopupNav_default.__file = "src\\Navigation_popups\\modules\\components\\PopupNav.vue";
 var PopupNav_default2 = PopupNav_default;
-var import_vue18 = require("vue");
 var import_vue14 = require("vue");
-var PopupDiff_default = /* @__PURE__ */ (0, import_vue14.defineComponent)({
-  __name: "PopupDiff",
+var import_vue12 = require("vue");
+var PopupDiff_default = (0, import_vue12.defineComponent)({
+  name: "PopupDiff",
   props: {
     block: {
       type: Object,
       required: true
     }
   },
-  setup(__props, {
-    expose: __expose
-  }) {
-    __expose();
-    const __returned__ = {
-      PopupHtml: PopupHtml_default2,
-      PopupLink: PopupLink_default2
+  setup(props) {
+    return () => {
+      const {
+        block
+      } = props;
+      const children = [(0, import_vue12.h)("hr")];
+      if (block.dates.length) {
+        const rows = block.dates.map((row, index) => {
+          return (0, import_vue12.h)("tr", {
+            key: index
+          }, [(0, import_vue12.h)("td", [(0, import_vue12.h)(PopupLink_default2, {
+            link: row.label
+          })]), (0, import_vue12.h)("td", row.date)]);
+        });
+        children.push((0, import_vue12.h)("table", {
+          class: "popup_diff_dates"
+        }, rows), (0, import_vue12.h)("hr"));
+      }
+      block.htmlChunks.forEach((chunk, index) => {
+        if (index > 0) {
+          children.push((0, import_vue12.h)("hr"));
+        }
+        children.push((0, import_vue12.h)(PopupHtml_default2, {
+          htmlContent: chunk
+        }));
+      });
+      if (block.truncated) {
+        children.push((0, import_vue12.h)("hr"), (0, import_vue12.h)("b", block.truncatedText));
+      }
+      return (0, import_vue12.h)("div", {
+        class: "popup-diff"
+      }, children);
     };
-    Object.defineProperty(__returned__, "__isScriptSetup", {
-      enumerable: false,
-      value: true
-    });
-    return __returned__;
   }
 });
-var import_vue15 = require("vue");
-var _hoisted_16 = {
-  class: "popup-diff"
-};
-var _hoisted_24 = {
-  class: "popup_diff_dates"
-};
-var _hoisted_34 = {
-  key: 0
-};
-function render6(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue15.openBlock)(), (0, import_vue15.createElementBlock)("div", _hoisted_16, [_cache[2] || (_cache[2] = (0, import_vue15.createElementVNode)(
-    "hr",
-    null,
-    null,
-    -1
-    /* CACHED */
-  )), $props.block.dates.length ? ((0, import_vue15.openBlock)(), (0, import_vue15.createElementBlock)(
-    import_vue15.Fragment,
-    {
-      key: 0
-    },
-    [(0, import_vue15.createElementVNode)("table", _hoisted_24, [((0, import_vue15.openBlock)(true), (0, import_vue15.createElementBlock)(
-      import_vue15.Fragment,
-      null,
-      (0, import_vue15.renderList)($props.block.dates, (row, index) => {
-        return (0, import_vue15.openBlock)(), (0, import_vue15.createElementBlock)("tr", {
-          key: index
-        }, [(0, import_vue15.createElementVNode)("td", null, [(0, import_vue15.createVNode)($setup["PopupLink"], {
-          link: row.label
-        }, null, 8, ["link"])]), (0, import_vue15.createElementVNode)(
-          "td",
-          null,
-          (0, import_vue15.toDisplayString)(row.date),
-          1
-          /* TEXT */
-        )]);
-      }),
-      128
-      /* KEYED_FRAGMENT */
-    ))]), _cache[0] || (_cache[0] = (0, import_vue15.createElementVNode)(
-      "hr",
-      null,
-      null,
-      -1
-      /* CACHED */
-    ))],
-    64
-    /* STABLE_FRAGMENT */
-  )) : (0, import_vue15.createCommentVNode)("v-if", true), ((0, import_vue15.openBlock)(true), (0, import_vue15.createElementBlock)(
-    import_vue15.Fragment,
-    null,
-    (0, import_vue15.renderList)($props.block.htmlChunks, (chunk, index) => {
-      return (0, import_vue15.openBlock)(), (0, import_vue15.createElementBlock)(
-        import_vue15.Fragment,
-        {
-          key: index
-        },
-        [index > 0 ? ((0, import_vue15.openBlock)(), (0, import_vue15.createElementBlock)("hr", _hoisted_34)) : (0, import_vue15.createCommentVNode)("v-if", true), (0, import_vue15.createVNode)($setup["PopupHtml"], {
-          "html-content": chunk
-        }, null, 8, ["html-content"])],
-        64
-        /* STABLE_FRAGMENT */
-      );
-    }),
-    128
-    /* KEYED_FRAGMENT */
-  )), $props.block.truncated ? ((0, import_vue15.openBlock)(), (0, import_vue15.createElementBlock)(
-    import_vue15.Fragment,
-    {
-      key: 1
-    },
-    [_cache[1] || (_cache[1] = (0, import_vue15.createElementVNode)(
-      "hr",
-      null,
-      null,
-      -1
-      /* CACHED */
-    )), (0, import_vue15.createElementVNode)(
-      "b",
-      null,
-      (0, import_vue15.toDisplayString)($props.block.truncatedText),
-      1
-      /* TEXT */
-    )],
-    64
-    /* STABLE_FRAGMENT */
-  )) : (0, import_vue15.createCommentVNode)("v-if", true)]);
-}
 //! src/Navigation_popups/modules/components/PopupDiff.vue
-PopupDiff_default.render = render6;
 PopupDiff_default.__file = "src\\Navigation_popups\\modules\\components\\PopupDiff.vue";
 PopupDiff_default.__scopeId = "data-v-cf93c917";
 var PopupDiff_default2 = PopupDiff_default;
-var import_vue16 = require("vue");
-var PopupHistoryTable_default = /* @__PURE__ */ (0, import_vue16.defineComponent)({
-  __name: "PopupHistoryTable",
+var import_vue13 = require("vue");
+var PopupHistoryTable_default = (0, import_vue13.defineComponent)({
+  name: "PopupHistoryTable",
   props: {
     rows: {
       type: Array,
       required: true
     }
   },
-  setup(__props, {
-    expose: __expose
-  }) {
-    __expose();
-    const __returned__ = {
-      PopupHtml: PopupHtml_default2,
-      PopupLink: PopupLink_default2
+  setup(props) {
+    return () => {
+      const rows = props.rows.map((row, index) => {
+        if (row.type === "day") {
+          return (0, import_vue13.h)("tr", {
+            key: index
+          }, [(0, import_vue13.h)("td", {
+            colspan: 4
+          }, [(0, import_vue13.h)("span", {
+            class: "popup_history_date"
+          }, row.label)])]);
+        }
+        const col1 = [];
+        row.col1.forEach((link, linkIndex) => {
+          col1.push((0, import_vue13.h)(PopupLink_default2, {
+            key: linkIndex,
+            link
+          }));
+          if (linkIndex < row.col1.length - 1) {
+            col1.push(" | ");
+          }
+        });
+        return (0, import_vue13.h)("tr", {
+          key: index,
+          class: row.index % 2 ? "popup_history_row_odd" : "popup_history_row_even"
+        }, [(0, import_vue13.h)("td", col1), (0, import_vue13.h)("td", [(0, import_vue13.h)(PopupLink_default2, {
+          link: row.time
+        })]), (0, import_vue13.h)("td", [row.minorCol3 ? (0, import_vue13.h)("b", "m ") : null, (0, import_vue13.h)(PopupLink_default2, {
+          link: row.editor
+        })]), (0, import_vue13.h)("td", [row.minorCol4 ? (0, import_vue13.h)("b", "m ") : null, (0, import_vue13.h)(PopupHtml_default2, {
+          htmlContent: row.htmlComment
+        })])]);
+      });
+      return (0, import_vue13.h)("table", {
+        class: "popup-history"
+      }, rows);
     };
-    Object.defineProperty(__returned__, "__isScriptSetup", {
-      enumerable: false,
-      value: true
-    });
-    return __returned__;
   }
 });
-var import_vue17 = require("vue");
-var _hoisted_17 = {
-  class: "popup-history"
-};
-var _hoisted_25 = {
-  key: 0
-};
-var _hoisted_35 = {
-  colspan: "4"
-};
-var _hoisted_44 = {
-  class: "popup_history_date"
-};
-var _hoisted_54 = {
-  key: 0
-};
-var _hoisted_62 = {
-  key: 0
-};
-function render7(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)("table", _hoisted_17, [((0, import_vue17.openBlock)(true), (0, import_vue17.createElementBlock)(
-    import_vue17.Fragment,
-    null,
-    (0, import_vue17.renderList)($props.rows, (row, index) => {
-      return (0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)(
-        import_vue17.Fragment,
-        {
-          key: index
-        },
-        [row.type === "day" ? ((0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)("tr", _hoisted_25, [(0, import_vue17.createElementVNode)("td", _hoisted_35, [(0, import_vue17.createElementVNode)(
-          "span",
-          _hoisted_44,
-          (0, import_vue17.toDisplayString)(row.label),
-          1
-          /* TEXT */
-        )])])) : ((0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)(
-          "tr",
-          {
-            key: 1,
-            class: (0, import_vue17.normalizeClass)(row.index % 2 ? "popup_history_row_odd" : "popup_history_row_even")
-          },
-          [(0, import_vue17.createElementVNode)("td", null, [((0, import_vue17.openBlock)(true), (0, import_vue17.createElementBlock)(
-            import_vue17.Fragment,
-            null,
-            (0, import_vue17.renderList)(row.col1, (link, linkIndex) => {
-              return (0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)(
-                import_vue17.Fragment,
-                {
-                  key: linkIndex
-                },
-                [(0, import_vue17.createVNode)($setup["PopupLink"], {
-                  link
-                }, null, 8, ["link"]), linkIndex < row.col1.length - 1 ? ((0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)(
-                  import_vue17.Fragment,
-                  {
-                    key: 0
-                  },
-                  [(0, import_vue17.createTextVNode)(" | ")],
-                  64
-                  /* STABLE_FRAGMENT */
-                )) : (0, import_vue17.createCommentVNode)("v-if", true)],
-                64
-                /* STABLE_FRAGMENT */
-              );
-            }),
-            128
-            /* KEYED_FRAGMENT */
-          ))]), (0, import_vue17.createElementVNode)("td", null, [(0, import_vue17.createVNode)($setup["PopupLink"], {
-            link: row.time
-          }, null, 8, ["link"])]), (0, import_vue17.createElementVNode)("td", null, [row.minorCol3 ? ((0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)("b", _hoisted_54, "m ")) : (0, import_vue17.createCommentVNode)("v-if", true), (0, import_vue17.createVNode)($setup["PopupLink"], {
-            link: row.editor
-          }, null, 8, ["link"])]), (0, import_vue17.createElementVNode)("td", null, [row.minorCol4 ? ((0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)("b", _hoisted_62, "m ")) : (0, import_vue17.createCommentVNode)("v-if", true), (0, import_vue17.createVNode)($setup["PopupHtml"], {
-            "html-content": row.htmlComment
-          }, null, 8, ["html-content"])])],
-          2
-          /* CLASS */
-        ))],
-        64
-        /* STABLE_FRAGMENT */
-      );
-    }),
-    128
-    /* KEYED_FRAGMENT */
-  ))]);
-}
 //! src/Navigation_popups/modules/components/PopupHistoryTable.vue
-PopupHistoryTable_default.render = render7;
 PopupHistoryTable_default.__file = "src\\Navigation_popups\\modules\\components\\PopupHistoryTable.vue";
 PopupHistoryTable_default.__scopeId = "data-v-b4588295";
 var PopupHistoryTable_default2 = PopupHistoryTable_default;
-var PopupPreview_default = /* @__PURE__ */ (0, import_vue18.defineComponent)({
-  __name: "PopupPreview",
+var renderEntry = (entryText) => {
+  let content = entryText.text;
+  if (entryText.italic) {
+    content = (0, import_vue14.h)("i", content);
+  }
+  if (entryText.bold) {
+    content = (0, import_vue14.h)("b", content);
+  }
+  return content;
+};
+var renderBlock = (block, key) => {
+  const nodes = [];
+  if (block.hrBefore) {
+    nodes.push((0, import_vue14.h)("hr", {
+      key: `hr-${key}`
+    }));
+  }
+  switch (block.kind) {
+    case "html":
+      nodes.push((0, import_vue14.h)(PopupHtml_default2, {
+        key,
+        htmlContent: block.htmlContent
+      }));
+      break;
+    case "text":
+      nodes.push((0, import_vue14.h)("div", {
+        key,
+        class: "popup-text"
+      }, block.text));
+      break;
+    case "links": {
+      const links = block.heading ? [(0, import_vue14.h)("h2", block.heading)] : [];
+      block.links.forEach((link, linkIndex) => {
+        links.push((0, import_vue14.h)(PopupLink_default2, {
+          key: linkIndex,
+          link
+        }));
+        if (linkIndex < block.links.length - 1) {
+          links.push(", ");
+        }
+      });
+      if (block.suffix) {
+        links.push(block.suffix);
+      }
+      nodes.push((0, import_vue14.h)("div", {
+        key,
+        class: "popup-links-block"
+      }, links));
+      break;
+    }
+    case "history":
+      nodes.push((0, import_vue14.h)(PopupHistoryTable_default2, {
+        key,
+        rows: block.rows
+      }));
+      break;
+    case "userinfo": {
+      const entries = [];
+      block.entries.forEach((entry, entryIndex) => {
+        entries.push(renderEntry(entry));
+        if (entryIndex < block.entries.length - 1) {
+          entries.push(", ");
+        }
+      });
+      nodes.push((0, import_vue14.h)("div", {
+        key,
+        class: "popup-userinfo"
+      }, entries));
+      break;
+    }
+    case "diff":
+      nodes.push((0, import_vue14.h)(PopupDiff_default2, {
+        key,
+        block
+      }));
+      break;
+    case "alt":
+      nodes.push((0, import_vue14.h)("div", {
+        key,
+        class: "popup-alt"
+      }, [(0, import_vue14.h)("b", block.label), " ", block.text]));
+      break;
+    case "shared":
+      nodes.push((0, import_vue14.h)("div", {
+        key,
+        class: "popup-shared"
+      }, [block.label, ": ", (0, import_vue14.h)(PopupLink_default2, {
+        link: block.link
+      })]));
+      break;
+  }
+  return nodes;
+};
+var PopupPreview_default = (0, import_vue14.defineComponent)({
+  name: "PopupPreview",
   props: {
     blocks: {
-      type: null,
-      required: true
+      type: Array,
+      default: null
     }
   },
-  setup(__props, {
-    expose: __expose
-  }) {
-    __expose();
-    const __returned__ = {
-      PopupDiff: PopupDiff_default2,
-      PopupHistoryTable: PopupHistoryTable_default2,
-      PopupHtml: PopupHtml_default2,
-      PopupLink: PopupLink_default2
+  setup(props) {
+    return () => {
+      if (!props.blocks || props.blocks.length === 0) {
+        return null;
+      }
+      const children = [];
+      props.blocks.forEach((block, index) => {
+        children.push(...renderBlock(block, index));
+      });
+      return (0, import_vue14.h)("div", {
+        class: "popupPreview"
+      }, children);
     };
-    Object.defineProperty(__returned__, "__isScriptSetup", {
-      enumerable: false,
-      value: true
-    });
-    return __returned__;
   }
 });
-var import_vue19 = require("vue");
-var _hoisted_18 = {
-  key: 0,
-  class: "popupPreview"
-};
-var _hoisted_26 = {
-  key: 0
-};
-var _hoisted_36 = {
-  key: 2,
-  class: "popup-text"
-};
-var _hoisted_45 = {
-  key: 3,
-  class: "popup-links-block"
-};
-var _hoisted_55 = {
-  key: 0
-};
-var _hoisted_63 = {
-  key: 1
-};
-var _hoisted_7 = {
-  key: 5,
-  class: "popup-userinfo"
-};
-var _hoisted_8 = {
-  key: 0
-};
-var _hoisted_9 = {
-  key: 0
-};
-var _hoisted_10 = {
-  key: 1
-};
-var _hoisted_11 = {
-  key: 7,
-  class: "popup-alt"
-};
-var _hoisted_122 = {
-  key: 8,
-  class: "popup-shared"
-};
-function render8(_ctx, _cache, $props, $setup, $data, $options) {
-  return $props.blocks && $props.blocks.length ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("div", _hoisted_18, [((0, import_vue19.openBlock)(true), (0, import_vue19.createElementBlock)(
-    import_vue19.Fragment,
-    null,
-    (0, import_vue19.renderList)($props.blocks, (block, index) => {
-      return (0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-        import_vue19.Fragment,
-        {
-          key: index
-        },
-        [block.hrBefore ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("hr", _hoisted_26)) : (0, import_vue19.createCommentVNode)("v-if", true), block.kind === "html" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createBlock)($setup["PopupHtml"], {
-          key: 1,
-          "html-content": block.htmlContent
-        }, null, 8, ["html-content"])) : block.kind === "text" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-          "div",
-          _hoisted_36,
-          (0, import_vue19.toDisplayString)(block.text),
-          1
-          /* TEXT */
-        )) : block.kind === "links" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("div", _hoisted_45, [block.heading ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-          "h2",
-          _hoisted_55,
-          (0, import_vue19.toDisplayString)(block.heading),
-          1
-          /* TEXT */
-        )) : (0, import_vue19.createCommentVNode)("v-if", true), ((0, import_vue19.openBlock)(true), (0, import_vue19.createElementBlock)(
-          import_vue19.Fragment,
-          null,
-          (0, import_vue19.renderList)(block.links, (link, linkIndex) => {
-            return (0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-              import_vue19.Fragment,
-              {
-                key: linkIndex
-              },
-              [(0, import_vue19.createVNode)($setup["PopupLink"], {
-                link
-              }, null, 8, ["link"]), linkIndex < block.links.length - 1 ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-                import_vue19.Fragment,
-                {
-                  key: 0
-                },
-                [(0, import_vue19.createTextVNode)(", ")],
-                64
-                /* STABLE_FRAGMENT */
-              )) : (0, import_vue19.createCommentVNode)("v-if", true)],
-              64
-              /* STABLE_FRAGMENT */
-            );
-          }),
-          128
-          /* KEYED_FRAGMENT */
-        )), block.suffix ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-          "span",
-          _hoisted_63,
-          (0, import_vue19.toDisplayString)(block.suffix),
-          1
-          /* TEXT */
-        )) : (0, import_vue19.createCommentVNode)("v-if", true)])) : block.kind === "history" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createBlock)($setup["PopupHistoryTable"], {
-          key: 4,
-          rows: block.rows
-        }, null, 8, ["rows"])) : block.kind === "userinfo" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("div", _hoisted_7, [((0, import_vue19.openBlock)(true), (0, import_vue19.createElementBlock)(
-          import_vue19.Fragment,
-          null,
-          (0, import_vue19.renderList)(block.entries, (entry, entryIndex) => {
-            return (0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-              import_vue19.Fragment,
-              {
-                key: entryIndex
-              },
-              [entry.bold ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("b", _hoisted_8, [entry.italic ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-                "i",
-                _hoisted_9,
-                (0, import_vue19.toDisplayString)(entry.text),
-                1
-                /* TEXT */
-              )) : ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-                import_vue19.Fragment,
-                {
-                  key: 1
-                },
-                [(0, import_vue19.createTextVNode)(
-                  (0, import_vue19.toDisplayString)(entry.text),
-                  1
-                  /* TEXT */
-                )],
-                64
-                /* STABLE_FRAGMENT */
-              ))])) : entry.italic ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-                "i",
-                _hoisted_10,
-                (0, import_vue19.toDisplayString)(entry.text),
-                1
-                /* TEXT */
-              )) : ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-                import_vue19.Fragment,
-                {
-                  key: 2
-                },
-                [(0, import_vue19.createTextVNode)(
-                  (0, import_vue19.toDisplayString)(entry.text),
-                  1
-                  /* TEXT */
-                )],
-                64
-                /* STABLE_FRAGMENT */
-              )), entryIndex < block.entries.length - 1 ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
-                import_vue19.Fragment,
-                {
-                  key: 3
-                },
-                [(0, import_vue19.createTextVNode)(", ")],
-                64
-                /* STABLE_FRAGMENT */
-              )) : (0, import_vue19.createCommentVNode)("v-if", true)],
-              64
-              /* STABLE_FRAGMENT */
-            );
-          }),
-          128
-          /* KEYED_FRAGMENT */
-        ))])) : block.kind === "diff" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createBlock)($setup["PopupDiff"], {
-          key: 6,
-          block
-        }, null, 8, ["block"])) : block.kind === "alt" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("div", _hoisted_11, [(0, import_vue19.createElementVNode)(
-          "b",
-          null,
-          (0, import_vue19.toDisplayString)(block.label),
-          1
-          /* TEXT */
-        ), (0, import_vue19.createTextVNode)(
-          " " + (0, import_vue19.toDisplayString)(block.text),
-          1
-          /* TEXT */
-        )])) : block.kind === "shared" ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("div", _hoisted_122, [(0, import_vue19.createTextVNode)(
-          (0, import_vue19.toDisplayString)(block.label) + ": ",
-          1
-          /* TEXT */
-        ), (0, import_vue19.createVNode)($setup["PopupLink"], {
-          link: block.link
-        }, null, 8, ["link"])])) : (0, import_vue19.createCommentVNode)("v-if", true)],
-        64
-        /* STABLE_FRAGMENT */
-      );
-    }),
-    128
-    /* KEYED_FRAGMENT */
-  ))])) : (0, import_vue19.createCommentVNode)("v-if", true);
-}
 //! src/Navigation_popups/modules/components/PopupPreview.vue
-PopupPreview_default.render = render8;
 PopupPreview_default.__file = "src\\Navigation_popups\\modules\\components\\PopupPreview.vue";
 PopupPreview_default.__scopeId = "data-v-dc86e906";
 var PopupPreview_default2 = PopupPreview_default;
-var import_vue21 = require("vue");
 //! src/Navigation_popups/modules/pg.ts
 var pg = {
   api: {},
@@ -1308,12 +959,12 @@ var Title = (_Title2 = class _Title extends Stringwrapper {
   anchorFromUtf(str) {
     this.anchor = str.split(" ").join("_");
   }
-  fromURL(h) {
-    if (typeof h !== "string") {
+  fromURL(h8) {
+    if (typeof h8 !== "string") {
       this.value = null;
       return this;
     }
-    const splitted = h.split("?");
+    const splitted = h8.split("?");
     splitted[0] = splitted[0].split("&").join("%26");
     const url = splitted.join("?");
     const contribs = pg.re.contribs.exec(url);
@@ -1540,8 +1191,8 @@ var Title = (_Title2 = class _Title extends Stringwrapper {
   toUrl() {
     return pg.wiki.titlebase + this.urlString();
   }
-}, _defineProperty(_Title2, "fromURL", (h) => {
-  return new _Title2().fromURL(h);
+}, _defineProperty(_Title2, "fromURL", (h8) => {
+  return new _Title2().fromURL(h8);
 }), _defineProperty(_Title2, "fromAnchor", (a) => {
   return new _Title2().fromAnchor(a);
 }), _defineProperty(_Title2, "fromWikiText", (txt) => {
@@ -1660,17 +1311,17 @@ var isPopupLink = (a) => {
   if (a.onmousedown || a.getAttribute("nopopup") || a.getAttribute("data-nopopup")) {
     return false;
   }
-  const h = a.href;
-  if (h === `${document.location.href}#`) {
+  const h8 = a.href;
+  if (h8 === `${document.location.href}#`) {
     return false;
   }
-  if (!pg.re.basenames.test(h)) {
+  if (!pg.re.basenames.test(h8)) {
     return false;
   }
-  if (!pg.re.urlNoPopup.test(h)) {
+  if (!pg.re.urlNoPopup.test(h8)) {
     return true;
   }
-  return (pg.re.email.test(h) || pg.re.contribs.test(h) || pg.re.backlinks.test(h) || pg.re.specialdiff.test(h)) && !h.includes("&limit=");
+  return (pg.re.email.test(h8) || pg.re.contribs.test(h8) || pg.re.backlinks.test(h8) || pg.re.specialdiff.test(h8)) && !h8.includes("&limit=");
 };
 var markNopopupSpanLinks = function markNopopupSpanLinks2() {
   if (!getValueOf("popupOnlyArticleLinks")) {
@@ -1719,14 +1370,8 @@ var message = {
   seconds: "秒",
   week: "周",
   weeks: "周",
-  month: "月",
-  months: "月",
-  year: "年",
-  years: "年",
   search: uls("搜索", "搜尋"),
   SearchHint: uls("搜索包含 %s 的页面", "搜尋包含 %s 的頁面"),
-  web: "Bing",
-  global: "全域",
   "more...": "更多……",
   // article-related actions and info
   // (some actions also apply to user pages)
@@ -1740,7 +1385,6 @@ var message = {
   disable: "禁用 Popups",
   disablePopupsHint: uls("在本页禁用 Popups，刷新页面以重新启用。", "在本頁禁用 Popups，重新整理頁面以重新啟用。"),
   purgePopupsHint: uls("复位 Popups，清除所有缓存数据。", "複位 Popups，清除所有快取資料。"),
-  PopupsHint: uls("复位 Popups，清除所有缓存数据。", "複位 Popups，清除所有快取資料。"),
   spacebar: "空格",
   view: uls("查看", "檢視"),
   "view article": uls("查看条目", "檢視條目"),
@@ -1773,8 +1417,6 @@ var message = {
   new: uls("新", "新"),
   "new topic": uls("新话题", "新話題"),
   newSectionHint: uls("在 %s 增加新的讨论话题", "在 %s 增加新的討論話題"),
-  "null edit": uls("空编辑", "空編輯"),
-  nullEditHint: uls("进行一次对 %s 的空编辑", "製造一次對 %s 的空編輯"),
   hist: uls("历史", "歷史"),
   // /// history, diffs, editors, related
   history: uls("历史", "歷史"),
@@ -1795,10 +1437,6 @@ var message = {
   oldEdit: uls("旧编辑", "舊編輯"),
   purge: uls("清除缓存", "清除快取"),
   purgeHint: uls("清除服务器中 %s 的缓存", "清除伺服器中 %s 的快取"),
-  raw: uls("源代码", "原始碼"),
-  rawHint: uls("查看 %s 的源代码", "檢視 %s 的原始碼"),
-  render: uls("仅正文", "僅正文"),
-  renderHint: uls("显示 %s 的纯HTML解析（仅正文内容）", "顯示 %s 的純HTML解析（僅正文內容）"),
   "Show the edit made to get revision": uls("显示编辑以得到修订版本", "顯示編輯以得到修訂版本"),
   sinceMe: uls("自我", "自我"),
   "changes since mine": uls("自我修订的差异", "自我修訂的差異"),
@@ -1832,7 +1470,6 @@ var message = {
   // " to ": uls( "到","到" ),
   // as in Redirects to ...
   "Bypass redirect": uls("忽略重定向", "忽略重新導向"),
-  "Fix this redirect": uls("修复重定向", "修復重新導向"),
   disambig: uls("消歧义", "消歧義"),
   // /// add or remove dab etc.
   disambigHint: uls("消歧义这个链接到 [[%s]]", "消歧義這個連結到 [[%s]]"),
@@ -1855,24 +1492,15 @@ var message = {
   unwatchHint: uls("从我的监视列表移除 %s", "從我的監視列表移除 %s"),
   "Only found one editor: %s made %s edits": uls("仅找到一位编者：%s 制造了 %s 次编辑", "僅找到一位編者：%s 製造了 %s 次編輯"),
   "%s seems to be the last editor to the page %s": uls("%s 看上去是 %s 这页的最后一位编者", "%s 看上去是 %s 這頁的最後一位編者"),
-  rss: uls("RSS", "RSS"),
   // diff previews
   "Diff truncated for performance reasons": uls("出于性能考虑，差异已被截断", "出於效能考慮，差異已被截斷"),
   "Old revision": uls("旧版本", "舊版本"),
   "New revision": uls("新版本", "新版本"),
-  "Something went wrong :-(": uls("出问题了 :-(", "出問題了 :-("),
-  "Empty revision, maybe non-existent": uls("空的修订，可能并不存在", "空的修訂，可能並不存在"),
-  "Unknown date": uls("未知日期", "未知日期"),
   // other special previews
   "Empty category": uls("空的分类", "空的分類"),
   "Category members (%s shown)": uls("分类成员（%s 显示）", "分類成員（%s 顯示）"),
   "No image links found": uls("未找到文件链接", "未找到檔案連結"),
   "File links": uls("文件链接", "檔案連結"),
-  "not commons": uls("维基共享中无此名称的文件。", "維基共享中無此名稱的檔案。"),
-  "commons only": uls("此文件来自维基共享。", "此檔案來自維基共享。"),
-  "No image found": uls("找不到文件", "找不到檔案"),
-  "commons dupe": uls("维基共享中存在此文件的副本。", "維基共享中存在此檔案的副本。"),
-  "commons conflict": uls("维基共享中存在此文件名称不同的副本。", "維基共享中存在此檔名稱不同的副本。"),
   // user-related actions and info
   user: uls("用户", "使用者"),
   // /// user page, talk, email, space
@@ -1882,20 +1510,14 @@ var message = {
   "leave comment": uls("留言", "留言"),
   email: uls("电邮", "電郵"),
   "email user": uls("电邮用户", "電郵使用者"),
-  EmailuserHint: uls("给 %s 发送电子邮件", "給 %s 發送電子郵件"),
   space: uls("子页面", "子頁面"),
-  // short form for userSpace link
-  PrefixindexHint: uls("显示 %s 的用户页子页面", "顯示 %s 的使用者頁子頁面"),
   count: uls("统计", "統計"),
   // /// contributions, tree, log
   "edit counter": uls("编辑次数", "編輯次數"),
-  katelinkHint: uls("%s 的编辑次数", "%s 的編輯次數"),
   contribs: uls("贡献", "貢獻"),
   contributions: uls("贡献", "貢獻"),
   deletedContribs: uls("已删除的贡献", "已刪除的貢獻"),
   ContributionsHint: uls("%s 的用户贡献", "%s 的使用者貢獻"),
-  tree: uls("树", "樹"),
-  contribsTreeHint: uls("根据名字空间查看 %s 的贡献", "根據命名空間檢視 %s 的貢獻"),
   log: uls("日志", "日誌"),
   "user log": uls("用户日志", "使用者日誌"),
   userLogHint: uls("显示 %s 的用户日志", "顯示 %s 的使用者日誌"),
@@ -1909,8 +1531,6 @@ var message = {
   protectLogHint: uls("显示 %s 的保护日志", "顯示 %s 的保護日誌"),
   pageLogHint: uls("显示 %s 的日志", "顯示 %s 的日誌"),
   deleteLogHint: uls("显示 %s 的删除日志", "顯示 %s 的刪除日誌"),
-  "Invalid %s %s": uls("选项 %s 不可用：%s", "選項 %s 不可用：%s"),
-  m: "小",
   // Autoediting
   "Enter a non-empty edit summary or press cancel to abort": uls("输入编辑摘要，或按取消中止操作", "輸入編輯摘要，或按取消中止操作"),
   "Failed to get revision information, please edit manually.\n\n": uls("获取修订版本信息失败，请手动修改。\n\n", "獲取修訂版本資訊失敗，請手動修改。\n\n"),
@@ -1919,10 +1539,8 @@ var message = {
   // Popups setup
   "Open full-size image": uls("查看全尺寸图像", "檢視全尺寸影像"),
   // 以下内容由 AnnAngela 补正
-  bingSearchHint: uls("在 Bing 上搜索“%s”", "在 bing 上搜尋「%s」"),
   "enable previews": uls("启用预览", "啟用預覽"),
   "show preview": uls("禁用预览", "禁用預覽"),
-  historyfeedHint: uls("该页面的近期更改 RSS feed", "該頁面的近期更改 RSS feed"),
   "send thanks": uls("发送感谢", "傳送感謝"),
   ThanksHint: uls("向该用户发送一封感谢消息", "向該使用者傳送一封感謝訊息"),
   "mark patrolled": uls("标记为已巡查", "標記為已巡查"),
@@ -1936,7 +1554,6 @@ var message = {
   DeletedcontributionsHint: uls("用户%s的被删除编辑次数", "使用者%s的被刪除編輯次數"),
   "No backlinks found": uls("找不到链入页面", "找不到鏈入頁面"),
   " and more": uls("以及其他页面", "以及其他頁面"),
-  "Download preview data": uls("下载预览数据", "下載預覽資料"),
   "Not a registered username": uls("非已注册的用户", "非已註冊的使用者"),
   BLOCKED: uls("被封禁", "被封鎖"),
   "Has blocks": uls("被部分封禁", "被部分封鎖"),
@@ -1945,20 +1562,18 @@ var message = {
   EmailUserHint: uls("给 %s 发送电子邮件", "給 %s 發送電子郵件"),
   RANGEBLOCKED: uls("IP段被封禁", "IP段被封鎖"),
   "IP user": uls("IP用户", "IP使用者"),
-  "♀": "♀",
-  "♂": "♂",
   HIDDEN: uls("全域隐藏", "全域隱藏"),
   LOCKED: uls("全域锁定", "全域鎖定"),
   "Invalid user": uls("非法用户名", "非法使用者名稱"),
   diff: uls("差异", "差異"),
   " to ": "至",
+  arin: "ARIN lookup",
+  editCounterLinkHint: "Count the contributions made by %s",
+  "Look up %s in ARIN whois database": "Look up %s in the ARIN whois database",
+  "he/him": "he/him",
+  "she/her": "she/her",
   autoedit_version: "np20140416",
-  PrefixIndexHint: uls("显示用户%s的子页面", "顯示使用者%s的子頁面"),
-  nullEditSummary: uls("进行一次零编辑", "進行一次零編輯"),
-  // 用户组名称从系统消息获取
-  "group-no-autoconfirmed": uls("非自动确认用户", "非自動確認使用者"),
-  separator: "、",
-  comma: "，"
+  PrefixIndexHint: uls("显示用户%s的子页面", "顯示使用者%s的子頁面")
 };
 //! src/Navigation_popups/modules/tools.ts
 var getJsObj = (json) => {
@@ -2017,6 +1632,9 @@ var decodeEntities = (text) => {
   textarea.innerHTML = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return textarea.value;
 };
+var autoClickToken = () => {
+  return mw.user.sessionId();
+};
 var joinPath = (list) => {
   return list.filter(removeNulls).join("/");
 };
@@ -2060,18 +1678,6 @@ var isRegExp = (x) => {
 var isArray = (x) => {
   return Array.isArray(x);
 };
-var repeatString = (s, mult) => {
-  let ret = "";
-  for (let i = 0; i < mult; ++i) {
-    ret += s;
-  }
-  return ret;
-};
-var zeroFill = (s, min) => {
-  min || (min = 2);
-  const t = s.toString();
-  return repeatString("0", min - t.length) + t;
-};
 function map(f, o) {
   if (isArray(o)) {
     return map_array(f, o);
@@ -2096,238 +1702,8 @@ var map_object = (f, o) => {
   return ret;
 };
 //! src/Navigation_popups/modules/strings.ts
-pg.string = {
-  // summary data, searching etc.
-  article: "article",
-  category: "category",
-  categories: "categories",
-  image: "image",
-  images: "images",
-  stub: "stub",
-  "section stub": "section stub",
-  "Empty page": "Empty page",
-  kB: "kB",
-  bytes: "bytes",
-  day: "day",
-  days: "days",
-  hour: "hour",
-  hours: "hours",
-  minute: "minute",
-  minutes: "minutes",
-  second: "second",
-  seconds: "seconds",
-  week: "week",
-  weeks: "weeks",
-  search: "search",
-  SearchHint: "Find English Wikipedia articles containing %s",
-  web: "web",
-  global: "global",
-  // article-related actions and info
-  // (some actions also apply to user pages)
-  actions: "actions",
-  popupsMenu: "popups",
-  togglePreviewsHint: "Toggle preview generation in popups on this page",
-  "enable previews": "enable previews",
-  "disable previews": "disable previews",
-  "toggle previews": "toggle previews",
-  "show preview": "show preview",
-  reset: "reset",
-  "more...": "more...",
-  disable: "disable popups",
-  disablePopupsHint: "Disable popups on this page. Reload page to re-enable.",
-  historyfeedHint: "RSS feed of recent changes to this page",
-  purgePopupsHint: "Reset popups, clearing all cached popup data.",
-  PopupsHint: "Reset popups, clearing all cached popup data.",
-  spacebar: "space",
-  view: "view",
-  "view article": "view article",
-  viewHint: "Go to %s",
-  talk: "talk",
-  "talk page": "talk page",
-  "this&nbsp;revision": "this&nbsp;revision",
-  "revision %s of %s": "revision %s of %s",
-  "Revision %s of %s": "Revision %s of %s",
-  "the revision prior to revision %s of %s": "the revision prior to revision %s of %s",
-  "Toggle image size": "Click to toggle image size",
-  del: "del",
-  delete: "delete",
-  deleteHint: "Delete %s",
-  undeleteShort: "un",
-  UndeleteHint: "Show the deletion history for %s",
-  protect: "protect",
-  protectHint: "Restrict editing rights to %s",
-  unprotectShort: "un",
-  unprotectHint: "Allow %s to be edited by anyone again",
-  "send thanks": "send thanks",
-  ThanksHint: "Send a thank you notification to this user",
-  move: "move",
-  "move page": "move page",
-  MovepageHint: "Change the title of %s",
-  edit: "edit",
-  "edit article": "edit article",
-  editHint: "Change the content of %s",
-  "edit talk": "edit talk",
-  new: "new",
-  "new topic": "new topic",
-  newSectionHint: "Start a new section on %s",
-  "null edit": "null edit",
-  nullEditHint: "Submit an edit to %s, making no changes ",
-  hist: "hist",
-  history: "history",
-  historyHint: "List the changes made to %s",
-  last: "prev",
-  lastEdit: "lastEdit",
-  "mark patrolled": "mark patrolled",
-  markpatrolledHint: "Mark this edit as patrolled",
-  "Could not marked this edit as patrolled": "Could not marked this edit as patrolled",
-  "show last edit": "most recent edit",
-  "Show the last edit": "Show the effects of the most recent change",
-  lastContrib: "lastContrib",
-  "last set of edits": "latest edits",
-  lastContribHint: "Show the net effect of changes made by the last editor",
-  cur: "cur",
-  diffCur: "diffCur",
-  "Show changes since revision %s": "Show changes since revision %s",
-  "%s old": "%s old",
-  oldEdit: "oldEdit",
-  purge: "purge",
-  purgeHint: "Demand a fresh copy of %s",
-  raw: "source",
-  rawHint: "Download the source of %s",
-  render: "simple",
-  renderHint: "Show a plain HTML version of %s",
-  "Show the edit made to get revision": "Show the edit made to get revision",
-  sinceMe: "sinceMe",
-  "changes since mine": "diff my edit",
-  sinceMeHint: "Show changes since my last edit",
-  "Couldn't find an edit by %s\nin the last %s edits to\n%s": "Couldn't find an edit by %s\nin the last %s edits to\n%s",
-  eds: "eds",
-  editors: "editors",
-  editorListHint: "List the users who have edited %s",
-  related: "related",
-  relatedChanges: "relatedChanges",
-  "related changes": "related changes",
-  RecentchangeslinkedHint: "Show changes in articles related to %s",
-  editOld: "editOld",
-  rv: "rv",
-  revert: "revert",
-  revertHint: "Revert to %s",
-  defaultpopupReviewedSummary: "Accepted by reviewing the [[Special:diff/%s/%s|difference]] between this version and previously accepted version using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupRedlinkSummary: "Removing link to empty page [[%s]] using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupFixDabsSummary: "Disambiguate [[%s]] to [[%s]] using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupFixRedirsSummary: "Redirect bypass from [[%s]] to [[%s]] using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupExtendedRevertSummary: "Revert to revision dated %s by %s, oldid %s using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupRevertToPreviousSummary: "Revert to the revision prior to revision %s using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupRevertSummary: "Revert to revision %s using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupQueriedRevertToPreviousSummary: "Revert to the revision prior to revision $1 dated $2 by $3 using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupQueriedRevertSummary: "Revert to revision $1 dated $2 by $3 using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  defaultpopupRmDabLinkSummary: "Remove link to dab page [[%s]] using [[:enwiki:Wikipedia:Tools/Navigation_popups|popups]]",
-  Redirects: "Redirects",
-  " to ": " to ",
-  "Bypass redirect": "Bypass redirect",
-  "Fix this redirect": "Fix this redirect",
-  disambig: "disambig",
-  disambigHint: "Disambiguate this link to [[%s]]",
-  "Click to disambiguate this link to:": "Click to disambiguate this link to:",
-  "remove this link": "remove this link",
-  "remove all links to this page from this article": "remove all links to this page from this article",
-  "remove all links to this disambig page from this article": "remove all links to this disambig page from this article",
-  mainlink: "mainlink",
-  wikiLink: "wikiLink",
-  wikiLinks: "wikiLinks",
-  "links here": "links here",
-  whatLinksHere: "whatLinksHere",
-  "what links here": "what links here",
-  WhatlinkshereHint: "List the pages that are hyperlinked to %s",
-  unwatchShort: "un",
-  watchThingy: "watch",
-  watchHint: "Add %s to my watchlist",
-  unwatchHint: "Remove %s from my watchlist",
-  "Only found one editor: %s made %s edits": "Only found one editor: %s made %s edits",
-  "%s seems to be the last editor to the page %s": "%s seems to be the last editor to the page %s",
-  rss: "rss",
-  // diff previews
-  "Diff truncated for performance reasons": "Diff truncated for performance reasons",
-  "Old revision": "Old revision",
-  "New revision": "New revision",
-  "Something went wrong :-(": "Something went wrong :-(",
-  "Empty revision, maybe non-existent": "Empty revision, maybe non-existent",
-  "Unknown date": "Unknown date",
-  // other special previews
-  "Empty category": "Empty category",
-  "Category members (%s shown)": "Category members (%s shown)",
-  "No image links found": "No image links found",
-  "File links": "File links",
-  "No image found": "No image found",
-  "Image from Qiuwen Baike": "Image from Qiuwen Baike",
-  "Description page": "Description page",
-  "Alt text:": "Alt text:",
-  revdel: "Hidden revision",
-  // user-related actions and info
-  user: "user",
-  "user&nbsp;page": "user&nbsp;page",
-  "user talk": "user talk",
-  "edit user talk": "edit user talk",
-  "leave comment": "leave comment",
-  email: "email",
-  "email user": "email user",
-  EmailuserHint: "Send an email to %s",
-  space: "space",
-  PrefixIndexHint: "Show pages in the userspace of %s",
-  count: "count",
-  "edit counter": "edit counter",
-  editCounterLinkHint: "Count the contributions made by %s",
-  contribs: "contribs",
-  contributions: "contributions",
-  deletedContribs: "deleted contributions",
-  DeletedcontributionsHint: "List deleted edits made by %s",
-  ContributionsHint: "List the contributions made by %s",
-  log: "log",
-  "user log": "user log",
-  userLogHint: "Show %s's user log",
-  arin: "ARIN lookup",
-  "Look up %s in ARIN whois database": "Look up %s in the ARIN whois database",
-  unblockShort: "un",
-  block: "block",
-  "block user": "block user",
-  IpblocklistHint: "Unblock %s",
-  BlockipHint: "Prevent %s from editing",
-  "block log": "block log",
-  blockLogHint: "Show the block log for %s",
-  protectLogHint: "Show the protection log for %s",
-  pageLogHint: "Show the page log for %s",
-  deleteLogHint: "Show the deletion log for %s",
-  "Invalid %s %s": "The option %s is invalid: %s",
-  "No backlinks found": "No backlinks found",
-  " and more": " and more",
-  undo: "undo",
-  undoHint: "undo this edit",
-  "Download preview data": "Download preview data",
-  "Invalid or IP user": "Invalid or IP user",
-  "Not a registered username": "Not a registered username",
-  BLOCKED: "BLOCKED",
-  "Has blocks": "Has blocks",
-  " edits since: ": " edits since: ",
-  "last edit on ": "last edit on ",
-  "he/him": "he/him",
-  "she/her": "she/her",
-  // Autoediting
-  "Enter a non-empty edit summary or press cancel to abort": "Enter a non-empty edit summary or press cancel to abort",
-  "Failed to get revision information, please edit manually.\n\n": "Failed to get revision information, please edit manually.\n\n",
-  "The %s button has been automatically clicked. Please wait for the next page to load.": "The %s button has been automatically clicked. Please wait for the next page to load.",
-  "Could not find button %s. Please check the settings in your javascript file.": "Could not find button %s. Please check the settings in your javascript file.",
-  // Popups setup
-  "Open full-size image": "Open full-size image",
-  autoedit_version: "np20140416"
-};
 var popupString = (str) => {
-  if (message !== void 0 && message && message[str]) {
-    return message[str];
-  }
-  if (pg.string[str]) {
-    return pg.string[str];
-  }
-  return str;
+  return message[str] || str;
 };
 var tprintf = (str, subs) => {
   const list = Array.isArray(subs) ? subs : [subs];
@@ -2609,8 +1985,8 @@ var setOptions = () => {
   newOption("popupStubRegexp", "(sect)?stub[}][}]|This .*-related article is a .*stub");
   newOption("popupImageVarsRegexp", "image|image_(?:file|skyline|name|flag|seal)|cover|badge|logo");
 };
-var PopupSection_default = /* @__PURE__ */ (0, import_vue20.defineComponent)({
-  __name: "PopupSection",
+var PopupSection_default = (0, import_vue15.defineComponent)({
+  name: "PopupSection",
   props: {
     name: {
       type: String,
@@ -2621,16 +1997,14 @@ var PopupSection_default = /* @__PURE__ */ (0, import_vue20.defineComponent)({
       required: true
     }
   },
-  setup(__props, {
-    expose: __expose
+  setup(props, {
+    slots
   }) {
-    __expose();
-    const props = __props;
-    const sectionId = (0, import_vue21.computed)(() => {
+    const sectionId = (0, import_vue15.computed)(() => {
       var _props$popup$idNumber;
       return `${props.name}${(_props$popup$idNumber = props.popup.idNumber) !== null && _props$popup$idNumber !== void 0 ? _props$popup$idNumber : ""}`;
     });
-    const sectionClasses = (0, import_vue21.computed)(() => {
+    const sectionClasses = (0, import_vue15.computed)(() => {
       const classes = [props.name];
       if (props.name === "popupSecondPreview") {
         classes.push("popupPreview");
@@ -2640,241 +2014,174 @@ var PopupSection_default = /* @__PURE__ */ (0, import_vue20.defineComponent)({
       }
       return classes;
     });
-    const triggerPreviewButton = () => {
-      var _props$popup$ui$previ;
-      (_props$popup$ui$previ = props.popup.ui.previewButton) === null || _props$popup$ui$previ === void 0 || _props$popup$ui$previ.action();
+    const renderContent = () => {
+      var _slots$default;
+      const ui = props.popup.ui;
+      switch (props.name) {
+        case "popupError": {
+          const errors = [];
+          if (ui.debug) {
+            errors.push((0, import_vue15.h)("div", {
+              class: "popup-error-debug"
+            }, ui.debug));
+          }
+          if (ui.error) {
+            errors.push((0, import_vue15.h)("div", {
+              class: "popup-error"
+            }, ui.error));
+          }
+          return errors;
+        }
+        case "popupImage":
+          return (0, import_vue15.h)(PopupImage_default2, {
+            image: ui.image
+          });
+        case "popupTopLinks":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.topLinks
+          });
+        case "popupOtherLinks":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.otherLinks
+          });
+        case "popupTitle":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.title
+          });
+        case "popupRedirTopLinks":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.redir.topLinks
+          });
+        case "popupRedirOtherLinks":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.redir.otherLinks
+          });
+        case "popupRedirTitle":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.redir.title
+          });
+        case "popupWarnRedir":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.redir.warn
+          });
+        case "popupUserData":
+          return (0, import_vue15.h)(PopupPreview_default2, {
+            blocks: ui.userData
+          });
+        case "popupData":
+          return (0, import_vue15.h)(PopupHtml_default2, {
+            htmlContent: ui.htmlData
+          });
+        case "popupRedirData":
+          return (0, import_vue15.h)(PopupHtml_default2, {
+            htmlContent: ui.redir.htmlData
+          });
+        case "popupMiscTools":
+          return (0, import_vue15.h)("div", {
+            class: "popup-misc-tools"
+          }, ui.miscTools.map((tool, index) => {
+            return (0, import_vue15.h)(import_codex2.CdxButton, {
+              key: index,
+              title: tool.title,
+              weight: "quiet",
+              size: "small",
+              onClick: () => {
+                var _tool$action;
+                void ((_tool$action = tool.action) === null || _tool$action === void 0 ? void 0 : _tool$action.call(tool));
+              }
+            }, {
+              default: () => tool.label
+            });
+          }));
+        case "popupRedlink":
+          return (0, import_vue15.h)(PopupNav_default2, {
+            nodes: ui.redlink
+          });
+        case "popupPrePreviewSep":
+          return ui.prePreviewSep ? (0, import_vue15.h)("hr") : null;
+        case "popupPreview": {
+          const button = ui.previewButton;
+          const children = [];
+          if (button) {
+            children.push((0, import_vue15.h)(import_codex2.CdxButton, {
+              class: "popup-preview-button",
+              weight: "quiet",
+              size: "small",
+              onClick: () => {
+                button.action();
+              }
+            }, {
+              default: () => button.label
+            }));
+          }
+          children.push((0, import_vue15.h)(PopupPreview_default2, {
+            blocks: ui.preview
+          }));
+          return children;
+        }
+        case "popupSecondPreview":
+          return (0, import_vue15.h)(PopupPreview_default2, {
+            blocks: ui.secondPreview
+          });
+        case "popupPreviewMore": {
+          const more = ui.previewMore;
+          if (!more) {
+            return null;
+          }
+          return (0, import_vue15.h)(import_codex2.CdxButton, {
+            class: "popup-more-link",
+            weight: "quiet",
+            size: "small",
+            onClick: () => {
+              more.action();
+            }
+          }, {
+            default: () => more.label
+          });
+        }
+        case "popupPostPreview":
+          return (0, import_vue15.h)(PopupPreview_default2, {
+            blocks: ui.postPreview
+          });
+        case "popupFixDab": {
+          const fixDab = ui.fixDab;
+          if (!fixDab) {
+            return null;
+          }
+          const children = [(0, import_vue15.h)("hr"), fixDab.label, (0, import_vue15.h)("br")];
+          fixDab.links.forEach((link, index) => {
+            children.push((0, import_vue15.h)(PopupLink_default2, {
+              key: index,
+              link
+            }));
+            if (index < fixDab.links.length - 1) {
+              children.push(", ");
+            }
+          });
+          return (0, import_vue15.h)("div", {
+            class: "popup-fix-dab"
+          }, children);
+        }
+        case "popupRedir":
+        case "popupGroup":
+          return (_slots$default = slots["default"]) === null || _slots$default === void 0 ? void 0 : _slots$default.call(slots);
+        default:
+          return null;
+      }
     };
-    const triggerPreviewMore = () => {
-      var _props$popup$ui$previ2;
-      (_props$popup$ui$previ2 = props.popup.ui.previewMore) === null || _props$popup$ui$previ2 === void 0 || _props$popup$ui$previ2.action();
+    return () => {
+      return (0, import_vue15.h)("div", {
+        id: sectionId.value,
+        class: sectionClasses.value
+      }, [renderContent()]);
     };
-    const triggerTool = (tool) => {
-      var _tool$action;
-      void ((_tool$action = tool.action) === null || _tool$action === void 0 ? void 0 : _tool$action.call(tool));
-    };
-    const __returned__ = {
-      props,
-      sectionId,
-      sectionClasses,
-      triggerPreviewButton,
-      triggerPreviewMore,
-      triggerTool,
-      get CdxButton() {
-        return import_codex2.CdxButton;
-      },
-      PopupHtml: PopupHtml_default2,
-      PopupImage: PopupImage_default2,
-      PopupLink: PopupLink_default2,
-      PopupNav: PopupNav_default2,
-      PopupPreview: PopupPreview_default2
-    };
-    Object.defineProperty(__returned__, "__isScriptSetup", {
-      enumerable: false,
-      value: true
-    });
-    return __returned__;
   }
 });
-var import_vue22 = require("vue");
-var _hoisted_19 = ["id"];
-var _hoisted_27 = {
-  key: 0,
-  class: "popup-error-debug"
-};
-var _hoisted_37 = {
-  key: 1,
-  class: "popup-error"
-};
-var _hoisted_46 = {
-  key: 12,
-  class: "popup-misc-tools"
-};
-var _hoisted_56 = {
-  key: 14
-};
-var _hoisted_64 = {
-  key: 19,
-  class: "popup-fix-dab"
-};
-var _hoisted_72 = {
-  key: 0
-};
-function render9(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)("div", {
-    id: $setup.sectionId,
-    class: (0, import_vue22.normalizeClass)($setup.sectionClasses)
-  }, [$props.name === "popupError" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)(
-    import_vue22.Fragment,
-    {
-      key: 0
-    },
-    [$props.popup.ui.debug ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)(
-      "div",
-      _hoisted_27,
-      (0, import_vue22.toDisplayString)($props.popup.ui.debug),
-      1
-      /* TEXT */
-    )) : (0, import_vue22.createCommentVNode)("v-if", true), $props.popup.ui.error ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)(
-      "div",
-      _hoisted_37,
-      (0, import_vue22.toDisplayString)($props.popup.ui.error),
-      1
-      /* TEXT */
-    )) : (0, import_vue22.createCommentVNode)("v-if", true)],
-    64
-    /* STABLE_FRAGMENT */
-  )) : $props.name === "popupImage" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupImage"], {
-    key: 1,
-    image: $props.popup.ui.image
-  }, null, 8, ["image"])) : $props.name === "popupTopLinks" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 2,
-    nodes: $props.popup.ui.topLinks
-  }, null, 8, ["nodes"])) : $props.name === "popupOtherLinks" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 3,
-    nodes: $props.popup.ui.otherLinks
-  }, null, 8, ["nodes"])) : $props.name === "popupTitle" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 4,
-    nodes: $props.popup.ui.title
-  }, null, 8, ["nodes"])) : $props.name === "popupRedirTopLinks" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 5,
-    nodes: $props.popup.ui.redir.topLinks
-  }, null, 8, ["nodes"])) : $props.name === "popupRedirOtherLinks" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 6,
-    nodes: $props.popup.ui.redir.otherLinks
-  }, null, 8, ["nodes"])) : $props.name === "popupRedirTitle" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 7,
-    nodes: $props.popup.ui.redir.title
-  }, null, 8, ["nodes"])) : $props.name === "popupWarnRedir" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 8,
-    nodes: $props.popup.ui.redir.warn
-  }, null, 8, ["nodes"])) : $props.name === "popupUserData" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupPreview"], {
-    key: 9,
-    blocks: $props.popup.ui.userData
-  }, null, 8, ["blocks"])) : $props.name === "popupData" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupHtml"], {
-    key: 10,
-    "html-content": $props.popup.ui.htmlData
-  }, null, 8, ["html-content"])) : $props.name === "popupRedirData" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupHtml"], {
-    key: 11,
-    "html-content": $props.popup.ui.redir.htmlData
-  }, null, 8, ["html-content"])) : $props.name === "popupMiscTools" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)("div", _hoisted_46, [((0, import_vue22.openBlock)(true), (0, import_vue22.createElementBlock)(
-    import_vue22.Fragment,
-    null,
-    (0, import_vue22.renderList)($props.popup.ui.miscTools, (tool, index) => {
-      return (0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["CdxButton"], {
-        key: index,
-        title: tool.title,
-        weight: "quiet",
-        size: "small",
-        onClick: ($event) => $setup.triggerTool(tool)
-      }, {
-        default: (0, import_vue22.withCtx)(() => [(0, import_vue22.createTextVNode)(
-          (0, import_vue22.toDisplayString)(tool.label),
-          1
-          /* TEXT */
-        )]),
-        _: 2
-        /* DYNAMIC */
-      }, 1032, ["title", "onClick"]);
-    }),
-    128
-    /* KEYED_FRAGMENT */
-  ))])) : $props.name === "popupRedlink" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupNav"], {
-    key: 13,
-    nodes: $props.popup.ui.redlink
-  }, null, 8, ["nodes"])) : $props.name === "popupPrePreviewSep" && $props.popup.ui.prePreviewSep ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)("hr", _hoisted_56)) : $props.name === "popupPreview" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)(
-    import_vue22.Fragment,
-    {
-      key: 15
-    },
-    [$props.popup.ui.previewButton ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["CdxButton"], {
-      key: 0,
-      class: "popup-preview-button",
-      weight: "quiet",
-      size: "small",
-      onClick: $setup.triggerPreviewButton
-    }, {
-      default: (0, import_vue22.withCtx)(() => [(0, import_vue22.createTextVNode)(
-        (0, import_vue22.toDisplayString)($props.popup.ui.previewButton.label),
-        1
-        /* TEXT */
-      )]),
-      _: 1
-      /* STABLE */
-    })) : (0, import_vue22.createCommentVNode)("v-if", true), (0, import_vue22.createVNode)($setup["PopupPreview"], {
-      blocks: $props.popup.ui.preview
-    }, null, 8, ["blocks"])],
-    64
-    /* STABLE_FRAGMENT */
-  )) : $props.name === "popupSecondPreview" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupPreview"], {
-    key: 16,
-    blocks: $props.popup.ui.secondPreview
-  }, null, 8, ["blocks"])) : $props.name === "popupPreviewMore" && $props.popup.ui.previewMore ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["CdxButton"], {
-    key: 17,
-    class: "popup-more-link",
-    weight: "quiet",
-    size: "small",
-    onClick: $setup.triggerPreviewMore
-  }, {
-    default: (0, import_vue22.withCtx)(() => [(0, import_vue22.createTextVNode)(
-      (0, import_vue22.toDisplayString)($props.popup.ui.previewMore.label),
-      1
-      /* TEXT */
-    )]),
-    _: 1
-    /* STABLE */
-  })) : $props.name === "popupPostPreview" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createBlock)($setup["PopupPreview"], {
-    key: 18,
-    blocks: $props.popup.ui.postPreview
-  }, null, 8, ["blocks"])) : $props.name === "popupFixDab" ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)("div", _hoisted_64, [$props.popup.ui.fixDab ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)(
-    import_vue22.Fragment,
-    {
-      key: 0
-    },
-    [_cache[0] || (_cache[0] = (0, import_vue22.createElementVNode)(
-      "hr",
-      null,
-      null,
-      -1
-      /* CACHED */
-    )), (0, import_vue22.createTextVNode)(
-      " " + (0, import_vue22.toDisplayString)($props.popup.ui.fixDab.label),
-      1
-      /* TEXT */
-    ), _cache[1] || (_cache[1] = (0, import_vue22.createElementVNode)(
-      "br",
-      null,
-      null,
-      -1
-      /* CACHED */
-    )), ((0, import_vue22.openBlock)(true), (0, import_vue22.createElementBlock)(
-      import_vue22.Fragment,
-      null,
-      (0, import_vue22.renderList)($props.popup.ui.fixDab.links, (link, index) => {
-        return (0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)(
-          import_vue22.Fragment,
-          {
-            key: index
-          },
-          [(0, import_vue22.createVNode)($setup["PopupLink"], {
-            link
-          }, null, 8, ["link"]), index < $props.popup.ui.fixDab.links.length - 1 ? ((0, import_vue22.openBlock)(), (0, import_vue22.createElementBlock)("span", _hoisted_72, ", ")) : (0, import_vue22.createCommentVNode)("v-if", true)],
-          64
-          /* STABLE_FRAGMENT */
-        );
-      }),
-      128
-      /* KEYED_FRAGMENT */
-    ))],
-    64
-    /* STABLE_FRAGMENT */
-  )) : (0, import_vue22.createCommentVNode)("v-if", true)])) : (0, import_vue22.createCommentVNode)("v-if", true), $props.name === "popupRedir" || $props.name === "popupGroup" ? (0, import_vue22.renderSlot)(_ctx.$slots, "default", {}, void 0, true, 20) : (0, import_vue22.createCommentVNode)("v-if", true)], 10, _hoisted_19);
-}
 //! src/Navigation_popups/modules/components/PopupSection.vue
-PopupSection_default.render = render9;
 PopupSection_default.__file = "src\\Navigation_popups\\modules\\components\\PopupSection.vue";
 PopupSection_default.__scopeId = "data-v-bd7e92d1";
 var PopupSection_default2 = PopupSection_default;
-var PopupLayout_default = /* @__PURE__ */ (0, import_vue23.defineComponent)({
+var PopupLayout_default = /* @__PURE__ */ (0, import_vue16.defineComponent)({
   __name: "PopupLayout",
   props: {
     nodes: {
@@ -2909,31 +2216,31 @@ var PopupLayout_default = /* @__PURE__ */ (0, import_vue23.defineComponent)({
     return __returned__;
   }
 });
-var import_vue24 = require("vue");
-function render10(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_PopupLayout = (0, import_vue24.resolveComponent)("PopupLayout", true);
-  return (0, import_vue24.openBlock)(true), (0, import_vue24.createElementBlock)(
-    import_vue24.Fragment,
+var import_vue17 = require("vue");
+function render4(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_PopupLayout = (0, import_vue17.resolveComponent)("PopupLayout", true);
+  return (0, import_vue17.openBlock)(true), (0, import_vue17.createElementBlock)(
+    import_vue17.Fragment,
     null,
-    (0, import_vue24.renderList)($props.nodes, (node) => {
-      return (0, import_vue24.openBlock)(), (0, import_vue24.createElementBlock)(
-        import_vue24.Fragment,
+    (0, import_vue17.renderList)($props.nodes, (node) => {
+      return (0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)(
+        import_vue17.Fragment,
         {
           key: node.key
         },
-        [$setup.shouldRender(node) ? ((0, import_vue24.openBlock)(), (0, import_vue24.createBlock)($setup["PopupSection"], {
+        [$setup.shouldRender(node) ? ((0, import_vue17.openBlock)(), (0, import_vue17.createBlock)($setup["PopupSection"], {
           key: 0,
           name: node.name,
           popup: $props.popup
         }, {
-          default: (0, import_vue24.withCtx)(() => [node.children && node.children.length ? ((0, import_vue24.openBlock)(), (0, import_vue24.createBlock)(_component_PopupLayout, {
+          default: (0, import_vue17.withCtx)(() => [node.children && node.children.length ? ((0, import_vue17.openBlock)(), (0, import_vue17.createBlock)(_component_PopupLayout, {
             key: 0,
             nodes: node.children,
             popup: $props.popup
-          }, null, 8, ["nodes", "popup"])) : (0, import_vue24.createCommentVNode)("v-if", true)]),
+          }, null, 8, ["nodes", "popup"])) : (0, import_vue17.createCommentVNode)("v-if", true)]),
           _: 2
           /* DYNAMIC */
-        }, 1032, ["name", "popup"])) : (0, import_vue24.createCommentVNode)("v-if", true)],
+        }, 1032, ["name", "popup"])) : (0, import_vue17.createCommentVNode)("v-if", true)],
         64
         /* STABLE_FRAGMENT */
       );
@@ -2943,11 +2250,11 @@ function render10(_ctx, _cache, $props, $setup, $data, $options) {
   );
 }
 //! src/Navigation_popups/modules/components/PopupLayout.vue
-PopupLayout_default.render = render10;
+PopupLayout_default.render = render4;
 PopupLayout_default.__file = "src\\Navigation_popups\\modules\\components\\PopupLayout.vue";
 var PopupLayout_default2 = PopupLayout_default;
-var import_vue26 = require("vue");
-var PopupApp_default = /* @__PURE__ */ (0, import_vue25.defineComponent)({
+var import_vue19 = require("vue");
+var PopupApp_default = /* @__PURE__ */ (0, import_vue18.defineComponent)({
   __name: "PopupApp",
   props: {
     popup: {
@@ -2963,7 +2270,7 @@ var PopupApp_default = /* @__PURE__ */ (0, import_vue25.defineComponent)({
     const onClick = () => {
       props.popup.raise();
     };
-    (0, import_vue26.watch)(() => props.popup.ui, () => {
+    (0, import_vue19.watch)(() => props.popup.ui, () => {
       if (props.popup.isVisible()) {
         props.popup.limitHorizontalPosition();
       }
@@ -2983,18 +2290,18 @@ var PopupApp_default = /* @__PURE__ */ (0, import_vue25.defineComponent)({
     return __returned__;
   }
 });
-var import_vue27 = require("vue");
-function render11(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue27.openBlock)(), (0, import_vue27.createElementBlock)("div", {
+var import_vue20 = require("vue");
+function render5(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue20.openBlock)(), (0, import_vue20.createElementBlock)("div", {
     class: "popup-content",
     onClick: $setup.onClick
-  }, [(0, import_vue27.createVNode)($setup["PopupLayout"], {
+  }, [(0, import_vue20.createVNode)($setup["PopupLayout"], {
     nodes: $setup.props.popup.ui.layout,
     popup: $setup.props.popup
   }, null, 8, ["nodes", "popup"])]);
 }
 //! src/Navigation_popups/modules/PopupApp.vue
-PopupApp_default.render = render11;
+PopupApp_default.render = render5;
 PopupApp_default.__file = "src\\Navigation_popups\\modules\\PopupApp.vue";
 PopupApp_default.__scopeId = "data-v-407cf73c";
 var PopupApp_default2 = PopupApp_default;
@@ -3106,9 +2413,9 @@ var Mousetracker = class Mousetracker2 {
       this.lastHook_x = -100;
       this.lastHook_y = -100;
     }
-    let diff2 = (this.lastHook_x - x) * (this.lastHook_y - y);
-    diff2 = diff2 >= 0 ? diff2 : -diff2;
-    if (diff2 > 1) {
+    let diff = (this.lastHook_x - x) * (this.lastHook_y - y);
+    diff = diff >= 0 ? diff : -diff;
+    if (diff > 1) {
       this.lastHook_x = x;
       this.lastHook_y = y;
       if (this.dirty) {
@@ -3418,7 +2725,7 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
     mainDiv.navpopup = this;
     this.mainDiv = mainDiv;
     document.querySelector("body").append(mainDiv);
-    this.app = (0, import_vue28.createApp)(PopupApp_default2, {
+    this.app = (0, import_vue21.createApp)(PopupApp_default2, {
       popup: this
     });
     this.app.mount(mainDiv);
@@ -3562,583 +2869,41 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
     });
   }
 }, _defineProperty(_Navpopup2, "uid", 0), _defineProperty(_Navpopup2, "highest", 1e3), _defineProperty(_Navpopup2, "tracker", new Mousetracker()), _Navpopup2);
-//! src/Navigation_popups/modules/namespaces.ts
-var setNamespaces = () => {
-  pg.nsSpecialId = -1;
-  pg.nsMainspaceId = 0;
-  pg.nsImageId = 6;
-  pg.nsUserId = 2;
-  pg.nsUsertalkId = 3;
-  pg.nsCategoryId = 14;
-  pg.nsTemplateId = 10;
+//! src/Navigation_popups/modules/lazy.ts
+var lazyPromise = null;
+var loadLazy = async () => {
+  const moduleName = "ext.gadget.Navigation_popupsLazy";
+  const require2 = await mw.loader.using(moduleName);
+  return require2(moduleName);
 };
-var setRedirs = () => {
-  const r = "redirect";
-  const R = "REDIRECT";
-  const redirLists = {
-    ar: [R, "تحويل"],
-    be: [r, "перанакіраваньне"],
-    bg: [r, "пренасочване", "виж"],
-    bs: [r, "Preusmjeri", "preusmjeri", "PREUSMJERI"],
-    bn: [R, "পুনর্নির্দেশ"],
-    cs: [R, "PŘESMĚRUJ"],
-    cy: [r, "ail-cyfeirio"],
-    de: [R, "WEITERLEITUNG"],
-    el: [R, "ΑΝΑΚΑΤΕΥΘΥΝΣΗ"],
-    eo: [R, "ALIDIREKTU", "ALIDIREKTI"],
-    es: [R, "REDIRECCIÓN"],
-    et: [r, "suuna"],
-    ga: [r, "athsheoladh"],
-    gl: [r, "REDIRECCIÓN", "REDIRECIONAMENTO"],
-    he: [R, "הפניה"],
-    hu: [R, "ÁTIRÁNYÍTÁS"],
-    is: [r, "tilvísun", "TILVÍSUN"],
-    it: [R, "RINVIA", "Rinvia"],
-    ja: [R, "転送"],
-    mk: [r, "пренасочување", "види"],
-    nds: [r, "wiederleiden"],
-    "nds-nl": [R, "DEURVERWIEZING", "DUURVERWIEZING"],
-    nl: [R, "DOORVERWIJZING"],
-    nn: [r, "omdiriger"],
-    pl: [R, "PATRZ", "PRZEKIERUJ", "TAM"],
-    pt: [R, "redir"],
-    ru: [R, "ПЕРЕНАПРАВЛЕНИЕ", "ПЕРЕНАПР"],
-    sk: [r, "presmeruj"],
-    sr: [r, "Преусмери", "преусмери", "ПРЕУСМЕРИ", "Preusmeri", "preusmeri", "PREUSMERI"],
-    tt: [R, "yünältü", "перенаправление", "перенапр"],
-    uk: [R, "ПЕРЕНАПРАВЛЕННЯ", "ПЕРЕНАПР"],
-    vi: [r, "đổi"],
-    yi: [R, "ווייטערפירן"],
-    zh: [R, "重定向"]
-    // no comma
-  };
-  const redirList = redirLists[pg.wiki.lang] || [r, R];
-  pg.re.redirect = new RegExp(`^\\s*[#](${redirList.join("|")}).*?\\[{2}([^\\|\\]]*)(|[^\\]]*)?\\]{2}\\s*(.*)`, "i");
-};
-var setInterwiki = () => {
-  if (pg.wiki.qiuwen) {
-    pg.wiki.interwiki = "zh|mnc";
-    pg.re.interwiki = new RegExp(`^${pg.wiki.interwiki}:`);
-  } else {
-    pg.wiki.interwiki = null;
-    pg.re.interwiki = /^$/;
+var withLazy = async (callback) => {
+  try {
+    lazyPromise !== null && lazyPromise !== void 0 ? lazyPromise : lazyPromise = loadLazy();
+    callback(await lazyPromise);
+  } catch (error) {
+    lazyPromise = null;
+    errlog(`Failed to load Navigation_popupsLazy: ${String(error)}`);
   }
 };
-var nsRe = (namespaceId) => {
-  const imageNamespaceVariants = [];
-  for (const [_localizedNamespaceLc, _namespaceId] of Object.entries(mw.config.get("wgNamespaceIds"))) {
-    var _upcaseFirst2;
-    if (_namespaceId !== namespaceId) {
-      continue;
-    }
-    const localizedNamespaceLc = (_upcaseFirst2 = upcaseFirst(_localizedNamespaceLc)) !== null && _upcaseFirst2 !== void 0 ? _upcaseFirst2 : "";
-    imageNamespaceVariants.push(mw.util.escapeRegExp(localizedNamespaceLc).split(" ").join("[ _]"), mw.util.escapeRegExp(encodeURI(localizedNamespaceLc)));
-  }
-  return `(?:${imageNamespaceVariants.join("|")})`;
+var loadAPIPreview = (...args) => {
+  void withLazy((api2) => {
+    api2.loadAPIPreview(...args);
+  });
 };
-var nsReImage = () => {
-  return nsRe(pg.nsImageId);
+var loadDiff = (...args) => {
+  void withLazy((api2) => {
+    api2.loadDiff(...args);
+  });
 };
-//! src/Navigation_popups/modules/api.ts
-var import_ext_gadget2 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget2.initMwApi)("Navigation popups/1.0");
-//! src/Navigation_popups/modules/debug.ts
-var setupDebugging = () => {
-  if (window.popupDebug) {
-    window.log = (x) => {
-      console.log(x);
-    };
-    window.errlog = (x) => {
-      console.error(`[Popups] ${x}`);
-    };
-    log("Initializing logger");
-  } else {
-    window.log = () => {
-    };
-    window.errlog = () => {
-    };
-  }
+var doSelectionPopup = () => {
+  void withLazy((api2) => {
+    api2.doSelectionPopup();
+  });
 };
-//! src/Navigation_popups/modules/livepreview.ts
-var Insta = {};
-var setupLivePreview = () => {
-  var _Insta$conf$user;
-  Insta.conf = {
-    baseUrl: "",
-    user: {
-      name: "",
-      signature: ""
-    },
-    wiki: {
-      lang: pg.wiki.lang,
-      interwiki: pg.wiki.interwiki,
-      default_thumb_width: 180
-    },
-    paths: {
-      articles: `${pg.wiki.articlePath}/`,
-      // Only used for Insta previews with images. (not in popups)
-      math: "/math/",
-      images: "https://tu.zhongwen.wiki/images/qiuwenbaike/zh/",
-      images_fallback: "//wm.zhongwen.wiki/commons/"
-    },
-    locale: {
-      user: mw.config.get("wgFormattedNamespaces")[pg.nsUserId],
-      image: mw.config.get("wgFormattedNamespaces")[pg.nsImageId],
-      category: mw.config.get("wgFormattedNamespaces")[pg.nsCategoryId],
-      // shouldn't be used in popup previews, i think
-      months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    }
-  };
-  (_Insta$conf$user = Insta.conf.user).name || (_Insta$conf$user.name = "Qiuwen Baike contributors");
-  Insta.conf.user.signature = `[[${Insta.conf.locale.user}:${Insta.conf.user.name}|${Insta.conf.user.name}]]`;
-  Insta.BLOCK_IMAGE = new RegExp(`^\\[\\[(?:File|Image|${Insta.conf.locale.image}):.*?\\|.*?(?:frame|thumbnail|thumb|none|right|left|center)`, "i");
-};
-Insta.dump = function(from, to) {
-  if (typeof from === "string") {
-    from = document.getElementById(`${from}`);
-  }
-  if (typeof to === "string") {
-    to = document.getElementById(`${to}`);
-  }
-  to.innerHTML = this.convert(from.value);
-};
-Insta.convert = (wiki) => {
-  const ll = typeof wiki === "string" ? wiki.replace(/\r/g, "").split(/\n/) : wiki;
-  let o = "";
-  let p = 0;
-  let r;
-  const remain = () => {
-    return ll.length;
-  };
-  const sh = () => {
-    return ll.shift();
-  };
-  const ps = (s) => {
-    o += s;
-  };
-  const f = function f2(...args) {
-    let i = 1;
-    const a = args;
-    let fmt = a[0];
-    let o2 = "";
-    let c;
-    let p2;
-    for (; i < a.length; i++) {
-      if ((p2 = fmt.indexOf("?")) + 1) {
-        c = fmt.charAt(p2 + 1) === "?" ? 1 : 0;
-        i -= c;
-        o2 += fmt.slice(0, Math.max(0, p2)) + (c ? "?" : String(a[i]));
-        fmt = fmt.slice(p2 + 1 + c);
-      } else {
-        break;
-      }
-    }
-    return o2 + fmt;
-  };
-  const html_entities = (s) => {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  };
-  const htmlescape_text = (s) => {
-    return s.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/:/g, "&#58;").replace(/\[/g, "&#91;").replace(/]/g, "&#93;");
-  };
-  const htmlescape_attr = (s) => {
-    return htmlescape_text(s).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
-  };
-  const str_imatch = (a, b) => {
-    let i;
-    let l;
-    for (i = 0, l = Math.min(a.length, b.length); i < l; i++) {
-      if (a.charAt(i) !== b.charAt(i)) {
-        break;
-      }
-    }
-    return i;
-  };
-  const compareLineStringOrReg = (c) => {
-    return typeof c === "string" ? ll[0] && ll[0].slice(0, c.length) === c : r = ll[0] && ll[0].match(c);
-  };
-  const compareLineString = (c) => {
-    return ll[0] === c;
-  };
-  const charAtPoint = (p2) => {
-    return ll[0].charAt(p2);
-  };
-  const endl = (s) => {
-    ps(s);
-    sh();
-  };
-  const parse_list = () => {
-    let prev = "";
-    while (remain() && compareLineStringOrReg(/^([#*:;]+)(.*)$/)) {
-      const l_match = r;
-      sh();
-      const ipos = str_imatch(prev, l_match[1]);
-      for (let prevPos = prev.length - 1; prevPos >= ipos; prevPos--) {
-        const pi = prev.charAt(prevPos);
-        if (pi === "*") {
-          ps("</ul>");
-        } else if (pi === "#") {
-          ps("</ol>");
-        } else if (["", "*", "#"].indexOf(l_match[1].charAt(prevPos))) {
-          ps("</dl>");
-        }
-      }
-      for (let matchPos = ipos; matchPos < l_match[1].length; matchPos++) {
-        const li = l_match[1].charAt(matchPos);
-        if (li === "*") {
-          ps("<ul>");
-        } else if (li === "#") {
-          ps("<ol>");
-        } else if (["", "*", "#"].indexOf(prev.charAt(matchPos))) {
-          ps("<dl>");
-        }
-      }
-      switch (l_match[1].at(-1)) {
-        case "*":
-        case "#":
-          ps(`<li>${parse_inline_nowiki(l_match[2])}`);
-          break;
-        case ";": {
-          ps("<dt>");
-          const dt_match = l_match[2].match(/(.*?)(:.*?)$/);
-          if (dt_match) {
-            ps(parse_inline_nowiki(dt_match[1]));
-            ll.unshift(dt_match[2]);
-          } else {
-            ps(parse_inline_nowiki(l_match[2]));
-          }
-          break;
-        }
-        case ":":
-          ps(`<dd>${parse_inline_nowiki(l_match[2])}`);
-      }
-      prev = l_match[2];
-    }
-    for (let i = prev.length - 1; i >= 0; i--) {
-      ps(f("</?>", prev.charAt(i) === "*" ? "ul" : prev.charAt(i) === "#" ? "ol" : "dl"));
-    }
-  };
-  const parse_table = () => {
-    endl(f("<table>", compareLineStringOrReg(/^{\|( .*)$/) ? r[1] : ""));
-    for (; remain(); ) {
-      if (compareLineStringOrReg("|")) {
-        switch (charAtPoint(1)) {
-          case "}":
-            endl("</table>");
-            return;
-          case "-":
-            endl(f("<tr>", compareLineStringOrReg(/\|-*(.*)/)[1]));
-            break;
-          default:
-            parse_table_data();
-        }
-      } else if (compareLineStringOrReg("!")) {
-        parse_table_data();
-      } else {
-        sh();
-      }
-    }
-  };
-  const parse_table_data = () => {
-    let td_line;
-    let match_i;
-    const td_match = sh().match(/^(\|\+|\||!)((?:([^[|]*?)\|(?!\|))?(.*))$/);
-    if (td_match[1] === "|+") {
-      ps("<caption");
-    } else {
-      ps(`<t${td_match[1] === "|" ? "d" : "h"}`);
-    }
-    if (td_match[3]) {
-      match_i = 4;
-    } else {
-      match_i = 2;
-    }
-    ps(">");
-    if (td_match[1] === "|+") {
-      ps(parse_inline_nowiki(td_match[match_i]));
-    } else {
-      td_line = td_match[match_i].split(td_match[1] === "|" ? "||" : /\|\||!!/);
-      ps(parse_inline_nowiki(td_line.shift()));
-      while (td_line.length > 0) {
-        ll.unshift(td_match[1] + td_line.pop());
-      }
-    }
-    let tc = 0;
-    const td = [];
-    while (remain()) {
-      td.push(sh());
-      if (compareLineStringOrReg("|")) {
-        if (!tc) {
-          break;
-        } else if (charAtPoint(1) === "}") {
-          tc--;
-        }
-      } else if (!tc && compareLineStringOrReg("!")) {
-        break;
-      } else if (compareLineStringOrReg("{|")) {
-        tc++;
-      }
-    }
-    if (td.length > 0) {
-      ps(Insta.convert(td));
-    }
-  };
-  const parse_pre = () => {
-    ps("<pre>");
-    do {
-      endl(`${parse_inline_nowiki(ll[0].slice(1))}
-`);
-    } while (remain() && compareLineStringOrReg(" "));
-    ps("</pre>");
-  };
-  const parse_block_image = () => {
-    ps(parse_image(sh()));
-  };
-  const parse_image = (str) => {
-    let tag = str.substring(str.indexOf(":") + 1, str.length - 2);
-    let _width;
-    let attr = [];
-    let _filename;
-    let _caption;
-    let _thumb = 0;
-    let _frame = 0;
-    let _center = 0;
-    let _align;
-    if (/\|/.test(tag)) {
-      let nesting = 0;
-      let last_attr;
-      for (let i = tag.length - 1; i > 0; i--) {
-        if (tag.charAt(i) === "|" && !nesting) {
-          last_attr = tag.slice(i + 1);
-          tag = tag.slice(0, Math.max(0, i));
-          break;
-        } else {
-          switch (tag.slice(i - 1, i - 1 + 2)) {
-            case "]]":
-              nesting++;
-              i--;
-              break;
-            case "[[":
-              nesting--;
-              i--;
-          }
-        }
-      }
-      attr = tag.split(/\s*\|\s*/);
-      attr.push(last_attr);
-      _filename = attr.shift();
-      let w_match;
-      for (; attr.length > 0; attr.shift()) {
-        w_match = attr[0].match(/^(\d*)(?:[px]*\d*)?px$/);
-        if (w_match) {
-          [, _width] = w_match;
-        } else {
-          switch (attr[0]) {
-            case "thumb":
-            case "thumbnail":
-              _thumb = true;
-              _frame = true;
-              break;
-            case "frame":
-              _frame = true;
-              break;
-            case "none":
-            case "right":
-            case "left":
-              _center = false;
-              [_align] = attr;
-              break;
-            case "center":
-              _center = true;
-              _align = "none";
-              break;
-            default:
-              if (attr.length === 1) {
-                [_caption] = attr;
-              }
-          }
-        }
-      }
-    } else {
-      _filename = tag;
-    }
-    void [_width, _filename, _caption, _thumb, _frame, _center, _align];
-    return "";
-  };
-  const parse_inline_nowiki = (str) => {
-    let start;
-    let lastend = 0;
-    let substart = 0;
-    let nestlev = 0;
-    let open;
-    let close;
-    let subloop;
-    let html = "";
-    while ((start = str.indexOf("<no".concat("wiki", ">"), substart)) !== -1) {
-      html += parse_inline_wiki(str.substring(lastend, start));
-      start += 8;
-      substart = start;
-      subloop = true;
-      do {
-        open = str.indexOf("<no".concat("wiki", ">"), substart);
-        close = str.indexOf("</no".concat("wiki", ">"), substart);
-        if (close <= open || open === -1) {
-          if (close === -1) {
-            return html + html_entities(str.slice(start));
-          }
-          substart = close + 9;
-          if (nestlev) {
-            nestlev--;
-          } else {
-            lastend = substart;
-            html += html_entities(str.substring(start, lastend - 9));
-            subloop = false;
-          }
-        } else {
-          substart = open + 8;
-          nestlev++;
-        }
-      } while (subloop);
-    }
-    return html + parse_inline_wiki(str.slice(lastend));
-  };
-  const parse_inline_images = (str) => {
-    let start;
-    let substart = 0;
-    let nestlev = 0;
-    let loop;
-    let close;
-    let open;
-    let wiki2;
-    let html;
-    while ((start = str.indexOf("[[", substart)) !== -1) {
-      if (new RegExp(`^(Image|File|${Insta.conf.locale.image}):`, "i").test(str.slice(start + 2))) {
-        loop = true;
-        substart = start;
-        do {
-          substart += 2;
-          close = str.indexOf("]]", substart);
-          open = str.indexOf("[[", substart);
-          if (close <= open || open === -1) {
-            if (close === -1) {
-              return str;
-            }
-            substart = close;
-            if (nestlev) {
-              nestlev--;
-            } else {
-              wiki2 = str.substring(start, close + 2);
-              html = parse_image(wiki2);
-              str = str.replace(wiki2, html);
-              substart = start + html.length;
-              loop = false;
-            }
-          } else {
-            substart = open;
-            nestlev++;
-          }
-        } while (loop);
-      } else {
-        break;
-      }
-    }
-    return str;
-  };
-  const parse_inline_formatting = (str) => {
-    let em;
-    let st;
-    let i;
-    let li = 0;
-    let o2 = "";
-    while ((i = str.indexOf("''", li)) + 1) {
-      o2 += str.substring(li, i);
-      li = i + 2;
-      if (str.charAt(i + 2) === "'") {
-        li++;
-        st = !st;
-        o2 += st ? "<strong>" : "</strong>";
-      } else {
-        em = !em;
-        o2 += em ? "<em>" : "</em>";
-      }
-    }
-    return o2 + str.slice(li);
-  };
-  const parse_inline_wiki = (str) => {
-    str = parse_inline_images(str);
-    str = parse_inline_formatting(str);
-    str = str.replace(/<math>(.*?)<\/math>/gi, "");
-    const now = /* @__PURE__ */ new Date();
-    let minutes = now.getUTCMinutes();
-    if (minutes < 10) {
-      minutes = `0${minutes}`;
-    }
-    const date = f("?:?, ? ? ? (UTC)", now.getUTCHours(), minutes, now.getUTCDate(), Insta.conf.locale.months[now.getUTCMonth()], now.getUTCFullYear());
-    return str.replace(/~{5}(?!~)/g, date).replace(/~{4}(?!~)/g, `${Insta.conf.user.name} ${date}`).replace(/~{3}(?!~)/g, Insta.conf.user.name).replace(new RegExp(`\\[\\[:((?:${Insta.conf.locale.category}|Image|File|${Insta.conf.locale.image}|${Insta.conf.wiki.interwiki}):[^|]*?)\\]\\](\\w*)`, "gi"), (_$0, $1, $2) => {
-      return f("<a href='?'>?</a>", Insta.conf.paths.articles + htmlescape_attr($1), htmlescape_text($1) + htmlescape_text($2));
-    }).replace(new RegExp(`\\[\\[(?:${Insta.conf.locale.category}|${Insta.conf.wiki.interwiki}):.*?\\]\\]`, "gi"), "").replace(new RegExp(`\\[\\[:((?:${Insta.conf.locale.category}|Image|File|${Insta.conf.locale.image}|${Insta.conf.wiki.interwiki}):.*?)\\|([^\\]]+?)\\]\\](\\w*)`, "gi"), (_$0, $1, $2, $3) => {
-      return f("<a href='?'>?</a>", Insta.conf.paths.articles + htmlescape_attr($1), htmlescape_text($2) + htmlescape_text($3));
-    }).replace(/\[\[(\/[^|]*?)]]/g, (_$0, $1) => {
-      return f("<a href='?'>?</a>", Insta.conf.baseUrl + htmlescape_attr($1), htmlescape_text($1));
-    }).replace(/\[\[(\/.*?)\|(.+?)]]/g, (_$0, $1, $2) => {
-      return f("<a href='?'>?</a>", Insta.conf.baseUrl + htmlescape_attr($1), htmlescape_text($2));
-    }).replace(/\[\[([^[|]*?)]](\w*)/g, (_$0, $1, $2) => {
-      return f("<a href='?'>?</a>", Insta.conf.paths.articles + htmlescape_attr($1), htmlescape_text($1) + htmlescape_text($2));
-    }).replace(/\[\[([^[]*?)\|([^\]]+?)]](\w*)/g, (_$0, $1, $2, $3) => {
-      return f("<a href='?'>?</a>", Insta.conf.paths.articles + htmlescape_attr($1), htmlescape_text($2) + htmlescape_text($3));
-    }).replace(/\[\[([^\]]*?:)?(.*?)( *\(.*?\))?\|]]/g, (_$0, $1, $2, $3) => {
-      return f("<a href='?'>?</a>", Insta.conf.paths.articles + htmlescape_attr($1) + htmlescape_attr($2) + htmlescape_attr($3), htmlescape_text($2));
-    }).replace(/\[(https?|news|ftp|mailto|gopher|irc):(\/*)([^\]]*?) (.*?)]/g, (_$0, $1, $2, $3, $4) => {
-      return f("<a class='external' href='?:?'>?</a>", htmlescape_attr($1), htmlescape_attr($2) + htmlescape_attr($3), htmlescape_text($4));
-    }).replace(/\[http:\/\/(.*?)]/g, (_$0, $1) => {
-      return f("<a class='external' href='http://?'>[#]</a>", htmlescape_attr($1));
-    }).replace(/\[(news|ftp|mailto|gopher|irc):(\/*)(.*?)]/g, (_$0, $1, $2, $3) => {
-      return f("<a class='external' href='?:?'>?:?</a>", htmlescape_attr($1), htmlescape_attr($2) + htmlescape_attr($3), htmlescape_text($1), htmlescape_text($2) + htmlescape_text($3));
-    }).replace(/(^| )(https?|news|ftp|mailto|gopher|irc):(\/*)([^ $]*[^ !$,.:;?])/g, (_$0, $1, $2, $3, $4) => {
-      return f("?<a class='external' href='?:?'>?:?</a>", htmlescape_text($1), htmlescape_attr($2), htmlescape_attr($3) + htmlescape_attr($4), htmlescape_text($2), htmlescape_text($3) + htmlescape_text($4));
-    }).replace("__NOTOC__", "").replace("__NOINDEX__", "").replace("__INDEX__", "").replace("__NOEDITSECTION__", "");
-  };
-  for (; remain(); ) {
-    if (compareLineStringOrReg(/^(={1,6})(.*)\1(.*)$/)) {
-      p = 0;
-      const heading = r;
-      endl(f("<h?>?</h?>?", heading[1].length, parse_inline_nowiki(heading[2]), heading[1].length, heading[3]));
-    } else if (compareLineStringOrReg(/^[#*:;]/)) {
-      p = 0;
-      parse_list();
-    } else if (compareLineStringOrReg(" ")) {
-      p = 0;
-      parse_pre();
-    } else if (compareLineStringOrReg("{|")) {
-      p = 0;
-      parse_table();
-    } else if (compareLineStringOrReg(/^----+$/)) {
-      p = 0;
-      endl("<hr>");
-    } else if (compareLineStringOrReg(Insta.BLOCK_IMAGE)) {
-      p = 0;
-      parse_block_image();
-    } else {
-      if (compareLineString("")) {
-        p = remain() > 1 && ll[1] === "";
-        if (p) {
-          endl("<p><br>");
-        }
-      } else {
-        if (!p) {
-          ps("<p>");
-          p = 1;
-        }
-        ps(`${parse_inline_nowiki(ll[0])} `);
-      }
-      sh();
-    }
-  }
-  return o;
-};
-var wiki2html = (txt, baseurl) => {
-  Insta.conf.baseUrl = baseurl;
-  return Insta.convert(txt);
+var autoEdit = () => {
+  void withLazy((api2) => {
+    api2.autoEdit();
+  });
 };
 //! src/Navigation_popups/modules/shortcutkeys.ts
 var lastPopupLinkSelected = null;
@@ -4193,91 +2958,6 @@ var rmPopupShortcuts = () => {
     return;
   }
   document.onkeypress = (_document$oldPopupOnk = document.oldPopupOnkeypress) !== null && _document$oldPopupOnk !== void 0 ? _document$oldPopupOnk : null;
-};
-//! src/Navigation_popups/modules/mouseout.ts
-var fuzzyCursorOffMenus = (_x, _y, _fuzz, parent) => {
-  if (!parent) {
-    return null;
-  }
-  const menus = parent.querySelectorAll(".popup-menu");
-  for (const menu of menus) {
-    if (menu.offsetWidth > 0) {
-      return false;
-    }
-  }
-  return true;
-};
-var checkPopupPosition = () => {
-  if (pg.current.link && pg.current.link.navpopup) {
-    pg.current.link.navpopup.limitHorizontalPosition();
-  }
-};
-var mouseOutWikiLink = function mouseOutWikiLink2() {
-  const self = this;
-  removeModifierKeyListener(self);
-  if (self.navpopup === null || self.navpopup === void 0) {
-    return;
-  }
-  if (!self.navpopup.isVisible()) {
-    self.navpopup.banish();
-    return;
-  }
-  restoreTitle(self);
-  Navpopup.tracker.addHook(posCheckerHook(self.navpopup));
-};
-var posCheckerHook = (navpop) => {
-  return () => {
-    if (!navpop.isVisible()) {
-      return true;
-    }
-    if (Navpopup.tracker.dirty) {
-      return false;
-    }
-    const {
-      x
-    } = Navpopup.tracker;
-    const {
-      y
-    } = Navpopup.tracker;
-    const mouseOverNavpop = navpop.isWithin(x, y, navpop.fuzz) || !fuzzyCursorOffMenus(x, y, navpop.fuzz, navpop.mainDiv);
-    let t = getValueOf("popupHideDelay");
-    if (t) {
-      t *= 1e3;
-    }
-    if (!t) {
-      if (!mouseOverNavpop) {
-        if (navpop.parentAnchor) {
-          restoreTitle(navpop.parentAnchor);
-        }
-        navpop.banish();
-        return true;
-      }
-      return false;
-    }
-    const d = Date.now();
-    if (!navpop.mouseLeavingTime) {
-      navpop.mouseLeavingTime = d;
-      return false;
-    }
-    if (mouseOverNavpop) {
-      navpop.mouseLeavingTime = null;
-      return false;
-    }
-    if (d - navpop.mouseLeavingTime > t) {
-      navpop.mouseLeavingTime = null;
-      navpop.banish();
-      return true;
-    }
-    return false;
-  };
-};
-var runStopPopupTimer = (navpop) => {
-  if (!navpop.stopPopupTimer) {
-    navpop.stopPopupTimer = setInterval(posCheckerHook(navpop), 500);
-    navpop.addHook(() => {
-      clearInterval(navpop.stopPopupTimer);
-    }, "hide", "before");
-  }
 };
 //! src/Navigation_popups/modules/downloader.ts
 var Downloader = class Downloader2 {
@@ -4621,6 +3301,271 @@ var removeMatchesUnless = (str, re1, parencount, re2) => {
   }
   return split.join("");
 };
+//! src/Navigation_popups/modules/namespaces.ts
+var setNamespaces = () => {
+  pg.nsSpecialId = -1;
+  pg.nsMainspaceId = 0;
+  pg.nsImageId = 6;
+  pg.nsUserId = 2;
+  pg.nsUsertalkId = 3;
+  pg.nsCategoryId = 14;
+  pg.nsTemplateId = 10;
+};
+var setRedirs = () => {
+  const r = "redirect";
+  const R = "REDIRECT";
+  const redirLists = {
+    ar: [R, "تحويل"],
+    be: [r, "перанакіраваньне"],
+    bg: [r, "пренасочване", "виж"],
+    bs: [r, "Preusmjeri", "preusmjeri", "PREUSMJERI"],
+    bn: [R, "পুনর্নির্দেশ"],
+    cs: [R, "PŘESMĚRUJ"],
+    cy: [r, "ail-cyfeirio"],
+    de: [R, "WEITERLEITUNG"],
+    el: [R, "ΑΝΑΚΑΤΕΥΘΥΝΣΗ"],
+    eo: [R, "ALIDIREKTU", "ALIDIREKTI"],
+    es: [R, "REDIRECCIÓN"],
+    et: [r, "suuna"],
+    ga: [r, "athsheoladh"],
+    gl: [r, "REDIRECCIÓN", "REDIRECIONAMENTO"],
+    he: [R, "הפניה"],
+    hu: [R, "ÁTIRÁNYÍTÁS"],
+    is: [r, "tilvísun", "TILVÍSUN"],
+    it: [R, "RINVIA", "Rinvia"],
+    ja: [R, "転送"],
+    mk: [r, "пренасочување", "види"],
+    nds: [r, "wiederleiden"],
+    "nds-nl": [R, "DEURVERWIEZING", "DUURVERWIEZING"],
+    nl: [R, "DOORVERWIJZING"],
+    nn: [r, "omdiriger"],
+    pl: [R, "PATRZ", "PRZEKIERUJ", "TAM"],
+    pt: [R, "redir"],
+    ru: [R, "ПЕРЕНАПРАВЛЕНИЕ", "ПЕРЕНАПР"],
+    sk: [r, "presmeruj"],
+    sr: [r, "Преусмери", "преусмери", "ПРЕУСМЕРИ", "Preusmeri", "preusmeri", "PREUSMERI"],
+    tt: [R, "yünältü", "перенаправление", "перенапр"],
+    uk: [R, "ПЕРЕНАПРАВЛЕННЯ", "ПЕРЕНАПР"],
+    vi: [r, "đổi"],
+    yi: [R, "ווייטערפירן"],
+    zh: [R, "重定向"]
+    // no comma
+  };
+  const redirList = redirLists[pg.wiki.lang] || [r, R];
+  pg.re.redirect = new RegExp(`^\\s*[#](${redirList.join("|")}).*?\\[{2}([^\\|\\]]*)(|[^\\]]*)?\\]{2}\\s*(.*)`, "i");
+};
+var setInterwiki = () => {
+  if (pg.wiki.qiuwen) {
+    pg.wiki.interwiki = "zh|mnc";
+    pg.re.interwiki = new RegExp(`^${pg.wiki.interwiki}:`);
+  } else {
+    pg.wiki.interwiki = null;
+    pg.re.interwiki = /^$/;
+  }
+};
+var nsRe = (namespaceId) => {
+  const imageNamespaceVariants = [];
+  for (const [_localizedNamespaceLc, _namespaceId] of Object.entries(mw.config.get("wgNamespaceIds"))) {
+    var _upcaseFirst2;
+    if (_namespaceId !== namespaceId) {
+      continue;
+    }
+    const localizedNamespaceLc = (_upcaseFirst2 = upcaseFirst(_localizedNamespaceLc)) !== null && _upcaseFirst2 !== void 0 ? _upcaseFirst2 : "";
+    imageNamespaceVariants.push(mw.util.escapeRegExp(localizedNamespaceLc).split(" ").join("[ _]"), mw.util.escapeRegExp(encodeURI(localizedNamespaceLc)));
+  }
+  return `(?:${imageNamespaceVariants.join("|")})`;
+};
+var nsReImage = () => {
+  return nsRe(pg.nsImageId);
+};
+//! src/Navigation_popups/modules/api.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
+var api = (0, import_ext_gadget2.initMwApi)("Navigation popups/1.0");
+//! src/Navigation_popups/modules/debug.ts
+var setupDebugging = () => {
+  if (window.popupDebug) {
+    window.log = (x) => {
+      console.log(x);
+    };
+    window.errlog = (x) => {
+      console.error(`[Popups] ${x}`);
+    };
+    log("Initializing logger");
+  } else {
+    window.log = () => {
+    };
+    window.errlog = () => {
+    };
+  }
+};
+//! src/Navigation_popups/modules/init.ts
+var setSiteInfo = () => {
+  pg.wiki.hostname = location.hostname;
+  pg.wiki.qiuwen = /\.qiuwenbaike\.cn|\.qiuwen\.wiki/.test(pg.wiki.hostname);
+  pg.wiki.commons = "www.qiuwenbaike.cn";
+  pg.wiki.lang = mw.config.get("wgContentLanguage");
+  const port = location.port ? `:${location.port}` : "";
+  pg.wiki.sitebase = pg.wiki.hostname + port;
+};
+var setUserInfo = () => {
+  const params = {
+    action: "query",
+    list: "users",
+    ususers: mw.config.get("wgUserName"),
+    usprop: "rights"
+  };
+  pg.user.canReview = false;
+  if (getValueOf("popupReview")) {
+    getMwApi().get(params).done((data) => {
+      const {
+        rights
+      } = data.query.users[0];
+      pg.user.canReview = rights.includes("review");
+    });
+  }
+};
+var fetchSpecialPageNames = () => {
+  const params = {
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    meta: "siteinfo",
+    siprop: "specialpagealiases",
+    uselang: "content",
+    // cache for an hour
+    smaxage: 3600,
+    maxage: 3600
+  };
+  return getMwApi().get(params).then((data) => {
+    pg.wiki.specialpagealiases = data.query.specialpagealiases;
+  });
+};
+var setTitleBase = () => {
+  const protocol = window.popupLocalDebug ? "http:" : location.protocol;
+  pg.wiki.articlePath = mw.config.get("wgArticlePath").replace(/\/\$1/, "");
+  pg.wiki.botInterfacePath = mw.config.get("wgScript");
+  pg.wiki.APIPath = `${mw.config.get("wgScriptPath")}/api.php`;
+  const titletail = `${pg.wiki.botInterfacePath}?title=`;
+  pg.wiki.titlebase = `${protocol}//${pg.wiki.sitebase}${titletail}`;
+  pg.wiki.wikibase = `${protocol}//${pg.wiki.sitebase}${pg.wiki.botInterfacePath}`;
+  pg.wiki.apiwikibase = `${protocol}//${pg.wiki.sitebase}${pg.wiki.APIPath}`;
+  pg.wiki.articlebase = `${protocol}//${pg.wiki.sitebase}${pg.wiki.articlePath}`;
+  pg.wiki.commonsbase = `${protocol}//${pg.wiki.commons}${pg.wiki.botInterfacePath}`;
+  pg.wiki.apicommonsbase = `${protocol}//${pg.wiki.commons}${pg.wiki.APIPath}`;
+  pg.re.basenames = new RegExp(`^(${map(literalizeRegex, [pg.wiki.titlebase, pg.wiki.articlebase]).join("|")})`);
+};
+var setMainRegex = () => {
+  const reStart = "[^:]*://";
+  let preTitles = `${literalizeRegex(mw.config.get("wgScriptPath"))}/(?:index[.]php|wiki[.]phtml)[?]title=`;
+  preTitles += `|${literalizeRegex(`${pg.wiki.articlePath}/`)}`;
+  const reEnd = `(${preTitles})([^&?#]*)[^#]*(?:#(.+))?`;
+  pg.re.main = new RegExp(reStart + literalizeRegex(pg.wiki.sitebase) + reEnd);
+};
+var buildSpecialPageGroup = (specialPageObj) => {
+  const variants = [];
+  variants.push(mw.util.escapeRegExp(specialPageObj.realname), mw.util.escapeRegExp(encodeURI(specialPageObj.realname)));
+  for (const alias of specialPageObj.aliases) {
+    variants.push(mw.util.escapeRegExp(alias), mw.util.escapeRegExp(encodeURI(alias)));
+  }
+  return variants.join("|");
+};
+var setRegexps = () => {
+  setMainRegex();
+  const sp = nsRe(pg.nsSpecialId);
+  pg.re.urlNoPopup = new RegExp(`((title=|/)${sp}(?:%3A|:)|section=[0-9]|^#$)`);
+  for (const specialpage of pg.wiki.specialpagealiases) {
+    switch (specialpage.realname) {
+      case "Contributions":
+        pg.re.contribs = new RegExp(`(title=|/)${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})(&target=|/|/${nsRe(pg.nsUserId)}:)(.*)`, "i");
+        break;
+      case "Diff":
+        pg.re.specialdiff = new RegExp(`/${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})/([^?#]*)`, "i");
+        break;
+      case "Emailuser":
+        pg.re.email = new RegExp(`(title=|/)${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})(&target=|/|/(?:${nsRe(pg.nsUserId)}:)?)(.*)`, "i");
+        break;
+      case "Whatlinkshere":
+        pg.re.backlinks = new RegExp(`(title=|/)${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})(&target=|/)([^&]*)`, "i");
+        break;
+    }
+  }
+  const im = nsReImage();
+  pg.re.image = new RegExp(`(^|\\[\\[)${im}: *([^|\\]]*[^|\\] ])${String.raw`([^0-9\]]*([0-9]+) *px)?|(?:\n *[|]?|[|]) *`}(${getValueOf("popupImageVarsRegexp")}) *= *(?:\\[\\[ *)?(?:${im}:)?${String.raw`([^|]*?)(?:\]\])? *[|]? *\n`}`, "img");
+  pg.re.imageBracketCount = 6;
+  pg.re.category = new RegExp(`\\[\\[${nsRe(pg.nsCategoryId)}: *([^|\\]]*[^|\\] ]) *`, "i");
+  pg.re.categoryBracketCount = 1;
+  pg.re.ipUser = /^(?::(?::|(?::[\dA-Fa-f]{1,4}){1,7})|[\dA-Fa-f]{1,4}(?::[\dA-Fa-f]{1,4}){0,6}::|[\dA-Fa-f]{1,4}(?::[\dA-Fa-f]{1,4}){7})|(((25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d))$/;
+  pg.re.stub = new RegExp(getValueOf("popupStubRegexp"), "im");
+  pg.re.disambig = new RegExp(getValueOf("popupDabRegexp"), "im");
+  pg.re.oldid = /[&?]oldid=([^&]*)/;
+  pg.re.diff = /[&?]diff=([^&]*)/;
+};
+var setupCache = () => {
+  pg.cache.pages = [];
+};
+var setMisc = () => {
+  pg.current.link = null;
+  pg.current.links = [];
+  pg.current.linksHash = {};
+  setupCache();
+  pg.timer.checkPopupPosition = null;
+  pg.counter.loop = 0;
+  pg.idNumber = 0;
+  pg.misc.decodeExtras = [
+    {
+      from: "%2C",
+      to: ","
+    },
+    {
+      from: "_",
+      to: " "
+    },
+    {
+      from: "%24",
+      to: "$"
+    },
+    {
+      from: "%26",
+      to: "&"
+    }
+    // no ,
+  ];
+};
+var getMwApi = () => {
+  if (!pg.api.client) {
+    pg.api.userAgent = "Navigation popups/1.0";
+    pg.api.client = api;
+  }
+  return pg.api.client;
+};
+var setupPopupsCompleted = false;
+var setupPopups = function setupPopups2(callback) {
+  if (setupPopupsCompleted) {
+    if (typeof callback === "function") {
+      callback();
+    }
+    return;
+  }
+  fetchSpecialPageNames().then(() => {
+    setupDebugging();
+    setSiteInfo();
+    setTitleBase();
+    setOptions();
+    setUserInfo();
+    setNamespaces();
+    setInterwiki();
+    setRegexps();
+    setRedirs();
+    setMisc();
+    setupTooltips();
+    log("In setupPopups(), just called setupTooltips()");
+    Navpopup.tracker.enable();
+    setupPopupsCompleted = true;
+    if (typeof callback === "function") {
+      callback();
+    }
+  });
+};
 //! src/Navigation_popups/modules/links.ts
 var applyPopupShortcut = (link, key) => {
   if (!getValueOf("popupShortcutKeys")) {
@@ -4653,7 +3598,7 @@ var wikiLink = (l) => {
     l.oldid = null;
   }
   const savedOldid = l.oldid;
-  if (!/^(edit|view|revert|render)$|^raw/.test(l.action)) {
+  if (!/^(edit|view|revert)$/.test(l.action)) {
     l.oldid = null;
   }
   let hint = popupString(`${l.action}Hint`);
@@ -4672,9 +3617,6 @@ var wikiLink = (l) => {
       }
       hint = popupString("undoHint");
       break;
-    case "raw&ctype=text/css":
-      hint = popupString("rawHint");
-      break;
     case "revert": {
       const p = parseParams(pg.current.link.href);
       l.action = `edit&autoclick=wpSave&actoken=${autoClickToken()}&autoimpl=${popupString("autoedit_version")}&autosummary=${revertSummary(l.oldid, p.diff)}`;
@@ -4691,12 +3633,6 @@ var wikiLink = (l) => {
       log(`revisionString is now ${revisionString}`);
       break;
     }
-    case "nullEdit":
-      l.action = `edit&autoclick=wpSave&actoken=${autoClickToken()}&autoimpl=${popupString("autoedit_version")}&autosummary=null`;
-      break;
-    case "historyfeed":
-      l.action = "history&feed=rss";
-      break;
     case "markpatrolled":
       l.action = `markpatrolled&rcid=${l.rcid}`;
   }
@@ -4715,9 +3651,9 @@ var wikiLink = (l) => {
     noPopup: l.noPopup
   });
 };
-var revertSummary = (oldid, diff2) => {
+var revertSummary = (oldid, diff) => {
   let ret = "";
-  ret = diff2 === "prev" ? getValueOf("popupQueriedRevertToPreviousSummary") : getValueOf("popupQueriedRevertSummary");
+  ret = diff === "prev" ? getValueOf("popupQueriedRevertToPreviousSummary") : getValueOf("popupQueriedRevertSummary");
   return `${ret}&autorv=${oldid}`;
 };
 var titledWikiLink = (l) => {
@@ -5373,531 +4309,6 @@ var popupRedlinkModel = (article) => {
     summary: simplePrintf(getValueOf("popupRedlinkSummary"), [article.toString()])
   });
 };
-//! src/Navigation_popups/modules/previewmaker.ts
-var Previewmaker = class _Previewmaker {
-  constructor(wikiText, baseUrl, owner) {
-    _defineProperty(this, "originalData", void 0);
-    _defineProperty(this, "baseUrl", void 0);
-    _defineProperty(this, "owner", void 0);
-    _defineProperty(this, "maxCharacters", void 0);
-    _defineProperty(this, "maxSentences", void 0);
-    _defineProperty(this, "fullLength", void 0);
-    _defineProperty(this, "data", void 0);
-    _defineProperty(this, "html", void 0);
-    this.originalData = wikiText;
-    this.baseUrl = baseUrl;
-    this.owner = owner;
-    this.maxCharacters = getValueOf("popupMaxPreviewCharacters");
-    this.maxSentences = getValueOf("popupMaxPreviewSentences");
-    this.setData();
-  }
-  setData() {
-    const maxSize = Math.max(1e4, 2 * this.maxCharacters);
-    this.data = this.originalData.slice(0, Math.max(0, maxSize));
-  }
-  /**
-   * Remove HTML comments
-   *
-   * @private
-   */
-  killComments() {
-    this.data = this.data.replace(/^<!--[^$]*?-->\n|\n<!--[^$]*?-->(?=\n)|<!--[^$]*?-->/g, "");
-  }
-  /**
-   * @private
-   */
-  killDivs() {
-    this.data = this.data.replace(/< *div[^>]* *>[\S\s]*?< *\/ *div *>/gi, "");
-  }
-  /**
-   * @private
-   */
-  killGalleries() {
-    this.data = this.data.replace(/< *gallery[^>]* *>[\S\s]*?< *\/ *gallery *>/gi, "");
-  }
-  /**
-   * @param {Object} opening
-   * @param {Object} closing
-   * @param {Object} subopening
-   * @param {Object} subclosing
-   * @param {Object} repl
-   * @private
-   */
-  kill(opening, closing, subopening, subclosing, repl) {
-    let oldk = this.data;
-    let k = _Previewmaker.killStuff(this.data, opening, closing, subopening, subclosing, repl);
-    while (k.length < oldk.length) {
-      oldk = k;
-      k = _Previewmaker.killStuff(k, opening, closing, subopening, subclosing, repl);
-    }
-    this.data = k;
-  }
-  /**
-   * @param {Object} txt
-   * @param {Object} opening
-   * @param {Object} closing
-   * @param {Object} subopening
-   * @param {Object} subclosing
-   * @param {Object} repl
-   * @private
-   */
-  static killStuff(txt, opening, closing, subopening, subclosing, repl) {
-    const op = _Previewmaker.makeRegexp(opening);
-    const cl = _Previewmaker.makeRegexp(closing, "^");
-    const sb = subopening ? _Previewmaker.makeRegexp(subopening, "^") : null;
-    const sc = subclosing ? _Previewmaker.makeRegexp(subclosing, "^") : cl;
-    if (!op || !cl) {
-      void mw.notify("Navigation Popups error: op or cl is null! something is wrong.", {
-        tag: "popups",
-        type: "error"
-      });
-      return;
-    }
-    if (!op.test(txt)) {
-      return txt;
-    }
-    let ret = "";
-    const opResult = op.exec(txt);
-    ret = txt.slice(0, Math.max(0, opResult.index));
-    txt = txt.slice(Math.max(0, opResult.index + opResult[0].length));
-    let depth = 1;
-    while (txt.length > 0) {
-      let removal = 0;
-      if (depth === 1 && cl.test(txt)) {
-        depth--;
-        removal = cl.exec(txt)[0].length;
-      } else if (depth > 1 && sc.test(txt)) {
-        depth--;
-        removal = sc.exec(txt)[0].length;
-      } else if (sb && sb.test(txt)) {
-        depth++;
-        removal = sb.exec(txt)[0].length;
-      }
-      removal || (removal = 1);
-      txt = txt.slice(Math.max(0, removal));
-      if (depth === 0) {
-        break;
-      }
-    }
-    return ret + (repl || "") + txt;
-  }
-  /**
-   * @param {string|RegExp} x
-   * @param {string|RegExp} prefix
-   * @param {string|RegExp} suffix
-   * @private
-   */
-  static makeRegexp(x, prefix, suffix) {
-    prefix || (prefix = "");
-    suffix || (suffix = "");
-    let reStr = "";
-    let flags = "";
-    if (isString(x)) {
-      reStr = prefix + literalizeRegex(x) + suffix;
-    } else if (isRegExp(x)) {
-      var _sp$at;
-      let s = x.toString().slice(1);
-      const sp = s.split("/");
-      flags = (_sp$at = sp.at(-1)) !== null && _sp$at !== void 0 ? _sp$at : "";
-      sp[sp.length - 1] = "";
-      s = sp.join("/");
-      s = s.slice(0, Math.max(0, s.length - 1));
-      reStr = prefix + s + suffix;
-    } else {
-      log("makeRegexp failed");
-    }
-    log(`makeRegexp: got reStr=${reStr}, flags=${flags}`);
-    return new RegExp(reStr, flags);
-  }
-  /**
-   * @private
-   */
-  killBoxTemplates() {
-    this.kill(/{{[^\s{|}]*?(float|box)[ _](begin|start)/i, /}}\s*/, "{{");
-    this.kill(/{{[^\s{|}]*?(infobox|elementbox|frame)[ _]/i, /}}\s*/, "{{");
-  }
-  /**
-   * @private
-   */
-  killTemplates() {
-    this.kill("{{", "}}", "{", "}", " ");
-  }
-  /**
-   * @private
-   */
-  killTables() {
-    this.kill("{|", /\|}\s*/, "{|");
-    this.kill(/<table.*?>/i, /<\/table.*?>/i, /<table.*?>/i);
-    this.data = this.data.replace(/^\|.*$/gm, "");
-  }
-  /**
-   * @private
-   */
-  killImages() {
-    const forbiddenNamespaceAliases = [];
-    for (const [localizedNamespaceLc, namespaceId] of Object.entries(mw.config.get("wgNamespaceIds"))) {
-      if (namespaceId !== pg.nsImageId && namespaceId !== pg.nsCategoryId) {
-        return;
-      }
-      forbiddenNamespaceAliases.push(localizedNamespaceLc.split(" ").join("[ _]"));
-    }
-    this.kill(new RegExp(`[[][[]\\s*(${forbiddenNamespaceAliases.join("|")})\\s*:`, "i"), /]]\s*/, "[", "]");
-  }
-  /**
-   * @private
-   */
-  killHTML() {
-    this.kill(/<ref\b[^/>]*?>/i, /<\/ref>/i);
-    this.data = this.data.replace(/(^|\n) *<.*/g, "\n");
-    const splitted = this.data.split(/(<[\W\w]*?(?:>|$|(?=<)))/);
-    const len = splitted.length;
-    for (let i = 1; i < len; i += 2) {
-      switch (splitted[i]) {
-        case "<no".concat("wiki", ">"):
-        case "</no".concat("wiki", ">"):
-        case "<block".concat("quote", ">"):
-        case "</block".concat("quote", ">"):
-          break;
-        default:
-          splitted[i] = "";
-      }
-    }
-    this.data = splitted.join("");
-  }
-  /**
-   * @private
-   */
-  killChunks() {
-    const italicChunkRegex = /((^|\n)\s*:*\s*''[^']([^']|'''|'[^']){20}(.|\n[^\n])*''[\s!.?]*\n)+/g;
-    this.data = this.data.replace(italicChunkRegex, "\n");
-  }
-  /**
-   * @private
-   */
-  mopup() {
-    this.data = this.data.replace(/^-{4,}/gm, "");
-    this.data = this.data.replace(/(^|\n) *:[^\n]*/g, "");
-    this.data = this.data.replace(/^__[_a-z]*__ *$/gim, "");
-  }
-  /**
-   * @private
-   */
-  firstBit() {
-    let d = this.data;
-    if (getValueOf("popupPreviewCutHeadings")) {
-      this.data = this.data.replace(/\s*(==+[^=]*==+)\s*/g, "\n\n$1 ");
-      this.data = this.data.replace(/([:;]) *\n{2,}/g, "$1\n");
-      this.data = this.data.replace(/^\s*/, "");
-      const stuff = /^([^\n]|\n\S)*/.exec(this.data);
-      if (stuff) {
-        [d] = stuff;
-      }
-      if (!getValueOf("popupPreviewFirstParOnly")) {
-        d = this.data;
-      }
-      d = d.replace(/(==+[^=]*==+)\s*/g, "$1\n\n");
-    }
-    let sentences = d.split(/([!.?]+["']*\s)/g);
-    sentences[0] = sentences[0].replace(/^\s*/, "");
-    const notSentenceEnds = /([^.][a-z]\. *[a-z]|etc|sic|dr|mr|mrs|ms|st|no|op|cit|\[[^\]]*|\s[a-z])$/i;
-    sentences = this.fixSentenceEnds(sentences, notSentenceEnds);
-    this.fullLength = sentences.join("").length;
-    let n = this.maxSentences;
-    let dd = _Previewmaker.firstSentences(sentences, n);
-    do {
-      dd = _Previewmaker.firstSentences(sentences, n);
-      --n;
-    } while (dd.length > this.maxCharacters && n !== 0);
-    this.data = dd;
-  }
-  /**
-   * @param {string} strs
-   * @param {RegExp} reg
-   * @private
-   */
-  fixSentenceEnds(strs, reg) {
-    for (let i = 0; i < strs.length - 2; ++i) {
-      if (reg.test(strs[i])) {
-        const a = [];
-        for (let j = 0; j < strs.length; ++j) {
-          if (j < i) {
-            a[j] = strs[j];
-          }
-          if (j === i) {
-            a[i] = strs[i] + strs[i + 1] + strs[i + 2];
-          }
-          if (j > i + 2) {
-            a[j - 2] = strs[j];
-          }
-        }
-        return this.fixSentenceEnds(a, reg);
-      }
-    }
-    return strs;
-  }
-  /**
-   * @param {string[]} strs
-   * @param {number} howmany
-   * @private
-   */
-  static firstSentences(strs, howmany) {
-    const t = strs.slice(0, 2 * howmany);
-    return t.join("");
-  }
-  /**
-   * @private
-   */
-  killBadWhitespace() {
-    this.data = this.data.replace(/^ *'+ *$/gm, "");
-  }
-  /**
-   * Runs the various methods to generate the preview.
-   * The preview is stored in the <code>html</html> field.
-   *
-   * @private
-   */
-  makePreview() {
-    if (this.owner.article.namespaceId() !== pg.nsTemplateId && this.owner.article.namespaceId() !== pg.nsImageId) {
-      this.killComments();
-      this.killDivs();
-      this.killGalleries();
-      this.killBoxTemplates();
-      if (getValueOf("popupPreviewKillTemplates")) {
-        this.killTemplates();
-      } else {
-        this.killMultilineTemplates();
-      }
-      this.killTables();
-      this.killImages();
-      this.killHTML();
-      this.killChunks();
-      this.mopup();
-      this.firstBit();
-      this.killBadWhitespace();
-    } else {
-      this.killHTML();
-    }
-    this.html = wiki2html(this.data, this.baseUrl);
-    this.fixHTML();
-    this.stripLongTemplates();
-  }
-  /**
-   * @param {string} data
-   * @private
-   */
-  static esWiki2HtmlPart(data) {
-    const reLinks = /(?:\[\[([^\]|]*)(?:\|([^\]|]*))*]]([a-z]*))/gi;
-    reLinks.lastIndex = 0;
-    let match;
-    let result = "";
-    let postfixIndex = 0;
-    while ((match = reLinks.exec(data)) !== null) {
-      var _match$;
-      result += `${pg.escapeQuotesHTML(data.substring(postfixIndex, match.index))}<a href="${Insta.conf.paths.articles}${pg.escapeQuotesHTML(match[1])}">${pg.escapeQuotesHTML(((_match$ = match[2]) !== null && _match$ !== void 0 ? _match$ : match[1]) + match[3])}</a>`;
-      postfixIndex = reLinks.lastIndex;
-    }
-    result += pg.escapeQuotesHTML(data.slice(Math.max(0, postfixIndex)));
-    return result;
-  }
-  editSummaryPreview() {
-    const reAes = /\/\* *(.*?) *\*\//g;
-    reAes.lastIndex = 0;
-    const match = reAes.exec(this.data);
-    if (match) {
-      const prefix = this.data.slice(0, Math.max(0, match.index - 1));
-      const [, section] = match;
-      const postfix = this.data.slice(Math.max(0, reAes.lastIndex));
-      let start = "<span class='autocomment'>";
-      let end = "</span>";
-      if (prefix.length > 0) {
-        start = `${_Previewmaker.esWiki2HtmlPart(prefix)} ${start}- `;
-      }
-      if (postfix.length > 0) {
-        end = `: ${end}${_Previewmaker.esWiki2HtmlPart(postfix)}`;
-      }
-      const t = new Title().fromURL(this.baseUrl);
-      t.anchorFromUtf(section);
-      const sectionLink = `${Insta.conf.paths.articles + pg.escapeQuotesHTML(t.toString(true))}#${pg.escapeQuotesHTML(t.anchor)}`;
-      return `${start}<a href="${sectionLink}">&rarr;</a> ${pg.escapeQuotesHTML(section)}${end}`;
-    }
-    return _Previewmaker.esWiki2HtmlPart(this.data);
-  }
-  /**
-   * Works around livepreview bugs.
-   *
-   * @private
-   */
-  fixHTML() {
-    if (!this.html) {
-      return;
-    }
-    let ret = this.html;
-    ret = ret.replace(new RegExp(`(<a href="${pg.wiki.articlePath}/[^"]*)[?](.*?")`, "g"), "$1%3F$2");
-    ret = ret.replace(new RegExp(`(<a href='${pg.wiki.articlePath}/[^']*)[?](.*?')`, "g"), "$1%3F$2");
-    this.html = ret;
-  }
-  /**
-   * Generates the preview and displays it in the current popup.
-   * Does nothing if the generated preview is invalid or consists of whitespace only.
-   * Also activates wikilinks in the preview for subpopups if the popupSubpopups option is true.
-   */
-  showPreview() {
-    this.makePreview();
-    if (typeof this.html !== "string") {
-      return;
-    }
-    if (/^\s*$/.test(this.html)) {
-      return;
-    }
-    const owner = this.owner;
-    if (!owner) {
-      return;
-    }
-    owner.ui.prePreviewSep = true;
-    owner.ui.preview = [{
-      kind: "html",
-      htmlContent: this.html
-    }];
-    owner.ui.previewMore = this.fullLength > this.data.length ? this.moreLink() : null;
-  }
-  /**
-   * @private
-   */
-  moreLink() {
-    return {
-      label: popupString("more..."),
-      action: () => {
-        this.maxCharacters += 2e3;
-        this.maxSentences += 20;
-        this.setData();
-        this.showPreview();
-      }
-    };
-  }
-  /**
-   * @private
-   */
-  stripLongTemplates() {
-    this.html = this.html.replace(/^.{0,1000}{{[^}]*?(<(p|br)( \/)?>\s*){2,}([^{}]*?}})?/gi, "");
-    this.html = this.html.split("\n").join(" ");
-    this.html = this.html.replace(/{{[^}]*<pre>[^}]*}}/gi, "");
-  }
-  /**
-   * @private
-   */
-  killMultilineTemplates() {
-    this.kill("{{{", "}}}");
-    this.kill(/\s*{{[^{}]*\n/, "}}", "{{");
-  }
-};
-//! src/Navigation_popups/modules/selpop.ts
-var import_vue31 = require("vue");
-var import_vue29 = require("vue");
-var SelectionPreview_default = /* @__PURE__ */ (0, import_vue29.defineComponent)({
-  __name: "SelectionPreview",
-  props: {
-    state: {
-      type: Object,
-      required: true
-    }
-  },
-  setup(__props, {
-    expose: __expose
-  }) {
-    __expose();
-    const __returned__ = {
-      PopupPreview: PopupPreview_default2
-    };
-    Object.defineProperty(__returned__, "__isScriptSetup", {
-      enumerable: false,
-      value: true
-    });
-    return __returned__;
-  }
-});
-var import_vue30 = require("vue");
-function render12(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue30.openBlock)(), (0, import_vue30.createBlock)($setup["PopupPreview"], {
-    blocks: $props.state.blocks
-  }, null, 8, ["blocks"]);
-}
-//! src/Navigation_popups/modules/components/SelectionPreview.vue
-SelectionPreview_default.render = render12;
-SelectionPreview_default.__file = "src\\Navigation_popups\\modules\\components\\SelectionPreview.vue";
-var SelectionPreview_default2 = SelectionPreview_default;
-//! src/Navigation_popups/modules/selpop.ts
-var selectionApp = null;
-var selectionState = null;
-var selectionRoot = null;
-var getEditboxSelection = () => {
-  let editbox;
-  try {
-    var _document$editform;
-    editbox = (_document$editform = document.editform) === null || _document$editform === void 0 ? void 0 : _document$editform.wpTextbox1;
-  } catch {
-    return;
-  }
-  const selStart = editbox.selectionStart;
-  const selEnd = editbox.selectionEnd;
-  return editbox.value.substring(selStart, selEnd);
-};
-var doSelectionPopup = () => {
-  const sel = getEditboxSelection();
-  const open = sel.indexOf("[[");
-  const pipe = sel.indexOf("|");
-  const close = sel.indexOf("]]");
-  if (open === -1 || pipe === -1 && close === -1) {
-    return;
-  }
-  if (pipe !== -1 && open > pipe || close !== -1 && open > close) {
-    return;
-  }
-  const article = new Title(sel.substring(open + 2, pipe < 0 ? close : pipe));
-  if (getValueOf("popupOnEditSelection") === "boxpreview") {
-    return doSeparateSelectionPopup(sel, article);
-  }
-  if (close > 0 && sel.slice(Math.max(0, close + 2)).includes("[[")) {
-    return;
-  }
-  const a = document.createElement("a");
-  a.href = pg.wiki.titlebase + article.urlString();
-  mouseOverWikiLink2(a);
-  if (a.navpopup) {
-    a.navpopup.addHook(() => {
-      runStopPopupTimer(a.navpopup);
-    }, "unhide", "after");
-  }
-};
-var doSeparateSelectionPopup = (str, article) => {
-  let div = document.querySelector("#selectionPreview");
-  if (!div) {
-    div = document.createElement("div");
-    div.id = "selectionPreview";
-    try {
-      const box = document.editform.wpTextbox1;
-      box.parentNode.insertBefore(div, box);
-    } catch {
-      return;
-    }
-  }
-  const p = prepPreviewmaker(str, article, newNavpopup(document.createElement("a"), article));
-  p.makePreview();
-  if (!selectionApp || !selectionState || selectionRoot !== div || !div.isConnected) {
-    selectionState = (0, import_vue31.reactive)({
-      blocks: null
-    });
-    selectionApp = (0, import_vue31.createApp)(SelectionPreview_default2, {
-      state: selectionState
-    });
-    selectionApp.mount(div);
-    selectionRoot = div;
-    setupTooltips(div);
-  }
-  selectionState.blocks = p.html ? [{
-    kind: "html",
-    htmlContent: p.html
-  }] : null;
-};
 //! src/Navigation_popups/modules/navlinks.ts
 var defaultNavlinkSpec = () => {
   let str = "";
@@ -5929,7 +4340,7 @@ var expandConditionalNavlinkString = function expandConditionalNavlinkString2(s,
     rcid
   } = z;
   const {
-    diff: diff2
+    diff
   } = z;
   recursionCount || (recursionCount = 0);
   const conditionalSplitRegex = /(;?\s*if\s*\(\s*(\w*)\s*\)\s*{([^{}]*)}(\s*else\s*{([^{}]*?)}|))/i;
@@ -5967,7 +4378,7 @@ var expandConditionalNavlinkString = function expandConditionalNavlinkString2(s,
         testResult = !!pg.wiki.qiuwen;
         break;
       case "diff":
-        testResult = !!(diff2 !== void 0 && diff2);
+        testResult = !!(diff !== void 0 && diff);
         break;
     }
     switch (testResult) {
@@ -6008,7 +4419,7 @@ var buildNavlinkTag = (element, article, params) => {
     rcid
   } = params;
   const {
-    diff: diff2
+    diff
   } = params;
   if (oldid !== void 0 && oldid !== null) {
     t.oldid = oldid;
@@ -6016,8 +4427,8 @@ var buildNavlinkTag = (element, article, params) => {
   if (rcid !== void 0 && rcid !== null) {
     t.rcid = rcid;
   }
-  if (diff2 !== void 0 && diff2 !== null) {
-    t.diff = diff2;
+  if (diff !== void 0 && diff !== null) {
+    t.diff = diff;
   }
   if (!t.text && t.id !== "mainlink") {
     t.text = popupString(t.id);
@@ -6104,15 +4515,15 @@ var navlinkStringToModel = (s, article, params) => {
   const tokenRe = /<<(.*?)>>|<menutitle>(.*?)<\/menutitle>|<(\/?menurow|\/?menu|hr|br|\/?b)>|\*/g;
   let lastIndex = 0;
   for (const match of expanded.matchAll(tokenRe)) {
-    var _match$index, _match$4;
+    var _match$index, _match$3;
     const matchIndex = (_match$index = match.index) !== null && _match$index !== void 0 ? _match$index : 0;
     if (matchIndex > lastIndex) {
       pushText(expanded.slice(lastIndex, matchIndex));
     }
     lastIndex = matchIndex + match[0].length;
     if (match[0].startsWith("<<")) {
-      var _match$2;
-      const tag = buildNavlinkTag((_match$2 = match[1]) !== null && _match$2 !== void 0 ? _match$2 : "", article, params);
+      var _match$;
+      const tag = buildNavlinkTag((_match$ = match[1]) !== null && _match$ !== void 0 ? _match$ : "", article, params);
       const node = tag.getNode();
       if (node) {
         pushNode(node);
@@ -6120,11 +4531,11 @@ var navlinkStringToModel = (s, article, params) => {
       continue;
     }
     if (match[0].startsWith("<menutitle>")) {
-      var _match$3;
-      pendingTitle = decodeEntities((_match$3 = match[2]) !== null && _match$3 !== void 0 ? _match$3 : "");
+      var _match$2;
+      pendingTitle = decodeEntities((_match$2 = match[2]) !== null && _match$2 !== void 0 ? _match$2 : "");
       continue;
     }
-    const tagName = (_match$4 = match[3]) !== null && _match$4 !== void 0 ? _match$4 : "";
+    const tagName = (_match$3 = match[3]) !== null && _match$3 !== void 0 ? _match$3 : "";
     switch (tagName) {
       case "menu":
         menu = {
@@ -6390,7 +4801,6 @@ var navlinkTag = class navlinkTag2 {
         this.action = `${this.id}&autowatchlist=1&autoimpl=${popupString("autoedit_version")}&actoken=${autoClickToken()}`;
         break;
       case "history":
-      case "historyfeed":
       case "unprotect":
       case "protect":
         this.print = wikiLink;
@@ -6412,13 +4822,8 @@ var navlinkTag = class navlinkTag2 {
         break;
       case "view":
       case "purge":
-      case "render":
         this.print = wikiLink;
         this.action = this.id;
-        break;
-      case "raw":
-        this.print = wikiLink;
-        this.action = "raw";
         break;
       case "new":
         this.print = wikiLink;
@@ -6493,10 +4898,6 @@ var navlinkTag = class navlinkTag2 {
         this.print = wikiLink;
         this.action = "revert";
         break;
-      case "nullEdit":
-        this.print = wikiLink;
-        this.action = "nullEdit";
-        break;
       case "diffCur":
         this.print = titledDiffLink;
         this.title = tprintf("Show changes since revision %s", [this.oldid]);
@@ -6534,17 +4935,24 @@ var navlinkTag = class navlinkTag2 {
   }
 };
 //! src/Navigation_popups/modules/structures.ts
+var MAINLINK_TITLE = "<b><<mainlink>></b>";
+var EDIT_LINK = "<<edit|shortcut=e>>";
+var EDIT_OLDID_LINKS = `if(oldid){<<editOld|shortcut=e>>|<<revert|shortcut=v|rv>>|<<edit|cur>>}else{${EDIT_LINK}}`;
+var WATCH_LINKS = "<<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>>";
+var REDIR_LAYOUT = ["popupRedir", ["popupWarnRedir", "popupRedirTopLinks", "popupRedirTitle", "popupRedirData", "popupRedirOtherLinks"]];
+var PREVIEW_LAYOUT = ["popupMiscTools", ["popupRedlink"], "popupPrePreviewSep", "popupPreview", "popupSecondPreview", "popupPreviewMore", "popupPostPreview", "popupFixDab"];
+var REDIR_SPANS = ["popupRedir", "popupWarnRedir", "popupRedirTopLinks", "popupRedirTitle", "popupRedirData", "popupRedirOtherLinks"];
 pg.structures.original = {};
 pg.structures.original.popupLayout = () => {
-  return ["popupError", "popupImage", "popupTopLinks", "popupTitle", "popupUserData", "popupData", "popupOtherLinks", "popupRedir", ["popupWarnRedir", "popupRedirTopLinks", "popupRedirTitle", "popupRedirData", "popupRedirOtherLinks"], "popupMiscTools", ["popupRedlink"], "popupPrePreviewSep", "popupPreview", "popupSecondPreview", "popupPreviewMore", "popupPostPreview", "popupFixDab"];
+  return ["popupError", "popupImage", "popupTopLinks", "popupTitle", "popupUserData", "popupData", "popupOtherLinks", ...REDIR_LAYOUT, ...PREVIEW_LAYOUT];
 };
 pg.structures.original.popupRedirSpans = () => {
-  return ["popupRedir", "popupWarnRedir", "popupRedirTopLinks", "popupRedirTitle", "popupRedirData", "popupRedirOtherLinks"];
+  return REDIR_SPANS;
 };
 pg.structures.original.popupTitle = (x) => {
   log("defaultstructure.popupTitle");
   if (!getValueOf("popupNavLinks")) {
-    return navlinkStringToModel("<b><<mainlink>></b>", x.article, x.params);
+    return navlinkStringToModel(MAINLINK_TITLE, x.article, x.params);
   }
   return null;
 };
@@ -6573,12 +4981,9 @@ pg.structures.nostalgia.popupTopLinks = (x) => {
   str += "if(user){<br><<contribs|shortcut=c>>";
   str += "if(wikimedia){*<<count|shortcut=#>>}";
   str += "if(ipuser){}else{*<<email|shortcut=E>>}if(admin){*<<block|shortcut=b>>}}";
-  const editstr = "<<edit|shortcut=e>>";
-  const editOldidStr = `if(oldid){<<editOld|shortcut=e>>|<<revert|shortcut=v|rv>>|<<edit|cur>>}else{${editstr}}`;
   const historystr = "<<history|shortcut=h>>";
-  const watchstr = "<<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>>";
-  str += `<br>if(talk){${editOldidStr}|<<new|shortcut=+>>*${historystr}*${watchstr}*<b><<article|shortcut=a>></b>|<<editArticle|edit>>}else{${// not a talk page
-  editOldidStr}*${historystr}*${watchstr}*<b><<talk|shortcut=t>></b>|<<editTalk|edit>>|<<newTalk|shortcut=+|new>>}`;
+  str += `<br>if(talk){${EDIT_OLDID_LINKS}|<<new|shortcut=+>>*${historystr}*${WATCH_LINKS}*<b><<article|shortcut=a>></b>|<<editArticle|edit>>}else{${// not a talk page
+  EDIT_OLDID_LINKS}*${historystr}*${WATCH_LINKS}*<b><<talk|shortcut=t>></b>|<<editTalk|edit>>|<<newTalk|shortcut=+|new>>}`;
   str += "<br><<whatLinksHere|shortcut=l>>*<<relatedChanges|shortcut=r>>";
   str += "if(admin){<br>}else{*}<<move|shortcut=m>>";
   str += "if(admin){*<<unprotect|unprotectShort>>|<<protect|shortcut=p>>*<<undelete|undeleteShort>>|<<delete|shortcut=d>>}";
@@ -6587,13 +4992,12 @@ pg.structures.nostalgia.popupTopLinks = (x) => {
 pg.structures.nostalgia.popupRedirTopLinks = pg.structures.nostalgia.popupTopLinks;
 copyStructure("original", "fancy");
 pg.structures.fancy.popupTitle = (x) => {
-  return navlinkStringToModel("<b><<mainlink>></b>", x.article, x.params);
+  return navlinkStringToModel(MAINLINK_TITLE, x.article, x.params);
 };
 pg.structures.fancy.popupTopLinks = (x) => {
   const hist = "<<history|shortcut=h|hist>>|<<lastEdit|shortcut=/|last>>|<<editors|shortcut=E|eds>>";
-  const watch3 = "<<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>>";
   const move = "<<move|shortcut=m|move>>";
-  return navlinkStringToModel(`if(talk){<<edit|shortcut=e>>|<<new|shortcut=+|+>>*${hist}*<<article|shortcut=a>>|<<editArticle|edit>>*${watch3}*${move}}else{<<edit|shortcut=e>>*${hist}*<<talk|shortcut=t|>>|<<editTalk|edit>>|<<newTalk|shortcut=+|new>>*${watch3}*${move}}<br>`, x.article, x.params);
+  return navlinkStringToModel(`if(talk){<<edit|shortcut=e>>|<<new|shortcut=+|+>>*${hist}*<<article|shortcut=a>>|<<editArticle|edit>>*${WATCH_LINKS}*${move}}else{<<edit|shortcut=e>>*${hist}*<<talk|shortcut=t|>>|<<editTalk|edit>>|<<newTalk|shortcut=+|new>>*${WATCH_LINKS}*${move}}<br>`, x.article, x.params);
 };
 pg.structures.fancy.popupOtherLinks = (x) => {
   const admin = "<<unprotect|unprotectShort>>|<<protect|shortcut=p>>*<<undelete|undeleteShort>>|<<delete|shortcut=d|del>>";
@@ -6623,17 +5027,17 @@ pg.structures.fancy2.popupTopLinks = // hack out the <br> at the end and put one
   }, ...result];
 };
 pg.structures.fancy2.popupLayout = () => {
-  return ["popupError", "popupImage", "popupTitle", "popupUserData", "popupData", "popupTopLinks", "popupOtherLinks", "popupRedir", ["popupWarnRedir", "popupRedirTopLinks", "popupRedirTitle", "popupRedirData", "popupRedirOtherLinks"], "popupMiscTools", ["popupRedlink"], "popupPrePreviewSep", "popupPreview", "popupSecondPreview", "popupPreviewMore", "popupPostPreview", "popupFixDab"];
+  return ["popupError", "popupImage", "popupTitle", "popupUserData", "popupData", "popupTopLinks", "popupOtherLinks", ...REDIR_LAYOUT, ...PREVIEW_LAYOUT];
 };
 copyStructure("original", "menus");
 pg.structures.menus.popupLayout = () => {
-  return ["popupError", "popupImage", "popupTopLinks", "popupTitle", "popupOtherLinks", "popupRedir", ["popupWarnRedir", "popupRedirTopLinks", "popupRedirTitle", "popupRedirData", "popupRedirOtherLinks"], "popupUserData", "popupData", "popupMiscTools", ["popupRedlink"], "popupPrePreviewSep", "popupPreview", "popupSecondPreview", "popupPreviewMore", "popupPostPreview", "popupFixDab"];
+  return ["popupError", "popupImage", "popupTopLinks", "popupTitle", "popupOtherLinks", ...REDIR_LAYOUT, "popupUserData", "popupData", ...PREVIEW_LAYOUT];
 };
 pg.structures.menus.popupTopLinks = (x, shorter) => {
   const s = [];
   let hist = "<<history|shortcut=h>>";
   if (!shorter) {
-    hist = `<menurow>${hist}|<<historyfeed|rss>>|<<editors|shortcut=E>></menurow>`;
+    hist = `<menurow>${hist}|<<editors|shortcut=E>></menurow>`;
   }
   const lastedit = "<<lastEdit|shortcut=/|show last edit>>";
   const thank = "if(diff){<<thank|send thanks>>}";
@@ -6645,8 +5049,6 @@ pg.structures.menus.popupTopLinks = (x, shorter) => {
   const protect = "<menurow><<unprotect|unprotectShort>>|<<protect|shortcut=p>>|<<protectlog|log>></menurow>";
   const del = "<menurow><<undelete|undeleteShort>>|<<delete|shortcut=d>>|<<deletelog|log>></menurow>";
   const move = "<<move|shortcut=m|move page>>";
-  const nullPurge = "<menurow><<nullEdit|shortcut=n|null edit>>|<<purge|shortcut=P>></menurow>";
-  const viewOptions = "<menurow><<view|shortcut=v>>|<<render|shortcut=S>>|<<raw>></menurow>";
   const editRow = "if(oldid){<menurow><<edit|shortcut=e>>|<<editOld|shortcut=e|this&nbsp;revision>></menurow><menurow><<revert|shortcut=v>>|<<undo>></menurow>}else{<<edit|shortcut=e>>}";
   const markPatrolled = "if(rcid){<<markpatrolled|mark patrolled>>}";
   const newTopic = "if(talk){<<new|shortcut=+|new topic>>}";
@@ -6662,10 +5064,10 @@ pg.structures.menus.popupTopLinks = (x, shorter) => {
   }
   s.push(move + linkshere + related);
   if (!shorter) {
-    s.push(nullPurge + search);
+    s.push("<<purge|shortcut=P>>", search);
   }
   if (!shorter) {
-    s.push(viewOptions);
+    s.push("<<view|shortcut=v>>");
   }
   s.push(`<hr>${watch3}${protectDelete}`, `<hr>if(talk){<<article|shortcut=a|view article>><<editArticle|edit article>>}else{<<talk|shortcut=t|talk page>><<editTalk|edit talk>><<newTalk|shortcut=+|new topic>>}</menu>`);
   const email = "<<email|shortcut=E|email user>>";
@@ -6876,1146 +5278,6 @@ var fillPopupSections = (args) => {
     assignSection(ui, span, nodes, redir);
   }
 };
-//! src/Navigation_popups/modules/revisionContent.ts
-var mainSlotOf = (revision) => {
-  var _revision$slots;
-  return revision === null || revision === void 0 || (_revision$slots = revision.slots) === null || _revision$slots === void 0 ? void 0 : _revision$slots["main"];
-};
-var getRevisionContent = (revision) => {
-  var _mainSlotOf$content, _mainSlotOf;
-  const content = (_mainSlotOf$content = (_mainSlotOf = mainSlotOf(revision)) === null || _mainSlotOf === void 0 ? void 0 : _mainSlotOf.content) !== null && _mainSlotOf$content !== void 0 ? _mainSlotOf$content : revision === null || revision === void 0 ? void 0 : revision.content;
-  return typeof content === "string" ? content : null;
-};
-var getRevisionContentModel = (revision) => {
-  var _mainSlotOf$contentmo, _mainSlotOf2;
-  const contentmodel = (_mainSlotOf$contentmo = (_mainSlotOf2 = mainSlotOf(revision)) === null || _mainSlotOf2 === void 0 ? void 0 : _mainSlotOf2.contentmodel) !== null && _mainSlotOf$contentmo !== void 0 ? _mainSlotOf$contentmo : revision === null || revision === void 0 ? void 0 : revision.contentmodel;
-  return typeof contentmodel === "string" ? contentmodel : null;
-};
-//! src/Navigation_popups/modules/querypreview.ts
-var loadAPIPreview = (queryType, article, navpop) => {
-  var _Title$userName$toStr, _Title$userName;
-  const art = new Title(article).urlString();
-  let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
-  let blocksGenerator = () => {
-    void mw.notify("invalid html generator", {
-      tag: "popups",
-      type: "error"
-    });
-    return void 0;
-  };
-  let usernameart = "";
-  switch (queryType) {
-    case "history":
-      url += `titles=${art}&prop=revisions&rvlimit=${getValueOf("popupHistoryPreviewLimit")}`;
-      blocksGenerator = APIhistoryPreviewHTML;
-      break;
-    case "category":
-      url += `list=categorymembers&cmtitle=${art}`;
-      blocksGenerator = APIcategoryPreviewHTML;
-      break;
-    case "userinfo": {
-      var _username$toString, _username$toString2;
-      const username = new Title(article).userName();
-      usernameart = encodeURIComponent((_username$toString = username === null || username === void 0 ? void 0 : username.toString()) !== null && _username$toString !== void 0 ? _username$toString : "");
-      url += pg.re.ipUser.test((_username$toString2 = username === null || username === void 0 ? void 0 : username.toString()) !== null && _username$toString2 !== void 0 ? _username$toString2 : "") ? `list=blocks&bkprop=range|restrictions&bkip=${usernameart}` : `list=users|usercontribs&usprop=blockinfo|groups|editcount|registration|gender&ususers=${usernameart}&meta=globaluserinfo&guiprop=groups|unattached&guiuser=${usernameart}&uclimit=1&ucprop=timestamp&ucuser=${usernameart}`;
-      blocksGenerator = APIuserInfoPreviewHTML;
-      break;
-    }
-    case "contribs":
-      usernameart = encodeURIComponent((_Title$userName$toStr = (_Title$userName = new Title(article).userName()) === null || _Title$userName === void 0 ? void 0 : _Title$userName.toString()) !== null && _Title$userName$toStr !== void 0 ? _Title$userName$toStr : "");
-      url += `list=usercontribs&ucuser=${usernameart}&uclimit=${getValueOf("popupContribsPreviewLimit")}`;
-      blocksGenerator = APIcontribsPreviewHTML;
-      break;
-    case "imagepagepreview": {
-      let trail = "";
-      if (getValueOf("popupImageLinks")) {
-        trail = `&list=imageusage&iutitle=${art}`;
-      }
-      url += `titles=${art}&prop=revisions|imageinfo&rvprop=content&rvslots=main${trail}`;
-      blocksGenerator = APIimagepagePreviewHTML;
-      break;
-    }
-    case "backlinks":
-      url += `list=backlinks&bltitle=${art}`;
-      blocksGenerator = APIbacklinksPreviewHTML;
-      break;
-    case "revision":
-      url += article.oldid ? `revids=${article.oldid}` : `titles=${article.removeAnchor().urlString()}`;
-      url += "&prop=revisions|pageprops|info|images|categories&rvprop=ids|timestamp|flags|comment|user|content&rvslots=main&cllimit=max&imlimit=max";
-      blocksGenerator = APIrevisionPreviewHTML;
-      break;
-  }
-  pendingNavpopTask(navpop);
-  const callback = (d) => {
-    log("callback of API functions was hit");
-    if (queryType === "userinfo") {
-      fetchUserGroupNames(d.data).then(() => {
-        showAPIPreview(queryType, blocksGenerator(article, d, navpop), navpop, d);
-      });
-      return;
-    }
-    showAPIPreview(queryType, blocksGenerator(article, d, navpop), navpop, d);
-  };
-  const go = () => {
-    getPageWithCaching(url, callback, navpop);
-    return true;
-  };
-  if (navpop.visible || !getValueOf("popupLazyDownloads")) {
-    go();
-  } else {
-    navpop.addHook(go, "unhide", "before", `DOWNLOAD_${queryType}_QUERY_DATA`);
-  }
-};
-var linkList = (list) => {
-  const sorted = [...list].sort((x, y) => {
-    return x === y ? 0 : x < y ? -1 : 1;
-  });
-  return sorted.map((element) => {
-    return {
-      label: element.split(" ").join(" "),
-      href: pg.wiki.titlebase + new Title(element).urlString()
-    };
-  });
-};
-var getTimeOffset = () => {
-  const tz = mw.user.options.get("timecorrection");
-  if (tz && tz.includes("|")) {
-    return Number.parseInt(tz.split("|")[1], 10);
-  }
-  return 0;
-};
-var getTimeZone = () => {
-  if (!pg.user.timeZone) {
-    const tz = mw.user.options.get("timecorrection");
-    pg.user.timeZone = "UTC";
-    if (tz) {
-      const tzComponents = tz.split("|");
-      if (tzComponents.length === 3 && tzComponents[0] === "ZoneInfo") {
-        [, , pg.user.timeZone] = tzComponents;
-      } else {
-        errlog(`Unexpected timezone information: ${tz}`);
-      }
-    }
-  }
-  return pg.user.timeZone;
-};
-var useTimeOffset = () => {
-  const tz = mw.user.options.get("timecorrection");
-  if (tz && !tz.includes("ZoneInfo|")) {
-    return true;
-  }
-  return false;
-};
-var getLocales = () => {
-  if (!pg.user.locales) {
-    var _document$querySelect;
-    let userLanguage = (_document$querySelect = document.querySelector("html").getAttribute("lang")) !== null && _document$querySelect !== void 0 ? _document$querySelect : "";
-    if (getValueOf("popupLocale")) {
-      userLanguage = getValueOf("popupLocale");
-    } else if (userLanguage === "en") {
-      userLanguage = getMWDateFormat() === "mdy" ? "en-US" : "en-GB";
-    }
-    pg.user.locales = Intl.DateTimeFormat.supportedLocalesOf([userLanguage, navigator.language]);
-  }
-  return pg.user.locales;
-};
-var getMWDateFormat = () => {
-  return mw.user.options.get("date");
-};
-var makeLink = (label, href) => {
-  return {
-    label,
-    href
-  };
-};
-var editPreviewTable = (article, h, reallyContribs) => {
-  var _h$;
-  const rows = [];
-  let day;
-  let curart = article;
-  let page;
-  const firstRevid = (_h$ = h[0]) === null || _h$ === void 0 ? void 0 : _h$.revid;
-  for (const [i, element] of h.entries()) {
-    if (reallyContribs) {
-      page = element.title;
-      curart = new Title(page);
-    }
-    const minor = Boolean(element.minor);
-    const editDate = new Date(element.timestamp);
-    const thisDay = formattedDate(editDate);
-    const thisTime = formattedTime(editDate);
-    if (thisDay !== day) {
-      day = thisDay;
-      rows.push({
-        type: "day",
-        label: thisDay
-      });
-    }
-    let col1;
-    if (reallyContribs) {
-      const revTitle = new Title(element.title);
-      col1 = [makeLink(popupString("diff"), `${pg.wiki.titlebase}${revTitle.urlString()}&diff=prev&oldid=${element.revid}`), makeLink(popupString("hist"), `${pg.wiki.titlebase}${revTitle.urlString()}&action=history`)];
-    } else {
-      col1 = [makeLink(popupString("cur"), `${pg.wiki.titlebase}${new Title(curart).urlString()}&diff=${String(firstRevid)}&oldid=${element.revid}`), makeLink(popupString("last"), `${pg.wiki.titlebase}${new Title(curart).urlString()}&diff=prev&oldid=${element.revid}`)];
-    }
-    const timeLink = makeLink(thisTime, `${pg.wiki.titlebase}${new Title(curart).urlString()}&oldid=${element.revid}`);
-    let editorLink;
-    if (reallyContribs) {
-      editorLink = makeLink(page !== null && page !== void 0 ? page : "", pg.wiki.titlebase + curart.urlString());
-    } else {
-      const {
-        user
-      } = element;
-      if (element.userhidden) {
-        editorLink = makeLink(popupString("revdel"), String(getValueOf("popupRevDelUrl")));
-      } else if (pg.re.ipUser.test(user !== null && user !== void 0 ? user : "")) {
-        editorLink = makeLink(user !== null && user !== void 0 ? user : "", `${pg.wiki.titlebase + mw.config.get("wgFormattedNamespaces")[pg.nsSpecialId]}:Contributions&target=${new Title(user).urlString()}`);
-      } else {
-        editorLink = makeLink(user !== null && user !== void 0 ? user : "", `${pg.wiki.titlebase + mw.config.get("wgFormattedNamespaces")[pg.nsUserId]}:${new Title(user).urlString()}`);
-      }
-    }
-    let htmlComment = "";
-    const c = element.comment || element.content;
-    if (c) {
-      htmlComment = new Previewmaker(c, new Title(curart).toUrl()).editSummaryPreview();
-    } else if (element.commenthidden) {
-      htmlComment = pg.escapeQuotesHTML(popupString("revdel"));
-    }
-    rows.push({
-      type: "edit",
-      index: i,
-      col1,
-      time: timeLink,
-      editor: editorLink,
-      minorCol3: Boolean(reallyContribs && minor),
-      minorCol4: Boolean(!reallyContribs && minor),
-      htmlComment
-    });
-  }
-  return rows;
-};
-var adjustDate = (d, offset) => {
-  const o = offset * 60 * 1e3;
-  return new Date(+d + o);
-};
-var convertTimeZone = (date, timeZone) => {
-  return new Date(date.toLocaleString("en-US", {
-    timeZone
-  }));
-};
-var formattedDateTime = (date) => {
-  if (useTimeOffset()) {
-    return `${formattedDate(date)} ${formattedTime(date)}`;
-  }
-  if (getMWDateFormat() === "ISO 8601") {
-    const d2 = convertTimeZone(date, getTimeZone());
-    return `${map(zeroFill, [d2.getFullYear(), d2.getMonth() + 1, d2.getDate()]).join("-")}T${map(zeroFill, [d2.getHours(), d2.getMinutes(), d2.getSeconds()]).join(":")}`;
-  }
-  const options = getValueOf("popupDateTimeFormatterOptions");
-  options.timeZone = getTimeZone();
-  return date.toLocaleString(getLocales(), options);
-};
-var formattedDate = (date) => {
-  let d2;
-  if (useTimeOffset()) {
-    d2 = adjustDate(date, getTimeOffset());
-    return map(zeroFill, [d2.getUTCFullYear(), d2.getUTCMonth() + 1, d2.getUTCDate()]).join("-");
-  }
-  if (getMWDateFormat() === "ISO 8601") {
-    d2 = convertTimeZone(date, getTimeZone());
-    return map(zeroFill, [d2.getFullYear(), d2.getMonth() + 1, d2.getDate()]).join("-");
-  }
-  const options = getValueOf("popupDateFormatterOptions");
-  options.timeZone = getTimeZone();
-  return date.toLocaleDateString(getLocales(), options);
-};
-var formattedTime = (date) => {
-  let d2;
-  if (useTimeOffset()) {
-    d2 = adjustDate(date, getTimeOffset());
-    return map(zeroFill, [d2.getUTCHours(), d2.getUTCMinutes(), d2.getUTCSeconds()]).join(":");
-  }
-  if (getMWDateFormat() === "ISO 8601") {
-    d2 = convertTimeZone(date, getTimeZone());
-    return map(zeroFill, [d2.getHours(), d2.getMinutes(), d2.getSeconds()]).join(":");
-  }
-  const options = getValueOf("popupTimeFormatterOptions");
-  options.timeZone = getTimeZone();
-  return date.toLocaleTimeString(getLocales(), options);
-};
-var fetchUserGroupNames = (userinfoResponse) => {
-  const queryObj = getJsObj(userinfoResponse).query;
-  const user = anyChild(queryObj.users);
-  const messages = [];
-  if (user.groups) {
-    for (const groupName of user.groups) {
-      if (!["*", "user", "autoconfirmed"].includes(groupName)) {
-        messages.push(`group-${groupName}-member`);
-      }
-    }
-  }
-  if (queryObj.globaluserinfo && queryObj.globaluserinfo.groups) {
-    for (const groupName of queryObj.globaluserinfo.groups) {
-      messages.push(`group-${groupName}-member`);
-    }
-  }
-  return getMwApi().loadMessagesIfMissing(messages);
-};
-var showAPIPreview = (queryType, blocks, navpop, download) => {
-  completedNavpopTask(navpop);
-  switch (queryType) {
-    case "imagelinks":
-    case "category":
-      navpop.ui.postPreview = blocks !== null && blocks !== void 0 ? blocks : null;
-      return;
-    case "userinfo":
-      navpop.ui.userData = blocks !== null && blocks !== void 0 ? blocks : null;
-      return;
-    case "revision":
-      if (blocks) {
-        navpop.ui.preview = blocks;
-      } else {
-        insertPreview(download);
-      }
-      return;
-    default:
-      navpop.ui.preview = blocks !== null && blocks !== void 0 ? blocks : null;
-  }
-};
-var APIrevisionPreviewHTML = (_article, download) => {
-  try {
-    var _page$revisions;
-    const jsObj = getJsObj(download.data);
-    const page = anyChild(jsObj.query.pages);
-    if (!page) {
-      download.owner = void 0;
-      return void 0;
-    }
-    if (page.missing) {
-      download.owner = void 0;
-      return void 0;
-    }
-    const revision = (_page$revisions = page.revisions) === null || _page$revisions === void 0 ? void 0 : _page$revisions[0];
-    const content = getRevisionContent(revision);
-    if (content === null || !revision) {
-      download.data = "";
-      return [{
-        kind: "text",
-        text: popupString("Revision preview failed :(")
-      }];
-    }
-    download.data = content;
-    download.lastModified = new Date(revision.timestamp);
-    return void 0;
-  } catch {
-    return [{
-      kind: "text",
-      text: "Revision preview failed :("
-    }];
-  }
-};
-var APIbacklinksPreviewHTML = (_article, download) => {
-  try {
-    const jsObj = getJsObj(download.data);
-    const list = jsObj.query.backlinks;
-    if (!list) {
-      return [{
-        kind: "text",
-        text: popupString("No backlinks found")
-      }];
-    }
-    const links = [];
-    for (const element of list) {
-      const t = new Title(element.title);
-      links.push({
-        label: t.toString(),
-        href: `${pg.wiki.titlebase}${t.urlString()}`
-      });
-    }
-    if (jsObj.continue && jsObj.continue.blcontinue) {
-      return [{
-        kind: "links",
-        links,
-        suffix: popupString(" and more")
-      }];
-    }
-    return [{
-      kind: "links",
-      links
-    }];
-  } catch {
-    return [{
-      kind: "text",
-      text: "backlinksPreviewHTML went wonky"
-    }];
-  }
-};
-pg.fn.APIsharedImagePagePreviewHTML = (obj) => {
-  log("APIsharedImagePagePreviewHTML");
-  const popupid = obj.requestid;
-  if (obj.query && obj.query.pages) {
-    var _page$revisions2;
-    const page = anyChild(obj.query.pages);
-    const first = page === null || page === void 0 || (_page$revisions2 = page.revisions) === null || _page$revisions2 === void 0 ? void 0 : _page$revisions2[0];
-    const content = getRevisionContentModel(first) === "wikitext" ? getRevisionContent(first) : null;
-    if (typeof content === "string" && pg && pg.current && pg.current.link && pg.current.link.navpopup) {
-      const currentPopup = pg.current.link.navpopup;
-      const p = new Previewmaker(content, currentPopup.article.toString(), currentPopup);
-      p.makePreview();
-      const state = getPopupStateById(popupid);
-      if (state) {
-        state.secondPreview = [{
-          kind: "html",
-          htmlContent: p.html
-        }];
-      }
-    }
-  }
-};
-var APIimagepagePreviewHTML = (article, download, navpop) => {
-  try {
-    var _page$revisions3;
-    const jsObj = getJsObj(download.data);
-    const page = anyChild(jsObj.query.pages);
-    const revision = page === null || page === void 0 || (_page$revisions3 = page.revisions) === null || _page$revisions3 === void 0 ? void 0 : _page$revisions3[0];
-    const content = getRevisionContentModel(revision) === "wikitext" ? getRevisionContent(revision) : null;
-    const blocks = [];
-    let alt = "";
-    try {
-      var _navpop$parentAnchor$;
-      alt = (_navpop$parentAnchor$ = navpop.parentAnchor.childNodes[0]) === null || _navpop$parentAnchor$ === void 0 ? void 0 : _navpop$parentAnchor$.alt;
-    } catch {
-    }
-    if (alt) {
-      blocks.push({
-        kind: "alt",
-        label: popupString("Alt text:"),
-        text: alt,
-        hrBefore: true
-      });
-    }
-    if (typeof content === "string") {
-      const p = prepPreviewmaker(content, article, navpop);
-      p.makePreview();
-      if (p.html) {
-        blocks.push({
-          kind: "html",
-          htmlContent: p.html,
-          hrBefore: true
-        });
-      }
-      if (getValueOf("popupSummaryData")) {
-        const info = getPageInfo(content, download);
-        log(info);
-        navpop.ui.htmlData = info;
-      }
-    }
-    if (page && page.imagerepository === "shared") {
-      const art = new Title(article);
-      const encart = encodeURIComponent(`File:${art.stripNamespace()}`);
-      const shared_url = `${pg.wiki.apicommonsbase}?format=json&formatversion=2&callback=pg.fn.APIsharedImagePagePreviewHTML&requestid=${navpop.idNumber}&action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encart}`;
-      const descriptionLink = {
-        label: popupString("Description page"),
-        href: `${pg.wiki.commonsbase}?title=${encart}`
-      };
-      blocks.push({
-        kind: "shared",
-        label: popupString("Image from Qiuwen Baike"),
-        link: descriptionLink,
-        hrBefore: true
-      });
-      mw.loader.load(shared_url);
-    }
-    navpop.ui.postPreview = APIimagelinksPreviewHTML(article, download);
-    return blocks;
-  } catch {
-    return [{
-      kind: "text",
-      text: "API imagepage preview failed :("
-    }];
-  }
-};
-var APIimagelinksPreviewHTML = (_article, download) => {
-  try {
-    const jsobj = getJsObj(download.data);
-    const list = jsobj.query.imageusage;
-    if (list) {
-      const titles = [];
-      for (const element of list) {
-        titles.push(element.title);
-      }
-      if (titles.length === 0) {
-        return [{
-          kind: "text",
-          text: popupString("No image links found")
-        }];
-      }
-      return [{
-        kind: "links",
-        heading: popupString("File links"),
-        links: linkList(titles)
-      }];
-    }
-    return [{
-      kind: "text",
-      text: popupString("No image links found")
-    }];
-  } catch {
-    return [{
-      kind: "text",
-      text: "Image links preview generation failed :("
-    }];
-  }
-};
-var APIcategoryPreviewHTML = (_article, download) => {
-  try {
-    const jsobj = getJsObj(download.data);
-    const list = jsobj.query.categorymembers;
-    const titles = [];
-    for (const element of list) {
-      titles.push(element.title);
-    }
-    if (titles.length === 0) {
-      return [{
-        kind: "text",
-        text: popupString("Empty category")
-      }];
-    }
-    const block = {
-      kind: "links",
-      heading: tprintf("Category members (%s shown)", [titles.length]),
-      links: linkList(titles),
-      ...jsobj.continue && jsobj.continue.cmcontinue ? {
-        suffix: popupString(" and more")
-      } : {}
-    };
-    return [block];
-  } catch {
-    return [{
-      kind: "text",
-      text: "Category preview failed :("
-    }];
-  }
-};
-var APIuserInfoPreviewHTML = (_article, download) => {
-  var _queryobj$users;
-  const entries = [];
-  const pushEntry = (text, bold = false, italic = false) => {
-    const entry = {
-      text
-    };
-    if (bold) {
-      entry.bold = true;
-    }
-    if (italic) {
-      entry.italic = true;
-    }
-    entries.push(entry);
-  };
-  let queryobj = {};
-  try {
-    queryobj = getJsObj(download.data).query;
-  } catch {
-    return [{
-      kind: "text",
-      text: "Userinfo preview failed :("
-    }];
-  }
-  const user = (_queryobj$users = queryobj.users) === null || _queryobj$users === void 0 ? void 0 : _queryobj$users[0];
-  if (user) {
-    const {
-      globaluserinfo
-    } = queryobj;
-    if (user.invalid === "") {
-      pushEntry(popupString("Invalid user"));
-    } else if (user.missing === "") {
-      pushEntry(popupString("Not a registered username"));
-    }
-    if (user.blockedby) {
-      if (user.blockpartial) {
-        pushEntry(popupString("Has blocks"), true);
-      } else {
-        pushEntry(popupString("BLOCKED"), true);
-      }
-    }
-    if (globaluserinfo && ("locked" in globaluserinfo || "hidden" in globaluserinfo)) {
-      let lockedSulAccountIsAttachedToThis = true;
-      for (let i = 0; globaluserinfo.unattached && i < globaluserinfo.unattached.length; i++) {
-        if (globaluserinfo.unattached[i].wiki === mw.config.get("wgDBname")) {
-          lockedSulAccountIsAttachedToThis = false;
-          break;
-        }
-      }
-      if (lockedSulAccountIsAttachedToThis) {
-        if ("locked" in globaluserinfo) {
-          pushEntry(popupString("LOCKED"), true, true);
-        }
-        if ("hidden" in globaluserinfo) {
-          pushEntry(popupString("HIDDEN"), true, true);
-        }
-      }
-    }
-    if (getValueOf("popupShowGender") && user.gender) {
-      switch (user.gender) {
-        case "male":
-          pushEntry(`${popupString("he/him")} · `);
-          break;
-        case "female":
-          pushEntry(`${popupString("she/her")} · `);
-          break;
-      }
-    }
-    if (user.groups) {
-      for (const groupName of user.groups) {
-        if (!["*", "user", "autoconfirmed"].includes(groupName)) {
-          pushEntry(mw.message(`group-${groupName}-member`, user.gender).text());
-        }
-      }
-    }
-    if (globaluserinfo && globaluserinfo.groups) {
-      for (const groupName of globaluserinfo.groups) {
-        pushEntry(mw.message(`group-${groupName}-member`, user.gender).text(), false, true);
-      }
-    }
-    if (user.registration) {
-      var _user$editcount;
-      pushEntry(((_user$editcount = user.editcount) !== null && _user$editcount !== void 0 ? _user$editcount : "0") + popupString(" edits since: ") + formattedDate(new Date(user.registration)));
-    }
-  }
-  if (queryobj.usercontribs && queryobj.usercontribs.length > 0) {
-    pushEntry(popupString("last edit on ") + formattedDate(new Date(queryobj.usercontribs[0].timestamp)));
-  }
-  if (queryobj.blocks) {
-    pushEntry(popupString("IP user"));
-    for (const block of queryobj.blocks) {
-      let rbstr = block.rangestart === block.rangeend ? "BLOCK" : "RANGEBLOCK";
-      rbstr = Array.isArray(block.restrictions) ? `${rbstr}ED` : `Has ${rbstr.toLowerCase()}s`;
-      pushEntry(popupString(rbstr), true);
-    }
-  }
-  for (let m = 0; m < entries.length - 1; m++) {
-    const current = entries[m];
-    if (current.text.length > 3 && current.text.slice(Math.max(0, current.text.length - 3)) === " · ") {
-      current.text += entries[m + 1].text;
-      entries.splice(m + 1, 1);
-      m--;
-    }
-  }
-  return [{
-    kind: "userinfo",
-    entries,
-    hrBefore: true
-  }];
-};
-var APIcontribsPreviewHTML = (article, download, navpop) => {
-  return APIhistoryPreviewHTML(article, download, navpop, true);
-};
-var APIhistoryPreviewHTML = (article, download, _navpop, reallyContribs) => {
-  try {
-    const jsobj = getJsObj(download.data);
-    const edits = reallyContribs ? jsobj.query.usercontribs : anyChild(jsobj.query.pages).revisions;
-    const rows = editPreviewTable(article, edits, reallyContribs);
-    return [{
-      kind: "history",
-      rows
-    }];
-  } catch {
-    return [{
-      kind: "text",
-      text: "History preview failed :-("
-    }];
-  }
-};
-//! src/Navigation_popups/modules/diff.ts
-var isPairedRow = (row) => typeof row === "object";
-var delFmt = (x) => {
-  if (x.length === 0) {
-    return "";
-  }
-  return `<del class='popupDiff'>${x.join("")}</del>`;
-};
-var insFmt = (x) => {
-  if (x.length === 0) {
-    return "";
-  }
-  return `<ins class='popupDiff'>${x.join("")}</ins>`;
-};
-var countCrossings = (a, b, i, eject) => {
-  const start = b[i];
-  if (!isPairedRow(start)) {
-    return -1;
-  }
-  let count = 0;
-  for (const [j, element] of a.entries()) {
-    if (!isPairedRow(element)) {
-      continue;
-    }
-    if ((j - start.row) * (i - element.row) > 0) {
-      if (eject) {
-        return true;
-      }
-      count++;
-    }
-  }
-  return count;
-};
-var shortenDiffString = function shortenDiffString2(str, context) {
-  const re = /(<del[\S\s]*?<\/del>|<ins[\S\s]*?<\/ins>)/;
-  const splitted = str.split(re);
-  let ret = [""];
-  for (let i = 0; i < splitted.length; i += 2) {
-    if (splitted[i].length < 2 * context) {
-      ret[ret.length - 1] += splitted[i];
-      if (i + 1 < splitted.length) {
-        ret[ret.length - 1] += splitted[i + 1];
-      }
-      continue;
-    } else {
-      if (i > 0) {
-        ret[ret.length - 1] += splitted[i].slice(0, Math.max(0, context));
-      }
-      if (i + 1 < splitted.length) {
-        ret.push(splitted[i].slice(Math.max(0, splitted[i].length - context)) + splitted[i + 1]);
-      }
-    }
-  }
-  while (ret.length > 0 && !ret[0]) {
-    ret = ret.slice(1);
-  }
-  return ret;
-};
-var diffString = (o, n) => {
-  let i;
-  const oSplitted = o.split(/\b/);
-  const nSplitted = n.split(/\b/);
-  for (i = 0; i < oSplitted.length; ++i) {
-    oSplitted[i] = entify(oSplitted[i]);
-  }
-  for (i = 0; i < nSplitted.length; ++i) {
-    nSplitted[i] = entify(nSplitted[i]);
-  }
-  const out = diff(oSplitted, nSplitted);
-  let str = "";
-  let acc = [];
-  let maxOutputPair = 0;
-  for (i = 0; i < out.n.length; ++i) {
-    const nrow = out.n[i];
-    if (isPairedRow(nrow)) {
-      if (maxOutputPair > nrow.row) {
-        out.o[nrow.row] = out.o[nrow.row].text;
-        out.n[i] = nrow.text;
-      }
-      if (maxOutputPair < nrow.row) {
-        maxOutputPair = nrow.row;
-      }
-    }
-  }
-  for (i = 0; i < out.o.length && !isPairedRow(out.o[i]); ++i) {
-    acc.push(out.o[i]);
-  }
-  str += delFmt(acc);
-  acc = [];
-  for (i = 0; i < out.n.length; ++i) {
-    while (i < out.n.length && !isPairedRow(out.n[i])) {
-      acc.push(out.n[i++]);
-    }
-    str += insFmt(acc);
-    acc = [];
-    if (i < out.n.length) {
-      const nrow = out.n[i];
-      str += nrow.text;
-      let m = nrow.row + 1;
-      while (m < out.o.length && !isPairedRow(out.o[m])) {
-        acc.push(out.o[m++]);
-      }
-      str += delFmt(acc);
-      acc = [];
-    }
-  }
-  return str;
-};
-var jsReservedProperties = new RegExp("^(constructor|prototype|__((define|lookup)[GS]etter)__|eval|hasOwnProperty|propertyIsEnumerable|to(Source|String|LocaleString)|(un)?watch|valueOf)$");
-var diffBugAlert = function diffBugAlert2(word) {
-  if (!diffBugAlert2.list[word]) {
-    diffBugAlert2.list[word] = 1;
-    void mw.notify(`Bad word: ${word}
-
-Please report this bug.`, {
-      tag: "popups",
-      type: "error"
-    });
-  }
-};
-diffBugAlert.list = {};
-var makeDiffHashtable = (src) => {
-  const ret = {};
-  for (let i = 0; i < src.length; i++) {
-    var _src$i, _ret$_src$i;
-    const key = src[i];
-    if (jsReservedProperties.test(key)) {
-      src[i] = `${key}<!-- -->`;
-    }
-    (_ret$_src$i = ret[_src$i = src[i]]) !== null && _ret$_src$i !== void 0 ? _ret$_src$i : ret[_src$i] = [];
-    try {
-      ret[src[i]].push(i);
-    } catch {
-      diffBugAlert(src[i]);
-    }
-  }
-  return ret;
-};
-var diff = (o, n) => {
-  const ns = makeDiffHashtable(n);
-  const os = makeDiffHashtable(o);
-  let i;
-  for (const [i2, nsi] of Object.entries(ns)) {
-    const osi = os[i2];
-    if (nsi.length === 1 && osi && osi.length === 1) {
-      n[nsi[0]] = {
-        text: n[nsi[0]],
-        row: osi[0],
-        paired: true
-      };
-      o[osi[0]] = {
-        text: o[osi[0]],
-        row: nsi[0],
-        paired: true
-      };
-    }
-  }
-  for (i = 0; i < n.length - 1; i++) {
-    const current = n[i];
-    if (!isPairedRow(current)) {
-      continue;
-    }
-    const next = n[i + 1];
-    const partner = o[current.row + 1];
-    if (!isPairedRow(next) && current.row + 1 < o.length && !isPairedRow(partner) && next !== void 0 && next === partner) {
-      n[i + 1] = {
-        text: next,
-        row: current.row + 1,
-        paired: true
-      };
-      o[current.row + 1] = {
-        text: partner,
-        row: i + 1,
-        paired: true
-      };
-    }
-  }
-  for (i = n.length - 1; i > 0; i--) {
-    const current = n[i];
-    if (!isPairedRow(current)) {
-      continue;
-    }
-    const prev = n[i - 1];
-    const partner = o[current.row - 1];
-    if (!isPairedRow(prev) && current.row > 0 && !isPairedRow(partner) && prev !== void 0 && prev === partner) {
-      n[i - 1] = {
-        text: prev,
-        row: current.row - 1,
-        paired: true
-      };
-      o[current.row - 1] = {
-        text: partner,
-        row: i - 1,
-        paired: true
-      };
-    }
-  }
-  return {
-    o,
-    n
-  };
-};
-//! src/Navigation_popups/modules/diffpreview.ts
-var loadDiff = (article, oldid, diff2, navpop) => {
-  navpop.diffData = {
-    oldRev: {},
-    newRev: {}
-  };
-  const api2 = getMwApi();
-  const params = {
-    action: "compare",
-    prop: ["ids", "title"],
-    smaxage: 600,
-    maxage: 600
-  };
-  if (article.title) {
-    params.fromtitle = article.title;
-  }
-  switch (diff2) {
-    case "cur":
-      switch (oldid) {
-        case null:
-        case "":
-        case "prev":
-          params.torelative = "prev";
-          break;
-        default:
-          params.fromrev = oldid;
-          params.torelative = "cur";
-          break;
-      }
-      break;
-    case "prev":
-      if (oldid) {
-        params.fromrev = oldid;
-      }
-      params.torelative = "prev";
-      break;
-    case "next":
-      params.fromrev = oldid || 0;
-      params.torelative = "next";
-      break;
-    default:
-      params.fromrev = oldid || 0;
-      params.torev = diff2 || 0;
-      break;
-  }
-  api2.get(params).then((data) => {
-    const {
-      compare
-    } = data;
-    navpop.diffData.oldRev.revid = compare.fromrevid;
-    navpop.diffData.newRev.revid = compare.torevid;
-    addReviewLink(navpop);
-    const go = () => {
-      pendingNavpopTask(navpop);
-      let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
-      url += `revids=${navpop.diffData.oldRev.revid}|${navpop.diffData.newRev.revid}`;
-      url += "&prop=revisions&rvprop=ids|timestamp|content&rvslots=main";
-      getPageWithCaching(url, doneDiff, navpop);
-      return true;
-    };
-    if (navpop.visible || !getValueOf("popupLazyDownloads")) {
-      go();
-    } else {
-      navpop.addHook(go, "unhide", "before", "DOWNLOAD_DIFFS");
-    }
-  });
-};
-var addReviewLink = (navpop) => {
-  if (!pg.user.canReview) {
-    return;
-  }
-  if (navpop.diffData.newRev.revid <= navpop.diffData.oldRev.revid) {
-    return;
-  }
-  const params = {
-    action: "query",
-    format: "json",
-    formatversion: "2",
-    prop: ["info", "flagged"],
-    revids: navpop.diffData.oldRev.revid
-  };
-  getMwApi().get(params).then((data) => {
-    const {
-      pages
-    } = data.query;
-    const stable_revid = pages[0].flagged && pages[0].flagged.stable_revid || 0;
-    if (stable_revid === navpop.diffData.oldRev.revid) {
-      const action = () => {
-        const params2 = {
-          action: "review",
-          comment: tprintf("defaultpopupReviewedSummary", [navpop.diffData.oldRev.revid, navpop.diffData.newRev.revid]),
-          revid: navpop.diffData.newRev.revid
-        };
-        getMwApi().postWithToken("csrf", params2).done(() => {
-          navpop.ui.miscTools = navpop.ui.miscTools.filter((tool) => {
-            return tool.action !== action;
-          });
-        }).fail(() => {
-          void mw.notify(popupString("Could not marked this edit as patrolled"), {
-            tag: "popups",
-            type: "error"
-          });
-        });
-      };
-      navpop.ui.miscTools = [...navpop.ui.miscTools, {
-        label: popupString("mark patrolled"),
-        title: popupString("markpatrolledHint"),
-        action
-      }];
-    }
-  });
-};
-var doneDiff = (download) => {
-  if (!download.owner || !download.owner.diffData) {
-    return;
-  }
-  const navpop = download.owner;
-  completedNavpopTask(navpop);
-  let pages;
-  let revisions = [];
-  try {
-    ({
-      pages
-    } = getJsObj(download.data).query);
-    for (const page of pages) {
-      var _page$revisions4;
-      revisions = [...revisions, ...(_page$revisions4 = page.revisions) !== null && _page$revisions4 !== void 0 ? _page$revisions4 : []];
-    }
-    for (const revision of revisions) {
-      if (revision.revid === navpop.diffData.oldRev.revid) {
-        navpop.diffData.oldRev.revision = revision;
-      } else if (revision.revid === navpop.diffData.newRev.revid) {
-        navpop.diffData.newRev.revision = revision;
-      }
-    }
-  } catch {
-    errlog("Could not get diff");
-  }
-  insertDiff(navpop);
-};
-var rmBoringLines = (a, b, context) => {
-  if (context === void 0) {
-    context = 2;
-  }
-  const aa = [];
-  const aaa = [];
-  const bb = [];
-  const bbb = [];
-  let i;
-  let j;
-  for (i = 0; i < a.length; ++i) {
-    const row = a[i];
-    if (!isPairedRow(row) || !row.paired) {
-      aa[i] = 1;
-    } else if (countCrossings(b, a, i, true)) {
-      aa[i] = 1;
-      bb[row.row] = 1;
-    }
-  }
-  for (i = 0; i < b.length; ++i) {
-    if (bb[i] === 1) {
-      continue;
-    }
-    const brow = b[i];
-    if (!isPairedRow(brow) || !brow.paired) {
-      bb[i] = 1;
-    }
-  }
-  for (i = 0; i < b.length; ++i) {
-    if (bb[i] === 1) {
-      for (j = Math.max(0, i - context); j < Math.min(b.length, i + context); ++j) {
-        if (!bb[j]) {
-          bb[j] = 1;
-          const bRow = b[j];
-          if (isPairedRow(bRow)) {
-            aa[bRow.row] = 0.5;
-          }
-        }
-      }
-    }
-  }
-  for (i = 0; i < a.length; ++i) {
-    if (aa[i] === 1) {
-      for (j = Math.max(0, i - context); j < Math.min(a.length, i + context); ++j) {
-        if (!aa[j]) {
-          aa[j] = 1;
-          const aRow = a[j];
-          if (isPairedRow(aRow)) {
-            bb[aRow.row] = 0.5;
-          }
-        }
-      }
-    }
-  }
-  for (i = 0; i < bb.length; ++i) {
-    if (bb[i] > 0) {
-      const bRow = b[i];
-      if (isPairedRow(bRow)) {
-        bbb.push(bRow.text);
-      } else {
-        bbb.push(bRow);
-      }
-    }
-  }
-  for (i = 0; i < aa.length; ++i) {
-    if (aa[i] > 0) {
-      const aRow = a[i];
-      if (isPairedRow(aRow)) {
-        aaa.push(aRow.text);
-      } else {
-        aaa.push(aRow);
-      }
-    }
-  }
-  return {
-    a: aaa,
-    b: bbb
-  };
-};
-var stripOuterCommonLines = (a, b, context) => {
-  let i = 0;
-  while (i < a.length && i < b.length && a[i] === b[i]) {
-    ++i;
-  }
-  let j = a.length - 1;
-  let k = b.length - 1;
-  while (j >= 0 && k >= 0 && a[j] === b[k]) {
-    --j;
-    --k;
-  }
-  return {
-    a: a.slice(Math.max(0, i - 1 - context), Math.min(a.length + 1, j + context + 1)),
-    b: b.slice(Math.max(0, i - 1 - context), Math.min(b.length + 1, k + context + 1))
-  };
-};
-var insertDiff = (navpop) => {
-  const oldContent = getRevisionContent(navpop.diffData.oldRev.revision);
-  const newContent = getRevisionContent(navpop.diffData.newRev.revision);
-  if (oldContent === null || newContent === null) {
-    errlog("Could not get diff content");
-    return;
-  }
-  let oldlines = oldContent.split("\n");
-  let newlines = newContent.split("\n");
-  let inner = stripOuterCommonLines(oldlines, newlines, getValueOf("popupDiffContextLines"));
-  oldlines = inner.a;
-  newlines = inner.b;
-  let truncated = false;
-  getValueOf("popupDiffMaxLines");
-  if (oldlines.length > pg.option.popupDiffMaxLines || newlines.length > pg.option.popupDiffMaxLines) {
-    truncated = true;
-    inner = stripOuterCommonLines(oldlines.slice(0, pg.option.popupDiffMaxLines), newlines.slice(0, pg.option.popupDiffMaxLines), pg.option.popupDiffContextLines);
-    oldlines = inner.a;
-    newlines = inner.b;
-  }
-  const lineDiff = diff(oldlines, newlines);
-  const lines2 = rmBoringLines(lineDiff.o, lineDiff.n);
-  const oldlines2 = lines2.a;
-  const newlines2 = lines2.b;
-  const dates = getValueOf("popupDiffDates") ? diffDatesTable(navpop) : [];
-  const htmlChunks = shortenDiffString(diffString(oldlines2.join("\n"), newlines2.join("\n")), getValueOf("popupDiffContextCharacters")).map((chunk) => {
-    return chunk.split("\n").join("<br>");
-  });
-  navpop.ui.preview = [{
-    kind: "diff",
-    dates,
-    htmlChunks,
-    truncated,
-    truncatedText: popupString("Diff truncated for performance reasons")
-  }];
-};
-var diffDatesTable = (navpop) => {
-  return [diffDatesTableRow(navpop.diffData.newRev.revision, tprintf("New revision")), diffDatesTableRow(navpop.diffData.oldRev.revision, tprintf("Old revision"))];
-};
-var diffDatesTableRow = (revision, label) => {
-  let txt = "";
-  const lastModifiedDate = new Date(revision.timestamp);
-  txt = formattedDateTime(lastModifiedDate);
-  const revlink = generalLink({
-    url: `${mw.config.get("wgScript")}?oldid=${revision.revid}`,
-    text: label,
-    title: label
-  });
-  return {
-    label: revlink,
-    date: txt
-  };
-};
 //! src/Navigation_popups/modules/actions.ts
 var popupsDisabled = false;
 var tooltipContainers = /* @__PURE__ */ new Set();
@@ -8091,17 +5353,17 @@ var removeModifierKeyListener = (a) => {
   document.removeEventListener("keydown", listener, false);
   document.removeEventListener("keyup", listener, false);
 };
-var mouseOverWikiLink = function mouseOverWikiLink3(evt, popData) {
+var mouseOverWikiLink = function mouseOverWikiLink2(evt, popData) {
   const self = this;
   if (getValueOf("popupModifier")) {
     const action = getValueOf("popupModifierAction");
     const key = action === "disable" ? "keyup" : "keydown";
     self.modifierKeyListener = (event) => {
-      mouseOverWikiLink2(self, event, popData);
+      mouseOverWikiLink22(self, event, popData);
     };
     document.addEventListener(key, self.modifierKeyListener, false);
   }
-  return mouseOverWikiLink2(self, evt, popData);
+  return mouseOverWikiLink22(self, evt, popData);
 };
 var footnoteTarget = (a) => {
   const aTitle = Title.fromAnchor(a);
@@ -8150,7 +5412,7 @@ var isCorrectModifier = (_a, evt) => {
   const action = getValueOf("popupModifierAction");
   return action === "enable" && modifierPressed(evt) || action === "disable" && !modifierPressed(evt);
 };
-var mouseOverWikiLink2 = (a, evt, popData) => {
+var mouseOverWikiLink22 = (a, evt, popData) => {
   var _pg$timer$checkPopupP;
   if (!isCorrectModifier(a, evt)) {
     return;
@@ -8251,13 +5513,13 @@ var shouldShow = (a, option) => {
   return window[option] !== void 0;
 };
 var nonsimplePopupContent = (a, article) => {
-  let diff2;
+  let diff;
   let history;
   const params = parseParams(a.href);
   const oldid = params.oldid === void 0 ? null : params.oldid;
   if (shouldShow(a, "popupPreviewDiffs")) {
     ({
-      diff: diff2
+      diff
     } = params);
   }
   if (shouldShow(a, "popupPreviewHistory")) {
@@ -8267,8 +5529,8 @@ var nonsimplePopupContent = (a, article) => {
   const referenceElement = footnoteTarget(a);
   if (referenceElement) {
     footnotePreview(referenceElement, a.navpopup);
-  } else if (diff2) {
-    loadDiff(article, oldid, diff2, a.navpopup);
+  } else if (diff) {
+    loadDiff(article, oldid, diff, a.navpopup);
   } else if (history) {
     loadAPIPreview("history", article, a.navpopup);
   } else if (shouldShowNonSimple(a) && pg.re.contribs.test(a.href)) {
@@ -8396,44 +5658,22 @@ var insertPreviewNow = (download) => {
 };
 var insertArticlePreview = (download, art, navpop) => {
   if (download && typeof download.data === "string") {
+    const data = download.data;
     if (art.namespaceId() === pg.nsTemplateId && getValueOf("popupPreviewRawTemplates")) {
-      const htmlContent = `<span class="popup-template-source">${entify(download.data).split("\n").join("<br>")}</span>`;
+      const htmlContent = `<span class="popup-template-source">${entify(data).split("\n").join("<br>")}</span>`;
       navpop.ui.preview = [{
         kind: "html",
         htmlContent,
         hrBefore: true
       }];
     } else {
-      const p = prepPreviewmaker(download.data, art, navpop);
-      p.showPreview();
+      void withLazy(({
+        prepPreviewmaker
+      }) => {
+        prepPreviewmaker(data, art, navpop).showPreview();
+      });
     }
   }
-};
-var prepPreviewmaker = (data, article, navpop) => {
-  const d = anchorize(data, article.anchorString());
-  const urlBase = joinPath([pg.wiki.articlebase, article.urlString()]);
-  const p = new Previewmaker(d, urlBase, navpop);
-  return p;
-};
-var anchorize = (d, anch) => {
-  if (!anch) {
-    return d;
-  }
-  const anchRe = new RegExp(`(?:=+\\s*${literalizeRegex(anch).replace(/[ _]/g, "[_ ]")}\\s*=+|\\{\\{\\s*${getValueOf("popupAnchorRegexp")}\\s*(?:\\|[^|}]*)*?\\s*${literalizeRegex(anch)}\\s*(?:\\|[^}]*)?}})`);
-  const match = d.match(anchRe);
-  if (match && match.length > 0 && match[0]) {
-    return d.slice(Math.max(0, d.indexOf(match[0])));
-  }
-  const lines = d.split("\n");
-  for (let i = 0; i < lines.length; ++i) {
-    const line = lines[i];
-    const cleaned = line.replace(/\[{2}([^\]|]*?\|)?(.*?)]{2}/g, "$2").replace(/'''([^'])/g, "$1").replace(/''([^'])/g, "$1");
-    lines[i] = cleaned;
-    if (anchRe.test(cleaned)) {
-      return d.split("\n").slice(i).join("\n").replace(/^[^=]*/, "");
-    }
-  }
-  return d;
 };
 var killPopup = function killPopup2() {
   removeModifierKeyListener(this);
@@ -8552,400 +5792,89 @@ var removeDelegatedTooltips = () => {
   container.removeEventListener("mousedown", mousedown);
   delegatedListeners = null;
 };
-//! src/Navigation_popups/modules/init.ts
-var setSiteInfo = () => {
-  pg.wiki.hostname = location.hostname;
-  pg.wiki.qiuwen = /\.qiuwenbaike\.cn|\.qiuwen\.wiki/.test(pg.wiki.hostname);
-  pg.wiki.commons = "www.qiuwenbaike.cn";
-  pg.wiki.lang = mw.config.get("wgContentLanguage");
-  const port = location.port ? `:${location.port}` : "";
-  pg.wiki.sitebase = pg.wiki.hostname + port;
-};
-var setUserInfo = () => {
-  const params = {
-    action: "query",
-    list: "users",
-    ususers: mw.config.get("wgUserName"),
-    usprop: "rights"
-  };
-  pg.user.canReview = false;
-  if (getValueOf("popupReview")) {
-    getMwApi().get(params).done((data) => {
-      const {
-        rights
-      } = data.query.users[0];
-      pg.user.canReview = rights.includes("review");
-    });
+//! src/Navigation_popups/modules/mouseout.ts
+var fuzzyCursorOffMenus = (_x, _y, _fuzz, parent) => {
+  if (!parent) {
+    return null;
   }
-};
-var fetchSpecialPageNames = () => {
-  const params = {
-    action: "query",
-    format: "json",
-    formatversion: "2",
-    meta: "siteinfo",
-    siprop: "specialpagealiases",
-    uselang: "content",
-    // cache for an hour
-    smaxage: 3600,
-    maxage: 3600
-  };
-  return getMwApi().get(params).then((data) => {
-    pg.wiki.specialpagealiases = data.query.specialpagealiases;
-  });
-};
-var setTitleBase = () => {
-  const protocol = window.popupLocalDebug ? "http:" : location.protocol;
-  pg.wiki.articlePath = mw.config.get("wgArticlePath").replace(/\/\$1/, "");
-  pg.wiki.botInterfacePath = mw.config.get("wgScript");
-  pg.wiki.APIPath = `${mw.config.get("wgScriptPath")}/api.php`;
-  const titletail = `${pg.wiki.botInterfacePath}?title=`;
-  pg.wiki.titlebase = `${protocol}//${pg.wiki.sitebase}${titletail}`;
-  pg.wiki.wikibase = `${protocol}//${pg.wiki.sitebase}${pg.wiki.botInterfacePath}`;
-  pg.wiki.apiwikibase = `${protocol}//${pg.wiki.sitebase}${pg.wiki.APIPath}`;
-  pg.wiki.articlebase = `${protocol}//${pg.wiki.sitebase}${pg.wiki.articlePath}`;
-  pg.wiki.commonsbase = `${protocol}//${pg.wiki.commons}${pg.wiki.botInterfacePath}`;
-  pg.wiki.apicommonsbase = `${protocol}//${pg.wiki.commons}${pg.wiki.APIPath}`;
-  pg.re.basenames = new RegExp(`^(${map(literalizeRegex, [pg.wiki.titlebase, pg.wiki.articlebase]).join("|")})`);
-};
-var setMainRegex = () => {
-  const reStart = "[^:]*://";
-  let preTitles = `${literalizeRegex(mw.config.get("wgScriptPath"))}/(?:index[.]php|wiki[.]phtml)[?]title=`;
-  preTitles += `|${literalizeRegex(`${pg.wiki.articlePath}/`)}`;
-  const reEnd = `(${preTitles})([^&?#]*)[^#]*(?:#(.+))?`;
-  pg.re.main = new RegExp(reStart + literalizeRegex(pg.wiki.sitebase) + reEnd);
-};
-var buildSpecialPageGroup = (specialPageObj) => {
-  const variants = [];
-  variants.push(mw.util.escapeRegExp(specialPageObj.realname), mw.util.escapeRegExp(encodeURI(specialPageObj.realname)));
-  for (const alias of specialPageObj.aliases) {
-    variants.push(mw.util.escapeRegExp(alias), mw.util.escapeRegExp(encodeURI(alias)));
-  }
-  return variants.join("|");
-};
-var setRegexps = () => {
-  setMainRegex();
-  const sp = nsRe(pg.nsSpecialId);
-  pg.re.urlNoPopup = new RegExp(`((title=|/)${sp}(?:%3A|:)|section=[0-9]|^#$)`);
-  for (const specialpage of pg.wiki.specialpagealiases) {
-    switch (specialpage.realname) {
-      case "Contributions":
-        pg.re.contribs = new RegExp(`(title=|/)${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})(&target=|/|/${nsRe(pg.nsUserId)}:)(.*)`, "i");
-        break;
-      case "Diff":
-        pg.re.specialdiff = new RegExp(`/${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})/([^?#]*)`, "i");
-        break;
-      case "Emailuser":
-        pg.re.email = new RegExp(`(title=|/)${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})(&target=|/|/(?:${nsRe(pg.nsUserId)}:)?)(.*)`, "i");
-        break;
-      case "Whatlinkshere":
-        pg.re.backlinks = new RegExp(`(title=|/)${sp}(?:%3A|:)(?:${buildSpecialPageGroup(specialpage)})(&target=|/)([^&]*)`, "i");
-        break;
+  const menus = parent.querySelectorAll(".popup-menu");
+  for (const menu of menus) {
+    if (menu.offsetWidth > 0) {
+      return false;
     }
   }
-  const im = nsReImage();
-  pg.re.image = new RegExp(`(^|\\[\\[)${im}: *([^|\\]]*[^|\\] ])${String.raw`([^0-9\]]*([0-9]+) *px)?|(?:\n *[|]?|[|]) *`}(${getValueOf("popupImageVarsRegexp")}) *= *(?:\\[\\[ *)?(?:${im}:)?${String.raw`([^|]*?)(?:\]\])? *[|]? *\n`}`, "img");
-  pg.re.imageBracketCount = 6;
-  pg.re.category = new RegExp(`\\[\\[${nsRe(pg.nsCategoryId)}: *([^|\\]]*[^|\\] ]) *`, "i");
-  pg.re.categoryBracketCount = 1;
-  pg.re.ipUser = /^(?::(?::|(?::[\dA-Fa-f]{1,4}){1,7})|[\dA-Fa-f]{1,4}(?::[\dA-Fa-f]{1,4}){0,6}::|[\dA-Fa-f]{1,4}(?::[\dA-Fa-f]{1,4}){7})|(((25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]\d|\d))$/;
-  pg.re.stub = new RegExp(getValueOf("popupStubRegexp"), "im");
-  pg.re.disambig = new RegExp(getValueOf("popupDabRegexp"), "im");
-  pg.re.oldid = /[&?]oldid=([^&]*)/;
-  pg.re.diff = /[&?]diff=([^&]*)/;
+  return true;
 };
-var setupCache = () => {
-  pg.cache.pages = [];
-};
-var setMisc = () => {
-  pg.current.link = null;
-  pg.current.links = [];
-  pg.current.linksHash = {};
-  setupCache();
-  pg.timer.checkPopupPosition = null;
-  pg.counter.loop = 0;
-  pg.idNumber = 0;
-  pg.misc.decodeExtras = [
-    {
-      from: "%2C",
-      to: ","
-    },
-    {
-      from: "_",
-      to: " "
-    },
-    {
-      from: "%24",
-      to: "$"
-    },
-    {
-      from: "%26",
-      to: "&"
-    }
-    // no ,
-  ];
-};
-var getMwApi = () => {
-  if (!pg.api.client) {
-    pg.api.userAgent = "Navigation popups/1.0";
-    pg.api.client = api;
+var checkPopupPosition = () => {
+  if (pg.current.link && pg.current.link.navpopup) {
+    pg.current.link.navpopup.limitHorizontalPosition();
   }
-  return pg.api.client;
 };
-var setupPopupsCompleted = false;
-var setupPopups = function setupPopups2(callback) {
-  if (setupPopupsCompleted) {
-    if (typeof callback === "function") {
-      callback();
-    }
+var mouseOutWikiLink = function mouseOutWikiLink2() {
+  const self = this;
+  removeModifierKeyListener(self);
+  if (self.navpopup === null || self.navpopup === void 0) {
     return;
   }
-  fetchSpecialPageNames().then(() => {
-    setupDebugging();
-    setSiteInfo();
-    setTitleBase();
-    setOptions();
-    setUserInfo();
-    setNamespaces();
-    setInterwiki();
-    setRegexps();
-    setRedirs();
-    setMisc();
-    setupLivePreview();
-    setupTooltips();
-    log("In setupPopups(), just called setupTooltips()");
-    Navpopup.tracker.enable();
-    setupPopupsCompleted = true;
-    if (typeof callback === "function") {
-      callback();
+  if (!self.navpopup.isVisible()) {
+    self.navpopup.banish();
+    return;
+  }
+  restoreTitle(self);
+  Navpopup.tracker.addHook(posCheckerHook(self.navpopup));
+};
+var posCheckerHook = (navpop) => {
+  return () => {
+    if (!navpop.isVisible()) {
+      return true;
     }
-  });
-};
-//! src/Navigation_popups/modules/autoedit.ts
-var substitute = (data, cmdBody) => {
-  var _cmdBody$from, _cmdBody$to;
-  const fromRe = new RegExp((_cmdBody$from = cmdBody.from) !== null && _cmdBody$from !== void 0 ? _cmdBody$from : "", cmdBody.flags);
-  return data.replace(fromRe, (_cmdBody$to = cmdBody.to) !== null && _cmdBody$to !== void 0 ? _cmdBody$to : "");
-};
-var execCmds = (data, cmdList) => {
-  for (const element of cmdList) {
-    data = element.action(data, element);
-  }
-  return data;
-};
-var parseCmd = function parseCmd2(str) {
-  if (str.length === 0) {
-    return [];
-  }
-  let p = false;
-  switch (str.charAt(0)) {
-    case "s":
-      p = parseSubstitute(str);
-      break;
-    default:
-      return false;
-  }
-  if (p) {
-    return [p, parseCmd2(p.remainder)];
-  }
-  return false;
-};
-var unEscape = (str, sep) => {
-  return str.split("\\\\").join("\\").split(`\\${sep}`).join(sep).split(String.raw`\n`).join("\n");
-};
-var parseSubstitute = (str) => {
-  let from;
-  let to;
-  let flags;
-  let tmp;
-  if (str.length < 4) {
-    return false;
-  }
-  const sep = str.charAt(1);
-  str = str.slice(2);
-  tmp = skipOver(str, sep);
-  if (tmp) {
-    from = tmp.segment;
-    str = tmp.remainder;
-  } else {
-    return false;
-  }
-  tmp = skipOver(str, sep);
-  if (tmp) {
-    to = tmp.segment;
-    str = tmp.remainder;
-  } else {
-    return false;
-  }
-  flags = "";
-  if (str.length > 0) {
-    tmp = skipOver(str, ";") || skipToEnd(str);
-    if (tmp) {
-      flags = tmp.segment;
-      str = tmp.remainder;
-    }
-  }
-  return {
-    action: substitute,
-    from,
-    to,
-    flags,
-    remainder: str
-  };
-};
-var skipOver = (str, sep) => {
-  const endSegment = findNext(str, sep);
-  if (endSegment < 0) {
-    return false;
-  }
-  const segment = unEscape(str.slice(0, Math.max(0, endSegment)), sep);
-  return {
-    segment,
-    remainder: str.slice(Math.max(0, endSegment + 1))
-  };
-};
-var skipToEnd = (str) => {
-  return {
-    segment: str,
-    remainder: ""
-  };
-};
-var findNext = (str, ch) => {
-  for (let i = 0; i < str.length; ++i) {
-    if (str.charAt(i) === "\\") {
-      i += 2;
-    }
-    if (str.charAt(i) === ch) {
-      return i;
-    }
-  }
-  return -1;
-};
-var setCheckbox = (param, box) => {
-  const val = mw.util.getParamValue(param);
-  if (val) {
-    switch (val) {
-      case "1":
-      case "yes":
-      case "true":
-        box.checked = true;
-        break;
-      case "0":
-      case "no":
-      case "false":
-        box.checked = false;
-    }
-  }
-};
-var autoEditAlreadyRan = false;
-var autoEdit = function autoEdit2() {
-  setupPopups(() => {
-    if (mw.util.getParamValue("autoimpl") !== popupString("autoedit_version")) {
+    if (Navpopup.tracker.dirty) {
       return false;
     }
-    if (mw.util.getParamValue("autowatchlist") && mw.util.getParamValue("actoken") === autoClickToken()) {
-      var _mw$util$getParamValu, _mw$util$getParamValu2;
-      pg.fn.modifyWatchlist((_mw$util$getParamValu = mw.util.getParamValue("title")) !== null && _mw$util$getParamValu !== void 0 ? _mw$util$getParamValu : "", (_mw$util$getParamValu2 = mw.util.getParamValue("action")) !== null && _mw$util$getParamValu2 !== void 0 ? _mw$util$getParamValu2 : "");
+    const {
+      x
+    } = Navpopup.tracker;
+    const {
+      y
+    } = Navpopup.tracker;
+    const mouseOverNavpop = navpop.isWithin(x, y, navpop.fuzz) || !fuzzyCursorOffMenus(x, y, navpop.fuzz, navpop.mainDiv);
+    let t = getValueOf("popupHideDelay");
+    if (t) {
+      t *= 1e3;
     }
-    if (!document.editform) {
-      return false;
-    }
-    if (autoEditAlreadyRan) {
-      return false;
-    }
-    autoEditAlreadyRan = true;
-    const cmdString = mw.util.getParamValue("autoedit");
-    if (cmdString) {
-      try {
-        const editbox = document.editform.wpTextbox1;
-        const cmdList = parseCmd(cmdString);
-        const input = editbox.value;
-        const output = execCmds(input, cmdList);
-        editbox.value = output;
-      } catch {
-        return false;
+    if (!t) {
+      if (!mouseOverNavpop) {
+        if (navpop.parentAnchor) {
+          restoreTitle(navpop.parentAnchor);
+        }
+        navpop.banish();
+        return true;
       }
+      return false;
     }
-    setCheckbox("autominor", document.editform.wpMinoredit);
-    setCheckbox("autowatch", document.editform.wpWatchthis);
-    const rvid = mw.util.getParamValue("autorv");
-    if (rvid) {
-      const url = `${pg.wiki.apiwikibase}?action=query&format=json&formatversion=2&prop=revisions&revids=${rvid}`;
-      startDownload(url, null, autoEdit22);
-    } else {
-      autoEdit22();
+    const d = Date.now();
+    if (!navpop.mouseLeavingTime) {
+      navpop.mouseLeavingTime = d;
+      return false;
+    }
+    if (mouseOverNavpop) {
+      navpop.mouseLeavingTime = null;
+      return false;
+    }
+    if (d - navpop.mouseLeavingTime > t) {
+      navpop.mouseLeavingTime = null;
+      navpop.banish();
+      return true;
     }
     return false;
-  });
+  };
 };
-var autoEdit22 = (d) => {
-  var _mw$util$getParamValu3;
-  let summary = (_mw$util$getParamValu3 = mw.util.getParamValue("autosummary")) !== null && _mw$util$getParamValu3 !== void 0 ? _mw$util$getParamValu3 : "";
-  let summaryprompt = Boolean(mw.util.getParamValue("autosummaryprompt"));
-  let summarynotice = "";
-  if (d !== null && d !== void 0 && d.data && mw.util.getParamValue("autorv")) {
-    const s = getRvSummary(summary, d.data);
-    if (s === false) {
-      summaryprompt = true;
-      summarynotice = popupString("Failed to get revision information, please edit manually.\n\n");
-      summary = simplePrintf(summary, [mw.util.getParamValue("autorv"), "(unknown)", "(unknown)"]);
-    } else {
-      summary = s;
-    }
-  }
-  if (summaryprompt) {
-    const txt = summarynotice + popupString("Enter a non-empty edit summary or press cancel to abort");
-    const response = prompt(txt, summary);
-    if (response) {
-      summary = response;
-    } else {
-      return;
-    }
-  }
-  if (summary) {
-    document.editform.wpSummary.value = summary;
-  }
-  setTimeout(autoEdit3, 100);
-};
-var autoClickToken = () => {
-  return mw.user.sessionId();
-};
-var autoEdit3 = () => {
-  if (mw.util.getParamValue("actoken") !== autoClickToken()) {
-    return;
-  }
-  const btn = mw.util.getParamValue("autoclick");
-  if (btn) {
-    if (document.editform && document.editform[btn]) {
-      const button = document.editform[btn];
-      const msg = tprintf("The %s button has been automatically clicked. Please wait for the next page to load.", [button.value]);
-      bannerMessage(msg);
-      document.title = `(${document.title})`;
-      button.click();
-    } else {
-      void mw.notify(tprintf("Could not find button %s. Please check the settings in your javascript file.", [btn]), {
-        tag: "popups",
-        type: "error"
-      });
-    }
-  }
-};
-var bannerMessage = (s) => {
-  const headings = document.querySelectorAll("h1");
-  if (headings) {
-    const div = document.createElement("div");
-    div.innerHTML = `<font size=+1><b>${pg.escapeQuotesHTML(s)}</b></font>`;
-    headings[0].parentNode.insertBefore(div, headings[0]);
-  }
-};
-var getRvSummary = (template, json) => {
-  try {
-    const o = getJsObj(json);
-    const [edit] = anyChild(o.query.pages).revisions;
-    const timestamp = edit.timestamp.split(/[A-Z]/g).join(" ").replace(/^ *| *$/g, "");
-    return simplePrintf(template, [edit.revid, timestamp, edit.userhidden ? "(hidden)" : edit.user]);
-  } catch {
-    return false;
+var runStopPopupTimer = (navpop) => {
+  if (!navpop.stopPopupTimer) {
+    navpop.stopPopupTimer = setInterval(posCheckerHook(navpop), 500);
+    navpop.addHook(() => {
+      clearInterval(navpop.stopPopupTimer);
+    }, "hide", "before");
   }
 };
 //! src/Navigation_popups/modules/run.ts
@@ -8954,10 +5883,17 @@ var popups = () => {
     return;
   }
   window.pg = pg;
+  const start = () => {
+    setupPopups(() => {
+      if (mw.util.getParamValue("autoimpl") === popupString("autoedit_version")) {
+        autoEdit();
+      }
+    });
+  };
   if (document.readyState === "complete") {
-    autoEdit();
+    start();
   } else {
-    $(window).on("load", autoEdit);
+    $(window).on("load", start);
   }
   (() => {
     let once = true;
@@ -8989,6 +5925,54 @@ var popups = () => {
       dynamicContentHandler($overlay.find(".mw-echo-state"));
     });
   })();
+};
+//! src/Navigation_popups/modules/revisionContent.ts
+var mainSlotOf = (revision) => {
+  var _revision$slots;
+  return revision === null || revision === void 0 || (_revision$slots = revision.slots) === null || _revision$slots === void 0 ? void 0 : _revision$slots["main"];
+};
+var getRevisionContent = (revision) => {
+  var _mainSlotOf$content, _mainSlotOf;
+  const content = (_mainSlotOf$content = (_mainSlotOf = mainSlotOf(revision)) === null || _mainSlotOf === void 0 ? void 0 : _mainSlotOf.content) !== null && _mainSlotOf$content !== void 0 ? _mainSlotOf$content : revision === null || revision === void 0 ? void 0 : revision.content;
+  return typeof content === "string" ? content : null;
+};
+var getRevisionContentModel = (revision) => {
+  var _mainSlotOf$contentmo, _mainSlotOf2;
+  const contentmodel = (_mainSlotOf$contentmo = (_mainSlotOf2 = mainSlotOf(revision)) === null || _mainSlotOf2 === void 0 ? void 0 : _mainSlotOf2.contentmodel) !== null && _mainSlotOf$contentmo !== void 0 ? _mainSlotOf$contentmo : revision === null || revision === void 0 ? void 0 : revision.contentmodel;
+  return typeof contentmodel === "string" ? contentmodel : null;
+};
+//! src/Navigation_popups/modules/runtime.ts
+var runtime = {
+  pg,
+  Title,
+  anyChild,
+  autoClickToken,
+  entify,
+  getJsObj,
+  isRegExp,
+  isString,
+  joinPath,
+  literalizeRegex,
+  simplePrintf,
+  getValueOf,
+  popupString,
+  tprintf,
+  completedNavpopTask,
+  insertPreview,
+  mouseOverWikiLink2: mouseOverWikiLink22,
+  newNavpopup,
+  pendingNavpopTask,
+  setupTooltips,
+  generalLink,
+  getMwApi,
+  getPageWithCaching,
+  getPageInfo,
+  getPopupStateById,
+  getRevisionContent,
+  getRevisionContentModel,
+  startDownload,
+  runStopPopupTimer,
+  PopupPreview: PopupPreview_default2
 };
 //! src/Navigation_popups/Navigation_popups.ts
 $(popups);

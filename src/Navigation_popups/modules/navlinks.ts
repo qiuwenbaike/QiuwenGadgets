@@ -15,10 +15,9 @@ import {
 	wikiLink,
 } from './links';
 import {Title, isInStrippableNamespace, safeDecodeURI} from './titles';
-import {decodeEntities, entify} from './tools';
+import {autoClickToken, decodeEntities, entify} from './tools';
 import {popupString, tprintf} from './strings';
 import type {WikiParams} from './types';
-import {autoClickToken} from './autoedit';
 import {getValueOf} from './options';
 import {pg} from './pg';
 
@@ -501,7 +500,6 @@ class navlinkTag {
 				)}&actoken=${autoClickToken()}`;
 				break;
 			case 'history':
-			case 'historyfeed':
 			case 'unprotect':
 			case 'protect':
 				this.print = wikiLink;
@@ -524,13 +522,8 @@ class navlinkTag {
 				break;
 			case 'view':
 			case 'purge':
-			case 'render':
 				this.print = wikiLink;
 				this.action = this.id;
-				break;
-			case 'raw':
-				this.print = wikiLink;
-				this.action = 'raw';
 				break;
 			case 'new':
 				this.print = wikiLink;
@@ -605,10 +598,6 @@ class navlinkTag {
 			case 'revert':
 				this.print = wikiLink;
 				this.action = 'revert';
-				break;
-			case 'nullEdit':
-				this.print = wikiLink;
-				this.action = 'nullEdit';
 				break;
 			case 'diffCur':
 				this.print = titledDiffLink;

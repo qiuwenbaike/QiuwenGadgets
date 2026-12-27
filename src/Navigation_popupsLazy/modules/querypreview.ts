@@ -1,24 +1,28 @@
 // API 预览（原 querypreview.js）：生成结构化 PreviewBlock 供 Vue 渲染页历史、贡献、用户信息等。
-import {
-	type HistoryRow,
-	type PopupLinkModel,
-	type PreviewBlock,
-	type UserInfoEntry,
+import type {HistoryRow, PopupLinkModel, PreviewBlock, UserInfoEntry} from '../../Navigation_popups/modules/popupState';
+import {Previewmaker, prepPreviewmaker} from './previewmaker';
+import type {Dow} from '../../Navigation_popups/modules/types';
+import type {Navpopup} from '../../Navigation_popups/modules/navpopup';
+import type {Title} from '../../Navigation_popups/modules/titles';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {
+	anyChild,
+	completedNavpopTask,
+	getJsObj,
+	getMwApi,
+	getPageInfo,
+	getPageWithCaching,
 	getPopupStateById,
-} from './popupState';
-import {anyChild, getJsObj, map, zeroFill} from './tools';
-import {completedNavpopTask, insertPreview, pendingNavpopTask, prepPreviewmaker} from './actions';
-import {getRevisionContent, getRevisionContentModel} from './revisionContent';
-import {popupString, tprintf} from './strings';
-import type {Dow} from './types';
-import type {Navpopup} from './navpopup';
-import {Previewmaker} from './previewmaker';
-import {Title} from './titles';
-import {getMwApi} from './init';
-import {getPageInfo} from './pageinfo';
-import {getPageWithCaching} from './getpage';
-import {getValueOf} from './options';
-import {pg} from './pg';
+	getRevisionContent,
+	getRevisionContentModel,
+	getValueOf,
+	insertPreview,
+	pendingNavpopTask,
+	pg,
+	popupString,
+	tprintf,
+} = runtime;
 
 // loadAPIPreview / showAPIPreview 支持的查询类型
 type QueryPreviewType =
@@ -75,7 +79,7 @@ interface ApiUserInfoQuery {
 type PreviewGenerator = (article: Title, download: Dow, navpop: Navpopup) => PreviewBlock[] | undefined;
 
 const loadAPIPreview = (queryType: QueryPreviewType, article: Title, navpop: Navpopup) => {
-	const art = new Title(article).urlString();
+	const art = new runtime.Title(article).urlString();
 	let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
 	let blocksGenerator: PreviewGenerator = () => {
 		void mw.notify('invalid html generator', {tag: 'popups', type: 'error'});
@@ -92,7 +96,7 @@ const loadAPIPreview = (queryType: QueryPreviewType, article: Title, navpop: Nav
 			blocksGenerator = APIcategoryPreviewHTML;
 			break;
 		case 'userinfo': {
-			const username = new Title(article).userName();
+			const username = new runtime.Title(article).userName();
 			// userName() 为 null 时与原版隐式转 "null" 一样不构成有效用户链接，回退空串
 			usernameart = encodeURIComponent(username?.toString() ?? '');
 			url += pg.re.ipUser.test(username?.toString() ?? '')
@@ -102,7 +106,7 @@ const loadAPIPreview = (queryType: QueryPreviewType, article: Title, navpop: Nav
 			break;
 		}
 		case 'contribs':
-			usernameart = encodeURIComponent(new Title(article).userName()?.toString() ?? '');
+			usernameart = encodeURIComponent(new runtime.Title(article).userName()?.toString() ?? '');
 			url += `list=usercontribs&ucuser=${usernameart}&uclimit=${getValueOf('popupContribsPreviewLimit')}`;
 			blocksGenerator = APIcontribsPreviewHTML;
 			break;
@@ -155,7 +159,7 @@ const linkList = (list: string[]): PopupLinkModel[] => {
 	return sorted.map((element) => {
 		return {
 			label: element.split(' ').join('\u00a0'),
-			href: pg.wiki.titlebase + new Title(element).urlString(),
+			href: pg.wiki.titlebase + new runtime.Title(element).urlString(),
 		};
 	});
 };
@@ -220,19 +224,19 @@ const editPreviewTable = (article: Title, h: ApiRevision[], reallyContribs?: boo
 	for (const [i, element] of h.entries()) {
 		if (reallyContribs) {
 			page = element.title;
-			curart = new Title(page);
+			curart = new runtime.Title(page);
 		}
 		const minor = Boolean(element.minor);
 		const editDate = new Date(element.timestamp);
-		const thisDay = formattedDate(editDate);
-		const thisTime = formattedTime(editDate);
+		const thisDay = formatDateTime(editDate, 'date');
+		const thisTime = formatDateTime(editDate, 'time');
 		if (thisDay !== day) {
 			day = thisDay;
 			rows.push({type: 'day', label: thisDay});
 		}
 		let col1: PopupLinkModel[];
 		if (reallyContribs) {
-			const revTitle = new Title(element.title);
+			const revTitle = new runtime.Title(element.title);
 			col1 = [
 				makeLink(
 					popupString('diff'),
@@ -244,17 +248,17 @@ const editPreviewTable = (article: Title, h: ApiRevision[], reallyContribs?: boo
 			col1 = [
 				makeLink(
 					popupString('cur'),
-					`${pg.wiki.titlebase}${new Title(curart).urlString()}&diff=${String(firstRevid)}&oldid=${element.revid}`
+					`${pg.wiki.titlebase}${new runtime.Title(curart).urlString()}&diff=${String(firstRevid)}&oldid=${element.revid}`
 				),
 				makeLink(
 					popupString('last'),
-					`${pg.wiki.titlebase}${new Title(curart).urlString()}&diff=prev&oldid=${element.revid}`
+					`${pg.wiki.titlebase}${new runtime.Title(curart).urlString()}&diff=prev&oldid=${element.revid}`
 				),
 			];
 		}
 		const timeLink = makeLink(
 			thisTime,
-			`${pg.wiki.titlebase}${new Title(curart).urlString()}&oldid=${element.revid}`
+			`${pg.wiki.titlebase}${new runtime.Title(curart).urlString()}&oldid=${element.revid}`
 		);
 		let editorLink: PopupLinkModel;
 		if (reallyContribs) {
@@ -266,21 +270,21 @@ const editPreviewTable = (article: Title, h: ApiRevision[], reallyContribs?: boo
 			} else if (pg.re.ipUser.test(user ?? '')) {
 				editorLink = makeLink(
 					user ?? '',
-					`${pg.wiki.titlebase + mw.config.get('wgFormattedNamespaces')[pg.nsSpecialId!]}:Contributions&target=${new Title(
+					`${pg.wiki.titlebase + mw.config.get('wgFormattedNamespaces')[pg.nsSpecialId!]}:Contributions&target=${new runtime.Title(
 						user
 					).urlString()}`
 				);
 			} else {
 				editorLink = makeLink(
 					user ?? '',
-					`${pg.wiki.titlebase + mw.config.get('wgFormattedNamespaces')[pg.nsUserId!]}:${new Title(user).urlString()}`
+					`${pg.wiki.titlebase + mw.config.get('wgFormattedNamespaces')[pg.nsUserId!]}:${new runtime.Title(user).urlString()}`
 				);
 			}
 		}
 		let htmlComment = '';
 		const c = element.comment || element.content;
 		if (c) {
-			htmlComment = new Previewmaker(c, new Title(curart).toUrl()).editSummaryPreview();
+			htmlComment = new Previewmaker(c, new runtime.Title(curart).toUrl()).editSummaryPreview();
 		} else if (element.commenthidden) {
 			htmlComment = pg.escapeQuotesHTML(popupString('revdel'));
 		}
@@ -297,62 +301,50 @@ const editPreviewTable = (article: Title, h: ApiRevision[], reallyContribs?: boo
 	}
 	return rows;
 };
-const adjustDate = (d: Date, offset: number) => {
-	// offset is in minutes
-	const o = offset * 60 * 1000;
-	return new Date(+d + o);
+const adjustDate = (date: Date, offset: number): Date => new Date(+date + offset * 60 * 1000);
+const convertTimeZone = (date: Date, timeZone: string): Date => new Date(date.toLocaleString('en-US', {timeZone}));
+const pad2 = (value: number): string => String(value).padStart(2, '0');
+const formatIso = (date: Date, utc: boolean): [string, string] => {
+	const year = utc ? date.getUTCFullYear() : date.getFullYear();
+	const month = (utc ? date.getUTCMonth() : date.getMonth()) + 1;
+	const day = utc ? date.getUTCDate() : date.getDate();
+	const hours = utc ? date.getUTCHours() : date.getHours();
+	const minutes = utc ? date.getUTCMinutes() : date.getMinutes();
+	const seconds = utc ? date.getUTCSeconds() : date.getSeconds();
+	return [`${year}-${pad2(month)}-${pad2(day)}`, `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`];
 };
-const convertTimeZone = (date: Date, timeZone: string) => {
-	return new Date(date.toLocaleString('en-US', {timeZone}));
-};
-const formattedDateTime = (date: Date) => {
-	// fallback for IE11 and unknown timezones
-	if (useTimeOffset()) {
-		return `${formattedDate(date)} ${formattedTime(date)}`;
+const formatDateTime = (date: Date, part: 'date' | 'time' | 'datetime'): string => {
+	const offsetMode = useTimeOffset();
+	let iso: [string, string] | undefined;
+	if (offsetMode) {
+		iso = formatIso(adjustDate(date, getTimeOffset()), true);
+	} else if (getMWDateFormat() === 'ISO 8601') {
+		iso = formatIso(convertTimeZone(date, getTimeZone()), false);
 	}
-	if (getMWDateFormat() === 'ISO 8601') {
-		const d2 = convertTimeZone(date, getTimeZone());
-		return `${map(zeroFill, [d2.getFullYear(), d2.getMonth() + 1, d2.getDate()]).join('-')}T${map(zeroFill, [
-			d2.getHours(),
-			d2.getMinutes(),
-			d2.getSeconds(),
-		]).join(':')}`;
+	if (iso) {
+		if (part === 'date') {
+			return iso[0];
+		}
+		if (part === 'time') {
+			return iso[1];
+		}
+		return `${iso[0]}${offsetMode ? ' ' : 'T'}${iso[1]}`;
 	}
-	const options = getValueOf('popupDateTimeFormatterOptions');
+	const optionKey = {
+		date: 'popupDateFormatterOptions',
+		time: 'popupTimeFormatterOptions',
+		datetime: 'popupDateTimeFormatterOptions',
+	}[part];
+	const options = getValueOf(optionKey);
 	options.timeZone = getTimeZone();
-	return date.toLocaleString(getLocales(), options);
-};
-const formattedDate = (date: Date) => {
-	let d2: Date;
-	// fallback for IE11 and unknown timezones
-	if (useTimeOffset()) {
-		// we adjust the UTC time, so we print the adjusted UTC, but not really UTC values
-		d2 = adjustDate(date, getTimeOffset());
-		return map(zeroFill, [d2.getUTCFullYear(), d2.getUTCMonth() + 1, d2.getUTCDate()]).join('-');
+	const locales = getLocales();
+	if (part === 'date') {
+		return date.toLocaleDateString(locales, options);
 	}
-	if (getMWDateFormat() === 'ISO 8601') {
-		d2 = convertTimeZone(date, getTimeZone());
-		return map(zeroFill, [d2.getFullYear(), d2.getMonth() + 1, d2.getDate()]).join('-');
+	if (part === 'time') {
+		return date.toLocaleTimeString(locales, options);
 	}
-	const options = getValueOf('popupDateFormatterOptions');
-	options.timeZone = getTimeZone();
-	return date.toLocaleDateString(getLocales(), options);
-};
-const formattedTime = (date: Date) => {
-	let d2: Date;
-	// fallback for IE11 and unknown timezones
-	if (useTimeOffset()) {
-		// we adjust the UTC time, so we print the adjusted UTC, but not really UTC values
-		d2 = adjustDate(date, getTimeOffset());
-		return map(zeroFill, [d2.getUTCHours(), d2.getUTCMinutes(), d2.getUTCSeconds()]).join(':');
-	}
-	if (getMWDateFormat() === 'ISO 8601') {
-		d2 = convertTimeZone(date, getTimeZone());
-		return map(zeroFill, [d2.getHours(), d2.getMinutes(), d2.getSeconds()]).join(':');
-	}
-	const options = getValueOf('popupTimeFormatterOptions');
-	options.timeZone = getTimeZone();
-	return date.toLocaleTimeString(getLocales(), options);
+	return date.toLocaleString(locales, options);
 };
 const fetchUserGroupNames = (userinfoResponse: string) => {
 	const queryObj = getJsObj(userinfoResponse).query;
@@ -437,7 +429,7 @@ const APIbacklinksPreviewHTML = (_article: Title, download: Dow): PreviewBlock[]
 		}
 		const links: PopupLinkModel[] = [];
 		for (const element of list) {
-			const t = new Title(element.title);
+			const t = new runtime.Title(element.title);
 			links.push({label: t.toString(), href: `${pg.wiki.titlebase}${t.urlString()}`});
 		}
 		if (jsObj.continue && jsObj.continue.blcontinue) {
@@ -496,7 +488,7 @@ const APIimagepagePreviewHTML = (article: Title, download: Dow, navpop: Navpopup
 			}
 		}
 		if (page && page.imagerepository === 'shared') {
-			const art = new Title(article);
+			const art = new runtime.Title(article);
 			const encart = encodeURIComponent(`File:${art.stripNamespace()}`);
 			const shared_url =
 				`${pg.wiki.apicommonsbase}?format=json&formatversion=2` +
@@ -638,12 +630,14 @@ const APIuserInfoPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] 
 		}
 		if (user.registration) {
 			pushEntry(
-				(user.editcount ?? '0') + popupString(' edits since: ') + formattedDate(new Date(user.registration))
+				(user.editcount ?? '0') +
+					popupString(' edits since: ') +
+					formatDateTime(new Date(user.registration), 'date')
 			);
 		}
 	}
 	if (queryobj.usercontribs && queryobj.usercontribs.length > 0) {
-		pushEntry(popupString('last edit on ') + formattedDate(new Date(queryobj.usercontribs[0]!.timestamp)));
+		pushEntry(popupString('last edit on ') + formatDateTime(new Date(queryobj.usercontribs[0]!.timestamp), 'date'));
 	}
 	if (queryobj.blocks) {
 		pushEntry(popupString('IP user')); // we only request list=blocks for IPs
@@ -684,28 +678,4 @@ const APIhistoryPreviewHTML = (
 	}
 };
 
-export {
-	APIbacklinksPreviewHTML,
-	APIcategoryPreviewHTML,
-	APIcontribsPreviewHTML,
-	APIhistoryPreviewHTML,
-	APIimagelinksPreviewHTML,
-	APIimagepagePreviewHTML,
-	APIrevisionPreviewHTML,
-	APIuserInfoPreviewHTML,
-	adjustDate,
-	convertTimeZone,
-	editPreviewTable,
-	fetchUserGroupNames,
-	formattedDate,
-	formattedDateTime,
-	formattedTime,
-	getLocales,
-	getMWDateFormat,
-	getTimeOffset,
-	getTimeZone,
-	linkList,
-	loadAPIPreview,
-	showAPIPreview,
-	useTimeOffset,
-};
+export {formatDateTime, loadAPIPreview};

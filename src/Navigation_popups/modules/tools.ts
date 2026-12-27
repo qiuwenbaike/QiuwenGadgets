@@ -85,6 +85,9 @@ const decodeEntities = (text: string): string => {
 	textarea.innerHTML = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 	return textarea.value;
 };
+const autoClickToken = (): string => {
+	return mw.user.sessionId();
+};
 const joinPath = (list: unknown[]) => {
 	return list.filter(removeNulls).join('/');
 };
@@ -179,6 +182,7 @@ const map_object = <T, R>(f: (value: T) => R, o: Record<string, T>): Record<stri
 };
 export {
 	anyChild,
+	autoClickToken,
 	decodeEntities,
 	entify,
 	findInArray,
