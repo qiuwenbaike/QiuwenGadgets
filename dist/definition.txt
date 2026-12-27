@@ -127,7 +127,7 @@
 * ToolsRedirect-opt-bolds[ResourceLoader|actions=view|dependencies=ext.gadget.ToolsRedirect,ext.gadget.Util,mediawiki.api|rights=edit|requiresES6]|ToolsRedirect-opt-bolds.js
 * TranslatedPage[ResourceLoader|actions=view|dependencies=ext.gadget.Util,mediawiki.api,mediawiki.Title,mediawiki.util|rights=edit|requiresES6]|TranslatedPage.js
 * Wikiplus[ResourceLoader|actions=view|dependencies=ext.gadget.Util,mediawiki.user,mediawiki.util,user.options|rights=skipcaptcha|requiresES6]|Wikiplus.js|Wikiplus.css
-* Wikiplus-highlight[ResourceLoader|actions=view|dependencies=ext.gadget.Util,ext.gadget.Wikiplus,mediawiki.jqueryMsg,mediawiki.Title,oojs-ui,user.options|rights=skipcaptcha|requiresES6]|Wikiplus-highlight.js|Wikiplus-highlight.css
+* Wikiplus-highlight[ResourceLoader|actions=view|dependencies=ext.gadget.Util,ext.gadget.Wikiplus,mediawiki.jqueryMsg,mediawiki.Title,oojs-ui-windows,user.options|rights=skipcaptcha|requiresES6]|Wikiplus-highlight.js|Wikiplus-highlight.css
 
 == skin ==
 * SkinCitizen[ResourceLoader|default|hidden|skins=citizen|requiresES6]|SkinCitizen.css
