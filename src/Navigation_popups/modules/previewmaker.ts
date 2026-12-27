@@ -1,8 +1,8 @@
 // 本文件由 Navigation_popups 原版 core.js 的 previewmaker.js 段落拆分而来，保留原有实现。
 import {Insta, wiki2html} from './livepreview';
 import {isRegExp, isString, literalizeRegex} from './tools';
-import {setPopupHTML, setPopupTipsAndHTML} from './htmloutput';
 import type {Navpopup} from './navpopup';
+import type {PopupButtonModel} from './popupState';
 import {Title} from './titles';
 import {getValueOf} from './options';
 import {pg} from './pg';
@@ -443,28 +443,27 @@ class Previewmaker {
 		if (/^\s*$/.test(this.html)) {
 			return;
 		}
-		setPopupHTML('<hr>', 'popupPrePreviewSep', this.owner!.idNumber);
-		setPopupTipsAndHTML(this.html, 'popupPreview', this.owner!.idNumber, {
-			owner: this.owner!,
-		});
-		const more = this.fullLength! > this.data.length ? this.moreLink() : '';
-		setPopupHTML(more, 'popupPreviewMore', this.owner!.idNumber);
+		const owner = this.owner;
+		if (!owner) {
+			return;
+		}
+		owner.ui.prePreviewSep = true;
+		owner.ui.preview = [{kind: 'html', htmlContent: this.html}];
+		owner.ui.previewMore = this.fullLength! > this.data.length ? this.moreLink() : null;
 	}
 	/**
 	 * @private
 	 */
-	moreLink() {
-		const a = document.createElement('a');
-		a.className = 'popupMoreLink';
-		a.innerHTML = popupString('more...');
-		const self = this;
-		a.onclick = () => {
-			self.maxCharacters += 2000;
-			self.maxSentences += 20;
-			self.setData();
-			self.showPreview();
+	moreLink(): PopupButtonModel {
+		return {
+			label: popupString('more...'),
+			action: () => {
+				this.maxCharacters += 2000;
+				this.maxSentences += 20;
+				this.setData();
+				this.showPreview();
+			},
 		};
-		return a;
 	}
 	/**
 	 * @private

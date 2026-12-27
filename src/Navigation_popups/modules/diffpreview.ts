@@ -2,14 +2,14 @@
 import {type DiffRow, countCrossings, diff, diffString, isPairedRow, shortenDiffString} from './diff';
 import type {Dow, Revision, WikiParams} from './types';
 import {completedNavpopTask, pendingNavpopTask} from './actions';
-import {getJsObj, simplePrintf} from './tools';
 import {popupString, tprintf} from './strings';
-import {setPopupHTML, setPopupTipsAndHTML} from './htmloutput';
 import type {ApiResponse} from 'types-mediawiki/mw/Api';
+import type {DiffDateRow} from './popupState';
 import type {Navpopup} from './navpopup';
 import type {Title} from './titles';
 import {formattedDateTime} from './querypreview';
 import {generalLink} from './links';
+import {getJsObj} from './tools';
 import {getMwApi} from './init';
 import {getPageWithCaching} from './getpage';
 import {getRevisionContent} from './revisionContent';
@@ -79,7 +79,7 @@ const loadDiff = (article: Title, oldid: string | null, diff: string, navpop: Na
 		const {compare} = data as CompareResponse;
 		navpop.diffData.oldRev.revid = compare.fromrevid;
 		navpop.diffData.newRev.revid = compare.torevid;
-		addReviewLink(navpop, 'popupMiscTools');
+		addReviewLink(navpop);
 		const go = () => {
 			pendingNavpopTask(navpop);
 			let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
@@ -95,7 +95,7 @@ const loadDiff = (article: Title, oldid: string | null, diff: string, navpop: Na
 		}
 	});
 };
-const addReviewLink = (navpop: Navpopup, target: string) => {
+const addReviewLink = (navpop: Navpopup) => {
 	if (!pg.user.canReview) {
 		return;
 	}
@@ -120,10 +120,7 @@ const addReviewLink = (navpop: Navpopup, target: string) => {
 			// - old version is patrolled and the new version is not patrolled
 			// - old version is patrolled and the new version is more recent than the last reviewed version
 			if (stable_revid === navpop.diffData.oldRev.revid) {
-				const a = document.createElement('a');
-				a.innerHTML = popupString('mark patrolled');
-				a.title = popupString('markpatrolledHint');
-				a.onclick = () => {
+				const action = (): void => {
 					const params: WikiParams = {
 						action: 'review',
 						comment: tprintf('defaultpopupReviewedSummary', [
@@ -135,7 +132,9 @@ const addReviewLink = (navpop: Navpopup, target: string) => {
 					getMwApi()
 						.postWithToken('csrf', params)
 						.done(() => {
-							a.style.display = 'none';
+							navpop.ui.miscTools = navpop.ui.miscTools.filter((tool) => {
+								return tool.action !== action;
+							});
 							// TODO: Update current page and other already constructed popups
 						})
 						.fail(() => {
@@ -145,7 +144,14 @@ const addReviewLink = (navpop: Navpopup, target: string) => {
 							});
 						});
 				};
-				setPopupHTML(a, target, navpop.idNumber, null, true);
+				navpop.ui.miscTools = [
+					...navpop.ui.miscTools,
+					{
+						label: popupString('mark patrolled'),
+						title: popupString('markpatrolledHint'),
+						action,
+					},
+				];
 			}
 		});
 };
@@ -314,30 +320,30 @@ const insertDiff = (navpop: Navpopup) => {
 	const lines2 = rmBoringLines(lineDiff.o, lineDiff.n);
 	const oldlines2 = lines2.a;
 	const newlines2 = lines2.b;
-	let html = '<hr>';
-	if (getValueOf('popupDiffDates')) {
-		html += diffDatesTable(navpop);
-		html += '<hr>';
-	}
-	html += shortenDiffString(
+	const dates: DiffDateRow[] = getValueOf('popupDiffDates') ? diffDatesTable(navpop) : [];
+	const htmlChunks = shortenDiffString(
 		diffString(oldlines2.join('\n'), newlines2.join('\n')),
 		getValueOf('popupDiffContextCharacters')
-	).join('<hr>');
-	setPopupTipsAndHTML(
-		html.split('\n').join('<br>') +
-			(truncated ? `<hr><b>${popupString('Diff truncated for performance reasons')}</b>` : ''),
-		'popupPreview',
-		navpop.idNumber
-	);
+	).map((chunk) => {
+		return chunk.split('\n').join('<br>');
+	});
+	navpop.ui.preview = [
+		{
+			kind: 'diff',
+			dates,
+			htmlChunks,
+			truncated,
+			truncatedText: popupString('Diff truncated for performance reasons'),
+		},
+	];
 };
-const diffDatesTable = (navpop: Navpopup) => {
-	let html = '<table class="popup_diff_dates">';
-	html += diffDatesTableRow(navpop.diffData.newRev.revision!, tprintf('New revision'));
-	html += diffDatesTableRow(navpop.diffData.oldRev.revision!, tprintf('Old revision'));
-	html += '</table>';
-	return html;
+const diffDatesTable = (navpop: Navpopup): DiffDateRow[] => {
+	return [
+		diffDatesTableRow(navpop.diffData.newRev.revision!, tprintf('New revision')),
+		diffDatesTableRow(navpop.diffData.oldRev.revision!, tprintf('Old revision')),
+	];
 };
-const diffDatesTableRow = (revision: Revision, label: string) => {
+const diffDatesTableRow = (revision: Revision, label: string): DiffDateRow => {
 	let txt = '';
 	const lastModifiedDate = new Date(revision.timestamp);
 	txt = formattedDateTime(lastModifiedDate);
@@ -346,7 +352,10 @@ const diffDatesTableRow = (revision: Revision, label: string) => {
 		text: label,
 		title: label,
 	});
-	return simplePrintf('<tr><td>%s</td><td>%s</td></tr>', [revlink, txt]);
+	return {
+		label: revlink,
+		date: txt,
+	};
 };
 
 export {

@@ -1,10 +1,16 @@
-// 本文件由 Navigation_popups 原版 core.js 的 selpop.js 段落拆分而来，保留原有实现。
-import {mouseOverWikiLink2, newNavpopup, prepPreviewmaker} from './actions';
+// 编辑框选区预览（原 selpop.js）：以 Vue 组件挂载到 #selectionPreview。
+import {type App as VueApp, createApp, reactive} from 'vue';
+import {mouseOverWikiLink2, newNavpopup, prepPreviewmaker, setupTooltips} from './actions';
+import SelectionPreview from './components/SelectionPreview.vue';
+import type {SelectionPreviewState} from './popupState';
 import {Title} from './titles';
 import {getValueOf} from './options';
 import {pg} from './pg';
-import {popTipsSoonFn} from './htmloutput';
 import {runStopPopupTimer} from './mouseout';
+
+let selectionApp: VueApp<Element> | null = null;
+let selectionState: SelectionPreviewState | null = null;
+let selectionRoot: HTMLElement | null = null;
 
 const getEditboxSelection = () => {
 	let editbox: HTMLTextAreaElement | undefined;
@@ -65,11 +71,14 @@ const doSeparateSelectionPopup = (str: string, article: Title) => {
 	}
 	const p = prepPreviewmaker(str, article, newNavpopup(document.createElement('a'), article));
 	p.makePreview();
-	if (p.html) {
-		div.innerHTML = p.html;
+	if (!selectionApp || !selectionState || selectionRoot !== div || !div.isConnected) {
+		selectionState = reactive<SelectionPreviewState>({blocks: null});
+		selectionApp = createApp(SelectionPreview, {state: selectionState});
+		selectionApp.mount(div);
+		selectionRoot = div;
+		setupTooltips(div);
 	}
-	div.ranSetupTooltipsAlready = false;
-	popTipsSoonFn('selectionPreview')();
+	selectionState.blocks = p.html ? [{kind: 'html', htmlContent: p.html}] : null;
 };
 
 export {doSelectionPopup, doSeparateSelectionPopup, getEditboxSelection};

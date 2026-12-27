@@ -1,6 +1,9 @@
 // 本文件由 Navigation_popups 原版 core.js 的 navpopup.js 段落拆分而来，保留原有实现。
 import type {DiffData, Dow} from './types';
+import {type PopupUIState, createPopupState} from './popupState';
+import {type App as VueApp, createApp} from 'vue';
 import {Drag} from './domdrag';
+import PopupApp from './PopupApp.vue';
 import type {Title} from './titles';
 
 type MousetrackerHook = (x?: number, y?: number) => boolean | void;
@@ -212,6 +215,8 @@ class Navpopup {
 	width: number;
 	height: number;
 	mainDiv: HTMLDivElement;
+	ui: PopupUIState;
+	app: VueApp<Element> | null;
 
 	/* 由外部代码动态附加的属性 */
 	left?: number;
@@ -326,6 +331,8 @@ class Navpopup {
 		 * @type HTMLDivElement
 		 */
 		this.mainDiv = null as unknown as HTMLDivElement;
+		this.ui = createPopupState();
+		this.app = null;
 		this.createMainDiv();
 		//	if (!init || typeof init.popups_draggable=='undefined' || init.popups_draggable) {
 		//		this.makeDraggable(true);
@@ -551,10 +558,6 @@ class Navpopup {
 		}
 		this.runHooks('create', 'before');
 		const mainDiv = document.createElement('div');
-		const self = this;
-		mainDiv.onclick = () => {
-			self.onclickListener();
-		};
 		mainDiv.className = this.className ?? 'navpopup_maindiv';
 		mainDiv.id = mainDiv.className + this.uid;
 		mainDiv.style.position = 'absolute';
@@ -565,6 +568,8 @@ class Navpopup {
 		mainDiv.navpopup = this;
 		this.mainDiv = mainDiv;
 		document.querySelector('body')!.append(mainDiv);
+		this.app = createApp(PopupApp, {popup: this});
+		this.app.mount(mainDiv);
 		this.runHooks('create', 'after');
 	}
 	/**
@@ -641,14 +646,6 @@ class Navpopup {
 		this.runHooks('unhide', 'after');
 	}
 	/**
-	 * Sets the <code>innerHTML</code> attribute of the main div containing the popup content.
-	 *
-	 * @param {string} html The HTML to set.
-	 */
-	setInnerHTML(html: string) {
-		this.mainDiv.innerHTML = html;
-	}
-	/**
 	 * Updates the {@source #width} and {@source #height} attributes with the CSS properties.
 	 *
 	 * @private
@@ -704,6 +701,21 @@ class Navpopup {
 			}
 		}
 		this.downloads = [];
+	}
+	/**
+	 * Unmounts the Vue app and removes the popup DOM node (used when purging popups).
+	 */
+	destroy() {
+		this.banish();
+		const app = this.app;
+		const mainDiv = this.mainDiv;
+		this.app = null;
+		queueMicrotask(() => {
+			if (app) {
+				app.unmount();
+			}
+			mainDiv?.remove();
+		});
 	}
 }
 export {Mousetracker, Navpopup};

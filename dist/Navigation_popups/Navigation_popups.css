@@ -22,17 +22,6 @@
 /* <nowiki> */
 
 /* src/Navigation_popups/Navigation_popups.less */
-.popupMoreLink {
-  display: block;
-  cursor: pointer;
-  text-align: right;
-}
-ins.popupDiff {
-  background: #afe;
-}
-del.popupDiff {
-  background: #ffe6e6;
-}
 #selectionPreview {
   padding: 6px;
   border: 2px solid #ddd;
@@ -51,75 +40,8 @@ del.popupDiff {
   background-color: #aaa !important;
   color: #aaa !important;
 }
-.popupDrag {
-  height: 5px;
-  margin-top: -5px;
-  margin-bottom: 5px;
-  background-color: #ffbe20;
-}
 .popupDragHandle {
-  position: relative;
   cursor: move;
-}
-.popup_menu {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  display: none;
-  width: 10em;
-  padding: 0 !important;
-  border: 1px solid #888;
-  border-width: 1px 1px 1px 6px;
-  margin: 0;
-  margin-top: 1.4em;
-  margin-left: -6px;
-  background: #fff;
-  line-height: 1.25em;
-}
-.popup_menu li {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.popup_menu a {
-  display: block;
-  padding: 3px;
-  color: #555;
-}
-.popup_menu a:hover {
-  background: #888;
-  color: #fff;
-  -webkit-text-decoration: none;
-  text-decoration: none;
-}
-.popup_menu_row {
-  color: #aaa;
-}
-.popup_menu_row a {
-  display: inline-block;
-}
-.popup_drop {
-  position: relative;
-  display: inline;
-}
-.popup_drop a,
-.popup_drop a:visited {
-  padding: 3px;
-  margin: 0;
-  color: #0645ad;
-  font-weight: bold;
-}
-.popup_drop:hover .popup_menu,
-.popup_drop .popup_menu:hover {
-  display: inline;
-  padding: 2px;
-  background: #fff;
-  color: #555;
-}
-.popup_drop:hover {
-  background: #ccf;
-  color: #44f;
 }
 .popup_mainlink {
   font-size: 140%;
@@ -128,15 +50,17 @@ del.popupDiff {
 .popup_mainlink a {
   color: #000;
 }
-a.popup_change_title_link {
+.navpopup .popup_mainlink a {
+  color: #000;
+}
+.navpopup a.popup_change_title_link {
   color: #152;
 }
-.popup_diff_dates {
-  background: none;
-  font-style: italic;
+ins.popupDiff {
+  background: #afe;
 }
-.popup_menu_item a {
-  display: block;
+del.popupDiff {
+  background: #ffe6e6;
 }
 .popup_history_row_even {
   background: #eee;
@@ -144,6 +68,10 @@ a.popup_change_title_link {
 .popup_history_date {
   font-size: 120%;
   font-weight: bold;
+}
+.popup_diff_dates {
+  background: none;
+  font-style: italic;
 }
 .popupPreview a.extiw,
 .popupPreview a.extiw:active {
@@ -157,6 +85,156 @@ a.popup_change_title_link {
 .popupPreview .plainlinks a {
   padding: 0 !important;
   background: none !important;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupHtml.vue?type=style&index=0 */
+.popup-html[data-v-d7231968] {
+  display: contents;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupImage.vue?type=style&index=0 */
+.popup-image[data-v-91e9be5e] {
+  float: right;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  margin-left: 0.5em;
+}
+.popup-image__link[data-v-91e9be5e] {
+  display: inline-block;
+  padding: 0;
+  line-height: 0;
+}
+.popup-image__thumb[data-v-91e9be5e] {
+  height: auto;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupLink.vue?type=style&index=0 */
+.popup-link-wrapper[data-v-f68fc605] {
+  display: inline;
+}
+.popup-link[data-v-f68fc605] {
+  padding: 0;
+  color: #0645ad;
+  cursor: pointer;
+  -webkit-text-decoration: none;
+  -webkit-text-decoration: none;
+  text-decoration: none;
+}
+.popup-link[data-v-f68fc605]:hover {
+  -webkit-text-decoration: underline;
+  -webkit-text-decoration: underline;
+  text-decoration: underline;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupMenu.vue?type=style&index=0 */
+.popup-menu-wrapper[data-v-40ab75e9] {
+  position: relative;
+  display: inline-block;
+}
+.popup-menu-trigger[data-v-40ab75e9] {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0.25em;
+  font-weight: bold;
+}
+.popup-menu[data-v-40ab75e9] {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  width: -moz-max-content;
+  width: max-content;
+  min-width: 10em;
+  max-width: 20em;
+  padding: 0.25em 0;
+  border: 1px solid #cccccc;
+  margin: 0;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  line-height: 1.4;
+  list-style: none;
+}
+.popup-menu__row[data-v-40ab75e9] {
+  padding: 0.2em 0.6em;
+  color: #4d4d4d;
+  white-space: normal;
+}
+.popup-menu__row--inline[data-v-40ab75e9] {
+  white-space: nowrap;
+}
+.popup-menu__row[data-v-40ab75e9] .popup-link {
+  color: #4d4d4d;
+}
+.popup-menu__row[data-v-40ab75e9]:hover {
+  background: #e6e6e6;
+}
+.popup-menu__divider[data-v-40ab75e9] {
+  height: 1px;
+  margin: 0.25em 0;
+  background: #cccccc;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupDiff.vue?type=style&index=0 */
+.popup-diff[data-v-cf93c917] ins.popupDiff {
+  background: #afe;
+}
+.popup-diff[data-v-cf93c917] del.popupDiff {
+  background: #ffe6e6;
+}
+.popup_diff_dates[data-v-cf93c917] {
+  background: none;
+  font-style: italic;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupHistoryTable.vue?type=style&index=0 */
+.popup-history[data-v-b4588295] {
+  width: 100%;
+  border-collapse: collapse;
+}
+.popup-history td[data-v-b4588295] {
+  padding: 0.1em 0.25em;
+  vertical-align: top;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupPreview.vue?type=style&index=0 */
+.popupPreview[data-v-dc86e906] {
+  word-wrap: break-word;
+}
+.popupPreview[data-v-dc86e906] a.extiw {
+  padding: 0;
+  background: none;
+  color: #36b;
+}
+.popupPreview[data-v-dc86e906] .external {
+  color: #36b;
+}
+.popupPreview[data-v-dc86e906] .plainlinks a {
+  padding: 0 !important;
+  background: none !important;
+}
+.popup-links-block[data-v-dc86e906],
+.popup-userinfo[data-v-dc86e906] {
+  display: inline;
+}
+.popup-text[data-v-dc86e906] {
+  display: inline;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/components/PopupSection.vue?type=style&index=0 */
+.popup-misc-tools[data-v-bd7e92d1] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+}
+.popup-more-link[data-v-bd7e92d1] {
+  display: block;
+  margin-left: auto;
+}
+
+/* sfc-style:~/src/Navigation_popups/modules/PopupApp.vue?type=style&index=0 */
+.popup-content[data-v-407cf73c] {
+  display: inline-block;
+  text-align: left;
 }
 
 /* </nowiki> */

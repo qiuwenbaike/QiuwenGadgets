@@ -8,11 +8,11 @@ const fuzzyCursorOffMenus = (_x: number | undefined, _y: number | undefined, _fu
 	if (!parent) {
 		return null;
 	}
-	const uls = parent.querySelectorAll('ul');
-	for (const ul of uls) {
-		if (ul.className === 'popup_menu' && ul.offsetWidth > 0) {
+	const menus = parent.querySelectorAll<HTMLElement>('.popup-menu');
+	for (const menu of menus) {
+		if (menu.offsetWidth > 0) {
 			return false;
-		} // else { document.title+='.'; }
+		}
 	}
 	return true;
 };
