@@ -296,7 +296,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 			.then(({query}) => {
 				const deferreds: JQuery.Promise<unknown>[] = [];
 				for (const page of query.pages) {
-					const {content} = page.revisions[0].slots['main'];
+					const {content} = page.revisions[0].slots.main;
 					const newContent = content.replace(regex, text);
 					deferreds[deferreds.length] = api.postWithToken('csrf', {
 						action: 'edit',

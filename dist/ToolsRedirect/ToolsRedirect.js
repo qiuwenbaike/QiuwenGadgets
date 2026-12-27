@@ -377,7 +377,7 @@ ${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== n
       for (const page of query.pages) {
         const {
           content
-        } = page.revisions[0].slots["main"];
+        } = page.revisions[0].slots.main;
         const newContent = content.replace(regex, text);
         deferreds[deferreds.length] = api.postWithToken("csrf", {
           action: "edit",
