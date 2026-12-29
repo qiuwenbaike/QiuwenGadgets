@@ -2,17 +2,16 @@
 import type {Dow, PopData} from './types';
 import {Title, anchorContainsImage, isPopupLink, parseParams} from './titles';
 import {addPopupShortcuts, rmPopupShortcuts} from './shortcutkeys';
-import {checkPopupPosition, mouseOutWikiLink} from './mouseout';
 import {doSelectionPopup, loadAPIPreview, loadDiff, withLazy} from './lazy';
 import {getValidImageFromWikiText, loadImage} from './images';
 import {getValueOf, setDefault} from './options';
 import {makeFixDabs, popupRedlinkModel} from './dab';
 import {registerPopupState, resetPopupState} from './popupState';
 import {Navpopup} from './navpopup';
-import {abortAllDownloads} from './downloader';
 import {entify} from './tools';
 import {fillPopupSections} from './htmloutput';
 import {getPageInfo} from './pageinfo';
+import {mouseOutWikiLink} from './mouseout';
 import {pg} from './pg';
 import {popupString} from './strings';
 import {redirLink} from './links';
@@ -86,14 +85,7 @@ const restoreTitle = (a: HTMLAnchorElement) => {
 	a.title = a.originalTitle;
 };
 const registerHooks = (np: Navpopup) => {
-	const popupMaxWidth = getValueOf('popupMaxWidth');
-	if (typeof popupMaxWidth === 'number') {
-		const setMaxWidth = () => {
-			np.mainDiv.style.maxWidth = `${popupMaxWidth}px`;
-			np.maxWidth = popupMaxWidth;
-		};
-		np.addHook(setMaxWidth, 'unhide', 'before');
-	}
+	np.mainDiv.setAttribute('aria-label', np.article.toString());
 	np.addHook(addPopupShortcuts, 'unhide', 'after');
 	np.addHook(rmPopupShortcuts, 'hide', 'before');
 };
@@ -176,7 +168,7 @@ const mouseOverWikiLink2 = (a: HTMLAnchorElement, evt?: Event, popData?: PopData
 	if (getValueOf('removeTitles')) {
 		removeTitle(a);
 	}
-	if (a === pg.current.link && a.navpopup && a.navpopup.isVisible()) {
+	if (a.navpopup?.isVisible() && (a === pg.current.link || a.navpopup.ui.pinned)) {
 		return;
 	}
 	pg.current.link = a;
@@ -192,13 +184,11 @@ const mouseOverWikiLink2 = (a: HTMLAnchorElement, evt?: Event, popData?: PopData
 		pg.current.linksHash[a.href] = a.navpopup;
 		pg.current.links.push(a);
 	}
-	if (a.navpopup.pending === null || a.navpopup.pending !== 0) {
-		// either fresh popups or those with unfinshed business are redone from scratch
+	if (a.navpopup.pending !== 0 || a.navpopup.ui.failed) {
+		a.navpopup.article = article;
 		simplePopupContent(a, article);
 	}
 	a.navpopup.showSoonIfStable(a.navpopup.delay!);
-	clearInterval(pg.timer.checkPopupPosition ?? undefined);
-	pg.timer.checkPopupPosition = setInterval(checkPopupPosition, 600);
 	if (getValueOf('simplePopups') && getValueOf('popupPreviewButton') && !a.simpleNoMore) {
 		const navpop = a.navpopup;
 		navpop.ui.previewButton = {
@@ -218,6 +208,8 @@ const simplePopupContent = (a: HTMLAnchorElement, article: Title) => {
 	/* FIXME hack */
 	const navpopup = a.navpopup;
 	navpopup.hasPopupMenu = false;
+	navpopup.pending = null;
+	navpopup.redir = 0;
 	resetPopupState(navpopup.ui);
 	fillPopupSections({
 		navpopup,
@@ -250,6 +242,12 @@ const newNavpopup = (a: HTMLAnchorElement, article: Title, parent?: Navpopup | u
 	navpopup.idNumber = pg.idNumber;
 	registerPopupState(navpopup.idNumber, navpopup.ui);
 	navpopup.parentAnchor = a;
+	navpopup.retry = () => {
+		navpopup.abortDownloads();
+		navpopup.article = new Title().fromAnchor(a);
+		simplePopupContent(a, navpopup.article);
+		nonsimplePopupContent(a, navpopup.article);
+	};
 	if (parent) {
 		navpopup.parentPopup = parent;
 	}
@@ -316,11 +314,13 @@ const pendingNavpopTask = (navpop: Navpopup) => {
 		navpop.pending = 0;
 	}
 	navpop.pending = (navpop.pending ?? 0) + 1;
+	navpop.ui.loading = true;
 	debugData(navpop);
 };
 const completedNavpopTask = (navpop: Navpopup) => {
 	if (navpop && navpop.pending) {
 		--navpop.pending;
+		navpop.ui.loading = navpop.pending > 0;
 	}
 	debugData(navpop);
 };
@@ -382,7 +382,7 @@ const insertPreview = (download: Dow) => {
 	}
 	if (isApiResponseJSON(download.data)) {
 		errlog('Refusing to render a raw API response as the preview');
-		download.owner.ui.preview = [{kind: 'text', text: popupString('Revision preview failed :(')}];
+		download.owner.previewFailed();
 		return;
 	}
 	const redirMatch = pg.re.redirect.exec(download.data!);
@@ -412,7 +412,7 @@ const insertPreviewNow = (download: Dow) => {
 	// download.data 由 HTTP 回调填充，运行时恒为 string（空响应为 ''）
 	const wikiText = download.data ?? '';
 	const navpop = download.owner;
-	const art = navpop.redirTarget || navpop.originalArticle;
+	const art = navpop.redir ? navpop.redirTarget : navpop.originalArticle;
 	makeFixDabs(wikiText, navpop);
 	if (getValueOf('popupSummaryData')) {
 		navpop.ui.htmlData = getPageInfo(wikiText, download);
@@ -437,7 +437,7 @@ const insertArticlePreview = (download: Dow, art: Title, navpop: Navpopup) => {
 		} else {
 			void withLazy(({prepPreviewmaker}) => {
 				prepPreviewmaker(data, art, navpop).showPreview();
-			});
+			}, navpop);
 		}
 	}
 };
@@ -450,15 +450,11 @@ const killPopup = function killPopup(this: GlobalEventHandlers | undefined) {
 	if (!pg) {
 		return;
 	}
-	if (pg.current.link && pg.current.link.navpopup) {
-		pg.current.link.navpopup.banish();
+	const popup = pg.current.link?.navpopup;
+	if (popup && (!this || !popup.ui.pinned)) {
+		popup.banish();
 	}
 	pg.current.link = null;
-	abortAllDownloads();
-	if (pg.timer.checkPopupPosition) {
-		clearInterval(pg.timer.checkPopupPosition);
-		pg.timer.checkPopupPosition = null;
-	}
 	return true; // preserve default action
 };
 
@@ -537,13 +533,13 @@ const installDelegatedTooltips = (): void => {
 	}
 	const mouseover = (event: MouseEvent): void => {
 		const selected = selectDelegatedAnchor(event);
-		if (selected) {
+		if (selected && !(event.relatedTarget instanceof Node && selected.anchor.contains(event.relatedTarget))) {
 			mouseOverWikiLink.call(selected.anchor, event, selected.popData);
 		}
 	};
 	const mouseout = (event: MouseEvent): void => {
 		const selected = selectDelegatedAnchor(event);
-		if (selected) {
+		if (selected && !(event.relatedTarget instanceof Node && selected.anchor.contains(event.relatedTarget))) {
 			mouseOutWikiLink.call(selected.anchor);
 		}
 	};

@@ -21,7 +21,6 @@ const {
 	pendingNavpopTask,
 	pg,
 	popupString,
-	tprintf,
 } = runtime;
 
 // loadAPIPreview / showAPIPreview 支持的查询类型
@@ -55,8 +54,8 @@ interface ApiUserInfo {
 	editcount?: number;
 	gender?: string;
 	groups?: string[];
-	invalid?: string;
-	missing?: string;
+	invalid?: boolean | '';
+	missing?: boolean | '';
 	registration?: string;
 }
 interface ApiGlobalUserInfo {
@@ -70,30 +69,32 @@ interface ApiBlock {
 	rangestart: string;
 	restrictions?: string | string[];
 }
-interface ApiUserInfoQuery {
+interface ApiPreviewQuery {
+	backlinks?: {title: string}[];
 	blocks?: ApiBlock[];
+	categorymembers?: {title: string}[];
 	globaluserinfo?: ApiGlobalUserInfo;
+	imageusage?: {title: string}[];
+	pages?: ApiPage[] | Record<string, ApiPage>;
 	users?: ApiUserInfo[];
-	usercontribs?: {timestamp: string}[];
+	usercontribs?: ApiRevision[];
 }
-type PreviewGenerator = (article: Title, download: Dow, navpop: Navpopup) => PreviewBlock[] | undefined;
+interface ApiPreviewResponse {
+	query?: ApiPreviewQuery;
+	error?: unknown;
+	continue?: {blcontinue?: string; cmcontinue?: string; iucontinue?: string};
+}
 
 const loadAPIPreview = (queryType: QueryPreviewType, article: Title, navpop: Navpopup) => {
 	const art = new runtime.Title(article).urlString();
 	let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
-	let blocksGenerator: PreviewGenerator = () => {
-		void mw.notify('invalid html generator', {tag: 'popups', type: 'error'});
-		return undefined;
-	};
 	let usernameart = '';
 	switch (queryType) {
 		case 'history':
 			url += `titles=${art}&prop=revisions&rvlimit=${getValueOf('popupHistoryPreviewLimit')}`;
-			blocksGenerator = APIhistoryPreviewHTML;
 			break;
 		case 'category':
 			url += `list=categorymembers&cmtitle=${art}`;
-			blocksGenerator = APIcategoryPreviewHTML;
 			break;
 		case 'userinfo': {
 			const username = new runtime.Title(article).userName();
@@ -102,13 +103,11 @@ const loadAPIPreview = (queryType: QueryPreviewType, article: Title, navpop: Nav
 			url += pg.re.ipUser.test(username?.toString() ?? '')
 				? `list=blocks&bkprop=range|restrictions&bkip=${usernameart}`
 				: `list=users|usercontribs&usprop=blockinfo|groups|editcount|registration|gender&ususers=${usernameart}&meta=globaluserinfo&guiprop=groups|unattached&guiuser=${usernameart}&uclimit=1&ucprop=timestamp&ucuser=${usernameart}`;
-			blocksGenerator = APIuserInfoPreviewHTML;
 			break;
 		}
 		case 'contribs':
 			usernameart = encodeURIComponent(new runtime.Title(article).userName()?.toString() ?? '');
 			url += `list=usercontribs&ucuser=${usernameart}&uclimit=${getValueOf('popupContribsPreviewLimit')}`;
-			blocksGenerator = APIcontribsPreviewHTML;
 			break;
 		case 'imagepagepreview': {
 			let trail = '';
@@ -116,34 +115,55 @@ const loadAPIPreview = (queryType: QueryPreviewType, article: Title, navpop: Nav
 				trail = `&list=imageusage&iutitle=${art}`;
 			}
 			url += `titles=${art}&prop=revisions|imageinfo&rvprop=content&rvslots=main${trail}`;
-			blocksGenerator = APIimagepagePreviewHTML;
 			break;
 		}
+		case 'imagelinks':
+			url += `list=imageusage&iutitle=${art}`;
+			break;
 		case 'backlinks':
 			url += `list=backlinks&bltitle=${art}`;
-			blocksGenerator = APIbacklinksPreviewHTML;
 			break;
 		case 'revision':
 			url += article.oldid ? `revids=${article.oldid}` : `titles=${article.removeAnchor().urlString()}`;
 			url +=
 				'&prop=revisions|pageprops|info|images|categories&rvprop=ids|timestamp|flags|comment|user|content&rvslots=main&cllimit=max&imlimit=max';
-			blocksGenerator = APIrevisionPreviewHTML;
 			break;
 	}
 	pendingNavpopTask(navpop);
-	const callback = (d: Dow) => {
-		log('callback of API functions was hit');
-		if (queryType === 'userinfo') {
-			// We need to do another API request
-			fetchUserGroupNames(d.data!).then(() => {
-				showAPIPreview(queryType, blocksGenerator(article, d, navpop), navpop, d);
-			});
-			return;
+	const callback = (download: Dow) => {
+		try {
+			const {query, error, continue: more}: ApiPreviewResponse = getJsObj(download.data ?? '');
+			if (error || !query) {
+				navpop.previewFailed();
+				return;
+			}
+			const show = () => {
+				showAPIPreview(queryType, article, download, navpop, query, more);
+				if (!navpop.ui.failed) {
+					completedNavpopTask(navpop);
+				}
+			};
+			if (queryType === 'userinfo') {
+				const messages = userGroupMessages(query);
+				if (messages.length) {
+					getMwApi()
+						.loadMessagesIfMissing(messages)
+						.then(show)
+						.fail(() => navpop.previewFailed());
+					return;
+				}
+			}
+			show();
+		} catch {
+			navpop.previewFailed();
 		}
-		showAPIPreview(queryType, blocksGenerator(article, d, navpop), navpop, d);
 	};
 	const go = () => {
-		getPageWithCaching(url, callback, navpop);
+		try {
+			getPageWithCaching(url, callback, navpop);
+		} catch {
+			navpop.previewFailed();
+		}
 		return true;
 	};
 	if (navpop.visible || !getValueOf('popupLazyDownloads')) {
@@ -152,16 +172,33 @@ const loadAPIPreview = (queryType: QueryPreviewType, article: Title, navpop: Nav
 		navpop.addHook(go, 'unhide', 'before', `DOWNLOAD_${queryType}_QUERY_DATA`);
 	}
 };
-const linkList = (list: string[]): PopupLinkModel[] => {
-	const sorted = [...list].sort((x, y) => {
-		return x === y ? 0 : x < y ? -1 : 1;
+const linkList = (
+	list: {title: string}[] | undefined,
+	heading: string,
+	empty: string,
+	more?: string,
+	backlinks = false
+): PreviewBlock[] => {
+	if (!Array.isArray(list)) {
+		throw new TypeError('Missing link list');
+	}
+	if (!list.length) {
+		return [{kind: 'text', text: popupString(empty)}];
+	}
+	const titles = list.map(({title}) => {
+		if (!title || typeof title !== 'string') {
+			throw new TypeError('Missing link title');
+		}
+		return title;
 	});
-	return sorted.map((element) => {
-		return {
-			label: element.split(' ').join('\u00a0'),
-			href: pg.wiki.titlebase + new runtime.Title(element).urlString(),
-		};
+	if (!backlinks) {
+		titles.sort();
+	}
+	const links = titles.map((title) => {
+		const article = new runtime.Title(title);
+		return {label: backlinks ? article.toString() : title, href: pg.wiki.titlebase + article.urlString()};
 	});
+	return [{kind: 'links', heading: popupString(heading), links, suffix: more ? popupString(' and more') : undefined}];
 };
 const getTimeOffset = () => {
 	const tz = mw.user.options.get('timecorrection');
@@ -314,6 +351,9 @@ const formatIso = (date: Date, utc: boolean): [string, string] => {
 	return [`${year}-${pad2(month)}-${pad2(day)}`, `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`];
 };
 const formatDateTime = (date: Date, part: 'date' | 'time' | 'datetime'): string => {
+	if (Number.isNaN(date.getTime())) {
+		throw new RangeError('Invalid preview timestamp');
+	}
 	const offsetMode = useTimeOffset();
 	let iso: [string, string] | undefined;
 	if (offsetMode) {
@@ -346,98 +386,78 @@ const formatDateTime = (date: Date, part: 'date' | 'time' | 'datetime'): string 
 	}
 	return date.toLocaleString(locales, options);
 };
-const fetchUserGroupNames = (userinfoResponse: string) => {
-	const queryObj = getJsObj(userinfoResponse).query;
-	const user = anyChild(queryObj.users);
-	const messages = [];
-	if (user.groups) {
-		for (const groupName of user.groups) {
-			if (!['*', 'user', 'autoconfirmed'].includes(groupName)) {
-				messages.push(`group-${groupName}-member`);
-			}
-		}
-	}
-	if (queryObj.globaluserinfo && queryObj.globaluserinfo.groups) {
-		for (const groupName of queryObj.globaluserinfo.groups) {
-			messages.push(`group-${groupName}-member`);
-		}
-	}
-	return getMwApi().loadMessagesIfMissing(messages);
+const localGroups = (user?: ApiUserInfo) =>
+	user?.groups?.filter((group) => !['*', 'user', 'autoconfirmed'].includes(group)) ?? [];
+const userGroupMessages = (query: ApiPreviewQuery) => {
+	const groups = [...localGroups(query.users?.[0]), ...(query.globaluserinfo?.groups ?? [])];
+	return groups.map((group) => `group-${group}-member`);
 };
 const showAPIPreview = (
 	queryType: QueryPreviewType,
-	blocks: PreviewBlock[] | undefined,
+	article: Title,
+	download: Dow,
 	navpop: Navpopup,
-	download?: Dow
+	query: ApiPreviewQuery,
+	more: ApiPreviewResponse['continue']
 ) => {
-	// DJ: done
-	completedNavpopTask(navpop);
+	const {ui} = navpop;
+	const page = Array.isArray(query.pages) ? query.pages[0] : query.pages && anyChild(query.pages);
+	if (page?.missing && page.imagerepository !== 'shared') {
+		ui.missing = true;
+		if (queryType !== 'imagepagepreview') {
+			return;
+		}
+	}
 	switch (queryType) {
-		case 'imagelinks':
+		case 'backlinks':
+			ui.preview = linkList(query.backlinks, 'whatLinksHere', 'No backlinks found', more?.blcontinue, true);
+			break;
 		case 'category':
-			navpop.ui.postPreview = blocks ?? null;
-			return;
-		case 'userinfo':
-			navpop.ui.userData = blocks ?? null;
-			return;
-		case 'revision':
-			if (blocks) {
-				// The generator reports a failure (e.g. no revision content): show it instead of falling
-				// back to rendering the raw API JSON (batchcomplete/warnings/…) as the preview text.
-				navpop.ui.preview = blocks;
-			} else {
-				insertPreview(download!);
+			ui.postPreview = linkList(query.categorymembers, 'Category members', 'Empty category', more?.cmcontinue);
+			break;
+		case 'imagepagepreview':
+			if (!page) {
+				throw new TypeError('Missing image page');
 			}
-			return;
-		default:
-			navpop.ui.preview = blocks ?? null;
-	}
-};
-const APIrevisionPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] | undefined => {
-	try {
-		const jsObj = getJsObj(download.data!);
-		const page = anyChild(jsObj.query.pages);
-		if (!page) {
-			download.owner = undefined;
-			return undefined;
+			ui.preview = APIimagepagePreviewHTML(article, download, navpop, page);
+			ui.postPreview =
+				getValueOf('popupImageLinks') && (!page.missing || query.imageusage)
+					? linkList(query.imageusage, 'File links', 'No image links found', more?.iucontinue)
+					: null;
+			break;
+		case 'imagelinks':
+			ui.postPreview = linkList(query.imageusage, 'File links', 'No image links found', more?.iucontinue);
+			break;
+		case 'userinfo':
+			ui.userData = APIuserInfoPreviewHTML(query);
+			break;
+		case 'history':
+		case 'contribs': {
+			const contribs = queryType === 'contribs';
+			const edits = contribs ? query.usercontribs : page?.revisions;
+			if (!Array.isArray(edits)) {
+				throw new TypeError('Missing revisions');
+			}
+			ui.preview = edits.length
+				? [{kind: 'history', rows: editPreviewTable(article, edits, contribs)}]
+				: [{kind: 'text', text: popupString(contribs ? 'No contributions' : 'No revisions')}];
+			break;
 		}
-		if (page.missing) {
-			// TODO we need to fix this proper later on
-			download.owner = undefined;
-			return undefined;
+		case 'revision': {
+			const revision = page?.revisions?.[0];
+			const content = getRevisionContent(revision);
+			if (!revision || content === null) {
+				throw new TypeError('Missing revision content');
+			}
+			if (!content.trim()) {
+				ui.preview = [{kind: 'text', text: popupString('Empty page')}];
+				return;
+			}
+			download.data = content;
+			download.lastModified = new Date(revision.timestamp);
+			insertPreview(download);
+			break;
 		}
-		const revision = page.revisions?.[0];
-		const content = getRevisionContent(revision);
-		if (content === null || !revision) {
-			// Never let the raw API JSON (batchcomplete/warnings/…) be rendered as the preview text
-			download.data = '';
-			return [{kind: 'text', text: popupString('Revision preview failed :(')}];
-		}
-		download.data = content;
-		download.lastModified = new Date(revision.timestamp);
-		return undefined;
-	} catch {
-		return [{kind: 'text', text: 'Revision preview failed :('}];
-	}
-};
-const APIbacklinksPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] => {
-	try {
-		const jsObj = getJsObj(download.data!);
-		const list = jsObj.query.backlinks;
-		if (!list) {
-			return [{kind: 'text', text: popupString('No backlinks found')}];
-		}
-		const links: PopupLinkModel[] = [];
-		for (const element of list) {
-			const t = new runtime.Title(element.title);
-			links.push({label: t.toString(), href: `${pg.wiki.titlebase}${t.urlString()}`});
-		}
-		if (jsObj.continue && jsObj.continue.blcontinue) {
-			return [{kind: 'links', links, suffix: popupString(' and more')}];
-		}
-		return [{kind: 'links', links}];
-	} catch {
-		return [{kind: 'text', text: 'backlinksPreviewHTML went wonky'}];
 	}
 };
 pg.fn.APIsharedImagePagePreviewHTML = (obj: {query?: {pages?: Record<string, ApiPage>}; requestid: number}) => {
@@ -459,101 +479,53 @@ pg.fn.APIsharedImagePagePreviewHTML = (obj: {query?: {pages?: Record<string, Api
 		}
 	}
 };
-const APIimagepagePreviewHTML = (article: Title, download: Dow, navpop: Navpopup): PreviewBlock[] => {
+const APIimagepagePreviewHTML = (article: Title, download: Dow, navpop: Navpopup, page: ApiPage): PreviewBlock[] => {
+	const revision = page.revisions?.[0];
+	const content = getRevisionContentModel(revision) === 'wikitext' ? getRevisionContent(revision) : null;
+	const blocks: PreviewBlock[] = [];
+	let alt: string | undefined = '';
 	try {
-		const jsObj = getJsObj(download.data!);
-		const page = anyChild(jsObj.query.pages);
-		const revision = page?.revisions?.[0];
-		const content = getRevisionContentModel(revision) === 'wikitext' ? getRevisionContent(revision) : null;
-		const blocks: PreviewBlock[] = [];
-		let alt: string | undefined = '';
-		try {
-			alt = (navpop.parentAnchor!.childNodes[0] as HTMLImageElement | undefined)?.alt;
-		} catch {
-			/* empty */
-		}
-		if (alt) {
-			blocks.push({kind: 'alt', label: popupString('Alt text:'), text: alt, hrBefore: true});
-		}
-		if (typeof content === 'string') {
-			const p = prepPreviewmaker(content, article, navpop);
-			p.makePreview();
-			if (p.html) {
-				blocks.push({kind: 'html', htmlContent: p.html, hrBefore: true});
-			}
-			if (getValueOf('popupSummaryData')) {
-				const info = getPageInfo(content, download);
-				log(info);
-				navpop.ui.htmlData = info;
-			}
-		}
-		if (page && page.imagerepository === 'shared') {
-			const art = new runtime.Title(article);
-			const encart = encodeURIComponent(`File:${art.stripNamespace()}`);
-			const shared_url =
-				`${pg.wiki.apicommonsbase}?format=json&formatversion=2` +
-				'&callback=pg.fn.APIsharedImagePagePreviewHTML' +
-				`&requestid=${navpop.idNumber!}&action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encart}`;
-			const descriptionLink: PopupLinkModel = {
-				label: popupString('Description page'),
-				href: `${pg.wiki.commonsbase}?title=${encart}`,
-			};
-			blocks.push({
-				kind: 'shared',
-				label: popupString('Image from Qiuwen Baike'),
-				link: descriptionLink,
-				hrBefore: true,
-			});
-			mw.loader.load(shared_url);
-		}
-		navpop.ui.postPreview = APIimagelinksPreviewHTML(article, download);
-		return blocks;
+		alt = (navpop.parentAnchor!.childNodes[0] as HTMLImageElement | undefined)?.alt;
 	} catch {
-		return [{kind: 'text', text: 'API imagepage preview failed :('}];
+		/* empty */
 	}
-};
-const APIimagelinksPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] => {
-	try {
-		const jsobj = getJsObj(download.data!);
-		const list = jsobj.query.imageusage;
-		if (list) {
-			const titles: string[] = [];
-			for (const element of list) {
-				titles.push(element.title);
-			}
-			if (titles.length === 0) {
-				return [{kind: 'text', text: popupString('No image links found')}];
-			}
-			return [{kind: 'links', heading: popupString('File links'), links: linkList(titles)}];
-		}
-		return [{kind: 'text', text: popupString('No image links found')}];
-	} catch {
-		return [{kind: 'text', text: 'Image links preview generation failed :('}];
+	if (alt) {
+		blocks.push({kind: 'alt', label: popupString('Alt text:'), text: alt, hrBefore: true});
 	}
-};
-const APIcategoryPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] => {
-	try {
-		const jsobj = getJsObj(download.data!);
-		const list = jsobj.query.categorymembers;
-		const titles: string[] = [];
-		for (const element of list) {
-			titles.push(element.title);
+	if (typeof content === 'string') {
+		const p = prepPreviewmaker(content, article, navpop);
+		p.makePreview();
+		if (p.html) {
+			blocks.push({kind: 'html', htmlContent: p.html, hrBefore: true});
 		}
-		if (titles.length === 0) {
-			return [{kind: 'text', text: popupString('Empty category')}];
+		if (getValueOf('popupSummaryData')) {
+			const info = getPageInfo(content, download);
+			log(info);
+			navpop.ui.htmlData = info;
 		}
-		const block: PreviewBlock = {
-			kind: 'links',
-			heading: tprintf('Category members (%s shown)', [titles.length]),
-			links: linkList(titles),
-			...(jsobj.continue && jsobj.continue.cmcontinue ? {suffix: popupString(' and more')} : {}),
+	}
+	if (page.imagerepository === 'shared') {
+		const art = new runtime.Title(article);
+		const encart = encodeURIComponent(`File:${art.stripNamespace()}`);
+		const shared_url =
+			`${pg.wiki.apicommonsbase}?format=json&formatversion=2` +
+			'&callback=pg.fn.APIsharedImagePagePreviewHTML' +
+			`&requestid=${navpop.idNumber!}&action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encart}`;
+		const descriptionLink: PopupLinkModel = {
+			label: popupString('Description page'),
+			href: `${pg.wiki.commonsbase}?title=${encart}`,
 		};
-		return [block];
-	} catch {
-		return [{kind: 'text', text: 'Category preview failed :('}];
+		blocks.push({
+			kind: 'shared',
+			label: popupString('Image from Qiuwen Baike'),
+			link: descriptionLink,
+			hrBefore: true,
+		});
+		mw.loader.load(shared_url);
 	}
+	return blocks;
 };
-const APIuserInfoPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] => {
+const APIuserInfoPreviewHTML = (queryobj: ApiPreviewQuery): PreviewBlock[] => {
 	const entries: UserInfoEntry[] = [];
 	const pushEntry = (text: string, bold = false, italic = false): void => {
 		const entry: UserInfoEntry = {text};
@@ -565,18 +537,12 @@ const APIuserInfoPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] 
 		}
 		entries.push(entry);
 	};
-	let queryobj: ApiUserInfoQuery = {};
-	try {
-		queryobj = getJsObj(download.data!).query;
-	} catch {
-		return [{kind: 'text', text: 'Userinfo preview failed :('}];
-	}
 	const user = queryobj.users?.[0];
 	if (user) {
 		const {globaluserinfo} = queryobj;
-		if (user.invalid === '') {
+		if (user.invalid || user.invalid === '') {
 			pushEntry(popupString('Invalid user'));
-		} else if (user.missing === '') {
+		} else if (user.missing || user.missing === '') {
 			pushEntry(popupString('Not a registered username'));
 		}
 		if (user.blockedby) {
@@ -606,38 +572,32 @@ const APIuserInfoPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] 
 		if (getValueOf('popupShowGender') && user.gender) {
 			switch (user.gender) {
 				case 'male':
-					pushEntry(`${popupString('he/him')} · `);
+					pushEntry(popupString('he/him'));
 					break;
 				case 'female':
-					pushEntry(`${popupString('she/her')} · `);
+					pushEntry(popupString('she/her'));
 					break;
 			}
 		}
-		if (user.groups) {
-			for (const groupName of user.groups) {
-				if (!['*', 'user', 'autoconfirmed'].includes(groupName)) {
-					// Messages that can be used here:
-					// * see [[Special:PrefixIndex/MediaWiki:Group-]]
-					// * for more information
-					pushEntry(mw.message(`group-${groupName}-member`, user.gender).text());
-				}
-			}
+		for (const groupName of localGroups(user)) {
+			pushEntry(mw.message(`group-${groupName}-member`, user.gender).text());
 		}
-		if (globaluserinfo && globaluserinfo.groups) {
-			for (const groupName of globaluserinfo.groups) {
-				pushEntry(mw.message(`group-${groupName}-member`, user.gender).text(), false, true);
-			}
+		for (const groupName of globaluserinfo?.groups ?? []) {
+			pushEntry(mw.message(`group-${groupName}-member`, user.gender).text(), false, true);
+		}
+		if (typeof user.editcount === 'number') {
+			entries.push({label: popupString('Edit count'), text: user.editcount.toLocaleString(getLocales())});
 		}
 		if (user.registration) {
-			pushEntry(
-				(user.editcount ?? '0') +
-					popupString(' edits since: ') +
-					formatDateTime(new Date(user.registration), 'date')
-			);
+			entries.push({
+				label: popupString('Registration date'),
+				text: formatDateTime(new Date(user.registration), 'date'),
+			});
 		}
 	}
-	if (queryobj.usercontribs && queryobj.usercontribs.length > 0) {
-		pushEntry(popupString('last edit on ') + formatDateTime(new Date(queryobj.usercontribs[0]!.timestamp), 'date'));
+	const lastEdit = queryobj.usercontribs?.[0];
+	if (lastEdit) {
+		entries.push({label: popupString('lastContrib'), text: formatDateTime(new Date(lastEdit.timestamp), 'date')});
 	}
 	if (queryobj.blocks) {
 		pushEntry(popupString('IP user')); // we only request list=blocks for IPs
@@ -647,35 +607,10 @@ const APIuserInfoPreviewHTML = (_article: Title, download: Dow): PreviewBlock[] 
 			pushEntry(popupString(rbstr), true);
 		}
 	}
-	// if any element ends with ' · ', merge it with the next element to avoid
-	// the comma inserted between list items
-	for (let m = 0; m < entries.length - 1; m++) {
-		const current = entries[m]!;
-		if (current.text.length > 3 && current.text.slice(Math.max(0, current.text.length - 3)) === ' · ') {
-			current.text += entries[m + 1]!.text;
-			entries.splice(m + 1, 1); // delete element at index m+1
-			m--;
-		}
+	if (!entries.length) {
+		return [{kind: 'text', text: popupString('No user information'), hrBefore: true}];
 	}
 	return [{kind: 'userinfo', entries, hrBefore: true}];
-};
-const APIcontribsPreviewHTML = (article: Title, download: Dow, navpop: Navpopup): PreviewBlock[] => {
-	return APIhistoryPreviewHTML(article, download, navpop, true);
-};
-const APIhistoryPreviewHTML = (
-	article: Title,
-	download: Dow,
-	_navpop?: Navpopup,
-	reallyContribs?: boolean
-): PreviewBlock[] => {
-	try {
-		const jsobj = getJsObj(download.data!);
-		const edits: ApiRevision[] = reallyContribs ? jsobj.query.usercontribs : anyChild(jsobj.query.pages).revisions;
-		const rows = editPreviewTable(article, edits, reallyContribs);
-		return [{kind: 'history', rows}];
-	} catch {
-		return [{kind: 'text', text: 'History preview failed :-('}];
-	}
 };
 
 export {formatDateTime, loadAPIPreview};

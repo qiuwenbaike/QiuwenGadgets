@@ -55,7 +55,7 @@ export default defineComponent({
 				case 'popupRedirOtherLinks':
 					return h(PopupNav, {nodes: ui.redir.otherLinks});
 				case 'popupRedirTitle':
-					return h(PopupNav, {nodes: ui.redir.title});
+					return ui.modern ? null : h(PopupNav, {nodes: ui.redir.title});
 				case 'popupWarnRedir':
 					return h(PopupNav, {nodes: ui.redir.warn});
 				case 'popupUserData':
@@ -65,10 +65,9 @@ export default defineComponent({
 				case 'popupRedirData':
 					return h(PopupHtml, {htmlContent: ui.redir.htmlData});
 				case 'popupMiscTools':
-					return h(
-						'div',
-						{class: 'popup-misc-tools'},
-						ui.miscTools.map((tool, index) => {
+					return h('div', {class: 'popup-misc-tools'}, [
+						slots['default']?.(),
+						...ui.miscTools.map((tool, index) => {
 							return h(
 								CdxButton,
 								{
@@ -82,8 +81,8 @@ export default defineComponent({
 								},
 								{default: () => tool.label}
 							);
-						})
-					);
+						}),
+					]);
 				case 'popupRedlink':
 					return h(PopupNav, {nodes: ui.redlink});
 				case 'popupPrePreviewSep':
@@ -137,14 +136,13 @@ export default defineComponent({
 					if (!fixDab) {
 						return null;
 					}
-					const children: VNodeChild[] = [h('hr'), fixDab.label, h('br')];
-					fixDab.links.forEach((link, index) => {
-						children.push(h(PopupLink, {key: index, link}));
-						if (index < fixDab.links.length - 1) {
-							children.push(', ');
-						}
-					});
-					return h('div', {class: 'popup-fix-dab'}, children);
+					return h('div', {class: 'popup-fix-dab'}, [
+						h('strong', fixDab.label),
+						h(
+							'ul',
+							fixDab.links.map((link, index) => h('li', {key: index}, h(PopupLink, {link})))
+						),
+					]);
 				}
 				case 'popupRedir':
 				case 'popupGroup':
@@ -169,6 +167,25 @@ export default defineComponent({
 
 .popup-more-link {
 	display: block;
-	margin-left: auto;
+	margin-inline-start: auto;
+	color: var(--color-progressive, #36c);
+}
+.popup-fix-dab {
+	margin-top: 12px;
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(9em, 100%), 1fr));
+		padding: 0;
+		margin: 4px 0 0;
+		gap: 4px;
+		list-style: none;
+	}
+	:deep(a) {
+		display: block;
+		padding: 4px;
+	}
+	:deep(a:hover) {
+		background: var(--background-color-neutral-subtle, #f8f9fa);
+	}
 }
 </style>

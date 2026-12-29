@@ -30,31 +30,38 @@ const renderBlock = (block: PreviewBlock, key: number): VNodeChild[] => {
 			nodes.push(h('div', {key, class: 'popup-text'}, block.text));
 			break;
 		case 'links': {
-			const links: VNodeChild[] = block.heading ? [h('h2', block.heading)] : [];
-			block.links.forEach((link, linkIndex) => {
-				links.push(h(PopupLink, {key: linkIndex, link}));
-				if (linkIndex < block.links.length - 1) {
-					links.push(', ');
-				}
-			});
-			if (block.suffix) {
-				links.push(block.suffix);
-			}
-			nodes.push(h('div', {key, class: 'popup-links-block'}, links));
+			const items = block.links.map((link, index) => h('li', {key: index}, [h(PopupLink, {link})]));
+			nodes.push(
+				h('div', {key, class: 'popup-links-block'}, [
+					h('h2', {class: 'popup-links-heading'}, [
+						block.heading,
+						h('span', {class: 'popup-links-count'}, String(items.length)),
+						block.suffix ? h('span', {class: 'popup-links-more'}, block.suffix) : null,
+					]),
+					h('ul', {class: 'popup-links-grid'}, items),
+				])
+			);
 			break;
 		}
 		case 'history':
 			nodes.push(h(PopupHistoryTable, {key, rows: block.rows}));
 			break;
 		case 'userinfo': {
-			const entries: VNodeChild[] = [];
-			block.entries.forEach((entry, entryIndex) => {
-				entries.push(renderEntry(entry));
-				if (entryIndex < block.entries.length - 1) {
-					entries.push(', ');
+			const tags: VNodeChild[] = [];
+			const stats: VNodeChild[] = [];
+			for (const entry of block.entries) {
+				if (entry.label) {
+					stats.push(h('div', [h('dt', entry.label), h('dd', [renderEntry(entry)])]));
+				} else {
+					tags.push(h('span', {class: {'popup-user-warning': entry.bold}}, [renderEntry(entry)]));
 				}
-			});
-			nodes.push(h('div', {key, class: 'popup-userinfo'}, entries));
+			}
+			nodes.push(
+				h('div', {key, class: 'popup-userinfo'}, [
+					tags.length ? h('div', {class: 'popup-user-tags'}, tags) : null,
+					stats.length ? h('dl', {class: 'popup-user-stats'}, stats) : null,
+				])
+			);
 			break;
 		}
 		case 'diff':
@@ -94,16 +101,14 @@ export default defineComponent({
 .popupPreview {
 	word-wrap: break-word;
 
-	:deep(a) {
-		&.extiw {
-			padding: 0;
-			background: none;
-			color: #36b;
-		}
+	:deep(a.extiw) {
+		padding: 0;
+		background: none;
 	}
 
+	:deep(a.extiw),
 	:deep(.external) {
-		color: #36b;
+		color: var(--color-progressive, #36c);
 	}
 
 	:deep(.plainlinks a) {
@@ -114,10 +119,76 @@ export default defineComponent({
 
 .popup-links-block,
 .popup-userinfo {
-	display: inline;
+	display: grid;
+	gap: 0.5em;
+	margin-block: 0.5em;
+	color: var(--color-base, #202122);
+	overflow-wrap: anywhere;
 }
 
-.popup-text {
-	display: inline;
+.popup-links-heading,
+.popup-user-tags,
+.popup-user-stats {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.35em;
+	margin: 0;
+}
+
+.popup-links-heading {
+	padding: 0;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+}
+
+.popup-links-count,
+.popup-user-tags > span {
+	padding: 0.1em 0.55em;
+	border-radius: 0.35em;
+	background-color: var(--background-color-neutral-subtle, #f8f9fa);
+	font-size: 0.94em;
+}
+
+.popup-user-tags > .popup-user-warning {
+	background-color: var(--background-color-destructive-subtle, #ffe9e5);
+	color: var(--color-destructive, #bf3c2c);
+}
+
+.popup-links-more,
+.popup-text,
+.popup-user-stats dt {
+	color: var(--color-subtle, #54595d);
+	font-weight: normal;
+}
+
+.popup-links-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr));
+	gap: 0.3em 1em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		min-width: 0;
+		margin: 0;
+	}
+}
+
+.popup-user-stats {
+	gap: 0.4em 0.8em;
+
+	> div {
+		flex: 1 1 auto;
+	}
+
+	dd {
+		margin: 0;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
 }
 </style>

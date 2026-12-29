@@ -81,6 +81,11 @@ var createRedirState = () => {
 };
 var createInitialState = () => {
   return {
+    modern: false,
+    pinned: false,
+    loading: false,
+    failed: false,
+    missing: false,
     debug: null,
     error: null,
     image: null,
@@ -108,27 +113,9 @@ var createPopupState = () => {
   return (0, import_vue.reactive)(createInitialState());
 };
 var resetPopupState = (state) => {
-  const fresh = createInitialState();
-  state.debug = fresh.debug;
-  state.error = fresh.error;
-  state.image = fresh.image;
-  state.title = fresh.title;
-  state.topLinks = fresh.topLinks;
-  state.otherLinks = fresh.otherLinks;
-  state.userData = fresh.userData;
-  state.htmlData = fresh.htmlData;
-  state.miscTools = [];
-  state.redlink = fresh.redlink;
-  state.prePreviewSep = fresh.prePreviewSep;
-  state.preview = fresh.preview;
-  state.secondPreview = fresh.secondPreview;
-  state.previewButton = fresh.previewButton;
-  state.previewMore = fresh.previewMore;
-  state.postPreview = fresh.postPreview;
-  state.fixDab = fresh.fixDab;
-  state.redir = createRedirState();
-  state.redirActive = fresh.redirActive;
-  state.layout = fresh.layout;
+  Object.assign(state, createInitialState(), {
+    pinned: state.pinned
+  });
 };
 var registerPopupState = (idNumber, state) => {
   popupStates.set(idNumber, state);
@@ -137,7 +124,7 @@ var getPopupStateById = (idNumber) => {
   return popupStates.get(idNumber);
 };
 //! src/Navigation_popups/modules/navpopup.ts
-var import_vue21 = require("vue");
+var import_vue27 = require("vue");
 //! src/Navigation_popups/modules/domdrag.ts
 var Drag = class Drag2 {
   constructor() {
@@ -242,9 +229,49 @@ var Drag = class Drag2 {
     }
   }
 };
-var import_vue18 = require("vue");
-var import_vue16 = require("vue");
-var import_vue15 = require("vue");
+var import_vue24 = require("vue");
+var import_codex3 = require("@wikimedia/codex");
+var M1 = '<path d="M18.154 3.837 8 16.8H6.65l-4.8-3.6 1.2-1.6 4.02 3.015 9.517-12.02z"/>';
+var m1 = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18m0 2a7 7 0 100 14 7 7 0 000-14m1 7h3v2H9V5h2z"/>';
+var g1 = '<path d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"/>';
+var w1 = '<path d="m15.4.4 4.2 4.2-3.2 3.2-4.2-4.2zM10.8 5 15 9.2l-8.6 8.6-4.5 1.5-1.2-1.2 1.5-4.5z"/>';
+var N1 = '<path d="m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z"/>';
+var H0 = '<path d="M10 1a9 9 0 110 18v-2a7 7 0 10-4-1.257V13h2.001L8 18l-1 1H2v-2l2.346-.001A8.97 8.97 0 011 10a9 9 0 019-9"/><path d="M11 10h3v2H9V5h2z"/>';
+var $0 = '<path d="M5.862 7.453a4.353 4.353 0 016.167-.01l.707.706-1.414 1.414-.707-.707a2.355 2.355 0 00-3.335.005L4.354 11.81a2.725 2.725 0 003.842 3.868l.046-.046.715-.7 1.4 1.43-.715.698-.046.046A4.727 4.727 0 012.934 10.4z"/><path d="M10.405 2.894a4.726 4.726 0 016.662 6.707l-2.928 2.947a4.354 4.354 0 01-6.167.01l-.707-.707 1.414-1.415.707.707c.921.921 2.416.92 3.334-.004l2.928-2.948a2.727 2.727 0 00-3.843-3.868l-.761.746-1.4-1.428.713-.7z"/>';
+var E2 = '<path d="M13 3.5V4h-2v5h5V7h.5l3 3-3 3H16v-2h-5v5h2v.5l-3 3-3-3V16h2v-5H4v2h-.5l-3-3 3-3H4v2h5V4H7v-.5l3-3z"/>';
+var V4 = '<path d="M16 2h-2v4.764l3 5.936V14h-6v6H9v-6H3v-1.3l3-5.936V2H4V0h12zM8 7.236 5.618 12h8.764L12 7.236V2H8z"/>';
+var m4 = '<path d="m16.594 12.402-5.376 5.376-.096.04-1.768.706-.65-.65.707-1.768.04-.095 5.375-5.376zM7 17.01 1 17v-2l6 .01zM12 11H1V9h11zm7.422-1.426-1.414 1.414-1.768-1.767 1.414-1.414zM19 5H1V3h18z"/>';
+var g4 = '<path d="m8.162 12.403-5.376 5.375-.096.04-1.767.706-.65-.65.706-1.768.04-.095 5.376-5.376zM19 17H9v-2h10zm0-6h-6V9h6zm-8.01-1.426-1.414 1.414L7.81 9.221l1.414-1.414zM19 5H1V3h18z"/>';
+var T4 = '<path d="M11.835 3.505a6.7 6.7 0 011.46.603l2.362-1.18 1.414 1.415-1.18 2.361a6.7 6.7 0 01.603 1.46L19 9v2l-2.506.835a6.7 6.7 0 01-.603 1.46l1.18 2.362-1.414 1.414-2.362-1.18a6.7 6.7 0 01-1.46.603L11 19H9l-.836-2.506a6.7 6.7 0 01-1.46-.603l-2.361 1.18-1.414-1.414 1.18-2.362a6.7 6.7 0 01-.604-1.46L1 11V9l2.505-.836a6.7 6.7 0 01.603-1.46l-1.18-2.361 1.415-1.414 2.361 1.18a6.7 6.7 0 011.46-.604L9 1h2zM10 7a3 3 0 100 6 3 3 0 000-6"/>';
+var N4 = '<path d="M19 16H7.352l-3.75 3H1V1h18zm-16 .918 3.375-2.7.274-.218H17V3H3z"/>';
+var G4 = '<path d="M11 7h3v2h-3v3H9V9H6V7h3V4h2z"/><path d="M19 16H7.352l-3.75 3H1V1h18zm-16 .918 3.375-2.7.274-.218H17V3H3z"/>';
+var y3 = '<path d="M10 0a3 3 0 013 3v1h5v2h-2v14H4V6H2V4h5V3a3 3 0 013-3M6 18h8V6H6zm4-16a1 1 0 00-1 1v1h2V3a1 1 0 00-1-1"/>';
+var c6 = M1;
+var a6 = m1;
+var o6 = g1;
+var L6 = w1;
+var F6 = N1;
+var X6 = H0;
+var F7 = $0;
+var M8 = E2;
+var P8 = V4;
+var G8 = {
+  ltr: m4,
+  rtl: g4
+};
+var s9 = T4;
+var i9 = {
+  ltr: N4,
+  shouldFlip: true
+};
+var p9 = {
+  ltr: G4,
+  shouldFlip: true
+};
+var X9 = y3;
+var import_vue25 = require("vue");
+var import_vue22 = require("vue");
+var import_vue21 = require("vue");
 var import_codex2 = require("@wikimedia/codex");
 var import_vue2 = require("vue");
 var PopupHtml_default = /* @__PURE__ */ (0, import_vue2.defineComponent)({
@@ -323,43 +350,59 @@ var PopupImage_default = /* @__PURE__ */ (0, import_vue4.defineComponent)({
   }
 });
 var import_vue6 = require("vue");
-var _hoisted_12 = {
-  key: 0,
-  class: "popup-image"
-};
-var _hoisted_2 = ["href", "title"];
-var _hoisted_3 = ["src", "width"];
-var _hoisted_4 = ["title"];
+var _hoisted_12 = ["href", "title"];
+var _hoisted_2 = ["src", "width"];
+var _hoisted_3 = ["title", "aria-label", "aria-expanded"];
+var _hoisted_4 = ["src", "width"];
 var _hoisted_5 = ["src", "width"];
 function render2(_ctx, _cache, $props, $setup, $data, $options) {
-  return $props.image ? ((0, import_vue6.openBlock)(), (0, import_vue6.createElementBlock)("span", _hoisted_12, [$props.image.href ? ((0, import_vue6.openBlock)(), (0, import_vue6.createElementBlock)("a", {
-    key: 0,
-    class: "popup-image__link",
-    href: $props.image.href,
-    title: $props.image.title
-  }, [(0, import_vue6.createElementVNode)("img", {
-    class: "popup-image__thumb",
-    src: $props.image.url,
-    width: $props.image.width,
-    style: (0, import_vue6.normalizeStyle)($setup.expanded ? {
-      width: "100%"
-    } : void 0),
-    alt: ""
-  }, null, 12, _hoisted_3)], 8, _hoisted_2)) : ((0, import_vue6.openBlock)(), (0, import_vue6.createElementBlock)("a", {
-    key: 1,
-    class: "popup-image__link",
-    href: "#",
-    title: $props.image.title,
-    onClick: (0, import_vue6.withModifiers)($setup.toggleSize, ["prevent"])
-  }, [(0, import_vue6.createElementVNode)("img", {
-    class: "popup-image__thumb",
-    src: $props.image.url,
-    width: $props.image.width,
-    style: (0, import_vue6.normalizeStyle)($setup.expanded ? {
-      width: "100%"
-    } : void 0),
-    alt: ""
-  }, null, 12, _hoisted_5)], 8, _hoisted_4))])) : (0, import_vue6.createCommentVNode)("v-if", true);
+  return $props.image ? ((0, import_vue6.openBlock)(), (0, import_vue6.createElementBlock)(
+    "span",
+    {
+      key: 0,
+      class: (0, import_vue6.normalizeClass)(["popup-image", {
+        "popup-image--expanded": $setup.expanded
+      }])
+    },
+    [$props.image.href ? ((0, import_vue6.openBlock)(), (0, import_vue6.createElementBlock)("a", {
+      key: 0,
+      class: "popup-image__link",
+      href: $props.image.href,
+      title: $props.image.title
+    }, [(0, import_vue6.createElementVNode)("img", {
+      class: "popup-image__thumb",
+      src: $props.image.url,
+      width: $props.image.width,
+      style: (0, import_vue6.normalizeStyle)($setup.expanded ? {
+        width: "100%"
+      } : void 0),
+      alt: ""
+    }, null, 12, _hoisted_2)], 8, _hoisted_12)) : $props.image.togglable ? ((0, import_vue6.openBlock)(), (0, import_vue6.createElementBlock)("button", {
+      key: 1,
+      type: "button",
+      class: "popup-image__link",
+      title: $props.image.title,
+      "aria-label": $props.image.title,
+      "aria-expanded": $setup.expanded,
+      onClick: $setup.toggleSize
+    }, [(0, import_vue6.createElementVNode)("img", {
+      class: "popup-image__thumb",
+      src: $props.image.url,
+      width: $props.image.width,
+      style: (0, import_vue6.normalizeStyle)($setup.expanded ? {
+        width: "100%"
+      } : void 0),
+      alt: ""
+    }, null, 12, _hoisted_4)], 8, _hoisted_3)) : ((0, import_vue6.openBlock)(), (0, import_vue6.createElementBlock)("img", {
+      key: 2,
+      class: "popup-image__thumb",
+      src: $props.image.url,
+      width: $props.image.width,
+      alt: ""
+    }, null, 8, _hoisted_5))],
+    2
+    /* CLASS */
+  )) : (0, import_vue6.createCommentVNode)("v-if", true);
 }
 //! src/Navigation_popups/modules/components/PopupImage.vue
 PopupImage_default.render = render2;
@@ -373,6 +416,10 @@ var PopupLink_default = /* @__PURE__ */ (0, import_vue7.defineComponent)({
     link: {
       type: Object,
       required: true
+    },
+    menuItem: {
+      type: Boolean,
+      required: false
     }
   },
   setup(__props, {
@@ -423,13 +470,17 @@ function render3(_ctx, _cache, $props, $setup, $data, $options) {
       title: $setup.props.link.title,
       target: $setup.props.link.newWindow ? "_blank" : void 0,
       rel: $setup.props.link.newWindow ? "noopener" : void 0,
-      role: $setup.props.link.action && !$setup.props.link.href ? "button" : void 0,
+      role: $setup.props.menuItem ? "menuitem" : $setup.props.link.action && !$setup.props.link.href ? "button" : void 0,
       tabindex: $setup.props.link.action && !$setup.props.link.href ? 0 : void 0,
       "data-nopopup": $setup.props.link.noPopup ? "1" : void 0,
       "data-popupkey": $setup.props.link.shortcut,
       onClick: $setup.onClick,
       onKeydown: $setup.onKeydown
-    }, (0, import_vue8.toDisplayString)($setup.props.link.label), 43, _hoisted_13)],
+    }, [(0, import_vue8.renderSlot)(_ctx.$slots, "default", {}, void 0, true), (0, import_vue8.createTextVNode)(
+      (0, import_vue8.toDisplayString)($setup.props.link.label),
+      1
+      /* TEXT */
+    )], 42, _hoisted_13)],
     2
     /* CLASS */
   );
@@ -439,143 +490,820 @@ PopupLink_default.render = render3;
 PopupLink_default.__file = "src\\Navigation_popups\\modules\\components\\PopupLink.vue";
 PopupLink_default.__scopeId = "data-v-f68fc605";
 var PopupLink_default2 = PopupLink_default;
-var import_vue11 = require("vue");
-var import_codex = require("@wikimedia/codex");
+var import_vue14 = require("vue");
 var import_vue10 = require("vue");
-//! src/Navigation_popups/modules/icons.ts
-var cdxIconDownTriangle = "M5 8h10v1l-5 5-5-5z";
-//! src/Navigation_popups/modules/components/navRender.ts
+var import_codex = require("@wikimedia/codex");
+var import_vue11 = require("vue");
+//! src/Navigation_popups/modules/preferences.ts
 var import_vue9 = require("vue");
-var renderNavNode = (node, key) => {
-  if (node.type === "link") {
-    return node.bold ? (0, import_vue9.h)("b", {
-      key
-    }, (0, import_vue9.h)(PopupLink_default2, {
-      link: node.link
-    })) : (0, import_vue9.h)(PopupLink_default2, {
-      key,
-      link: node.link
-    });
+var storageKey = "Navigation_popups.layout";
+var saved = mw.storage.getObject(storageKey);
+var preferences = (0, import_vue9.reactive)({
+  compact: (saved === null || saved === void 0 ? void 0 : saved.compact) === true,
+  statistics: (saved === null || saved === void 0 ? void 0 : saved.statistics) !== false
+});
+var togglePreference = (key) => {
+  preferences[key] = !preferences[key];
+  mw.storage.setObject(storageKey, preferences);
+};
+//! src/Navigation_popups/modules/icons.ts
+var menuIcons = {
+  popup_edit: L6,
+  popup_history: X6,
+  popup_lastEdit: a6,
+  popup_whatLinksHere: F7,
+  popup_move: M8,
+  popup_relatedChanges: G8.ltr,
+  popup_talk: i9.ltr,
+  popup_editTalk: L6,
+  popup_newTalk: p9.ltr,
+  popup_delete: X9
+};
+//! src/Navigation_popups/modules/string.ts
+var import_ext_gadget = require("ext.gadget.i18n");
+var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
+  "zh-hans": hans,
+  "zh-hant": hant,
+  en: hans
+});
+var message = {
+  // summary data, searching etc.
+  article: uls("条目", "條目"),
+  category: uls("个分类", "個分類"),
+  categories: uls("个分类", "個分類"),
+  image: uls("个文件", "個檔案"),
+  images: uls("个文件", "個檔案"),
+  stub: "小作品",
+  "section stub": uls("小章节", "小章節"),
+  "Empty page": uls("此页面暂无内容", "此頁面暫無內容"),
+  kB: " kB",
+  loadingPreview: uls("正在加载预览…", "正在載入預覽…"),
+  previewFailed: uls("无法加载预览", "無法載入預覽"),
+  retryPreview: uls("重试", "重試"),
+  missingPage: uls("此页面尚未创建", "此頁面尚未建立"),
+  createPage: uls("创建页面", "建立頁面"),
+  pinPopup: uls("固定弹窗", "固定彈窗"),
+  unpinPopup: uls("取消固定", "取消固定"),
+  closePopup: uls("关闭弹窗", "關閉彈窗"),
+  popupSettings: uls("预览设置", "預覽設定"),
+  compactLayout: uls("紧凑布局", "緊湊版面"),
+  showStatistics: uls("显示页面统计", "顯示頁面統計"),
+  bytes: uls("字节", "位元組"),
+  day: "天",
+  days: "天",
+  hour: uls("小时", "小時"),
+  hours: uls("小时", "小時"),
+  minute: "分",
+  minutes: "分",
+  second: "秒",
+  seconds: "秒",
+  week: "周",
+  weeks: "周",
+  search: uls("搜索", "搜尋"),
+  SearchHint: uls("搜索包含 %s 的页面", "搜尋包含 %s 的頁面"),
+  "more...": "更多……",
+  // article-related actions and info
+  // (some actions also apply to user pages)
+  actions: uls("操作", "動作"),
+  targetActions: uls("目标页操作", "目標頁動作"),
+  // /// view articles and view talk
+  popupsMenu: "Popups",
+  "disable previews": uls("禁用预览", "禁用預覽"),
+  togglePreviewsHint: uls("切换本页 Popups 的预览开关", "切換本頁 Popups 的預覽開關"),
+  "toggle previews": uls("切换预览开关", "切換預覽開關"),
+  reset: uls("复位", "複位"),
+  disable: "禁用 Popups",
+  disablePopupsHint: uls("在本页禁用 Popups，刷新页面以重新启用。", "在本頁禁用 Popups，重新整理頁面以重新啟用。"),
+  purgePopupsHint: uls("复位 Popups，清除所有缓存数据。", "複位 Popups，清除所有快取資料。"),
+  spacebar: "空格",
+  view: uls("查看", "檢視"),
+  "view article": uls("查看条目", "檢視條目"),
+  viewHint: uls("前往 %s", "前往 %s"),
+  talk: uls("讨论", "討論"),
+  "talk page": uls("讨论页", "討論頁"),
+  "this&nbsp;revision": uls("此修订版本", "此修訂版本"),
+  "revision %s of %s": uls("页面 $2 的修订版本 $1", "頁面 $2 的修訂版本 $1"),
+  "Revision %s of %s": uls("页面 $2 的修订版本 $1", "頁面 $2 的修訂版本 $1"),
+  "the revision prior to revision %s of %s": uls("页面 $2 的修订版本 $1 之前的修订版本", "頁面 $2 的修訂版本 $1 之前的修訂版本"),
+  "Toggle image size": uls("点击切换图片大小", "點擊切換圖片大小"),
+  del: uls("删除", "删除"),
+  // /// delete, protect, move
+  delete: uls("删除", "删除"),
+  deleteHint: uls("删除 %s", "删除 %s"),
+  undeleteShort: uls("恢复", "恢復"),
+  UndeleteHint: uls("恢复 %s", "恢復 %s"),
+  protect: uls("保护", "保護"),
+  protectHint: uls("保护 %s", "保護 %s"),
+  unprotectShort: uls("解除", "解除"),
+  unprotectHint: uls("解除对 %s 的保护", "解除對 %s 的保護"),
+  move: uls("移动", "移動"),
+  "move page": uls("移动页面", "移動頁面"),
+  MovepageHint: uls("修改 %s 的标题", "修改 %s 的標題"),
+  edit: uls("编辑", "編輯"),
+  // /// edit articles and talk
+  "edit article": uls("编辑条目", "編輯條目"),
+  editHint: uls("修改 %s 的内容", "修改 %s 的內容"),
+  "edit talk": uls("编辑讨论页", "編輯對話頁"),
+  new: uls("新", "新"),
+  "new topic": uls("新话题", "新話題"),
+  newSectionHint: uls("在 %s 增加新的讨论话题", "在 %s 增加新的討論話題"),
+  hist: uls("历史", "歷史"),
+  // /// history, diffs, editors, related
+  history: uls("历史", "歷史"),
+  historyHint: uls("%s 的修订历史", "%s 的修訂歷史"),
+  last: uls("之前", "之前"),
+  // [[MediaWiki:Last]]
+  lastEdit: uls("最近更改", "最近更改"),
+  "show last edit": uls("最近一次更改", "最新一次修訂"),
+  "Show the last edit": uls("显示最近一次更改的差异", "顯示最新一次修訂的差異"),
+  lastContrib: uls("最近编辑", "最近編輯"),
+  "last set of edits": uls("最近编辑", "最近編輯"),
+  lastContribHint: uls("显示由最后一位编辑者造成的差异", "顯示由最後一位編輯者製造的差異"),
+  cur: uls("当前", "當前"),
+  diffCur: uls("与当前版本的差异", "與目前版本的差異"),
+  "Show changes since revision %s": uls("显示自修订版本 %s 的差异", "顯示自修訂版本 %s 的差異"),
+  "%s old": "%s前更新",
+  // as in 4 weeks old
+  oldEdit: uls("旧编辑", "舊編輯"),
+  purge: uls("清除缓存", "清除快取"),
+  purgeHint: uls("清除服务器中 %s 的缓存", "清除伺服器中 %s 的快取"),
+  "Show the edit made to get revision": uls("显示编辑以得到修订版本", "顯示編輯以得到修訂版本"),
+  sinceMe: uls("自我", "自我"),
+  "changes since mine": uls("自我修订的差异", "自我修訂的差異"),
+  sinceMeHint: uls("显示自我上次修改以来的差异", "顯示自我上次修改以來的差異"),
+  "Couldn't find an edit by %s\nin the last %s edits to\n%s": uls("在 $3 最近 $2 次编辑中找不到 $1 做出的修改", "在 $3 最近 $2 次編輯中找不到 $1 做出的修改"),
+  eds: uls("编辑", "編輯"),
+  editors: uls("编辑者", "編輯者"),
+  editorListHint: uls("列出编辑过 %s 的用户", "列出編輯過 %s 的使用者"),
+  related: uls("相关", "相關"),
+  relatedChanges: uls("相关更改", "相關更改"),
+  "related changes": uls("相关更改", "相關更改"),
+  RecentchangeslinkedHint: uls("显示相关 %s 的修改", "顯示相關 %s 的修改"),
+  editOld: uls("编辑旧版", "編輯舊版"),
+  // /// edit old version, or revert
+  rv: uls("回退", "恢復"),
+  revert: uls("回退", "恢復"),
+  revertHint: uls("回退到 %s", "恢復到 %s"),
+  undo: uls("撤销", "撤銷"),
+  undoHint: uls("撤销这次编辑", "撤銷這次編輯"),
+  defaultpopupRedlinkSummary: uls("移除到空页面[[%s]]的链接（Popups）", "移除到空頁面[[%s]]的連結（Popups）"),
+  defaultpopupFixDabsSummary: uls("消歧义[[%s]]到[[%s]]（Popups）", "消歧義[[%s]]到[[%s]]（Popups）"),
+  defaultpopupFixRedirsSummary: uls("忽略从[[%s]]到[[%s]]的重定向（Popups）", "忽略從[[%s]]到[[%s]]的重新導向（Popups）"),
+  defaultpopupExtendedRevertSummary: uls("回退到$2在$1时编辑的修订版本$3（Popups）", "還原到$2在$1時製作的修訂版本$3（Popups）"),
+  defaultpopupRevertToPreviousSummary: uls("回退到修订版本%s的上一个版本（Popups）", "還原到修訂版本%s的上一個版本（Popups）"),
+  defaultpopupRevertSummary: uls("回退到修订版本%s（Popups）", "還原到修訂版本%s（Popups）"),
+  defaultpopupQueriedRevertToPreviousSummary: uls("回退到修订版本$1的上一个版本，由$3在$2时编辑（Popups）", "還原到修訂版本$1的上一個版本，由$3在$2時製作（Popups）"),
+  defaultpopupQueriedRevertSummary: uls("回退到$3在$2时编辑的修订版本$1（Popups）", "還原到$3在$2時製作的修訂版本$1（Popups）"),
+  defaultpopupRmDabLinkSummary: uls("移除到消歧义页[[%s]]的链接（Popups）", "移除到消歧義頁[[%s]]的連結（Popups）"),
+  Redirects: uls("重定向", "重定向"),
+  // as in Redirects to ...
+  // " to ": uls( "到","到" ),
+  // as in Redirects to ...
+  "Bypass redirect": uls("忽略重定向", "忽略重新導向"),
+  disambig: uls("消歧义", "消歧義"),
+  // /// add or remove dab etc.
+  disambigHint: uls("消歧义这个链接到 [[%s]]", "消歧義這個連結到 [[%s]]"),
+  "Click to disambiguate this link to:": uls("点击以消歧义这个链接到：", "點擊以消歧義這個連結到："),
+  "remove this link": uls("移除链接", "移除連結"),
+  "remove all links to this page from this article": uls("移除此条目到这页的所有链接", "移除此條目到這頁的所有連結"),
+  "remove all links to this disambig page from this article": uls("移除此条目到这消歧义的所有链接", "移除此條目到這消歧義的所有連結"),
+  mainlink: uls("主链接", "主連結"),
+  // /// links, watch, unwatch
+  wikiLink: uls("个内部链接", "个內部連結"),
+  wikiLinks: uls("个内部链接", "个內部連結"),
+  "links here": uls("链入", "鏈入"),
+  whatLinksHere: uls("链入页面", "鏈入頁面"),
+  "what links here": uls("链入页面", "鏈入頁面"),
+  WhatlinkshereHint: uls("显示链接到 %s 的页面", "顯示連結到 %s 的頁面"),
+  unwatchShort: uls("取消", "取消"),
+  watchThingy: uls("监视", "監視"),
+  // called watchThingy because {}.watch is a function
+  watchHint: uls("加入 %s 到我的监视列表", "加入 %s 到我的監視列表"),
+  unwatchHint: uls("从我的监视列表移除 %s", "從我的監視列表移除 %s"),
+  "Only found one editor: %s made %s edits": uls("仅找到一位编者：%s 制造了 %s 次编辑", "僅找到一位編者：%s 製造了 %s 次編輯"),
+  "%s seems to be the last editor to the page %s": uls("%s 看上去是 %s 这页的最后一位编者", "%s 看上去是 %s 這頁的最後一位編者"),
+  // diff previews
+  "Diff truncated for performance reasons": uls("出于性能考虑，差异已被截断", "出於效能考慮，差異已被截斷"),
+  "Old revision": uls("旧版本", "舊版本"),
+  "New revision": uls("新版本", "新版本"),
+  // other special previews
+  "Category members": uls("分类成员", "分類成員"),
+  "Empty category": uls("此分类暂无成员", "此分類暫無成員"),
+  "Edit count": uls("编辑次数", "編輯次數"),
+  "Registration date": uls("注册日期", "註冊日期"),
+  "No user information": uls("暂无用户信息", "暫無使用者資訊"),
+  "No differences": uls("两个版本内容相同", "兩個版本內容相同"),
+  "No contributions": uls("暂无贡献记录", "暫無貢獻紀錄"),
+  "No revisions": uls("暂无修订记录", "暫無修訂紀錄"),
+  "No image links found": uls("未找到文件链接", "未找到檔案連結"),
+  "File links": uls("文件链接", "檔案連結"),
+  // user-related actions and info
+  user: uls("用户", "使用者"),
+  // /// user page, talk, email, space
+  "user&nbsp;page": uls("用户页", "使用者頁"),
+  "user talk": uls("用户讨论", "使用者對話"),
+  "edit user talk": uls("编辑用户讨论", "編輯使用者對話"),
+  "leave comment": uls("留言", "留言"),
+  email: uls("电邮", "電郵"),
+  "email user": uls("电邮用户", "電郵使用者"),
+  space: uls("子页面", "子頁面"),
+  count: uls("统计", "統計"),
+  // /// contributions, tree, log
+  "edit counter": uls("编辑次数", "編輯次數"),
+  contribs: uls("贡献", "貢獻"),
+  contributions: uls("贡献", "貢獻"),
+  deletedContribs: uls("已删除的贡献", "已刪除的貢獻"),
+  ContributionsHint: uls("%s 的用户贡献", "%s 的使用者貢獻"),
+  log: uls("日志", "日誌"),
+  "user log": uls("用户日志", "使用者日誌"),
+  userLogHint: uls("显示 %s 的用户日志", "顯示 %s 的使用者日誌"),
+  unblockShort: uls("解除", "解除"),
+  block: uls("封禁", "封鎖"),
+  "block user": uls("封禁用户", "封鎖使用者"),
+  IpblocklistHint: uls("解封 %s", "解封 %s"),
+  BlockipHint: uls("封禁 %s", "封鎖 %s"),
+  "block log": uls("封禁日志", "封鎖日誌"),
+  blockLogHint: uls("显示 %s 的封禁日志", "顯示 %s 的封鎖日誌"),
+  protectLogHint: uls("显示 %s 的保护日志", "顯示 %s 的保護日誌"),
+  pageLogHint: uls("显示 %s 的日志", "顯示 %s 的日誌"),
+  deleteLogHint: uls("显示 %s 的删除日志", "顯示 %s 的刪除日誌"),
+  // Autoediting
+  "Enter a non-empty edit summary or press cancel to abort": uls("输入编辑摘要，或按取消中止操作", "輸入編輯摘要，或按取消中止操作"),
+  "Failed to get revision information, please edit manually.\n\n": uls("获取修订版本信息失败，请手动修改。\n\n", "獲取修訂版本資訊失敗，請手動修改。\n\n"),
+  "The %s button has been automatically clicked. Please wait for the next page to load.": uls("按钮 %s 已被自动点击，请等待下一个页面加载。", "按鈕 %s 已被自動點擊，請等待下一個頁面載入。"),
+  "Could not find button %s. Please check the settings in your javascript file.": uls("找不到按钮 %s，请检查您 JavaScript 文件中的设置。", "找不到按鈕 %s，請檢查您 JavaScript 檔案中的設定。"),
+  // Popups setup
+  "Open full-size image": uls("查看全尺寸图像", "檢視全尺寸影像"),
+  // 以下内容由 AnnAngela 补正
+  "enable previews": uls("启用预览", "啟用預覽"),
+  "show preview": uls("显示预览", "顯示預覽"),
+  "send thanks": uls("发送感谢", "傳送感謝"),
+  ThanksHint: uls("向该用户发送一封感谢消息", "向該使用者傳送一封感謝訊息"),
+  "mark patrolled": uls("标记为已巡查", "標記為已巡查"),
+  markpatrolledHint: uls("标记该编辑为已巡查", "標記該編輯為已巡查"),
+  "Could not marked this edit as patrolled": uls("无法标记该编辑为已巡查", "無法標記該編輯為已巡查"),
+  defaultpopupReviewedSummary: uls("标记从版本%s到%s间的编辑为已巡查", "標記從版本%s到%s間的編輯為已巡查"),
+  "Image from Qiuwen Baike": uls("共享图片", "共用圖片"),
+  "Description page": uls("图片描述页", "圖片描述頁"),
+  "Alt text:": uls("替换文本（Alt）：", "替換文字（Alt）："),
+  revdel: uls("历史版本被隐藏", "歷史版本被隱藏"),
+  DeletedcontributionsHint: uls("用户%s的被删除编辑次数", "使用者%s的被刪除編輯次數"),
+  "No backlinks found": uls("找不到链入页面", "找不到鏈入頁面"),
+  " and more": uls("以及其他页面", "以及其他頁面"),
+  "Not a registered username": uls("非已注册的用户", "非已註冊的使用者"),
+  BLOCKED: uls("被封禁", "被封鎖"),
+  "Has blocks": uls("被部分封禁", "被部分封鎖"),
+  " edits since: ": uls("次编辑，注册日期为", "次編輯，註冊日期為"),
+  "last edit on ": uls("最后一次编辑于", "最後一次編輯於"),
+  EmailUserHint: uls("给 %s 发送电子邮件", "給 %s 發送電子郵件"),
+  RANGEBLOCKED: uls("IP段被封禁", "IP段被封鎖"),
+  "IP user": uls("IP用户", "IP使用者"),
+  HIDDEN: uls("全域隐藏", "全域隱藏"),
+  LOCKED: uls("全域锁定", "全域鎖定"),
+  "Invalid user": uls("非法用户名", "非法使用者名稱"),
+  diff: uls("差异", "差異"),
+  " to ": "至",
+  arin: "ARIN lookup",
+  editCounterLinkHint: "Count the contributions made by %s",
+  "Look up %s in ARIN whois database": "Look up %s in the ARIN whois database",
+  "he/him": "he/him",
+  "she/her": "she/her",
+  autoedit_version: "np20140416",
+  PrefixIndexHint: uls("显示用户%s的子页面", "顯示使用者%s的子頁面")
+};
+//! src/Navigation_popups/modules/tools.ts
+var getJsObj = (json) => {
+  try {
+    const json_ret = JSON.parse(json);
+    if (json_ret.warnings) {
+      for (const warning of json_ret.warnings) {
+        if (warning["*"]) {
+          log(warning["*"]);
+        } else {
+          log(warning.warnings);
+        }
+      }
+    } else if (json_ret.error) {
+      errlog(`${json_ret.error.code}: ${json_ret.error.info}`);
+    }
+    return json_ret;
+  } catch {
+    errlog(`Something went wrong with getJsObj, json=${json}`);
+    return 1;
   }
-  if (node.type === "text") {
-    return node.bold ? (0, import_vue9.h)("b", {
-      key
-    }, node.text) : (0, import_vue9.h)("span", {
-      key
-    }, node.text);
-  }
-  if (node.type === "break") {
-    return (0, import_vue9.h)("br", {
-      key
-    });
-  }
-  if (node.type === "hr") {
-    return (0, import_vue9.h)("hr", {
-      key
-    });
+};
+var anyChild = (obj) => {
+  const record = obj;
+  for (const p in record) {
+    if (!Object.hasOwn(record, p)) {
+      continue;
+    }
+    return record[p];
   }
   return null;
 };
-var downIcon = {
-  path: cdxIconDownTriangle
+var upcaseFirst = (str) => {
+  if (typeof str !== "string" || str === "") {
+    return;
+  }
+  return str.charAt(0).toUpperCase() + str.slice(1);
 };
-var PopupMenu_default = (0, import_vue10.defineComponent)({
-  name: "PopupMenu",
+var literalizeRegex = (str) => {
+  return mw.util.escapeRegExp(str);
+};
+var entify = (str) => {
+  return str.split("&").join("&amp;").split("<").join("&lt;").split(">").join(
+    "&gt;"
+    /* +shy */
+  ).split('"').join("&quot;");
+};
+var removeNulls = (val) => {
+  return val !== null;
+};
+var decodeEntities = (text) => {
+  if (!text.includes("&")) {
+    return text;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.innerHTML = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return textarea.value;
+};
+var autoClickToken = () => {
+  return mw.user.sessionId();
+};
+var joinPath = (list) => {
+  return list.filter(removeNulls).join("/");
+};
+var simplePrintf = (str, subs) => {
+  if (!str || !subs) {
+    return str;
+  }
+  const ret = [];
+  const s = str.split(/(%s|\$\d+)/);
+  let i = 0;
+  do {
+    ret.push(s.shift());
+    if (s.length === 0) {
+      break;
+    }
+    const cmd = s.shift();
+    if (cmd === "%s") {
+      if (i < subs.length) {
+        ret.push(subs[i]);
+      } else {
+        ret.push(cmd);
+      }
+      ++i;
+    } else {
+      const j = Number.parseInt(cmd.replace("$", ""), 10) - 1;
+      if (j > -1 && j < subs.length) {
+        ret.push(subs[j]);
+      } else {
+        ret.push(cmd);
+      }
+    }
+  } while (s.length > 0);
+  return ret.join("");
+};
+var isString = (x) => {
+  return typeof x === "string" || x instanceof String;
+};
+var isRegExp = (x) => {
+  return x instanceof RegExp;
+};
+var isArray = (x) => {
+  return Array.isArray(x);
+};
+function map(f, o) {
+  if (isArray(o)) {
+    return map_array(f, o);
+  }
+  return map_object(f, o);
+}
+var map_array = (f, o) => {
+  const ret = [];
+  for (const element of o) {
+    ret.push(f(element));
+  }
+  return ret;
+};
+var map_object = (f, o) => {
+  const ret = {};
+  for (const i in o) {
+    if (!Object.hasOwn(o, i)) {
+      continue;
+    }
+    ret[i] = f(o[i]);
+  }
+  return ret;
+};
+//! src/Navigation_popups/modules/strings.ts
+var popupString = (str) => {
+  return message[str] || str;
+};
+var tprintf = (str, subs) => {
+  const list = Array.isArray(subs) ? subs : [subs];
+  return simplePrintf(popupString(str), list);
+};
+var PopupMenu_default = /* @__PURE__ */ (0, import_vue10.defineComponent)({
+  __name: "PopupMenu",
   props: {
     menu: {
       type: Object,
       required: true
     }
   },
-  setup(props) {
-    const open = (0, import_vue10.ref)(false);
-    const root = (0, import_vue10.ref)(null);
-    const setOpen = (value) => {
-      open.value = value;
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const props = __props;
+    const settings = (0, import_vue11.computed)(() => props.menu.title === popupString("popupsMenu"));
+    const label = (0, import_vue11.computed)(() => settings.value ? popupString("popupSettings") : props.menu.title);
+    const options = [{
+      key: "compact",
+      label: popupString("compactLayout")
+    }, {
+      key: "statistics",
+      label: popupString("showStatistics")
+    }];
+    const root = (0, import_vue11.ref)();
+    const list = (0, import_vue11.ref)();
+    const open = (0, import_vue11.ref)(false);
+    let locked = false;
+    const close = () => {
+      open.value = false;
+      locked = false;
+    };
+    const onEnter = () => {
+      var _root$value;
+      const active = (_root$value = root.value) === null || _root$value === void 0 || (_root$value = _root$value.closest(".navpopup")) === null || _root$value === void 0 ? void 0 : _root$value.querySelector('.popup-menu-trigger[aria-expanded="true"]');
+      if (!active) {
+        open.value = true;
+      }
+    };
+    const place = () => {
+      if (!root.value || !list.value || !open.value) {
+        return;
+      }
+      const rect = root.value.getBoundingClientRect();
+      const {
+        clientWidth,
+        clientHeight
+      } = document.documentElement;
+      const below = clientHeight - rect.bottom;
+      const above = below < list.value.scrollHeight + 10 && rect.top > below;
+      const {
+        style
+      } = list.value;
+      style.maxHeight = `${Math.max(0, (above ? rect.top : below) - 8)}px`;
+      style.top = `${above ? rect.top - list.value.offsetHeight : rect.bottom}px`;
+      style.left = `${Math.max(8, Math.min(rect.right - list.value.offsetWidth, clientWidth - list.value.offsetWidth - 8))}px`;
+    };
+    const dismiss = (event) => {
+      if (event.key === "Escape") {
+        close();
+      }
+    };
+    const outside = (event) => {
+      var _root$value2;
+      if (event.target instanceof Node && !((_root$value2 = root.value) !== null && _root$value2 !== void 0 && _root$value2.contains(event.target))) {
+        close();
+      }
+    };
+    (0, import_vue11.watch)(open, (value, _, cleanup) => {
+      var _root$value3;
+      if (!value) {
+        return;
+      }
+      place();
+      const popup = (_root$value3 = root.value) === null || _root$value3 === void 0 ? void 0 : _root$value3.closest(".navpopup");
+      popup === null || popup === void 0 || popup.addEventListener("popup-hide", close);
+      document.addEventListener("keydown", dismiss);
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("focusin", outside, true);
+      window.addEventListener("resize", place);
+      window.addEventListener("scroll", place, true);
+      const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
+      if (popup) {
+        observer === null || observer === void 0 || observer.observe(popup);
+      }
+      cleanup(() => {
+        popup === null || popup === void 0 || popup.removeEventListener("popup-hide", close);
+        document.removeEventListener("keydown", dismiss);
+        document.removeEventListener("pointerdown", outside, true);
+        document.removeEventListener("focusin", outside, true);
+        window.removeEventListener("resize", place);
+        window.removeEventListener("scroll", place, true);
+        observer === null || observer === void 0 || observer.disconnect();
+      });
+    }, {
+      flush: "post"
+    });
+    const focusItem = async (key) => {
+      var _list$value$querySele, _list$value;
+      locked = true;
+      open.value = true;
+      await (0, import_vue11.nextTick)();
+      const items = [...(_list$value$querySele = (_list$value = list.value) === null || _list$value === void 0 ? void 0 : _list$value.querySelectorAll('[role^="menuitem"]')) !== null && _list$value$querySele !== void 0 ? _list$value$querySele : []];
+      const index = items.findIndex((item) => item === document.activeElement);
+      const last = items.length - 1;
+      if (key === "Home" || index < 0 && key === "ArrowDown") {
+        var _items$;
+        (_items$ = items[0]) === null || _items$ === void 0 || _items$.focus();
+      } else if (key === "End" || index < 0 && key === "ArrowUp") {
+        var _items$last;
+        (_items$last = items[last]) === null || _items$last === void 0 || _items$last.focus();
+      } else {
+        var _items;
+        (_items = items[(index + items.length + (key === "ArrowDown" ? 1 : -1)) % items.length]) === null || _items === void 0 || _items.focus();
+      }
     };
     const toggle = () => {
-      open.value = !open.value;
-    };
-    const closeOnOutsideClick = (event) => {
-      const rootElement = root.value;
-      if (rootElement && event.target instanceof Node && !rootElement.contains(event.target)) {
-        open.value = false;
+      var _root$value4;
+      if (locked) {
+        close();
+        return;
+      }
+      locked = true;
+      open.value = true;
+      if ((_root$value4 = root.value) !== null && _root$value4 !== void 0 && _root$value4.querySelector("button:focus-visible")) {
+        void focusItem("Home");
       }
     };
     const onKeydown = (event) => {
-      if (event.key === "Escape") {
-        open.value = false;
+      if (event.key === "Escape" && open.value) {
+        var _root$value5;
+        event.stopPropagation();
+        event.preventDefault();
+        close();
+        (_root$value5 = root.value) === null || _root$value5 === void 0 || (_root$value5 = _root$value5.querySelector("button")) === null || _root$value5 === void 0 || _root$value5.focus();
+      } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        void focusItem(event.key);
       }
     };
-    (0, import_vue10.onMounted)(() => {
-      document.addEventListener("click", closeOnOutsideClick);
-    });
-    (0, import_vue10.onBeforeUnmount)(() => {
-      document.removeEventListener("click", closeOnOutsideClick);
-    });
-    return () => {
-      const items = props.menu.items.map((item, index) => {
-        if (item.type === "hr") {
-          return (0, import_vue10.h)("li", {
-            key: index,
-            class: "popup-menu__divider",
-            role: "separator"
-          });
-        }
-        const rowNodes = item.nodes.map((node, nodeIndex) => {
-          return renderNavNode(node, nodeIndex);
-        });
-        return (0, import_vue10.h)("li", {
-          key: index,
-          class: ["popup-menu__row", {
-            "popup-menu__row--inline": item.inline
-          }],
-          role: "none"
-        }, rowNodes);
-      });
-      return (0, import_vue10.h)("span", {
-        ref: root,
-        class: "popup-menu-wrapper",
-        onMouseenter: () => {
-          setOpen(true);
-        },
-        onMouseleave: () => {
-          setOpen(false);
-        },
-        onKeydown
-      }, [(0, import_vue10.h)(import_codex.CdxButton, {
-        class: "popup-menu-trigger",
-        weight: "quiet",
-        size: "small",
-        "aria-expanded": open.value,
-        "aria-haspopup": "true",
-        onClick: (event) => {
-          event.stopPropagation();
-          toggle();
-        }
-      }, {
-        default: () => {
-          var _props$menu$title;
-          return [(0, import_vue10.h)("span", (_props$menu$title = props.menu.title) !== null && _props$menu$title !== void 0 ? _props$menu$title : ""), (0, import_vue10.h)(import_codex.CdxIcon, {
-            icon: downIcon,
-            size: "x-small"
-          })];
-        }
-      }), (0, import_vue10.h)("ul", {
-        class: "popup-menu",
-        role: "menu",
-        style: open.value ? void 0 : {
-          display: "none"
-        }
-      }, items)]);
+    const onSelect = (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        close();
+      }
     };
+    const __returned__ = {
+      props,
+      settings,
+      label,
+      options,
+      root,
+      list,
+      open,
+      get locked() {
+        return locked;
+      },
+      set locked(v) {
+        locked = v;
+      },
+      close,
+      onEnter,
+      place,
+      dismiss,
+      outside,
+      focusItem,
+      toggle,
+      onKeydown,
+      onSelect,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get CdxIcon() {
+        return import_codex.CdxIcon;
+      },
+      get cdxIconCheck() {
+        return c6;
+      },
+      get cdxIconExpand() {
+        return F6;
+      },
+      get cdxIconSettings() {
+        return s9;
+      },
+      get preferences() {
+        return preferences;
+      },
+      get togglePreference() {
+        return togglePreference;
+      },
+      PopupLink: PopupLink_default2,
+      get menuIcons() {
+        return menuIcons;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
   }
 });
+var import_vue12 = require("vue");
+var _hoisted_14 = ["aria-label"];
+var _hoisted_22 = ["aria-checked", "onClick"];
+var _hoisted_32 = {
+  key: 0,
+  role: "separator"
+};
+var _hoisted_42 = {
+  key: 1,
+  role: "none",
+  class: "popup-menu__row"
+};
+var _hoisted_52 = {
+  key: 1,
+  "aria-hidden": "true"
+};
+function render4(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+    "span",
+    {
+      ref: "root",
+      class: "popup-menu-wrapper",
+      onMouseenter: $setup.onEnter,
+      onMouseleave: _cache[0] || (_cache[0] = ($event) => !$setup.locked && $setup.close()),
+      onKeydown: $setup.onKeydown
+    },
+    [(0, import_vue12.createVNode)($setup["CdxButton"], {
+      class: "popup-menu-trigger",
+      weight: "quiet",
+      size: "small",
+      "aria-label": $setup.label,
+      title: $setup.settings ? $setup.label : void 0,
+      "aria-expanded": $setup.open,
+      "aria-haspopup": "menu",
+      onClick: $setup.toggle
+    }, {
+      default: (0, import_vue12.withCtx)(() => [$setup.settings ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["CdxIcon"], {
+        key: 0,
+        icon: $setup.cdxIconSettings,
+        size: "small"
+      }, null, 8, ["icon"])) : ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+        import_vue12.Fragment,
+        {
+          key: 1
+        },
+        [(0, import_vue12.createTextVNode)(
+          (0, import_vue12.toDisplayString)($setup.label),
+          1
+          /* TEXT */
+        ), (0, import_vue12.createVNode)($setup["CdxIcon"], {
+          icon: $setup.cdxIconExpand,
+          size: "x-small"
+        }, null, 8, ["icon"])],
+        64
+        /* STABLE_FRAGMENT */
+      ))]),
+      _: 1
+      /* STABLE */
+    }, 8, ["aria-label", "title", "aria-expanded"]), (0, import_vue12.withDirectives)((0, import_vue12.createElementVNode)("ul", {
+      ref: "list",
+      class: "popup-menu",
+      role: "menu",
+      "aria-label": $setup.label,
+      onClickCapture: $setup.onSelect
+    }, [$setup.settings ? ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+      import_vue12.Fragment,
+      {
+        key: 0
+      },
+      [((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+        import_vue12.Fragment,
+        null,
+        (0, import_vue12.renderList)($setup.options, (option) => {
+          return (0, import_vue12.createElementVNode)("li", {
+            key: option.key,
+            role: "none"
+          }, [(0, import_vue12.createElementVNode)("button", {
+            type: "button",
+            role: "menuitemcheckbox",
+            "aria-checked": $setup.preferences[option.key],
+            onClick: ($event) => $setup.togglePreference(option.key)
+          }, [(0, import_vue12.createTextVNode)(
+            (0, import_vue12.toDisplayString)(option.label),
+            1
+            /* TEXT */
+          ), $setup.preferences[option.key] ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["CdxIcon"], {
+            key: 0,
+            icon: $setup.cdxIconCheck,
+            size: "small"
+          }, null, 8, ["icon"])) : (0, import_vue12.createCommentVNode)("v-if", true)], 8, _hoisted_22)]);
+        }),
+        64
+        /* STABLE_FRAGMENT */
+      )), _cache[1] || (_cache[1] = (0, import_vue12.createElementVNode)(
+        "li",
+        {
+          role: "separator"
+        },
+        null,
+        -1
+        /* CACHED */
+      ))],
+      64
+      /* STABLE_FRAGMENT */
+    )) : (0, import_vue12.createCommentVNode)("v-if", true), ((0, import_vue12.openBlock)(true), (0, import_vue12.createElementBlock)(
+      import_vue12.Fragment,
+      null,
+      (0, import_vue12.renderList)($props.menu.items, (item, index) => {
+        return (0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+          import_vue12.Fragment,
+          {
+            key: index
+          },
+          [item.type === "hr" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)("li", _hoisted_32)) : ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)("li", _hoisted_42, [((0, import_vue12.openBlock)(true), (0, import_vue12.createElementBlock)(
+            import_vue12.Fragment,
+            null,
+            (0, import_vue12.renderList)(item.nodes, (node, i) => {
+              return (0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+                import_vue12.Fragment,
+                {
+                  key: i
+                },
+                [node.type === "link" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["PopupLink"], {
+                  key: 0,
+                  link: node.link,
+                  "menu-item": ""
+                }, {
+                  default: (0, import_vue12.withCtx)(() => {
+                    var _node$link$wrapperCla, _node$link$wrapperCla2;
+                    return [$setup.menuIcons[(_node$link$wrapperCla = node.link.wrapperClass) !== null && _node$link$wrapperCla !== void 0 ? _node$link$wrapperCla : ""] ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["CdxIcon"], {
+                      key: 0,
+                      icon: $setup.menuIcons[(_node$link$wrapperCla2 = node.link.wrapperClass) !== null && _node$link$wrapperCla2 !== void 0 ? _node$link$wrapperCla2 : ""],
+                      size: "small"
+                    }, null, 8, ["icon"])) : (0, import_vue12.createCommentVNode)("v-if", true)];
+                  }),
+                  _: 2
+                  /* DYNAMIC */
+                }, 1032, ["link"])) : node.type === "text" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+                  "span",
+                  _hoisted_52,
+                  (0, import_vue12.toDisplayString)(node.text),
+                  1
+                  /* TEXT */
+                )) : (0, import_vue12.createCommentVNode)("v-if", true)],
+                64
+                /* STABLE_FRAGMENT */
+              );
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          ))]))],
+          64
+          /* STABLE_FRAGMENT */
+        );
+      }),
+      128
+      /* KEYED_FRAGMENT */
+    ))], 40, _hoisted_14), [[import_vue12.vShow, $setup.open]])],
+    544
+    /* NEED_HYDRATION, NEED_PATCH */
+  );
+}
 //! src/Navigation_popups/modules/components/PopupMenu.vue
+PopupMenu_default.render = render4;
 PopupMenu_default.__file = "src\\Navigation_popups\\modules\\components\\PopupMenu.vue";
 PopupMenu_default.__scopeId = "data-v-40ab75e9";
 var PopupMenu_default2 = PopupMenu_default;
-var PopupNav_default = (0, import_vue11.defineComponent)({
+//! src/Navigation_popups/modules/components/navRender.ts
+var import_vue13 = require("vue");
+var renderNavNode = (node, key) => {
+  if (node.type === "link") {
+    return node.bold ? (0, import_vue13.h)("b", {
+      key
+    }, (0, import_vue13.h)(PopupLink_default2, {
+      link: node.link
+    })) : (0, import_vue13.h)(PopupLink_default2, {
+      key,
+      link: node.link
+    });
+  }
+  if (node.type === "text") {
+    return node.bold ? (0, import_vue13.h)("b", {
+      key
+    }, node.text) : (0, import_vue13.h)("span", {
+      key
+    }, node.text);
+  }
+  if (node.type === "break") {
+    return (0, import_vue13.h)("br", {
+      key
+    });
+  }
+  if (node.type === "hr") {
+    return (0, import_vue13.h)("hr", {
+      key
+    });
+  }
+  return null;
+};
+var PopupNav_default = (0, import_vue14.defineComponent)({
   name: "PopupNav",
   props: {
     nodes: {
@@ -590,215 +1318,351 @@ var PopupNav_default = (0, import_vue11.defineComponent)({
       }
       const children = props.nodes.map((node, index) => {
         if (node.type === "menu") {
-          return (0, import_vue11.h)(PopupMenu_default2, {
+          return (0, import_vue14.h)(PopupMenu_default2, {
             key: index,
             menu: node
           });
         }
         return renderNavNode(node, index);
       });
-      return (0, import_vue11.h)(import_vue11.Fragment, children);
+      return (0, import_vue14.h)(import_vue14.Fragment, children);
     };
   }
 });
 //! src/Navigation_popups/modules/components/PopupNav.vue
 PopupNav_default.__file = "src\\Navigation_popups\\modules\\components\\PopupNav.vue";
 var PopupNav_default2 = PopupNav_default;
-var import_vue14 = require("vue");
-var import_vue12 = require("vue");
-var PopupDiff_default = (0, import_vue12.defineComponent)({
-  name: "PopupDiff",
+var import_vue20 = require("vue");
+var import_vue15 = require("vue");
+var PopupDiff_default = /* @__PURE__ */ (0, import_vue15.defineComponent)({
+  __name: "PopupDiff",
   props: {
     block: {
       type: Object,
       required: true
     }
   },
-  setup(props) {
-    return () => {
-      const {
-        block
-      } = props;
-      const children = [(0, import_vue12.h)("hr")];
-      if (block.dates.length) {
-        const rows = block.dates.map((row, index) => {
-          return (0, import_vue12.h)("tr", {
-            key: index
-          }, [(0, import_vue12.h)("td", [(0, import_vue12.h)(PopupLink_default2, {
-            link: row.label
-          })]), (0, import_vue12.h)("td", row.date)]);
-        });
-        children.push((0, import_vue12.h)("table", {
-          class: "popup_diff_dates"
-        }, rows), (0, import_vue12.h)("hr"));
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const __returned__ = {
+      PopupHtml: PopupHtml_default2,
+      PopupLink: PopupLink_default2,
+      get popupString() {
+        return popupString;
       }
-      block.htmlChunks.forEach((chunk, index) => {
-        if (index > 0) {
-          children.push((0, import_vue12.h)("hr"));
-        }
-        children.push((0, import_vue12.h)(PopupHtml_default2, {
-          htmlContent: chunk
-        }));
-      });
-      if (block.truncated) {
-        children.push((0, import_vue12.h)("hr"), (0, import_vue12.h)("b", block.truncatedText));
-      }
-      return (0, import_vue12.h)("div", {
-        class: "popup-diff"
-      }, children);
     };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
   }
 });
+var import_vue16 = require("vue");
+var _hoisted_15 = {
+  class: "popup-diff"
+};
+var _hoisted_23 = {
+  key: 0,
+  class: "popup_diff_dates"
+};
+var _hoisted_33 = {
+  key: 1,
+  class: "popup-diff-note"
+};
+var _hoisted_43 = {
+  key: 2,
+  class: "popup-diff-note"
+};
+function render5(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue16.openBlock)(), (0, import_vue16.createElementBlock)("div", _hoisted_15, [$props.block.dates.length ? ((0, import_vue16.openBlock)(), (0, import_vue16.createElementBlock)("dl", _hoisted_23, [((0, import_vue16.openBlock)(true), (0, import_vue16.createElementBlock)(
+    import_vue16.Fragment,
+    null,
+    (0, import_vue16.renderList)($props.block.dates, (row, index) => {
+      return (0, import_vue16.openBlock)(), (0, import_vue16.createElementBlock)("div", {
+        key: index
+      }, [(0, import_vue16.createElementVNode)("dt", null, [(0, import_vue16.createVNode)($setup["PopupLink"], {
+        link: row.label
+      }, null, 8, ["link"])]), (0, import_vue16.createElementVNode)(
+        "dd",
+        null,
+        (0, import_vue16.toDisplayString)(row.date),
+        1
+        /* TEXT */
+      )]);
+    }),
+    128
+    /* KEYED_FRAGMENT */
+  ))])) : (0, import_vue16.createCommentVNode)("v-if", true), ((0, import_vue16.openBlock)(true), (0, import_vue16.createElementBlock)(
+    import_vue16.Fragment,
+    null,
+    (0, import_vue16.renderList)($props.block.htmlChunks, (chunk, index) => {
+      return (0, import_vue16.openBlock)(), (0, import_vue16.createElementBlock)("div", {
+        key: index,
+        class: "popup-diff-chunk"
+      }, [(0, import_vue16.createVNode)($setup["PopupHtml"], {
+        "html-content": chunk
+      }, null, 8, ["html-content"])]);
+    }),
+    128
+    /* KEYED_FRAGMENT */
+  )), $props.block.truncated ? ((0, import_vue16.openBlock)(), (0, import_vue16.createElementBlock)(
+    "strong",
+    _hoisted_33,
+    (0, import_vue16.toDisplayString)($props.block.truncatedText),
+    1
+    /* TEXT */
+  )) : !$props.block.htmlChunks.length ? ((0, import_vue16.openBlock)(), (0, import_vue16.createElementBlock)(
+    "div",
+    _hoisted_43,
+    (0, import_vue16.toDisplayString)($setup.popupString("No differences")),
+    1
+    /* TEXT */
+  )) : (0, import_vue16.createCommentVNode)("v-if", true)]);
+}
 //! src/Navigation_popups/modules/components/PopupDiff.vue
+PopupDiff_default.render = render5;
 PopupDiff_default.__file = "src\\Navigation_popups\\modules\\components\\PopupDiff.vue";
 PopupDiff_default.__scopeId = "data-v-cf93c917";
 var PopupDiff_default2 = PopupDiff_default;
-var import_vue13 = require("vue");
-var PopupHistoryTable_default = (0, import_vue13.defineComponent)({
-  name: "PopupHistoryTable",
+var import_vue17 = require("vue");
+var import_vue18 = require("vue");
+var PopupHistoryTable_default = /* @__PURE__ */ (0, import_vue17.defineComponent)({
+  __name: "PopupHistoryTable",
   props: {
     rows: {
       type: Array,
       required: true
     }
   },
-  setup(props) {
-    return () => {
-      const rows = props.rows.map((row, index) => {
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const props = __props;
+    const days = (0, import_vue18.computed)(() => {
+      const groups = [];
+      for (const row of props.rows) {
         if (row.type === "day") {
-          return (0, import_vue13.h)("tr", {
-            key: index
-          }, [(0, import_vue13.h)("td", {
-            colspan: 4
-          }, [(0, import_vue13.h)("span", {
-            class: "popup_history_date"
-          }, row.label)])]);
+          groups.push({
+            label: row.label,
+            edits: []
+          });
+        } else {
+          var _groups$at;
+          (_groups$at = groups.at(-1)) === null || _groups$at === void 0 || _groups$at.edits.push(row);
         }
-        const col1 = [];
-        row.col1.forEach((link, linkIndex) => {
-          col1.push((0, import_vue13.h)(PopupLink_default2, {
-            key: linkIndex,
-            link
-          }));
-          if (linkIndex < row.col1.length - 1) {
-            col1.push(" | ");
-          }
-        });
-        return (0, import_vue13.h)("tr", {
-          key: index,
-          class: row.index % 2 ? "popup_history_row_odd" : "popup_history_row_even"
-        }, [(0, import_vue13.h)("td", col1), (0, import_vue13.h)("td", [(0, import_vue13.h)(PopupLink_default2, {
-          link: row.time
-        })]), (0, import_vue13.h)("td", [row.minorCol3 ? (0, import_vue13.h)("b", "m ") : null, (0, import_vue13.h)(PopupLink_default2, {
-          link: row.editor
-        })]), (0, import_vue13.h)("td", [row.minorCol4 ? (0, import_vue13.h)("b", "m ") : null, (0, import_vue13.h)(PopupHtml_default2, {
-          htmlContent: row.htmlComment
-        })])]);
-      });
-      return (0, import_vue13.h)("table", {
-        class: "popup-history"
-      }, rows);
+      }
+      return groups;
+    });
+    const __returned__ = {
+      props,
+      days,
+      PopupHtml: PopupHtml_default2,
+      PopupLink: PopupLink_default2
     };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
   }
 });
+var import_vue19 = require("vue");
+var _hoisted_16 = {
+  class: "popup-history"
+};
+var _hoisted_24 = {
+  class: "popup_history_date",
+  colspan: "2",
+  scope: "rowgroup"
+};
+var _hoisted_34 = {
+  class: "popup-history-time"
+};
+var _hoisted_44 = {
+  class: "popup-history-meta"
+};
+var _hoisted_53 = {
+  key: 0
+};
+var _hoisted_6 = {
+  class: "popup-history-actions"
+};
+var _hoisted_7 = {
+  key: 0
+};
+var _hoisted_8 = {
+  key: 0,
+  class: "popup-history-summary"
+};
+var _hoisted_9 = {
+  key: 0
+};
+function render6(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("table", _hoisted_16, [((0, import_vue19.openBlock)(true), (0, import_vue19.createElementBlock)(
+    import_vue19.Fragment,
+    null,
+    (0, import_vue19.renderList)($setup.days, (day, index) => {
+      return (0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("tbody", {
+        key: index
+      }, [(0, import_vue19.createElementVNode)("tr", null, [(0, import_vue19.createElementVNode)(
+        "th",
+        _hoisted_24,
+        (0, import_vue19.toDisplayString)(day.label),
+        1
+        /* TEXT */
+      )]), ((0, import_vue19.openBlock)(true), (0, import_vue19.createElementBlock)(
+        import_vue19.Fragment,
+        null,
+        (0, import_vue19.renderList)(day.edits, (row) => {
+          return (0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("tr", {
+            key: row.index
+          }, [(0, import_vue19.createElementVNode)("td", _hoisted_34, [(0, import_vue19.createVNode)($setup["PopupLink"], {
+            link: row.time
+          }, null, 8, ["link"])]), (0, import_vue19.createElementVNode)("td", null, [(0, import_vue19.createElementVNode)("div", _hoisted_44, [(0, import_vue19.createElementVNode)("span", null, [row.minorCol3 ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("b", _hoisted_53, "m ")) : (0, import_vue19.createCommentVNode)("v-if", true), (0, import_vue19.createVNode)($setup["PopupLink"], {
+            link: row.editor
+          }, null, 8, ["link"])]), (0, import_vue19.createElementVNode)("span", _hoisted_6, [((0, import_vue19.openBlock)(true), (0, import_vue19.createElementBlock)(
+            import_vue19.Fragment,
+            null,
+            (0, import_vue19.renderList)(row.col1, (link, linkIndex) => {
+              return (0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)(
+                import_vue19.Fragment,
+                {
+                  key: linkIndex
+                },
+                [linkIndex ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("span", _hoisted_7, " · ")) : (0, import_vue19.createCommentVNode)("v-if", true), (0, import_vue19.createVNode)($setup["PopupLink"], {
+                  link
+                }, null, 8, ["link"])],
+                64
+                /* STABLE_FRAGMENT */
+              );
+            }),
+            128
+            /* KEYED_FRAGMENT */
+          ))])]), row.minorCol4 || row.htmlComment ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("div", _hoisted_8, [row.minorCol4 ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("b", _hoisted_9, "m ")) : (0, import_vue19.createCommentVNode)("v-if", true), (0, import_vue19.createVNode)($setup["PopupHtml"], {
+            "html-content": row.htmlComment
+          }, null, 8, ["html-content"])])) : (0, import_vue19.createCommentVNode)("v-if", true)])]);
+        }),
+        128
+        /* KEYED_FRAGMENT */
+      ))]);
+    }),
+    128
+    /* KEYED_FRAGMENT */
+  ))]);
+}
 //! src/Navigation_popups/modules/components/PopupHistoryTable.vue
+PopupHistoryTable_default.render = render6;
 PopupHistoryTable_default.__file = "src\\Navigation_popups\\modules\\components\\PopupHistoryTable.vue";
 PopupHistoryTable_default.__scopeId = "data-v-b4588295";
 var PopupHistoryTable_default2 = PopupHistoryTable_default;
 var renderEntry = (entryText) => {
   let content = entryText.text;
   if (entryText.italic) {
-    content = (0, import_vue14.h)("i", content);
+    content = (0, import_vue20.h)("i", content);
   }
   if (entryText.bold) {
-    content = (0, import_vue14.h)("b", content);
+    content = (0, import_vue20.h)("b", content);
   }
   return content;
 };
 var renderBlock = (block, key) => {
   const nodes = [];
   if (block.hrBefore) {
-    nodes.push((0, import_vue14.h)("hr", {
+    nodes.push((0, import_vue20.h)("hr", {
       key: `hr-${key}`
     }));
   }
   switch (block.kind) {
     case "html":
-      nodes.push((0, import_vue14.h)(PopupHtml_default2, {
+      nodes.push((0, import_vue20.h)(PopupHtml_default2, {
         key,
         htmlContent: block.htmlContent
       }));
       break;
     case "text":
-      nodes.push((0, import_vue14.h)("div", {
+      nodes.push((0, import_vue20.h)("div", {
         key,
         class: "popup-text"
       }, block.text));
       break;
     case "links": {
-      const links = block.heading ? [(0, import_vue14.h)("h2", block.heading)] : [];
-      block.links.forEach((link, linkIndex) => {
-        links.push((0, import_vue14.h)(PopupLink_default2, {
-          key: linkIndex,
-          link
-        }));
-        if (linkIndex < block.links.length - 1) {
-          links.push(", ");
-        }
-      });
-      if (block.suffix) {
-        links.push(block.suffix);
-      }
-      nodes.push((0, import_vue14.h)("div", {
+      const items = block.links.map((link, index) => (0, import_vue20.h)("li", {
+        key: index
+      }, [(0, import_vue20.h)(PopupLink_default2, {
+        link
+      })]));
+      nodes.push((0, import_vue20.h)("div", {
         key,
         class: "popup-links-block"
-      }, links));
+      }, [(0, import_vue20.h)("h2", {
+        class: "popup-links-heading"
+      }, [block.heading, (0, import_vue20.h)("span", {
+        class: "popup-links-count"
+      }, String(items.length)), block.suffix ? (0, import_vue20.h)("span", {
+        class: "popup-links-more"
+      }, block.suffix) : null]), (0, import_vue20.h)("ul", {
+        class: "popup-links-grid"
+      }, items)]));
       break;
     }
     case "history":
-      nodes.push((0, import_vue14.h)(PopupHistoryTable_default2, {
+      nodes.push((0, import_vue20.h)(PopupHistoryTable_default2, {
         key,
         rows: block.rows
       }));
       break;
     case "userinfo": {
-      const entries = [];
-      block.entries.forEach((entry, entryIndex) => {
-        entries.push(renderEntry(entry));
-        if (entryIndex < block.entries.length - 1) {
-          entries.push(", ");
+      const tags = [];
+      const stats = [];
+      for (const entry of block.entries) {
+        if (entry.label) {
+          stats.push((0, import_vue20.h)("div", [(0, import_vue20.h)("dt", entry.label), (0, import_vue20.h)("dd", [renderEntry(entry)])]));
+        } else {
+          tags.push((0, import_vue20.h)("span", {
+            class: {
+              "popup-user-warning": entry.bold
+            }
+          }, [renderEntry(entry)]));
         }
-      });
-      nodes.push((0, import_vue14.h)("div", {
+      }
+      nodes.push((0, import_vue20.h)("div", {
         key,
         class: "popup-userinfo"
-      }, entries));
+      }, [tags.length ? (0, import_vue20.h)("div", {
+        class: "popup-user-tags"
+      }, tags) : null, stats.length ? (0, import_vue20.h)("dl", {
+        class: "popup-user-stats"
+      }, stats) : null]));
       break;
     }
     case "diff":
-      nodes.push((0, import_vue14.h)(PopupDiff_default2, {
+      nodes.push((0, import_vue20.h)(PopupDiff_default2, {
         key,
         block
       }));
       break;
     case "alt":
-      nodes.push((0, import_vue14.h)("div", {
+      nodes.push((0, import_vue20.h)("div", {
         key,
         class: "popup-alt"
-      }, [(0, import_vue14.h)("b", block.label), " ", block.text]));
+      }, [(0, import_vue20.h)("b", block.label), " ", block.text]));
       break;
     case "shared":
-      nodes.push((0, import_vue14.h)("div", {
+      nodes.push((0, import_vue20.h)("div", {
         key,
         class: "popup-shared"
-      }, [block.label, ": ", (0, import_vue14.h)(PopupLink_default2, {
+      }, [block.label, ": ", (0, import_vue20.h)(PopupLink_default2, {
         link: block.link
       })]));
       break;
   }
   return nodes;
 };
-var PopupPreview_default = (0, import_vue14.defineComponent)({
+var PopupPreview_default = (0, import_vue20.defineComponent)({
   name: "PopupPreview",
   props: {
     blocks: {
@@ -815,7 +1679,7 @@ var PopupPreview_default = (0, import_vue14.defineComponent)({
       props.blocks.forEach((block, index) => {
         children.push(...renderBlock(block, index));
       });
-      return (0, import_vue14.h)("div", {
+      return (0, import_vue20.h)("div", {
         class: "popupPreview"
       }, children);
     };
@@ -959,12 +1823,12 @@ var Title = (_Title2 = class _Title extends Stringwrapper {
   anchorFromUtf(str) {
     this.anchor = str.split(" ").join("_");
   }
-  fromURL(h8) {
-    if (typeof h8 !== "string") {
+  fromURL(h5) {
+    if (typeof h5 !== "string") {
       this.value = null;
       return this;
     }
-    const splitted = h8.split("?");
+    const splitted = h5.split("?");
     splitted[0] = splitted[0].split("&").join("%26");
     const url = splitted.join("?");
     const contribs = pg.re.contribs.exec(url);
@@ -1191,8 +2055,8 @@ var Title = (_Title2 = class _Title extends Stringwrapper {
   toUrl() {
     return pg.wiki.titlebase + this.urlString();
   }
-}, _defineProperty(_Title2, "fromURL", (h8) => {
-  return new _Title2().fromURL(h8);
+}, _defineProperty(_Title2, "fromURL", (h5) => {
+  return new _Title2().fromURL(h5);
 }), _defineProperty(_Title2, "fromAnchor", (a) => {
   return new _Title2().fromAnchor(a);
 }), _defineProperty(_Title2, "fromWikiText", (txt) => {
@@ -1311,17 +2175,17 @@ var isPopupLink = (a) => {
   if (a.onmousedown || a.getAttribute("nopopup") || a.getAttribute("data-nopopup")) {
     return false;
   }
-  const h8 = a.href;
-  if (h8 === `${document.location.href}#`) {
+  const h5 = a.href;
+  if (h5 === `${document.location.href}#`) {
     return false;
   }
-  if (!pg.re.basenames.test(h8)) {
+  if (!pg.re.basenames.test(h5)) {
     return false;
   }
-  if (!pg.re.urlNoPopup.test(h8)) {
+  if (!pg.re.urlNoPopup.test(h5)) {
     return true;
   }
-  return (pg.re.email.test(h8) || pg.re.contribs.test(h8) || pg.re.backlinks.test(h8) || pg.re.specialdiff.test(h8)) && !h8.includes("&limit=");
+  return (pg.re.email.test(h5) || pg.re.contribs.test(h5) || pg.re.backlinks.test(h5) || pg.re.specialdiff.test(h5)) && !h5.includes("&limit=");
 };
 var markNopopupSpanLinks = function markNopopupSpanLinks2() {
   if (!getValueOf("popupOnlyArticleLinks")) {
@@ -1341,388 +2205,29 @@ var fixVectorMenuPopups = () => {
   const $body = $("body");
   $body.find("nav.vector-menu h3:first a:first").prop("inNopopupSpan", true);
 };
-//! src/Navigation_popups/modules/string.ts
-var import_ext_gadget = require("ext.gadget.i18n");
-var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
-  "zh-hans": hans,
-  "zh-hant": hant,
-  en: hans
-});
-var message = {
-  // summary data, searching etc.
-  article: uls("条目", "條目"),
-  category: uls("个分类", "個分類"),
-  categories: uls("个分类", "個分類"),
-  image: uls("个文件", "個檔案"),
-  images: uls("个文件", "個檔案"),
-  stub: "小作品",
-  "section stub": uls("小章节", "小章節"),
-  "Empty page": uls("空页面", "空頁面"),
-  kB: uls("千字节<sub>（以1000为一进）</sub>", "千位元組<sub>（以1000為一進）</sub>"),
-  bytes: uls("字节", "位元組"),
-  day: "天",
-  days: "天",
-  hour: uls("小时", "小時"),
-  hours: uls("小时", "小時"),
-  minute: "分",
-  minutes: "分",
-  second: "秒",
-  seconds: "秒",
-  week: "周",
-  weeks: "周",
-  search: uls("搜索", "搜尋"),
-  SearchHint: uls("搜索包含 %s 的页面", "搜尋包含 %s 的頁面"),
-  "more...": "更多……",
-  // article-related actions and info
-  // (some actions also apply to user pages)
-  actions: uls("操作", "動作"),
-  // /// view articles and view talk
-  popupsMenu: "Popups",
-  "disable previews": uls("禁用预览", "禁用預覽"),
-  togglePreviewsHint: uls("切换本页 Popups 的预览开关", "切換本頁 Popups 的預覽開關"),
-  "toggle previews": uls("切换预览开关", "切換預覽開關"),
-  reset: uls("复位", "複位"),
-  disable: "禁用 Popups",
-  disablePopupsHint: uls("在本页禁用 Popups，刷新页面以重新启用。", "在本頁禁用 Popups，重新整理頁面以重新啟用。"),
-  purgePopupsHint: uls("复位 Popups，清除所有缓存数据。", "複位 Popups，清除所有快取資料。"),
-  spacebar: "空格",
-  view: uls("查看", "檢視"),
-  "view article": uls("查看条目", "檢視條目"),
-  viewHint: uls("前往 %s", "前往 %s"),
-  talk: uls("讨论", "討論"),
-  "talk page": uls("讨论页", "討論頁"),
-  "this&nbsp;revision": uls("此修订版本", "此修訂版本"),
-  "revision %s of %s": uls("页面 $2 的修订版本 $1", "頁面 $2 的修訂版本 $1"),
-  "Revision %s of %s": uls("页面 $2 的修订版本 $1", "頁面 $2 的修訂版本 $1"),
-  "the revision prior to revision %s of %s": uls("页面 $2 的修订版本 $1 之前的修订版本", "頁面 $2 的修訂版本 $1 之前的修訂版本"),
-  "Toggle image size": uls("点击切换图片大小", "點擊切換圖片大小"),
-  del: uls("删除", "删除"),
-  // /// delete, protect, move
-  delete: uls("删除", "删除"),
-  deleteHint: uls("删除 %s", "删除 %s"),
-  undeleteShort: uls("恢复", "恢復"),
-  UndeleteHint: uls("恢复 %s", "恢復 %s"),
-  protect: uls("保护", "保護"),
-  protectHint: uls("保护 %s", "保護 %s"),
-  unprotectShort: uls("解除", "解除"),
-  unprotectHint: uls("解除对 %s 的保护", "解除對 %s 的保護"),
-  move: uls("移动", "移動"),
-  "move page": uls("移动页面", "移動頁面"),
-  MovepageHint: uls("修改 %s 的标题", "修改 %s 的標題"),
-  edit: uls("编辑", "編輯"),
-  // /// edit articles and talk
-  "edit article": uls("编辑条目", "編輯條目"),
-  editHint: uls("修改 %s 的内容", "修改 %s 的內容"),
-  "edit talk": uls("编辑讨论页", "編輯對話頁"),
-  new: uls("新", "新"),
-  "new topic": uls("新话题", "新話題"),
-  newSectionHint: uls("在 %s 增加新的讨论话题", "在 %s 增加新的討論話題"),
-  hist: uls("历史", "歷史"),
-  // /// history, diffs, editors, related
-  history: uls("历史", "歷史"),
-  historyHint: uls("%s 的修订历史", "%s 的修訂歷史"),
-  last: uls("之前", "之前"),
-  // [[MediaWiki:Last]]
-  lastEdit: uls("最近更改", "最近更改"),
-  "show last edit": uls("最近一次更改", "最新一次修訂"),
-  "Show the last edit": uls("显示最近一次更改的差异", "顯示最新一次修訂的差異"),
-  lastContrib: uls("最近编辑", "最近編輯"),
-  "last set of edits": uls("最近编辑", "最近編輯"),
-  lastContribHint: uls("显示由最后一位编辑者造成的差异", "顯示由最後一位編輯者製造的差異"),
-  cur: uls("当前", "當前"),
-  diffCur: uls("与当前版本的差异", "與目前版本的差異"),
-  "Show changes since revision %s": uls("显示自修订版本 %s 的差异", "顯示自修訂版本 %s 的差異"),
-  "%s old": uls("%s 前的最后版本", "%s 前的最后版本"),
-  // as in 4 weeks old
-  oldEdit: uls("旧编辑", "舊編輯"),
-  purge: uls("清除缓存", "清除快取"),
-  purgeHint: uls("清除服务器中 %s 的缓存", "清除伺服器中 %s 的快取"),
-  "Show the edit made to get revision": uls("显示编辑以得到修订版本", "顯示編輯以得到修訂版本"),
-  sinceMe: uls("自我", "自我"),
-  "changes since mine": uls("自我修订的差异", "自我修訂的差異"),
-  sinceMeHint: uls("显示自我上次修改以来的差异", "顯示自我上次修改以來的差異"),
-  "Couldn't find an edit by %s\nin the last %s edits to\n%s": uls("在 $3 最近 $2 次编辑中找不到 $1 做出的修改", "在 $3 最近 $2 次編輯中找不到 $1 做出的修改"),
-  eds: uls("编辑", "編輯"),
-  editors: uls("编辑者", "編輯者"),
-  editorListHint: uls("列出编辑过 %s 的用户", "列出編輯過 %s 的使用者"),
-  related: uls("相关", "相關"),
-  relatedChanges: uls("相关更改", "相關更改"),
-  "related changes": uls("相关更改", "相關更改"),
-  RecentchangeslinkedHint: uls("显示相关 %s 的修改", "顯示相關 %s 的修改"),
-  editOld: uls("编辑旧版", "編輯舊版"),
-  // /// edit old version, or revert
-  rv: uls("回退", "恢復"),
-  revert: uls("回退", "恢復"),
-  revertHint: uls("回退到 %s", "恢復到 %s"),
-  undo: uls("撤销", "撤銷"),
-  undoHint: uls("撤销这次编辑", "撤銷這次編輯"),
-  defaultpopupRedlinkSummary: uls("移除到空页面[[%s]]的链接（Popups）", "移除到空頁面[[%s]]的連結（Popups）"),
-  defaultpopupFixDabsSummary: uls("消歧义[[%s]]到[[%s]]（Popups）", "消歧義[[%s]]到[[%s]]（Popups）"),
-  defaultpopupFixRedirsSummary: uls("忽略从[[%s]]到[[%s]]的重定向（Popups）", "忽略從[[%s]]到[[%s]]的重新導向（Popups）"),
-  defaultpopupExtendedRevertSummary: uls("回退到$2在$1时编辑的修订版本$3（Popups）", "還原到$2在$1時製作的修訂版本$3（Popups）"),
-  defaultpopupRevertToPreviousSummary: uls("回退到修订版本%s的上一个版本（Popups）", "還原到修訂版本%s的上一個版本（Popups）"),
-  defaultpopupRevertSummary: uls("回退到修订版本%s（Popups）", "還原到修訂版本%s（Popups）"),
-  defaultpopupQueriedRevertToPreviousSummary: uls("回退到修订版本$1的上一个版本，由$3在$2时编辑（Popups）", "還原到修訂版本$1的上一個版本，由$3在$2時製作（Popups）"),
-  defaultpopupQueriedRevertSummary: uls("回退到$3在$2时编辑的修订版本$1（Popups）", "還原到$3在$2時製作的修訂版本$1（Popups）"),
-  defaultpopupRmDabLinkSummary: uls("移除到消歧义页[[%s]]的链接（Popups）", "移除到消歧義頁[[%s]]的連結（Popups）"),
-  Redirects: uls("重定向", "重定向"),
-  // as in Redirects to ...
-  // " to ": uls( "到","到" ),
-  // as in Redirects to ...
-  "Bypass redirect": uls("忽略重定向", "忽略重新導向"),
-  disambig: uls("消歧义", "消歧義"),
-  // /// add or remove dab etc.
-  disambigHint: uls("消歧义这个链接到 [[%s]]", "消歧義這個連結到 [[%s]]"),
-  "Click to disambiguate this link to:": uls("点击以消歧义这个链接到：", "點擊以消歧義這個連結到："),
-  "remove this link": uls("移除链接", "移除連結"),
-  "remove all links to this page from this article": uls("移除此条目到这页的所有链接", "移除此條目到這頁的所有連結"),
-  "remove all links to this disambig page from this article": uls("移除此条目到这消歧义的所有链接", "移除此條目到這消歧義的所有連結"),
-  mainlink: uls("主链接", "主連結"),
-  // /// links, watch, unwatch
-  wikiLink: uls("个内部链接", "个內部連結"),
-  wikiLinks: uls("个内部链接", "个內部連結"),
-  "links here": uls("链入", "鏈入"),
-  whatLinksHere: uls("链入页面", "鏈入頁面"),
-  "what links here": uls("链入页面", "鏈入頁面"),
-  WhatlinkshereHint: uls("显示链接到 %s 的页面", "顯示連結到 %s 的頁面"),
-  unwatchShort: uls("取消", "取消"),
-  watchThingy: uls("监视", "監視"),
-  // called watchThingy because {}.watch is a function
-  watchHint: uls("加入 %s 到我的监视列表", "加入 %s 到我的監視列表"),
-  unwatchHint: uls("从我的监视列表移除 %s", "從我的監視列表移除 %s"),
-  "Only found one editor: %s made %s edits": uls("仅找到一位编者：%s 制造了 %s 次编辑", "僅找到一位編者：%s 製造了 %s 次編輯"),
-  "%s seems to be the last editor to the page %s": uls("%s 看上去是 %s 这页的最后一位编者", "%s 看上去是 %s 這頁的最後一位編者"),
-  // diff previews
-  "Diff truncated for performance reasons": uls("出于性能考虑，差异已被截断", "出於效能考慮，差異已被截斷"),
-  "Old revision": uls("旧版本", "舊版本"),
-  "New revision": uls("新版本", "新版本"),
-  // other special previews
-  "Empty category": uls("空的分类", "空的分類"),
-  "Category members (%s shown)": uls("分类成员（%s 显示）", "分類成員（%s 顯示）"),
-  "No image links found": uls("未找到文件链接", "未找到檔案連結"),
-  "File links": uls("文件链接", "檔案連結"),
-  // user-related actions and info
-  user: uls("用户", "使用者"),
-  // /// user page, talk, email, space
-  "user&nbsp;page": uls("用户页", "使用者頁"),
-  "user talk": uls("用户讨论", "使用者對話"),
-  "edit user talk": uls("编辑用户讨论", "編輯使用者對話"),
-  "leave comment": uls("留言", "留言"),
-  email: uls("电邮", "電郵"),
-  "email user": uls("电邮用户", "電郵使用者"),
-  space: uls("子页面", "子頁面"),
-  count: uls("统计", "統計"),
-  // /// contributions, tree, log
-  "edit counter": uls("编辑次数", "編輯次數"),
-  contribs: uls("贡献", "貢獻"),
-  contributions: uls("贡献", "貢獻"),
-  deletedContribs: uls("已删除的贡献", "已刪除的貢獻"),
-  ContributionsHint: uls("%s 的用户贡献", "%s 的使用者貢獻"),
-  log: uls("日志", "日誌"),
-  "user log": uls("用户日志", "使用者日誌"),
-  userLogHint: uls("显示 %s 的用户日志", "顯示 %s 的使用者日誌"),
-  unblockShort: uls("解除", "解除"),
-  block: uls("封禁", "封鎖"),
-  "block user": uls("封禁用户", "封鎖使用者"),
-  IpblocklistHint: uls("解封 %s", "解封 %s"),
-  BlockipHint: uls("封禁 %s", "封鎖 %s"),
-  "block log": uls("封禁日志", "封鎖日誌"),
-  blockLogHint: uls("显示 %s 的封禁日志", "顯示 %s 的封鎖日誌"),
-  protectLogHint: uls("显示 %s 的保护日志", "顯示 %s 的保護日誌"),
-  pageLogHint: uls("显示 %s 的日志", "顯示 %s 的日誌"),
-  deleteLogHint: uls("显示 %s 的删除日志", "顯示 %s 的刪除日誌"),
-  // Autoediting
-  "Enter a non-empty edit summary or press cancel to abort": uls("输入编辑摘要，或按取消中止操作", "輸入編輯摘要，或按取消中止操作"),
-  "Failed to get revision information, please edit manually.\n\n": uls("获取修订版本信息失败，请手动修改。\n\n", "獲取修訂版本資訊失敗，請手動修改。\n\n"),
-  "The %s button has been automatically clicked. Please wait for the next page to load.": uls("按钮 %s 已被自动点击，请等待下一个页面加载。", "按鈕 %s 已被自動點擊，請等待下一個頁面載入。"),
-  "Could not find button %s. Please check the settings in your javascript file.": uls("找不到按钮 %s，请检查您 JavaScript 文件中的设置。", "找不到按鈕 %s，請檢查您 JavaScript 檔案中的設定。"),
-  // Popups setup
-  "Open full-size image": uls("查看全尺寸图像", "檢視全尺寸影像"),
-  // 以下内容由 AnnAngela 补正
-  "enable previews": uls("启用预览", "啟用預覽"),
-  "show preview": uls("禁用预览", "禁用預覽"),
-  "send thanks": uls("发送感谢", "傳送感謝"),
-  ThanksHint: uls("向该用户发送一封感谢消息", "向該使用者傳送一封感謝訊息"),
-  "mark patrolled": uls("标记为已巡查", "標記為已巡查"),
-  markpatrolledHint: uls("标记该编辑为已巡查", "標記該編輯為已巡查"),
-  "Could not marked this edit as patrolled": uls("无法标记该编辑为已巡查", "無法標記該編輯為已巡查"),
-  defaultpopupReviewedSummary: uls("标记从版本%s到%s间的编辑为已巡查", "標記從版本%s到%s間的編輯為已巡查"),
-  "Image from Qiuwen Baike": uls("共享图片", "共用圖片"),
-  "Description page": uls("图片描述页", "圖片描述頁"),
-  "Alt text:": uls("替换文本（Alt）：", "替換文字（Alt）："),
-  revdel: uls("历史版本被隐藏", "歷史版本被隱藏"),
-  DeletedcontributionsHint: uls("用户%s的被删除编辑次数", "使用者%s的被刪除編輯次數"),
-  "No backlinks found": uls("找不到链入页面", "找不到鏈入頁面"),
-  " and more": uls("以及其他页面", "以及其他頁面"),
-  "Not a registered username": uls("非已注册的用户", "非已註冊的使用者"),
-  BLOCKED: uls("被封禁", "被封鎖"),
-  "Has blocks": uls("被部分封禁", "被部分封鎖"),
-  " edits since: ": uls("次编辑，注册日期为", "次編輯，註冊日期為"),
-  "last edit on ": uls("最后一次编辑于", "最後一次編輯於"),
-  EmailUserHint: uls("给 %s 发送电子邮件", "給 %s 發送電子郵件"),
-  RANGEBLOCKED: uls("IP段被封禁", "IP段被封鎖"),
-  "IP user": uls("IP用户", "IP使用者"),
-  HIDDEN: uls("全域隐藏", "全域隱藏"),
-  LOCKED: uls("全域锁定", "全域鎖定"),
-  "Invalid user": uls("非法用户名", "非法使用者名稱"),
-  diff: uls("差异", "差異"),
-  " to ": "至",
-  arin: "ARIN lookup",
-  editCounterLinkHint: "Count the contributions made by %s",
-  "Look up %s in ARIN whois database": "Look up %s in the ARIN whois database",
-  "he/him": "he/him",
-  "she/her": "she/her",
-  autoedit_version: "np20140416",
-  PrefixIndexHint: uls("显示用户%s的子页面", "顯示使用者%s的子頁面")
-};
-//! src/Navigation_popups/modules/tools.ts
-var getJsObj = (json) => {
-  try {
-    const json_ret = JSON.parse(json);
-    if (json_ret.warnings) {
-      for (const warning of json_ret.warnings) {
-        if (warning["*"]) {
-          log(warning["*"]);
-        } else {
-          log(warning.warnings);
-        }
-      }
-    } else if (json_ret.error) {
-      errlog(`${json_ret.error.code}: ${json_ret.error.info}`);
-    }
-    return json_ret;
-  } catch {
-    errlog(`Something went wrong with getJsObj, json=${json}`);
-    return 1;
-  }
-};
-var anyChild = (obj) => {
-  const record = obj;
-  for (const p in record) {
-    if (!Object.hasOwn(record, p)) {
-      continue;
-    }
-    return record[p];
-  }
-  return null;
-};
-var upcaseFirst = (str) => {
-  if (typeof str !== "string" || str === "") {
-    return;
-  }
-  return str.charAt(0).toUpperCase() + str.slice(1);
-};
-var literalizeRegex = (str) => {
-  return mw.util.escapeRegExp(str);
-};
-var entify = (str) => {
-  return str.split("&").join("&amp;").split("<").join("&lt;").split(">").join(
-    "&gt;"
-    /* +shy */
-  ).split('"').join("&quot;");
-};
-var removeNulls = (val) => {
-  return val !== null;
-};
-var decodeEntities = (text) => {
-  if (!text.includes("&")) {
-    return text;
-  }
-  const textarea = document.createElement("textarea");
-  textarea.innerHTML = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  return textarea.value;
-};
-var autoClickToken = () => {
-  return mw.user.sessionId();
-};
-var joinPath = (list) => {
-  return list.filter(removeNulls).join("/");
-};
-var simplePrintf = (str, subs) => {
-  if (!str || !subs) {
-    return str;
-  }
-  const ret = [];
-  const s = str.split(/(%s|\$\d+)/);
-  let i = 0;
-  do {
-    ret.push(s.shift());
-    if (s.length === 0) {
-      break;
-    }
-    const cmd = s.shift();
-    if (cmd === "%s") {
-      if (i < subs.length) {
-        ret.push(subs[i]);
-      } else {
-        ret.push(cmd);
-      }
-      ++i;
-    } else {
-      const j = Number.parseInt(cmd.replace("$", ""), 10) - 1;
-      if (j > -1 && j < subs.length) {
-        ret.push(subs[j]);
-      } else {
-        ret.push(cmd);
-      }
-    }
-  } while (s.length > 0);
-  return ret.join("");
-};
-var isString = (x) => {
-  return typeof x === "string" || x instanceof String;
-};
-var isRegExp = (x) => {
-  return x instanceof RegExp;
-};
-var isArray = (x) => {
-  return Array.isArray(x);
-};
-function map(f, o) {
-  if (isArray(o)) {
-    return map_array(f, o);
-  }
-  return map_object(f, o);
-}
-var map_array = (f, o) => {
-  const ret = [];
-  for (const element of o) {
-    ret.push(f(element));
-  }
-  return ret;
-};
-var map_object = (f, o) => {
-  const ret = {};
-  for (const i in o) {
-    if (!Object.hasOwn(o, i)) {
-      continue;
-    }
-    ret[i] = f(o[i]);
-  }
-  return ret;
-};
-//! src/Navigation_popups/modules/strings.ts
-var popupString = (str) => {
-  return message[str] || str;
-};
-var tprintf = (str, subs) => {
-  const list = Array.isArray(subs) ? subs : [subs];
-  return simplePrintf(popupString(str), list);
-};
 //! src/Navigation_popups/modules/pageinfo.ts
 var popupFilterPageSize = (data) => {
-  return formatBytes(data.length);
+  return formatBytes(new TextEncoder().encode(data).length);
 };
 var popupFilterCountLinks = (data) => {
   const num = countLinks(data);
+  if (!num) {
+    return "";
+  }
   return `${String(num)}&nbsp;${num === 1 ? popupString("wikiLink") : popupString("wikiLinks")}`;
 };
 var popupFilterCountImages = (data) => {
   const num = countImages(data);
+  if (!num) {
+    return "";
+  }
   return `${String(num)}&nbsp;${num === 1 ? popupString("image") : popupString("images")}`;
 };
 var popupFilterCountCategories = (data) => {
   const num = countCategories(data);
+  if (!num) {
+    return "";
+  }
   return `${String(num)}&nbsp;${num === 1 ? popupString("category") : popupString("categories")}`;
 };
 var popupFilterLastModified = (_data, download) => {
@@ -1802,7 +2307,7 @@ var getPageInfo = (data, download) => {
   const popupFilters = getValueOf("popupFilters") || [];
   const extraPopupFilters = getValueOf("extraPopupFilters") || [];
   const pageInfoArray = runPopupFilters([...popupFilters, ...extraPopupFilters], data, download);
-  let pageInfo = pageInfoArray.join(", ");
+  let pageInfo = pageInfoArray.join(" · ");
   if (pageInfo !== "") {
     var _upcaseFirst;
     pageInfo = (_upcaseFirst = upcaseFirst(pageInfo)) !== null && _upcaseFirst !== void 0 ? _upcaseFirst : pageInfo;
@@ -1854,6 +2359,7 @@ var getValueOf = (varName) => {
   return pg.option[varName];
 };
 var setOptions = () => {
+  var _window$popupMaxWidth;
   let userIsSysop = false;
   const userGroups = mw.config.get("wgUserGroups");
   if (userGroups) {
@@ -1874,7 +2380,8 @@ var setOptions = () => {
   newOption("popupHistoricalLinks", true);
   newOption("popupOnlyArticleLinks", true);
   newOption("removeTitles", true);
-  newOption("popupMaxWidth", 350);
+  newOption("popupMaxWidth", 408);
+  newOption("popupWideWidth", (_window$popupMaxWidth = window["popupMaxWidth"]) !== null && _window$popupMaxWidth !== void 0 ? _window$popupMaxWidth : 560);
   newOption("popupSimplifyMainLink", true);
   newOption("popupAppendRedirNavLinks", true);
   newOption("popupTocLinks", false);
@@ -1918,7 +2425,7 @@ var setOptions = () => {
   newOption("imagePopupsForImages", true);
   newOption("popupNeverGetThumbs", false);
   newOption("popupThumbAction", "imagepage");
-  newOption("popupImageSize", 60);
+  newOption("popupImageSize", 88);
   newOption("popupImageSizeLarge", 200);
   newOption("popupFixRedirs", false);
   newOption("popupRedirAutoClick", "wpDiff");
@@ -1985,7 +2492,7 @@ var setOptions = () => {
   newOption("popupStubRegexp", "(sect)?stub[}][}]|This .*-related article is a .*stub");
   newOption("popupImageVarsRegexp", "image|image_(?:file|skyline|name|flag|seal)|cover|badge|logo");
 };
-var PopupSection_default = (0, import_vue15.defineComponent)({
+var PopupSection_default = (0, import_vue21.defineComponent)({
   name: "PopupSection",
   props: {
     name: {
@@ -2000,11 +2507,11 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
   setup(props, {
     slots
   }) {
-    const sectionId = (0, import_vue15.computed)(() => {
+    const sectionId = (0, import_vue21.computed)(() => {
       var _props$popup$idNumber;
       return `${props.name}${(_props$popup$idNumber = props.popup.idNumber) !== null && _props$popup$idNumber !== void 0 ? _props$popup$idNumber : ""}`;
     });
-    const sectionClasses = (0, import_vue15.computed)(() => {
+    const sectionClasses = (0, import_vue21.computed)(() => {
       const classes = [props.name];
       if (props.name === "popupSecondPreview") {
         classes.push("popupPreview");
@@ -2015,72 +2522,72 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
       return classes;
     });
     const renderContent = () => {
-      var _slots$default;
+      var _slots$default, _slots$default2;
       const ui = props.popup.ui;
       switch (props.name) {
         case "popupError": {
           const errors = [];
           if (ui.debug) {
-            errors.push((0, import_vue15.h)("div", {
+            errors.push((0, import_vue21.h)("div", {
               class: "popup-error-debug"
             }, ui.debug));
           }
           if (ui.error) {
-            errors.push((0, import_vue15.h)("div", {
+            errors.push((0, import_vue21.h)("div", {
               class: "popup-error"
             }, ui.error));
           }
           return errors;
         }
         case "popupImage":
-          return (0, import_vue15.h)(PopupImage_default2, {
+          return (0, import_vue21.h)(PopupImage_default2, {
             image: ui.image
           });
         case "popupTopLinks":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.topLinks
           });
         case "popupOtherLinks":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.otherLinks
           });
         case "popupTitle":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.title
           });
         case "popupRedirTopLinks":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.redir.topLinks
           });
         case "popupRedirOtherLinks":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.redir.otherLinks
           });
         case "popupRedirTitle":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return ui.modern ? null : (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.redir.title
           });
         case "popupWarnRedir":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.redir.warn
           });
         case "popupUserData":
-          return (0, import_vue15.h)(PopupPreview_default2, {
+          return (0, import_vue21.h)(PopupPreview_default2, {
             blocks: ui.userData
           });
         case "popupData":
-          return (0, import_vue15.h)(PopupHtml_default2, {
+          return (0, import_vue21.h)(PopupHtml_default2, {
             htmlContent: ui.htmlData
           });
         case "popupRedirData":
-          return (0, import_vue15.h)(PopupHtml_default2, {
+          return (0, import_vue21.h)(PopupHtml_default2, {
             htmlContent: ui.redir.htmlData
           });
         case "popupMiscTools":
-          return (0, import_vue15.h)("div", {
+          return (0, import_vue21.h)("div", {
             class: "popup-misc-tools"
-          }, ui.miscTools.map((tool, index) => {
-            return (0, import_vue15.h)(import_codex2.CdxButton, {
+          }, [(_slots$default = slots["default"]) === null || _slots$default === void 0 ? void 0 : _slots$default.call(slots), ...ui.miscTools.map((tool, index) => {
+            return (0, import_vue21.h)(import_codex2.CdxButton, {
               key: index,
               title: tool.title,
               weight: "quiet",
@@ -2092,18 +2599,18 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
             }, {
               default: () => tool.label
             });
-          }));
+          })]);
         case "popupRedlink":
-          return (0, import_vue15.h)(PopupNav_default2, {
+          return (0, import_vue21.h)(PopupNav_default2, {
             nodes: ui.redlink
           });
         case "popupPrePreviewSep":
-          return ui.prePreviewSep ? (0, import_vue15.h)("hr") : null;
+          return ui.prePreviewSep ? (0, import_vue21.h)("hr") : null;
         case "popupPreview": {
           const button = ui.previewButton;
           const children = [];
           if (button) {
-            children.push((0, import_vue15.h)(import_codex2.CdxButton, {
+            children.push((0, import_vue21.h)(import_codex2.CdxButton, {
               class: "popup-preview-button",
               weight: "quiet",
               size: "small",
@@ -2114,13 +2621,13 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
               default: () => button.label
             }));
           }
-          children.push((0, import_vue15.h)(PopupPreview_default2, {
+          children.push((0, import_vue21.h)(PopupPreview_default2, {
             blocks: ui.preview
           }));
           return children;
         }
         case "popupSecondPreview":
-          return (0, import_vue15.h)(PopupPreview_default2, {
+          return (0, import_vue21.h)(PopupPreview_default2, {
             blocks: ui.secondPreview
           });
         case "popupPreviewMore": {
@@ -2128,7 +2635,7 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
           if (!more) {
             return null;
           }
-          return (0, import_vue15.h)(import_codex2.CdxButton, {
+          return (0, import_vue21.h)(import_codex2.CdxButton, {
             class: "popup-more-link",
             weight: "quiet",
             size: "small",
@@ -2140,7 +2647,7 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
           });
         }
         case "popupPostPreview":
-          return (0, import_vue15.h)(PopupPreview_default2, {
+          return (0, import_vue21.h)(PopupPreview_default2, {
             blocks: ui.postPreview
           });
         case "popupFixDab": {
@@ -2148,29 +2655,23 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
           if (!fixDab) {
             return null;
           }
-          const children = [(0, import_vue15.h)("hr"), fixDab.label, (0, import_vue15.h)("br")];
-          fixDab.links.forEach((link, index) => {
-            children.push((0, import_vue15.h)(PopupLink_default2, {
-              key: index,
-              link
-            }));
-            if (index < fixDab.links.length - 1) {
-              children.push(", ");
-            }
-          });
-          return (0, import_vue15.h)("div", {
+          return (0, import_vue21.h)("div", {
             class: "popup-fix-dab"
-          }, children);
+          }, [(0, import_vue21.h)("strong", fixDab.label), (0, import_vue21.h)("ul", fixDab.links.map((link, index) => (0, import_vue21.h)("li", {
+            key: index
+          }, (0, import_vue21.h)(PopupLink_default2, {
+            link
+          }))))]);
         }
         case "popupRedir":
         case "popupGroup":
-          return (_slots$default = slots["default"]) === null || _slots$default === void 0 ? void 0 : _slots$default.call(slots);
+          return (_slots$default2 = slots["default"]) === null || _slots$default2 === void 0 ? void 0 : _slots$default2.call(slots);
         default:
           return null;
       }
     };
     return () => {
-      return (0, import_vue15.h)("div", {
+      return (0, import_vue21.h)("div", {
         id: sectionId.value,
         class: sectionClasses.value
       }, [renderContent()]);
@@ -2181,7 +2682,7 @@ var PopupSection_default = (0, import_vue15.defineComponent)({
 PopupSection_default.__file = "src\\Navigation_popups\\modules\\components\\PopupSection.vue";
 PopupSection_default.__scopeId = "data-v-bd7e92d1";
 var PopupSection_default2 = PopupSection_default;
-var PopupLayout_default = /* @__PURE__ */ (0, import_vue16.defineComponent)({
+var PopupLayout_default = /* @__PURE__ */ (0, import_vue22.defineComponent)({
   __name: "PopupLayout",
   props: {
     nodes: {
@@ -2216,31 +2717,31 @@ var PopupLayout_default = /* @__PURE__ */ (0, import_vue16.defineComponent)({
     return __returned__;
   }
 });
-var import_vue17 = require("vue");
-function render4(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_PopupLayout = (0, import_vue17.resolveComponent)("PopupLayout", true);
-  return (0, import_vue17.openBlock)(true), (0, import_vue17.createElementBlock)(
-    import_vue17.Fragment,
+var import_vue23 = require("vue");
+function render7(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_PopupLayout = (0, import_vue23.resolveComponent)("PopupLayout", true);
+  return (0, import_vue23.openBlock)(true), (0, import_vue23.createElementBlock)(
+    import_vue23.Fragment,
     null,
-    (0, import_vue17.renderList)($props.nodes, (node) => {
-      return (0, import_vue17.openBlock)(), (0, import_vue17.createElementBlock)(
-        import_vue17.Fragment,
+    (0, import_vue23.renderList)($props.nodes, (node) => {
+      return (0, import_vue23.openBlock)(), (0, import_vue23.createElementBlock)(
+        import_vue23.Fragment,
         {
           key: node.key
         },
-        [$setup.shouldRender(node) ? ((0, import_vue17.openBlock)(), (0, import_vue17.createBlock)($setup["PopupSection"], {
+        [$setup.shouldRender(node) ? ((0, import_vue23.openBlock)(), (0, import_vue23.createBlock)($setup["PopupSection"], {
           key: 0,
           name: node.name,
           popup: $props.popup
         }, {
-          default: (0, import_vue17.withCtx)(() => [node.children && node.children.length ? ((0, import_vue17.openBlock)(), (0, import_vue17.createBlock)(_component_PopupLayout, {
+          default: (0, import_vue23.withCtx)(() => [node.children && node.children.length ? ((0, import_vue23.openBlock)(), (0, import_vue23.createBlock)(_component_PopupLayout, {
             key: 0,
             nodes: node.children,
             popup: $props.popup
-          }, null, 8, ["nodes", "popup"])) : (0, import_vue17.createCommentVNode)("v-if", true)]),
+          }, null, 8, ["nodes", "popup"])) : (0, import_vue23.createCommentVNode)("v-if", true)]),
           _: 2
           /* DYNAMIC */
-        }, 1032, ["name", "popup"])) : (0, import_vue17.createCommentVNode)("v-if", true)],
+        }, 1032, ["name", "popup"])) : (0, import_vue23.createCommentVNode)("v-if", true)],
         64
         /* STABLE_FRAGMENT */
       );
@@ -2250,11 +2751,10 @@ function render4(_ctx, _cache, $props, $setup, $data, $options) {
   );
 }
 //! src/Navigation_popups/modules/components/PopupLayout.vue
-PopupLayout_default.render = render4;
+PopupLayout_default.render = render7;
 PopupLayout_default.__file = "src\\Navigation_popups\\modules\\components\\PopupLayout.vue";
 var PopupLayout_default2 = PopupLayout_default;
-var import_vue19 = require("vue");
-var PopupApp_default = /* @__PURE__ */ (0, import_vue18.defineComponent)({
+var PopupApp_default = /* @__PURE__ */ (0, import_vue24.defineComponent)({
   __name: "PopupApp",
   props: {
     popup: {
@@ -2267,21 +2767,61 @@ var PopupApp_default = /* @__PURE__ */ (0, import_vue18.defineComponent)({
   }) {
     __expose();
     const props = __props;
-    const onClick = () => {
-      props.popup.raise();
-    };
-    (0, import_vue19.watch)(() => props.popup.ui, () => {
-      if (props.popup.isVisible()) {
-        props.popup.limitHorizontalPosition();
+    const {
+      popup
+    } = props;
+    const {
+      ui
+    } = popup;
+    const pinLabel = (0, import_vue25.computed)(() => popupString(ui.pinned ? "unpinPopup" : "pinPopup"));
+    const body = (0, import_vue25.computed)(() => ui.modern ? ui.layout.filter(({
+      name
+    }) => name !== "popupTopLinks" && name !== "popupData" && name !== "popupTitle") : ui.layout);
+    const createUrl = (0, import_vue25.computed)(() => ui.missing ? mw.util.getUrl(popup.article.toString(true), {
+      action: "edit",
+      redlink: "1"
+    }) : "");
+    const close = () => {
+      const restoreFocus = popup.mainDiv.contains(document.activeElement);
+      popup.banish();
+      if (restoreFocus) {
+        var _popup$parentAnchor;
+        (_popup$parentAnchor = popup.parentAnchor) === null || _popup$parentAnchor === void 0 || _popup$parentAnchor.focus({
+          preventScroll: true
+        });
       }
-    }, {
-      deep: true,
+    };
+    (0, import_vue25.watch)(() => ui.preview, popup.fitViewport, {
       flush: "post"
     });
     const __returned__ = {
       props,
-      onClick,
-      PopupLayout: PopupLayout_default2
+      popup,
+      ui,
+      pinLabel,
+      body,
+      createUrl,
+      close,
+      get CdxButton() {
+        return import_codex3.CdxButton;
+      },
+      get CdxIcon() {
+        return import_codex3.CdxIcon;
+      },
+      get cdxIconClose() {
+        return o6;
+      },
+      get cdxIconPushPin() {
+        return P8;
+      },
+      PopupLayout: PopupLayout_default2,
+      PopupSection: PopupSection_default2,
+      get popupString() {
+        return popupString;
+      },
+      get preferences() {
+        return preferences;
+      }
     };
     Object.defineProperty(__returned__, "__isScriptSetup", {
       enumerable: false,
@@ -2290,18 +2830,116 @@ var PopupApp_default = /* @__PURE__ */ (0, import_vue18.defineComponent)({
     return __returned__;
   }
 });
-var import_vue20 = require("vue");
-function render5(_ctx, _cache, $props, $setup, $data, $options) {
-  return (0, import_vue20.openBlock)(), (0, import_vue20.createElementBlock)("div", {
-    class: "popup-content",
-    onClick: $setup.onClick
-  }, [(0, import_vue20.createVNode)($setup["PopupLayout"], {
-    nodes: $setup.props.popup.ui.layout,
-    popup: $setup.props.popup
-  }, null, 8, ["nodes", "popup"])]);
+var import_vue26 = require("vue");
+var _hoisted_17 = ["onKeydown"];
+var _hoisted_25 = {
+  key: 0,
+  class: "popup-header"
+};
+var _hoisted_35 = ["aria-busy"];
+var _hoisted_45 = {
+  key: 0,
+  class: "popup-status",
+  role: "alert"
+};
+var _hoisted_54 = {
+  key: 1,
+  class: "popup-status"
+};
+var _hoisted_62 = ["href"];
+var _hoisted_72 = {
+  key: 2,
+  class: "popup-status popup-loading",
+  role: "status"
+};
+function render8(_ctx, _cache, $props, $setup, $data, $options) {
+  var _$setup$ui$preview;
+  return (0, import_vue26.openBlock)(), (0, import_vue26.createElementBlock)("div", {
+    class: (0, import_vue26.normalizeClass)(["popup-content", {
+      "popup-modern": $setup.ui.modern,
+      "popup-compact": $setup.preferences.compact,
+      "popup-pinned": $setup.ui.pinned
+    }]),
+    onPointerdown: _cache[2] || (_cache[2] = ($event) => $setup.popup.raise()),
+    onKeydown: (0, import_vue26.withKeys)((0, import_vue26.withModifiers)($setup.close, ["stop"]), ["esc"])
+  }, [$setup.ui.modern ? ((0, import_vue26.openBlock)(), (0, import_vue26.createElementBlock)("header", _hoisted_25, [(0, import_vue26.createVNode)($setup["PopupSection"], {
+    name: "popupTopLinks",
+    popup: $setup.popup
+  }, null, 8, ["popup"]), (0, import_vue26.createVNode)($setup["CdxButton"], {
+    weight: "quiet",
+    size: "small",
+    "aria-label": $setup.pinLabel,
+    title: $setup.pinLabel,
+    "aria-pressed": $setup.ui.pinned,
+    onClick: _cache[0] || (_cache[0] = ($event) => $setup.popup.togglePin())
+  }, {
+    default: (0, import_vue26.withCtx)(() => [(0, import_vue26.createVNode)($setup["CdxIcon"], {
+      icon: $setup.cdxIconPushPin,
+      size: "small"
+    }, null, 8, ["icon"])]),
+    _: 1
+    /* STABLE */
+  }, 8, ["aria-label", "title", "aria-pressed"]), $setup.ui.pinned ? ((0, import_vue26.openBlock)(), (0, import_vue26.createBlock)($setup["CdxButton"], {
+    key: 0,
+    weight: "quiet",
+    size: "small",
+    title: $setup.popupString("closePopup"),
+    "aria-label": $setup.popupString("closePopup"),
+    onClick: $setup.close
+  }, {
+    default: (0, import_vue26.withCtx)(() => [(0, import_vue26.createVNode)($setup["CdxIcon"], {
+      icon: $setup.cdxIconClose,
+      size: "small"
+    }, null, 8, ["icon"])]),
+    _: 1
+    /* STABLE */
+  }, 8, ["title", "aria-label"])) : (0, import_vue26.createCommentVNode)("v-if", true)])) : (0, import_vue26.createCommentVNode)("v-if", true), (0, import_vue26.createElementVNode)("div", {
+    class: "popup-body",
+    "aria-busy": $setup.ui.loading && !$setup.ui.failed
+  }, [(0, import_vue26.createVNode)($setup["PopupLayout"], {
+    nodes: $setup.body,
+    popup: $setup.popup
+  }, null, 8, ["nodes", "popup"]), $setup.ui.failed ? ((0, import_vue26.openBlock)(), (0, import_vue26.createElementBlock)("div", _hoisted_45, [(0, import_vue26.createTextVNode)(
+    (0, import_vue26.toDisplayString)($setup.popupString("previewFailed")) + " ",
+    1
+    /* TEXT */
+  ), (0, import_vue26.createVNode)($setup["CdxButton"], {
+    size: "small",
+    weight: "quiet",
+    action: "progressive",
+    onClick: _cache[1] || (_cache[1] = ($event) => {
+      var _$setup$popup$retry, _$setup$popup;
+      return (_$setup$popup$retry = (_$setup$popup = $setup.popup).retry) === null || _$setup$popup$retry === void 0 ? void 0 : _$setup$popup$retry.call(_$setup$popup);
+    })
+  }, {
+    default: (0, import_vue26.withCtx)(() => [(0, import_vue26.createTextVNode)(
+      (0, import_vue26.toDisplayString)($setup.popupString("retryPreview")),
+      1
+      /* TEXT */
+    )]),
+    _: 1
+    /* STABLE */
+  })])) : $setup.ui.missing ? ((0, import_vue26.openBlock)(), (0, import_vue26.createElementBlock)("div", _hoisted_54, [(0, import_vue26.createTextVNode)(
+    (0, import_vue26.toDisplayString)($setup.popupString("missingPage")) + " ",
+    1
+    /* TEXT */
+  ), (0, import_vue26.createElementVNode)("a", {
+    href: $setup.createUrl,
+    "data-nopopup": "1"
+  }, (0, import_vue26.toDisplayString)($setup.popupString("createPage")), 9, _hoisted_62)])) : $setup.ui.loading && !((_$setup$ui$preview = $setup.ui.preview) !== null && _$setup$ui$preview !== void 0 && _$setup$ui$preview.length) ? ((0, import_vue26.openBlock)(), (0, import_vue26.createElementBlock)(
+    "div",
+    _hoisted_72,
+    (0, import_vue26.toDisplayString)($setup.popupString("loadingPreview")),
+    1
+    /* TEXT */
+  )) : (0, import_vue26.createCommentVNode)("v-if", true), $setup.ui.modern && $setup.preferences.statistics && $setup.ui.htmlData ? ((0, import_vue26.openBlock)(), (0, import_vue26.createBlock)($setup["PopupSection"], {
+    key: 3,
+    name: "popupData",
+    popup: $setup.popup
+  }, null, 8, ["popup"])) : (0, import_vue26.createCommentVNode)("v-if", true)], 8, _hoisted_35)], 42, _hoisted_17);
 }
 //! src/Navigation_popups/modules/PopupApp.vue
-PopupApp_default.render = render5;
+PopupApp_default.render = render8;
 PopupApp_default.__file = "src\\Navigation_popups\\modules\\PopupApp.vue";
 PopupApp_default.__scopeId = "data-v-407cf73c";
 var PopupApp_default2 = PopupApp_default;
@@ -2482,8 +3120,9 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
     _defineProperty(this, "app", void 0);
     _defineProperty(this, "left", void 0);
     _defineProperty(this, "top", void 0);
-    _defineProperty(this, "tooWide", void 0);
-    _defineProperty(this, "maxWidth", void 0);
+    _defineProperty(this, "anchorY", null);
+    _defineProperty(this, "observer", void 0);
+    _defineProperty(this, "retry", void 0);
     _defineProperty(this, "stable_x", void 0);
     _defineProperty(this, "stable_y", void 0);
     _defineProperty(this, "showSoonStableTimer", void 0);
@@ -2500,6 +3139,35 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
     _defineProperty(this, "mouseLeavingTime", void 0);
     _defineProperty(this, "stopPopupTimer", void 0);
     _defineProperty(this, "diffData", void 0);
+    _defineProperty(this, "fitViewport", () => {
+      var _this$ui$preview, _this$left, _this$top;
+      if (!this.visible || !this.constrained) {
+        return;
+      }
+      const wide = (_this$ui$preview = this.ui.preview) === null || _this$ui$preview === void 0 ? void 0 : _this$ui$preview.some(({
+        kind
+      }) => kind === "history" || kind === "diff");
+      const width = getValueOf(wide ? "popupWideWidth" : "popupMaxWidth");
+      const {
+        clientWidth,
+        clientHeight
+      } = document.documentElement;
+      const margin = 8;
+      const {
+        style
+      } = this.mainDiv;
+      style.width = `${Math.min(Number(width) || 408, clientWidth - 2 * margin)}px`;
+      const originX = this.ui.pinned ? 0 : window.scrollX;
+      const originY = this.ui.pinned ? 0 : window.scrollY;
+      const anchor = this.anchorY === null ? null : this.anchorY - originY;
+      const above = anchor !== null && anchor > clientHeight / 2;
+      const space = anchor === null ? clientHeight : above ? anchor : clientHeight - anchor;
+      style.setProperty("--popup-space", `${Math.floor(space - margin - 6)}px`);
+      this.updateDimensions();
+      const x = ((_this$left = this.left) !== null && _this$left !== void 0 ? _this$left : originX) - originX;
+      const y = anchor === null ? ((_this$top = this.top) !== null && _this$top !== void 0 ? _this$top : originY) - originY : above ? anchor - this.height - 4 : anchor + 4;
+      this.reposition(originX + Math.max(margin, Math.min(x, clientWidth - this.width - margin)), originY + Math.max(margin, Math.min(y, clientHeight - this.height - margin)), true);
+    });
     this.uid = _Navpopup.uid++;
     this.visible = false;
     this.noshow = false;
@@ -2534,7 +3202,7 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
    * @private
    * @param {integer} x x-coordinate (px)
    * @param {integer} y y-coordinate (px)
-   * @param {boolean} noLimitHor Don't call {@source #limitHorizontalPosition}
+   * @param {boolean} noLimitHor Skip viewport adjustment for final coordinates.
    */
   reposition(x, y, noLimitHor) {
     log(`reposition(${x},${y},${noLimitHor})`);
@@ -2549,35 +3217,29 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
       this.mainDiv.style.top = `${this.top}px`;
     }
     if (!noLimitHor) {
-      this.limitHorizontalPosition();
+      this.fitViewport();
     }
   }
-  /**
-   * Prevents popups from being in silly locations. Hopefully.
-   * Should not be run if {@source #constrained} is true.
-   *
-   * @private
-   */
-  limitHorizontalPosition() {
-    if (!this.constrained || this.tooWide) {
-      return;
-    }
-    this.updateDimensions();
-    const x = this.left;
-    const w = this.width;
-    const cWidth = document.querySelector("body").clientWidth;
-    if (x + w >= cWidth || x > 0 && this.maxWidth && this.width < this.maxWidth && this.height > this.width && x > cWidth - this.maxWidth) {
-      this.mainDiv.style.left = "-10000px";
-      this.mainDiv.style.width = `${this.maxWidth}px`;
-      const naturalWidth = this.mainDiv.offsetWidth;
-      let newLeft = cWidth - naturalWidth - 1;
-      if (newLeft < 0) {
-        newLeft = 0;
-        this.tooWide = true;
-      }
-      log(`limitHorizontalPosition: moving to (${newLeft},${this.top}); naturalWidth=${naturalWidth}, clientWidth=${cWidth}`);
-      this.reposition(newLeft, null, true);
-    }
+  togglePin() {
+    const {
+      left,
+      top
+    } = this.mainDiv.getBoundingClientRect();
+    this.anchorY = null;
+    this.ui.pinned = !this.ui.pinned;
+    this.mainDiv.style.position = this.ui.pinned ? "fixed" : "absolute";
+    this.reposition(left + (this.ui.pinned ? 0 : window.scrollX), top + (this.ui.pinned ? 0 : window.scrollY));
+    this.raise();
+  }
+  previewFailed() {
+    this.ui.loading = false;
+    this.ui.failed = true;
+    const urls = new Set(this.downloads.map(({
+      url
+    }) => url));
+    pg.cache.pages = pg.cache.pages.filter(({
+      url
+    }) => !urls.has(url));
   }
   /**
    * Brings popup to the top of the z-order.
@@ -2626,9 +3288,9 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
       if (dx * dx <= fuzz2 && dy * dy <= fuzz2) {
         log("mouse is stable");
         clearInterval(self.showSoonStableTimer);
-        self.reposition(new_x + 2, new_y + 2);
+        self.anchorY = new_y;
+        self.reposition(new_x + 2, new_y);
         self.show();
-        self.limitHorizontalPosition();
         return;
       }
       self.stable_x = new_x;
@@ -2719,13 +3381,13 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
     mainDiv.className = (_this$className = this.className) !== null && _this$className !== void 0 ? _this$className : "navpopup_maindiv";
     mainDiv.id = mainDiv.className + this.uid;
     mainDiv.style.position = "absolute";
-    mainDiv.style.minWidth = "350px";
+    mainDiv.setAttribute("role", "region");
     mainDiv.style.display = "none";
     mainDiv.className = "navpopup";
     mainDiv.navpopup = this;
     this.mainDiv = mainDiv;
     document.querySelector("body").append(mainDiv);
-    this.app = (0, import_vue21.createApp)(PopupApp_default2, {
+    this.app = (0, import_vue27.createApp)(PopupApp_default2, {
       popup: this
     });
     this.app.mount(mainDiv);
@@ -2770,6 +3432,7 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
     const self = this;
     drag.endHook = (x, y) => {
       _Navpopup.tracker.dirty = true;
+      self.anchorY = null;
       self.reposition(x, y);
     };
     drag.init(dragHandle, this.mainDiv);
@@ -2785,7 +3448,13 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
     this.runHooks("hide", "before");
     this.abortDownloads();
     if (this.visible !== void 0 && this.visible) {
+      var _this$observer;
+      window.removeEventListener("resize", this.fitViewport);
+      (_this$observer = this.observer) === null || _this$observer === void 0 || _this$observer.disconnect();
+      this.mainDiv.dispatchEvent(new Event("popup-hide"));
       this.mainDiv.style.display = "none";
+      this.mainDiv.style.position = "absolute";
+      this.ui.pinned = false;
       this.visible = false;
     }
     this.runHooks("hide", "after");
@@ -2799,8 +3468,15 @@ var Navpopup = (_Navpopup2 = class _Navpopup {
   unhide() {
     this.runHooks("unhide", "before");
     if (this.visible !== void 0 && !this.visible) {
-      this.mainDiv.style.display = "inline";
+      this.mainDiv.style.display = "block";
       this.visible = true;
+      this.fitViewport();
+      window.addEventListener("resize", this.fitViewport);
+      if (typeof ResizeObserver !== "undefined") {
+        var _this$observer2;
+        (_this$observer2 = this.observer) !== null && _this$observer2 !== void 0 ? _this$observer2 : this.observer = new ResizeObserver(this.fitViewport);
+        this.observer.observe(this.mainDiv);
+      }
     }
     this.runHooks("unhide", "after");
   }
@@ -2876,24 +3552,27 @@ var loadLazy = async () => {
   const require2 = await mw.loader.using(moduleName);
   return require2(moduleName);
 };
-var withLazy = async (callback) => {
+var withLazy = async (callback, owner) => {
   try {
     lazyPromise !== null && lazyPromise !== void 0 ? lazyPromise : lazyPromise = loadLazy();
     callback(await lazyPromise);
   } catch (error) {
     lazyPromise = null;
+    owner === null || owner === void 0 || owner.previewFailed();
     errlog(`Failed to load Navigation_popupsLazy: ${String(error)}`);
   }
 };
 var loadAPIPreview = (...args) => {
+  args[2].ui.loading = true;
   void withLazy((api2) => {
     api2.loadAPIPreview(...args);
-  });
+  }, args[2]);
 };
 var loadDiff = (...args) => {
+  args[3].ui.loading = true;
   void withLazy((api2) => {
     api2.loadDiff(...args);
-  });
+  }, args[3]);
 };
 var doSelectionPopup = () => {
   void withLazy((api2) => {
@@ -3087,14 +3766,20 @@ var newDownload = function newDownload2(url, id, callback, onfailure) {
   onfailure || (onfailure = 2);
   const f = function f2() {
     if (d.getReadyState() === 4) {
-      var _this$id;
-      delete pg.misc.downloadsInProgress[(_this$id = this.id) !== null && _this$id !== void 0 ? _this$id : ""];
+      if (d.id !== null && pg.misc.downloadsInProgress[d.id] === d) {
+        delete pg.misc.downloadsInProgress[d.id];
+      }
+      if (d.aborted) {
+        return;
+      }
       try {
         if (d.getStatus() === 200) {
           var _d$getData;
           d.data = (_d$getData = d.getData()) !== null && _d$getData !== void 0 ? _d$getData : void 0;
           d.lastModified = d.getLastModifiedDate();
           callback === null || callback === void 0 || callback(d);
+        } else if (d.owner) {
+          d.owner.previewFailed();
         } else if (typeof onfailure === "number") {
           if (onfailure > 0) {
             newDownload2(url, id, callback, onfailure - 1);
@@ -3103,6 +3788,8 @@ var newDownload = function newDownload2(url, id, callback, onfailure) {
           onfailure(d, url, id !== null && id !== void 0 ? id : null, callback);
         }
       } catch {
+        var _d$owner;
+        (_d$owner = d.owner) === null || _d$owner === void 0 || _d$owner.previewFailed();
       }
     }
   };
@@ -3201,6 +3888,7 @@ var loadImage = (image, navpop) => {
   url += `&titles=${art}`;
   pendingNavpopTask(navpop);
   const callback = (d) => {
+    completedNavpopTask(navpop);
     popupsInsertImage(navpop, d);
   };
   const go = () => {
@@ -3248,7 +3936,8 @@ var popupsInsertImage = (navpop, download) => {
     width: Number(getValueOf("popupImageSize"))
   };
   const thumbAction = getValueOf("popupThumbAction");
-  const isCurrentPageImage = pg.current.article.namespaceId() === pg.nsImageId;
+  const isCurrentPageImage = navpop.article.namespaceId() === pg.nsImageId;
+  state.title = navpop.article.toString();
   if (thumbAction === "imagepage" && !isCurrentPageImage) {
     if (imageinfo.descriptionurl) {
       state.href = imageinfo.descriptionurl;
@@ -5034,6 +5723,9 @@ pg.structures.menus.popupLayout = () => {
   return ["popupError", "popupImage", "popupTopLinks", "popupTitle", "popupOtherLinks", ...REDIR_LAYOUT, "popupUserData", "popupData", ...PREVIEW_LAYOUT];
 };
 pg.structures.menus.popupTopLinks = (x, shorter) => {
+  if (x.navpop.redir && (!getValueOf("popupAppendRedirNavLinks") || !getValueOf("popupNavLinks"))) {
+    return null;
+  }
   const s = [];
   let hist = "<<history|shortcut=h>>";
   if (!shorter) {
@@ -5045,7 +5737,7 @@ pg.structures.menus.popupTopLinks = (x, shorter) => {
   const linkshere = "<<whatLinksHere|shortcut=l|what links here>>";
   const related = "<<relatedChanges|shortcut=r|related changes>>";
   const search = "<menurow><<search|shortcut=s>></menurow>";
-  const watch3 = "<menurow><<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>></menurow>";
+  const watch4 = "<menurow><<unwatch|unwatchShort>>|<<watch|shortcut=w|watchThingy>></menurow>";
   const protect = "<menurow><<unprotect|unprotectShort>>|<<protect|shortcut=p>>|<<protectlog|log>></menurow>";
   const del = "<menurow><<undelete|undeleteShort>>|<<delete|shortcut=d>>|<<deletelog|log>></menurow>";
   const move = "<<move|shortcut=m|move page>>";
@@ -5053,26 +5745,22 @@ pg.structures.menus.popupTopLinks = (x, shorter) => {
   const markPatrolled = "if(rcid){<<markpatrolled|mark patrolled>>}";
   const newTopic = "if(talk){<<new|shortcut=+|new topic>>}";
   const protectDelete = `if(admin){${protect}${del}}`;
-  if (getValueOf("popupActionsMenu")) {
-    s.push(`<<mainlink>>*${menuTitle("actions")}`);
-  } else {
-    s.push(`<<mainlink>>${menuTitle("actions")}`);
-  }
+  s.push(`<<mainlink>>${menuTitle(x.navpop.redir ? "targetActions" : "actions")}`);
   s.push("<menu>", editRow + markPatrolled + newTopic + hist + lastedit + thank);
   if (!shorter) {
     s.push(jsHistory);
   }
-  s.push(move + linkshere + related);
+  s.push("<hr>", move + linkshere + related);
   if (!shorter) {
     s.push("<<purge|shortcut=P>>", search);
   }
   if (!shorter) {
     s.push("<<view|shortcut=v>>");
   }
-  s.push(`<hr>${watch3}${protectDelete}`, `<hr>if(talk){<<article|shortcut=a|view article>><<editArticle|edit article>>}else{<<talk|shortcut=t|talk page>><<editTalk|edit talk>><<newTalk|shortcut=+|new topic>>}</menu>`);
+  s.push(`<hr>${watch4}${protectDelete}`, `<hr>if(talk){<<article|shortcut=a|view article>><<editArticle|edit article>>}else{<<talk|shortcut=t|talk page>><<editTalk|edit talk>><<newTalk|shortcut=+|new topic>>}</menu>`);
   const email = "<<email|shortcut=E|email user>>";
   const contribs = "if(wikimedia){<menurow>}<<contribs|shortcut=c|contributions>>if(wikimedia){</menurow>}if(admin){<menurow><<deletedContribs>></menurow>}";
-  s.push(`if(user){*${menuTitle("user")}`, "<menu>", "<menurow><<userPage|shortcut=u|user&nbsp;page>>|<<userSpace|space>></menurow>", "<<userTalk|shortcut=t|user talk>><<editUserTalk|edit user talk>><<newUserTalk|shortcut=+|leave comment>>");
+  s.push(`if(user){${menuTitle("user")}`, "<menu>", "<menurow><<userPage|shortcut=u|user&nbsp;page>>|<<userSpace|space>></menurow>", "<<userTalk|shortcut=t|user talk>><<editUserTalk|edit user talk>><<newUserTalk|shortcut=+|leave comment>>");
   if (shorter) {
     s.push(`if(ipuser){}else{${email}}`);
   } else {
@@ -5081,7 +5769,7 @@ pg.structures.menus.popupTopLinks = (x, shorter) => {
   s.push(`<hr>${contribs}<<userlog|shortcut=L|user log>>`, "if(wikimedia){<<count|shortcut=#|edit counter>>}", "if(admin){<menurow><<unblock|unblockShort>>|<<block|shortcut=b|block user>></menurow>}", "<<blocklog|shortcut=B|block log>>", "</menu>}");
   if (getValueOf("popupSetupMenu") && !x.navpop.hasPopupMenu) {
     x.navpop.hasPopupMenu = true;
-    s.push(`*${menuTitle("popupsMenu")}<menu>`, "<<togglePreviews|toggle previews>>", "<<purgePopups|reset>>", "<<disablePopups|disable>>", "</menu>");
+    s.push(`${menuTitle("popupsMenu")}<menu>`, "<<togglePreviews|toggle previews>>", "<<purgePopups|reset>>", "<<disablePopups|disable>>", "</menu>");
   }
   return navlinkStringToModel(s.join(""), x.article, x.params);
 };
@@ -5234,8 +5922,10 @@ var fillPopupSections = (args) => {
     return;
   }
   const {
-    structure
+    structure,
+    name
   } = resolved;
+  ui.modern = name === "shortmenus" || name === "menus";
   if (typeof structure.popupLayout !== "function") {
     ui.error = "Bad layout";
     return;
@@ -5334,14 +6024,7 @@ var restoreTitle = (a) => {
   a.title = a.originalTitle;
 };
 var registerHooks = (np) => {
-  const popupMaxWidth = getValueOf("popupMaxWidth");
-  if (typeof popupMaxWidth === "number") {
-    const setMaxWidth = () => {
-      np.mainDiv.style.maxWidth = `${popupMaxWidth}px`;
-      np.maxWidth = popupMaxWidth;
-    };
-    np.addHook(setMaxWidth, "unhide", "before");
-  }
+  np.mainDiv.setAttribute("aria-label", np.article.toString());
   np.addHook(addPopupShortcuts, "unhide", "after");
   np.addHook(rmPopupShortcuts, "hide", "before");
 };
@@ -5413,14 +6096,14 @@ var isCorrectModifier = (_a, evt) => {
   return action === "enable" && modifierPressed(evt) || action === "disable" && !modifierPressed(evt);
 };
 var mouseOverWikiLink22 = (a, evt, popData) => {
-  var _pg$timer$checkPopupP;
+  var _a$navpopup;
   if (!isCorrectModifier(a, evt)) {
     return;
   }
   if (getValueOf("removeTitles")) {
     removeTitle(a);
   }
-  if (a === pg.current.link && a.navpopup && a.navpopup.isVisible()) {
+  if ((_a$navpopup = a.navpopup) !== null && _a$navpopup !== void 0 && _a$navpopup.isVisible() && (a === pg.current.link || a.navpopup.ui.pinned)) {
     return;
   }
   pg.current.link = a;
@@ -5435,12 +6118,11 @@ var mouseOverWikiLink22 = (a, evt, popData) => {
     pg.current.linksHash[a.href] = a.navpopup;
     pg.current.links.push(a);
   }
-  if (a.navpopup.pending === null || a.navpopup.pending !== 0) {
+  if (a.navpopup.pending !== 0 || a.navpopup.ui.failed) {
+    a.navpopup.article = article;
     simplePopupContent(a, article);
   }
   a.navpopup.showSoonIfStable(a.navpopup.delay);
-  clearInterval((_pg$timer$checkPopupP = pg.timer.checkPopupPosition) !== null && _pg$timer$checkPopupP !== void 0 ? _pg$timer$checkPopupP : void 0);
-  pg.timer.checkPopupPosition = setInterval(checkPopupPosition, 600);
   if (getValueOf("simplePopups") && getValueOf("popupPreviewButton") && !a.simpleNoMore) {
     const navpop = a.navpopup;
     navpop.ui.previewButton = {
@@ -5459,6 +6141,8 @@ var mouseOverWikiLink22 = (a, evt, popData) => {
 var simplePopupContent = (a, article) => {
   const navpopup = a.navpopup;
   navpopup.hasPopupMenu = false;
+  navpopup.pending = null;
+  navpopup.redir = 0;
   resetPopupState(navpopup.ui);
   fillPopupSections({
     navpopup
@@ -5496,6 +6180,12 @@ var newNavpopup = (a, article, parent) => {
   navpopup.idNumber = pg.idNumber;
   registerPopupState(navpopup.idNumber, navpopup.ui);
   navpopup.parentAnchor = a;
+  navpopup.retry = () => {
+    navpopup.abortDownloads();
+    navpopup.article = new Title().fromAnchor(a);
+    simplePopupContent(a, navpopup.article);
+    nonsimplePopupContent(a, navpopup.article);
+  };
   if (parent) {
     navpopup.parentPopup = parent;
   }
@@ -5560,11 +6250,13 @@ var pendingNavpopTask = (navpop) => {
     navpop.pending = 0;
   }
   navpop.pending = ((_navpop$pending = navpop.pending) !== null && _navpop$pending !== void 0 ? _navpop$pending : 0) + 1;
+  navpop.ui.loading = true;
   debugData(navpop);
 };
 var completedNavpopTask = (navpop) => {
   if (navpop && navpop.pending) {
     --navpop.pending;
+    navpop.ui.loading = navpop.pending > 0;
   }
   debugData(navpop);
 };
@@ -5614,10 +6306,7 @@ var insertPreview = (download) => {
   }
   if (isApiResponseJSON(download.data)) {
     errlog("Refusing to render a raw API response as the preview");
-    download.owner.ui.preview = [{
-      kind: "text",
-      text: popupString("Revision preview failed :(")
-    }];
+    download.owner.previewFailed();
     return;
   }
   const redirMatch = pg.re.redirect.exec(download.data);
@@ -5642,7 +6331,7 @@ var insertPreviewNow = (download) => {
   }
   const wikiText = (_download$data = download.data) !== null && _download$data !== void 0 ? _download$data : "";
   const navpop = download.owner;
-  const art = navpop.redirTarget || navpop.originalArticle;
+  const art = navpop.redir ? navpop.redirTarget : navpop.originalArticle;
   makeFixDabs(wikiText, navpop);
   if (getValueOf("popupSummaryData")) {
     navpop.ui.htmlData = getPageInfo(wikiText, download);
@@ -5671,11 +6360,12 @@ var insertArticlePreview = (download, art, navpop) => {
         prepPreviewmaker
       }) => {
         prepPreviewmaker(data, art, navpop).showPreview();
-      });
+      }, navpop);
     }
   }
 };
 var killPopup = function killPopup2() {
+  var _pg$current$link;
   removeModifierKeyListener(this);
   if (getValueOf("popupShortcutKeys")) {
     rmPopupShortcuts();
@@ -5683,15 +6373,11 @@ var killPopup = function killPopup2() {
   if (!pg) {
     return;
   }
-  if (pg.current.link && pg.current.link.navpopup) {
-    pg.current.link.navpopup.banish();
+  const popup = (_pg$current$link = pg.current.link) === null || _pg$current$link === void 0 ? void 0 : _pg$current$link.navpopup;
+  if (popup && (!this || !popup.ui.pinned)) {
+    popup.banish();
   }
   pg.current.link = null;
-  abortAllDownloads();
-  if (pg.timer.checkPopupPosition) {
-    clearInterval(pg.timer.checkPopupPosition);
-    pg.timer.checkPopupPosition = null;
-  }
   return true;
 };
 var NAVIGATION_LINK_SELECTOR = [".catlinks", ".mw-changeslist", ".mw-editsection", ".mw-indicators", ".mw-jump-link", ".mw-portlet", ".mw-thanks", ".mw-userlink", ".mw-usertoollinks", ".printfooter"].join(", ");
@@ -5751,13 +6437,13 @@ var installDelegatedTooltips = () => {
   }
   const mouseover = (event) => {
     const selected = selectDelegatedAnchor(event);
-    if (selected) {
+    if (selected && !(event.relatedTarget instanceof Node && selected.anchor.contains(event.relatedTarget))) {
       mouseOverWikiLink.call(selected.anchor, event, selected.popData);
     }
   };
   const mouseout = (event) => {
     const selected = selectDelegatedAnchor(event);
-    if (selected) {
+    if (selected && !(event.relatedTarget instanceof Node && selected.anchor.contains(event.relatedTarget))) {
       mouseOutWikiLink.call(selected.anchor);
     }
   };
@@ -5805,11 +6491,6 @@ var fuzzyCursorOffMenus = (_x, _y, _fuzz, parent) => {
   }
   return true;
 };
-var checkPopupPosition = () => {
-  if (pg.current.link && pg.current.link.navpopup) {
-    pg.current.link.navpopup.limitHorizontalPosition();
-  }
-};
 var mouseOutWikiLink = function mouseOutWikiLink2() {
   const self = this;
   removeModifierKeyListener(self);
@@ -5827,6 +6508,10 @@ var posCheckerHook = (navpop) => {
   return () => {
     if (!navpop.isVisible()) {
       return true;
+    }
+    if (navpop.ui.pinned || navpop.mainDiv.querySelector(":focus-visible")) {
+      navpop.mouseLeavingTime = null;
+      return false;
     }
     if (Navpopup.tracker.dirty) {
       return false;

@@ -67,6 +67,7 @@ export interface FixDabModel {
 
 export interface UserInfoEntry {
 	text: string;
+	label?: string | undefined;
 	bold?: boolean | undefined;
 	italic?: boolean | undefined;
 }
@@ -127,6 +128,11 @@ export interface SelectionPreviewState {
 }
 
 export interface PopupUIState {
+	modern: boolean;
+	pinned: boolean;
+	loading: boolean;
+	failed: boolean;
+	missing: boolean;
 	debug: string | null;
 	error: string | null;
 	image: PopupImageState | null;
@@ -161,6 +167,11 @@ const createRedirState = (): PopupRedirState => {
 
 const createInitialState = (): PopupUIState => {
 	return {
+		modern: false,
+		pinned: false,
+		loading: false,
+		failed: false,
+		missing: false,
 		debug: null,
 		error: null,
 		image: null,
@@ -191,27 +202,7 @@ const createPopupState = (): PopupUIState => {
 };
 
 const resetPopupState = (state: PopupUIState): void => {
-	const fresh = createInitialState();
-	state.debug = fresh.debug;
-	state.error = fresh.error;
-	state.image = fresh.image;
-	state.title = fresh.title;
-	state.topLinks = fresh.topLinks;
-	state.otherLinks = fresh.otherLinks;
-	state.userData = fresh.userData;
-	state.htmlData = fresh.htmlData;
-	state.miscTools = [];
-	state.redlink = fresh.redlink;
-	state.prePreviewSep = fresh.prePreviewSep;
-	state.preview = fresh.preview;
-	state.secondPreview = fresh.secondPreview;
-	state.previewButton = fresh.previewButton;
-	state.previewMore = fresh.previewMore;
-	state.postPreview = fresh.postPreview;
-	state.fixDab = fresh.fixDab;
-	state.redir = createRedirState();
-	state.redirActive = fresh.redirActive;
-	state.layout = fresh.layout;
+	Object.assign(state, createInitialState(), {pinned: state.pinned});
 };
 
 const registerPopupState = (idNumber: number, state: PopupUIState): void => {

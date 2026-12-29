@@ -1,12 +1,12 @@
 // 图片缩略图预览（原 images.js）：把结果写入 PopupUIState，由 Vue 组件渲染。
 import {type Title, isValidImageName} from './titles';
 import {anyChild, getJsObj, upcaseFirst} from './tools';
+import {completedNavpopTask, pendingNavpopTask} from './actions';
 import type {Dow} from './types';
 import type {Navpopup} from './navpopup';
 import type {PopupImageState} from './popupState';
 import {getPageWithCaching} from './getpage';
 import {getValueOf} from './options';
-import {pendingNavpopTask} from './actions';
 import {pg} from './pg';
 import {popupString} from './strings';
 
@@ -34,6 +34,7 @@ const loadImage = (image: Title, navpop: Navpopup): boolean | undefined => {
 	url += `&titles=${art}`;
 	pendingNavpopTask(navpop);
 	const callback = (d: Dow) => {
+		completedNavpopTask(navpop);
 		popupsInsertImage(navpop, d);
 	};
 	const go = () => {
@@ -82,7 +83,8 @@ const popupsInsertImage = (navpop: Navpopup, download: Dow): null | undefined =>
 	};
 	// Determine the action of the surrounding imagelink.
 	const thumbAction = getValueOf('popupThumbAction');
-	const isCurrentPageImage = pg.current.article.namespaceId() === pg.nsImageId;
+	const isCurrentPageImage = navpop.article.namespaceId() === pg.nsImageId;
+	state.title = navpop.article.toString();
 	if (thumbAction === 'imagepage' && !isCurrentPageImage) {
 		if (imageinfo.descriptionurl) {
 			state.href = imageinfo.descriptionurl;

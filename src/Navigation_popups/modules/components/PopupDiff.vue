@@ -1,52 +1,71 @@
-<script lang="ts">
-import {type PropType, type VNodeChild, defineComponent, h} from 'vue';
+<script setup lang="ts">
 import type {DiffBlockModel} from '../popupState';
 import PopupHtml from './PopupHtml.vue';
 import PopupLink from './PopupLink.vue';
+import {popupString} from '../strings';
 
-export default defineComponent({
-	name: 'PopupDiff',
-	props: {
-		block: {type: Object as PropType<DiffBlockModel>, required: true},
-	},
-	setup(props) {
-		return () => {
-			const {block} = props;
-			const children: VNodeChild[] = [h('hr')];
-			if (block.dates.length) {
-				const rows = block.dates.map((row, index) => {
-					return h('tr', {key: index}, [h('td', [h(PopupLink, {link: row.label})]), h('td', row.date)]);
-				});
-				children.push(h('table', {class: 'popup_diff_dates'}, rows), h('hr'));
-			}
-			block.htmlChunks.forEach((chunk, index) => {
-				if (index > 0) {
-					children.push(h('hr'));
-				}
-				children.push(h(PopupHtml, {htmlContent: chunk}));
-			});
-			if (block.truncated) {
-				children.push(h('hr'), h('b', block.truncatedText));
-			}
-			return h('div', {class: 'popup-diff'}, children);
-		};
-	},
-});
+defineProps<{block: DiffBlockModel}>();
 </script>
+
+<template>
+	<div class="popup-diff">
+		<dl v-if="block.dates.length" class="popup_diff_dates">
+			<div v-for="(row, index) in block.dates" :key="index">
+				<dt><PopupLink :link="row.label" /></dt>
+				<dd>{{ row.date }}</dd>
+			</div>
+		</dl>
+		<div v-for="(chunk, index) in block.htmlChunks" :key="index" class="popup-diff-chunk">
+			<PopupHtml :html-content="chunk" />
+		</div>
+		<strong v-if="block.truncated" class="popup-diff-note">{{ block.truncatedText }}</strong>
+		<div v-else-if="!block.htmlChunks.length" class="popup-diff-note">{{ popupString('No differences') }}</div>
+	</div>
+</template>
 
 <style scoped lang="less">
 .popup-diff {
+	margin-block-start: 0.5em;
+	color: var(--color-base, #202122);
+	overflow-wrap: anywhere;
+
 	:deep(ins.popupDiff) {
-		background: #afe;
+		background-color: var(--background-color-success-subtle, #d5fdf4);
 	}
 
 	:deep(del.popupDiff) {
-		background: #ffe6e6;
+		background-color: var(--background-color-destructive-subtle, #ffe9e5);
 	}
 }
 
 .popup_diff_dates {
-	background: none;
-	font-style: italic;
+	display: grid;
+	gap: 0.25em;
+	margin: 0;
+	padding: 0.4em 0.6em;
+	border-radius: 0.35em;
+	background-color: var(--background-color-neutral-subtle, #f8f9fa);
+	font-style: normal;
+	font-variant-numeric: tabular-nums;
+
+	> div {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0 0.75em;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--color-subtle, #54595d);
+	}
+}
+
+.popup-diff-chunk,
+.popup-diff-note {
+	display: block;
+	margin-block-start: 0.4em;
+	padding-block-start: 0.4em;
+	border-top: 1px solid var(--border-color-subtle, #dadde3);
 }
 </style>

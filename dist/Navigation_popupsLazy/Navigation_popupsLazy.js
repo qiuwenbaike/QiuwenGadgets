@@ -1344,42 +1344,30 @@ var {
   insertPreview,
   pendingNavpopTask,
   pg: pg5,
-  popupString: popupString3,
-  tprintf: tprintf2
+  popupString: popupString3
 } = import_ext_gadget5.runtime;
 var loadAPIPreview = (queryType, article, navpop) => {
   var _import_ext_gadget5$r, _import_ext_gadget5$r2;
   const art = new import_ext_gadget5.runtime.Title(article).urlString();
   let url = `${pg5.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
-  let blocksGenerator = () => {
-    void mw.notify("invalid html generator", {
-      tag: "popups",
-      type: "error"
-    });
-    return void 0;
-  };
   let usernameart = "";
   switch (queryType) {
     case "history":
       url += `titles=${art}&prop=revisions&rvlimit=${getValueOf3("popupHistoryPreviewLimit")}`;
-      blocksGenerator = APIhistoryPreviewHTML;
       break;
     case "category":
       url += `list=categorymembers&cmtitle=${art}`;
-      blocksGenerator = APIcategoryPreviewHTML;
       break;
     case "userinfo": {
       var _username$toString, _username$toString2;
       const username = new import_ext_gadget5.runtime.Title(article).userName();
       usernameart = encodeURIComponent((_username$toString = username === null || username === void 0 ? void 0 : username.toString()) !== null && _username$toString !== void 0 ? _username$toString : "");
       url += pg5.re.ipUser.test((_username$toString2 = username === null || username === void 0 ? void 0 : username.toString()) !== null && _username$toString2 !== void 0 ? _username$toString2 : "") ? `list=blocks&bkprop=range|restrictions&bkip=${usernameart}` : `list=users|usercontribs&usprop=blockinfo|groups|editcount|registration|gender&ususers=${usernameart}&meta=globaluserinfo&guiprop=groups|unattached&guiuser=${usernameart}&uclimit=1&ucprop=timestamp&ucuser=${usernameart}`;
-      blocksGenerator = APIuserInfoPreviewHTML;
       break;
     }
     case "contribs":
       usernameart = encodeURIComponent((_import_ext_gadget5$r = (_import_ext_gadget5$r2 = new import_ext_gadget5.runtime.Title(article).userName()) === null || _import_ext_gadget5$r2 === void 0 ? void 0 : _import_ext_gadget5$r2.toString()) !== null && _import_ext_gadget5$r !== void 0 ? _import_ext_gadget5$r : "");
       url += `list=usercontribs&ucuser=${usernameart}&uclimit=${getValueOf3("popupContribsPreviewLimit")}`;
-      blocksGenerator = APIcontribsPreviewHTML;
       break;
     case "imagepagepreview": {
       let trail = "";
@@ -1387,32 +1375,56 @@ var loadAPIPreview = (queryType, article, navpop) => {
         trail = `&list=imageusage&iutitle=${art}`;
       }
       url += `titles=${art}&prop=revisions|imageinfo&rvprop=content&rvslots=main${trail}`;
-      blocksGenerator = APIimagepagePreviewHTML;
       break;
     }
+    case "imagelinks":
+      url += `list=imageusage&iutitle=${art}`;
+      break;
     case "backlinks":
       url += `list=backlinks&bltitle=${art}`;
-      blocksGenerator = APIbacklinksPreviewHTML;
       break;
     case "revision":
       url += article.oldid ? `revids=${article.oldid}` : `titles=${article.removeAnchor().urlString()}`;
       url += "&prop=revisions|pageprops|info|images|categories&rvprop=ids|timestamp|flags|comment|user|content&rvslots=main&cllimit=max&imlimit=max";
-      blocksGenerator = APIrevisionPreviewHTML;
       break;
   }
   pendingNavpopTask(navpop);
-  const callback = (d) => {
-    log("callback of API functions was hit");
-    if (queryType === "userinfo") {
-      fetchUserGroupNames(d.data).then(() => {
-        showAPIPreview(queryType, blocksGenerator(article, d, navpop), navpop, d);
-      });
-      return;
+  const callback = (download) => {
+    try {
+      var _download$data;
+      const {
+        query,
+        error,
+        continue: more
+      } = getJsObj2((_download$data = download.data) !== null && _download$data !== void 0 ? _download$data : "");
+      if (error || !query) {
+        navpop.previewFailed();
+        return;
+      }
+      const show = () => {
+        showAPIPreview(queryType, article, download, navpop, query, more);
+        if (!navpop.ui.failed) {
+          completedNavpopTask(navpop);
+        }
+      };
+      if (queryType === "userinfo") {
+        const messages = userGroupMessages(query);
+        if (messages.length) {
+          getMwApi().loadMessagesIfMissing(messages).then(show).fail(() => navpop.previewFailed());
+          return;
+        }
+      }
+      show();
+    } catch {
+      navpop.previewFailed();
     }
-    showAPIPreview(queryType, blocksGenerator(article, d, navpop), navpop, d);
   };
   const go = () => {
-    getPageWithCaching(url, callback, navpop);
+    try {
+      getPageWithCaching(url, callback, navpop);
+    } catch {
+      navpop.previewFailed();
+    }
     return true;
   };
   if (navpop.visible || !getValueOf3("popupLazyDownloads")) {
@@ -1421,16 +1433,40 @@ var loadAPIPreview = (queryType, article, navpop) => {
     navpop.addHook(go, "unhide", "before", `DOWNLOAD_${queryType}_QUERY_DATA`);
   }
 };
-var linkList = (list) => {
-  const sorted = [...list].sort((x, y) => {
-    return x === y ? 0 : x < y ? -1 : 1;
+var linkList = (list, heading, empty, more, backlinks = false) => {
+  if (!Array.isArray(list)) {
+    throw new TypeError("Missing link list");
+  }
+  if (!list.length) {
+    return [{
+      kind: "text",
+      text: popupString3(empty)
+    }];
+  }
+  const titles = list.map(({
+    title
+  }) => {
+    if (!title || typeof title !== "string") {
+      throw new TypeError("Missing link title");
+    }
+    return title;
   });
-  return sorted.map((element) => {
+  if (!backlinks) {
+    titles.sort();
+  }
+  const links = titles.map((title) => {
+    const article = new import_ext_gadget5.runtime.Title(title);
     return {
-      label: element.split(" ").join(" "),
-      href: pg5.wiki.titlebase + new import_ext_gadget5.runtime.Title(element).urlString()
+      label: backlinks ? article.toString() : title,
+      href: pg5.wiki.titlebase + article.urlString()
     };
   });
+  return [{
+    kind: "links",
+    heading: popupString3(heading),
+    links,
+    suffix: more ? popupString3(" and more") : void 0
+  }];
 };
 var getTimeOffset = () => {
   const tz = mw.user.options.get("timecorrection");
@@ -1564,6 +1600,9 @@ var formatIso = (date, utc) => {
   return [`${year}-${pad2(month)}-${pad2(day)}`, `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`];
 };
 var formatDateTime = (date, part) => {
+  if (Number.isNaN(date.getTime())) {
+    throw new RangeError("Invalid preview timestamp");
+  }
   const offsetMode = useTimeOffset();
   let iso;
   if (offsetMode) {
@@ -1596,111 +1635,81 @@ var formatDateTime = (date, part) => {
   }
   return date.toLocaleString(locales, options);
 };
-var fetchUserGroupNames = (userinfoResponse) => {
-  const queryObj = getJsObj2(userinfoResponse).query;
-  const user = anyChild2(queryObj.users);
-  const messages = [];
-  if (user.groups) {
-    for (const groupName of user.groups) {
-      if (!["*", "user", "autoconfirmed"].includes(groupName)) {
-        messages.push(`group-${groupName}-member`);
-      }
-    }
-  }
-  if (queryObj.globaluserinfo && queryObj.globaluserinfo.groups) {
-    for (const groupName of queryObj.globaluserinfo.groups) {
-      messages.push(`group-${groupName}-member`);
-    }
-  }
-  return getMwApi().loadMessagesIfMissing(messages);
+var localGroups = (user) => {
+  var _user$groups$filter, _user$groups;
+  return (_user$groups$filter = user === null || user === void 0 || (_user$groups = user.groups) === null || _user$groups === void 0 ? void 0 : _user$groups.filter((group) => !["*", "user", "autoconfirmed"].includes(group))) !== null && _user$groups$filter !== void 0 ? _user$groups$filter : [];
 };
-var showAPIPreview = (queryType, blocks, navpop, download) => {
-  completedNavpopTask(navpop);
+var userGroupMessages = (query) => {
+  var _query$users, _query$globaluserinfo, _query$globaluserinfo2;
+  const groups = [...localGroups((_query$users = query.users) === null || _query$users === void 0 ? void 0 : _query$users[0]), ...(_query$globaluserinfo = (_query$globaluserinfo2 = query.globaluserinfo) === null || _query$globaluserinfo2 === void 0 ? void 0 : _query$globaluserinfo2.groups) !== null && _query$globaluserinfo !== void 0 ? _query$globaluserinfo : []];
+  return groups.map((group) => `group-${group}-member`);
+};
+var showAPIPreview = (queryType, article, download, navpop, query, more) => {
+  const {
+    ui
+  } = navpop;
+  const page = Array.isArray(query.pages) ? query.pages[0] : query.pages && anyChild2(query.pages);
+  if (page !== null && page !== void 0 && page.missing && page.imagerepository !== "shared") {
+    ui.missing = true;
+    if (queryType !== "imagepagepreview") {
+      return;
+    }
+  }
   switch (queryType) {
-    case "imagelinks":
+    case "backlinks":
+      ui.preview = linkList(query.backlinks, "whatLinksHere", "No backlinks found", more === null || more === void 0 ? void 0 : more.blcontinue, true);
+      break;
     case "category":
-      navpop.ui.postPreview = blocks !== null && blocks !== void 0 ? blocks : null;
-      return;
-    case "userinfo":
-      navpop.ui.userData = blocks !== null && blocks !== void 0 ? blocks : null;
-      return;
-    case "revision":
-      if (blocks) {
-        navpop.ui.preview = blocks;
-      } else {
-        insertPreview(download);
+      ui.postPreview = linkList(query.categorymembers, "Category members", "Empty category", more === null || more === void 0 ? void 0 : more.cmcontinue);
+      break;
+    case "imagepagepreview":
+      if (!page) {
+        throw new TypeError("Missing image page");
       }
-      return;
-    default:
-      navpop.ui.preview = blocks !== null && blocks !== void 0 ? blocks : null;
-  }
-};
-var APIrevisionPreviewHTML = (_article, download) => {
-  try {
-    var _page$revisions;
-    const jsObj = getJsObj2(download.data);
-    const page = anyChild2(jsObj.query.pages);
-    if (!page) {
-      download.owner = void 0;
-      return void 0;
-    }
-    if (page.missing) {
-      download.owner = void 0;
-      return void 0;
-    }
-    const revision = (_page$revisions = page.revisions) === null || _page$revisions === void 0 ? void 0 : _page$revisions[0];
-    const content = getRevisionContent(revision);
-    if (content === null || !revision) {
-      download.data = "";
-      return [{
+      ui.preview = APIimagepagePreviewHTML(article, download, navpop, page);
+      ui.postPreview = getValueOf3("popupImageLinks") && (!page.missing || query.imageusage) ? linkList(query.imageusage, "File links", "No image links found", more === null || more === void 0 ? void 0 : more.iucontinue) : null;
+      break;
+    case "imagelinks":
+      ui.postPreview = linkList(query.imageusage, "File links", "No image links found", more === null || more === void 0 ? void 0 : more.iucontinue);
+      break;
+    case "userinfo":
+      ui.userData = APIuserInfoPreviewHTML(query);
+      break;
+    case "history":
+    case "contribs": {
+      const contribs = queryType === "contribs";
+      const edits = contribs ? query.usercontribs : page === null || page === void 0 ? void 0 : page.revisions;
+      if (!Array.isArray(edits)) {
+        throw new TypeError("Missing revisions");
+      }
+      ui.preview = edits.length ? [{
+        kind: "history",
+        rows: editPreviewTable(article, edits, contribs)
+      }] : [{
         kind: "text",
-        text: popupString3("Revision preview failed :(")
+        text: popupString3(contribs ? "No contributions" : "No revisions")
       }];
+      break;
     }
-    download.data = content;
-    download.lastModified = new Date(revision.timestamp);
-    return void 0;
-  } catch {
-    return [{
-      kind: "text",
-      text: "Revision preview failed :("
-    }];
-  }
-};
-var APIbacklinksPreviewHTML = (_article, download) => {
-  try {
-    const jsObj = getJsObj2(download.data);
-    const list = jsObj.query.backlinks;
-    if (!list) {
-      return [{
-        kind: "text",
-        text: popupString3("No backlinks found")
-      }];
+    case "revision": {
+      var _page$revisions;
+      const revision = page === null || page === void 0 || (_page$revisions = page.revisions) === null || _page$revisions === void 0 ? void 0 : _page$revisions[0];
+      const content = getRevisionContent(revision);
+      if (!revision || content === null) {
+        throw new TypeError("Missing revision content");
+      }
+      if (!content.trim()) {
+        ui.preview = [{
+          kind: "text",
+          text: popupString3("Empty page")
+        }];
+        return;
+      }
+      download.data = content;
+      download.lastModified = new Date(revision.timestamp);
+      insertPreview(download);
+      break;
     }
-    const links = [];
-    for (const element of list) {
-      const t = new import_ext_gadget5.runtime.Title(element.title);
-      links.push({
-        label: t.toString(),
-        href: `${pg5.wiki.titlebase}${t.urlString()}`
-      });
-    }
-    if (jsObj.continue && jsObj.continue.blcontinue) {
-      return [{
-        kind: "links",
-        links,
-        suffix: popupString3(" and more")
-      }];
-    }
-    return [{
-      kind: "links",
-      links
-    }];
-  } catch {
-    return [{
-      kind: "text",
-      text: "backlinksPreviewHTML went wonky"
-    }];
   }
 };
 pg5.fn.APIsharedImagePagePreviewHTML = (obj) => {
@@ -1725,133 +1734,61 @@ pg5.fn.APIsharedImagePagePreviewHTML = (obj) => {
     }
   }
 };
-var APIimagepagePreviewHTML = (article, download, navpop) => {
+var APIimagepagePreviewHTML = (article, download, navpop, page) => {
+  var _page$revisions3;
+  const revision = (_page$revisions3 = page.revisions) === null || _page$revisions3 === void 0 ? void 0 : _page$revisions3[0];
+  const content = getRevisionContentModel(revision) === "wikitext" ? getRevisionContent(revision) : null;
+  const blocks = [];
+  let alt = "";
   try {
-    var _page$revisions3;
-    const jsObj = getJsObj2(download.data);
-    const page = anyChild2(jsObj.query.pages);
-    const revision = page === null || page === void 0 || (_page$revisions3 = page.revisions) === null || _page$revisions3 === void 0 ? void 0 : _page$revisions3[0];
-    const content = getRevisionContentModel(revision) === "wikitext" ? getRevisionContent(revision) : null;
-    const blocks = [];
-    let alt = "";
-    try {
-      var _navpop$parentAnchor$;
-      alt = (_navpop$parentAnchor$ = navpop.parentAnchor.childNodes[0]) === null || _navpop$parentAnchor$ === void 0 ? void 0 : _navpop$parentAnchor$.alt;
-    } catch {
-    }
-    if (alt) {
+    var _navpop$parentAnchor$;
+    alt = (_navpop$parentAnchor$ = navpop.parentAnchor.childNodes[0]) === null || _navpop$parentAnchor$ === void 0 ? void 0 : _navpop$parentAnchor$.alt;
+  } catch {
+  }
+  if (alt) {
+    blocks.push({
+      kind: "alt",
+      label: popupString3("Alt text:"),
+      text: alt,
+      hrBefore: true
+    });
+  }
+  if (typeof content === "string") {
+    const p = prepPreviewmaker(content, article, navpop);
+    p.makePreview();
+    if (p.html) {
       blocks.push({
-        kind: "alt",
-        label: popupString3("Alt text:"),
-        text: alt,
+        kind: "html",
+        htmlContent: p.html,
         hrBefore: true
       });
     }
-    if (typeof content === "string") {
-      const p = prepPreviewmaker(content, article, navpop);
-      p.makePreview();
-      if (p.html) {
-        blocks.push({
-          kind: "html",
-          htmlContent: p.html,
-          hrBefore: true
-        });
-      }
-      if (getValueOf3("popupSummaryData")) {
-        const info = getPageInfo(content, download);
-        log(info);
-        navpop.ui.htmlData = info;
-      }
+    if (getValueOf3("popupSummaryData")) {
+      const info = getPageInfo(content, download);
+      log(info);
+      navpop.ui.htmlData = info;
     }
-    if (page && page.imagerepository === "shared") {
-      const art = new import_ext_gadget5.runtime.Title(article);
-      const encart = encodeURIComponent(`File:${art.stripNamespace()}`);
-      const shared_url = `${pg5.wiki.apicommonsbase}?format=json&formatversion=2&callback=pg.fn.APIsharedImagePagePreviewHTML&requestid=${navpop.idNumber}&action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encart}`;
-      const descriptionLink = {
-        label: popupString3("Description page"),
-        href: `${pg5.wiki.commonsbase}?title=${encart}`
-      };
-      blocks.push({
-        kind: "shared",
-        label: popupString3("Image from Qiuwen Baike"),
-        link: descriptionLink,
-        hrBefore: true
-      });
-      mw.loader.load(shared_url);
-    }
-    navpop.ui.postPreview = APIimagelinksPreviewHTML(article, download);
-    return blocks;
-  } catch {
-    return [{
-      kind: "text",
-      text: "API imagepage preview failed :("
-    }];
   }
-};
-var APIimagelinksPreviewHTML = (_article, download) => {
-  try {
-    const jsobj = getJsObj2(download.data);
-    const list = jsobj.query.imageusage;
-    if (list) {
-      const titles = [];
-      for (const element of list) {
-        titles.push(element.title);
-      }
-      if (titles.length === 0) {
-        return [{
-          kind: "text",
-          text: popupString3("No image links found")
-        }];
-      }
-      return [{
-        kind: "links",
-        heading: popupString3("File links"),
-        links: linkList(titles)
-      }];
-    }
-    return [{
-      kind: "text",
-      text: popupString3("No image links found")
-    }];
-  } catch {
-    return [{
-      kind: "text",
-      text: "Image links preview generation failed :("
-    }];
-  }
-};
-var APIcategoryPreviewHTML = (_article, download) => {
-  try {
-    const jsobj = getJsObj2(download.data);
-    const list = jsobj.query.categorymembers;
-    const titles = [];
-    for (const element of list) {
-      titles.push(element.title);
-    }
-    if (titles.length === 0) {
-      return [{
-        kind: "text",
-        text: popupString3("Empty category")
-      }];
-    }
-    const block = {
-      kind: "links",
-      heading: tprintf2("Category members (%s shown)", [titles.length]),
-      links: linkList(titles),
-      ...jsobj.continue && jsobj.continue.cmcontinue ? {
-        suffix: popupString3(" and more")
-      } : {}
+  if (page.imagerepository === "shared") {
+    const art = new import_ext_gadget5.runtime.Title(article);
+    const encart = encodeURIComponent(`File:${art.stripNamespace()}`);
+    const shared_url = `${pg5.wiki.apicommonsbase}?format=json&formatversion=2&callback=pg.fn.APIsharedImagePagePreviewHTML&requestid=${navpop.idNumber}&action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encart}`;
+    const descriptionLink = {
+      label: popupString3("Description page"),
+      href: `${pg5.wiki.commonsbase}?title=${encart}`
     };
-    return [block];
-  } catch {
-    return [{
-      kind: "text",
-      text: "Category preview failed :("
-    }];
+    blocks.push({
+      kind: "shared",
+      label: popupString3("Image from Qiuwen Baike"),
+      link: descriptionLink,
+      hrBefore: true
+    });
+    mw.loader.load(shared_url);
   }
+  return blocks;
 };
-var APIuserInfoPreviewHTML = (_article, download) => {
-  var _queryobj$users;
+var APIuserInfoPreviewHTML = (queryobj) => {
+  var _queryobj$users, _queryobj$usercontrib;
   const entries = [];
   const pushEntry = (text, bold = false, italic = false) => {
     const entry = {
@@ -1865,23 +1802,14 @@ var APIuserInfoPreviewHTML = (_article, download) => {
     }
     entries.push(entry);
   };
-  let queryobj = {};
-  try {
-    queryobj = getJsObj2(download.data).query;
-  } catch {
-    return [{
-      kind: "text",
-      text: "Userinfo preview failed :("
-    }];
-  }
   const user = (_queryobj$users = queryobj.users) === null || _queryobj$users === void 0 ? void 0 : _queryobj$users[0];
   if (user) {
     const {
       globaluserinfo
     } = queryobj;
-    if (user.invalid === "") {
+    if (user.invalid || user.invalid === "") {
       pushEntry(popupString3("Invalid user"));
-    } else if (user.missing === "") {
+    } else if (user.missing || user.missing === "") {
       pushEntry(popupString3("Not a registered username"));
     }
     if (user.blockedby) {
@@ -1911,32 +1839,39 @@ var APIuserInfoPreviewHTML = (_article, download) => {
     if (getValueOf3("popupShowGender") && user.gender) {
       switch (user.gender) {
         case "male":
-          pushEntry(`${popupString3("he/him")} · `);
+          pushEntry(popupString3("he/him"));
           break;
         case "female":
-          pushEntry(`${popupString3("she/her")} · `);
+          pushEntry(popupString3("she/her"));
           break;
       }
     }
-    if (user.groups) {
-      for (const groupName of user.groups) {
-        if (!["*", "user", "autoconfirmed"].includes(groupName)) {
-          pushEntry(mw.message(`group-${groupName}-member`, user.gender).text());
-        }
-      }
+    for (const groupName of localGroups(user)) {
+      pushEntry(mw.message(`group-${groupName}-member`, user.gender).text());
     }
-    if (globaluserinfo && globaluserinfo.groups) {
-      for (const groupName of globaluserinfo.groups) {
-        pushEntry(mw.message(`group-${groupName}-member`, user.gender).text(), false, true);
-      }
+    for (const groupName of (_globaluserinfo$group = globaluserinfo === null || globaluserinfo === void 0 ? void 0 : globaluserinfo.groups) !== null && _globaluserinfo$group !== void 0 ? _globaluserinfo$group : []) {
+      var _globaluserinfo$group;
+      pushEntry(mw.message(`group-${groupName}-member`, user.gender).text(), false, true);
+    }
+    if (typeof user.editcount === "number") {
+      entries.push({
+        label: popupString3("Edit count"),
+        text: user.editcount.toLocaleString(getLocales())
+      });
     }
     if (user.registration) {
-      var _user$editcount;
-      pushEntry(((_user$editcount = user.editcount) !== null && _user$editcount !== void 0 ? _user$editcount : "0") + popupString3(" edits since: ") + formatDateTime(new Date(user.registration), "date"));
+      entries.push({
+        label: popupString3("Registration date"),
+        text: formatDateTime(new Date(user.registration), "date")
+      });
     }
   }
-  if (queryobj.usercontribs && queryobj.usercontribs.length > 0) {
-    pushEntry(popupString3("last edit on ") + formatDateTime(new Date(queryobj.usercontribs[0].timestamp), "date"));
+  const lastEdit = (_queryobj$usercontrib = queryobj.usercontribs) === null || _queryobj$usercontrib === void 0 ? void 0 : _queryobj$usercontrib[0];
+  if (lastEdit) {
+    entries.push({
+      label: popupString3("lastContrib"),
+      text: formatDateTime(new Date(lastEdit.timestamp), "date")
+    });
   }
   if (queryobj.blocks) {
     pushEntry(popupString3("IP user"));
@@ -1946,38 +1881,18 @@ var APIuserInfoPreviewHTML = (_article, download) => {
       pushEntry(popupString3(rbstr), true);
     }
   }
-  for (let m = 0; m < entries.length - 1; m++) {
-    const current = entries[m];
-    if (current.text.length > 3 && current.text.slice(Math.max(0, current.text.length - 3)) === " · ") {
-      current.text += entries[m + 1].text;
-      entries.splice(m + 1, 1);
-      m--;
-    }
+  if (!entries.length) {
+    return [{
+      kind: "text",
+      text: popupString3("No user information"),
+      hrBefore: true
+    }];
   }
   return [{
     kind: "userinfo",
     entries,
     hrBefore: true
   }];
-};
-var APIcontribsPreviewHTML = (article, download, navpop) => {
-  return APIhistoryPreviewHTML(article, download, navpop, true);
-};
-var APIhistoryPreviewHTML = (article, download, _navpop, reallyContribs) => {
-  try {
-    const jsobj = getJsObj2(download.data);
-    const edits = reallyContribs ? jsobj.query.usercontribs : anyChild2(jsobj.query.pages).revisions;
-    const rows = editPreviewTable(article, edits, reallyContribs);
-    return [{
-      kind: "history",
-      rows
-    }];
-  } catch {
-    return [{
-      kind: "text",
-      text: "History preview failed :-("
-    }];
-  }
 };
 //! src/Navigation_popupsLazy/modules/diff.ts
 var import_ext_gadget6 = require("ext.gadget.Navigation_popups");
@@ -2198,7 +2113,7 @@ var {
   pendingNavpopTask: pendingNavpopTask2,
   pg: pg6,
   popupString: popupString4,
-  tprintf: tprintf3
+  tprintf: tprintf2
 } = import_ext_gadget7.runtime;
 var loadDiff = (article, oldid, diff2, navpop) => {
   navpop.diffData = {
@@ -2244,19 +2159,27 @@ var loadDiff = (article, oldid, diff2, navpop) => {
       params.torev = diff2 || 0;
       break;
   }
+  pendingNavpopTask2(navpop);
   api.get(params).then((data) => {
     const {
       compare
     } = data;
+    if (!(compare !== null && compare !== void 0 && compare.fromrevid) || !compare.torevid) {
+      navpop.previewFailed();
+      return;
+    }
     navpop.diffData.oldRev.revid = compare.fromrevid;
     navpop.diffData.newRev.revid = compare.torevid;
     addReviewLink(navpop);
     const go = () => {
-      pendingNavpopTask2(navpop);
       let url = `${pg6.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
-      url += `revids=${navpop.diffData.oldRev.revid}|${navpop.diffData.newRev.revid}`;
+      url += `revids=${compare.fromrevid}|${compare.torevid}`;
       url += "&prop=revisions&rvprop=ids|timestamp|content&rvslots=main";
-      getPageWithCaching2(url, doneDiff, navpop);
+      try {
+        getPageWithCaching2(url, doneDiff, navpop);
+      } catch {
+        navpop.previewFailed();
+      }
       return true;
     };
     if (navpop.visible || !getValueOf4("popupLazyDownloads")) {
@@ -2264,7 +2187,7 @@ var loadDiff = (article, oldid, diff2, navpop) => {
     } else {
       navpop.addHook(go, "unhide", "before", "DOWNLOAD_DIFFS");
     }
-  });
+  }).fail(() => navpop.previewFailed());
 };
 var addReviewLink = (navpop) => {
   if (!pg6.user.canReview) {
@@ -2289,7 +2212,7 @@ var addReviewLink = (navpop) => {
       const action = () => {
         const params2 = {
           action: "review",
-          comment: tprintf3("defaultpopupReviewedSummary", [navpop.diffData.oldRev.revid, navpop.diffData.newRev.revid]),
+          comment: tprintf2("defaultpopupReviewedSummary", [navpop.diffData.oldRev.revid, navpop.diffData.newRev.revid]),
           revid: navpop.diffData.newRev.revid
         };
         getMwApi2().postWithToken("csrf", params2).done(() => {
@@ -2316,28 +2239,37 @@ var doneDiff = (download) => {
     return;
   }
   const navpop = download.owner;
-  completedNavpopTask2(navpop);
-  let pages;
-  let revisions = [];
   try {
-    ({
-      pages
-    } = getJsObj3(download.data).query);
-    for (const page of pages) {
-      var _page$revisions4;
-      revisions = [...revisions, ...(_page$revisions4 = page.revisions) !== null && _page$revisions4 !== void 0 ? _page$revisions4 : []];
+    var _download$data2;
+    const {
+      query,
+      error
+    } = getJsObj3((_download$data2 = download.data) !== null && _download$data2 !== void 0 ? _download$data2 : "");
+    if (error || !Array.isArray(query === null || query === void 0 ? void 0 : query.pages)) {
+      navpop.previewFailed();
+      return;
     }
-    for (const revision of revisions) {
-      if (revision.revid === navpop.diffData.oldRev.revid) {
-        navpop.diffData.oldRev.revision = revision;
-      } else if (revision.revid === navpop.diffData.newRev.revid) {
-        navpop.diffData.newRev.revision = revision;
+    const {
+      oldRev,
+      newRev
+    } = navpop.diffData;
+    for (const page of query.pages) {
+      for (const revision of (_page$revisions4 = page.revisions) !== null && _page$revisions4 !== void 0 ? _page$revisions4 : []) {
+        var _page$revisions4;
+        if (revision.revid === oldRev.revid) {
+          oldRev.revision = revision;
+        }
+        if (revision.revid === newRev.revid) {
+          newRev.revision = revision;
+        }
       }
     }
+    if (insertDiff(navpop) && !navpop.ui.failed) {
+      completedNavpopTask2(navpop);
+    }
   } catch {
-    errlog("Could not get diff");
+    navpop.previewFailed();
   }
-  insertDiff(navpop);
 };
 var rmBoringLines = (a, b, context) => {
   if (context === void 0) {
@@ -2438,8 +2370,8 @@ var insertDiff = (navpop) => {
   const oldContent = getRevisionContent2(navpop.diffData.oldRev.revision);
   const newContent = getRevisionContent2(navpop.diffData.newRev.revision);
   if (oldContent === null || newContent === null) {
-    errlog("Could not get diff content");
-    return;
+    navpop.previewFailed();
+    return false;
   }
   let oldlines = oldContent.split("\n");
   let newlines = newContent.split("\n");
@@ -2469,22 +2401,19 @@ var insertDiff = (navpop) => {
     truncated,
     truncatedText: popupString4("Diff truncated for performance reasons")
   }];
+  return true;
 };
 var diffDatesTable = (navpop) => {
-  return [diffDatesTableRow(navpop.diffData.newRev.revision, tprintf3("New revision")), diffDatesTableRow(navpop.diffData.oldRev.revision, tprintf3("Old revision"))];
+  return [diffDatesTableRow(navpop.diffData.newRev.revision, tprintf2("New revision")), diffDatesTableRow(navpop.diffData.oldRev.revision, tprintf2("Old revision"))];
 };
 var diffDatesTableRow = (revision, label) => {
-  let txt = "";
-  const lastModifiedDate = new Date(revision.timestamp);
-  txt = formatDateTime(lastModifiedDate, "datetime");
-  const revlink = generalLink({
-    url: `${mw.config.get("wgScript")}?oldid=${revision.revid}`,
-    text: label,
-    title: label
-  });
   return {
-    label: revlink,
-    date: txt
+    label: generalLink({
+      url: `${mw.config.get("wgScript")}?oldid=${revision.revid}`,
+      text: `${label} #${revision.revid}`,
+      title: label
+    }),
+    date: formatDateTime(new Date(revision.timestamp), "datetime")
   };
 };
 //! src/Navigation_popupsLazy/Navigation_popupsLazy.ts

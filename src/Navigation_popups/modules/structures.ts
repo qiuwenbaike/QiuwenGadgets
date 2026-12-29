@@ -182,7 +182,9 @@ pg.structures.menus.popupLayout = () => {
 	];
 };
 pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): NavNode[] | null => {
-	// FIXME maybe this stuff should be cached
+	if (x.navpop.redir && (!getValueOf('popupAppendRedirNavLinks') || !getValueOf('popupNavLinks'))) {
+		return null;
+	}
 	const s: string[] = [];
 	let hist = '<<history|shortcut=h>>';
 	if (!shorter) {
@@ -206,16 +208,12 @@ pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): Nav
 	const markPatrolled = 'if(rcid){<<markpatrolled|mark patrolled>>}';
 	const newTopic = 'if(talk){<<new|shortcut=+|new topic>>}';
 	const protectDelete = `if(admin){${protect}${del}}`;
-	if (getValueOf('popupActionsMenu')) {
-		s.push(`<<mainlink>>*${menuTitle('actions')}`);
-	} else {
-		s.push(`<<mainlink>>${menuTitle('actions')}`);
-	}
+	s.push(`<<mainlink>>${menuTitle(x.navpop.redir ? 'targetActions' : 'actions')}`);
 	s.push('<menu>', editRow + markPatrolled + newTopic + hist + lastedit + thank);
 	if (!shorter) {
 		s.push(jsHistory);
 	}
-	s.push(move + linkshere + related);
+	s.push('<hr>', move + linkshere + related);
 	if (!shorter) {
 		s.push('<<purge|shortcut=P>>', search);
 	}
@@ -235,7 +233,7 @@ pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): Nav
 		'if(wikimedia){<menurow>}<<contribs|shortcut=c|contributions>>if(wikimedia){</menurow>}' +
 		'if(admin){<menurow><<deletedContribs>></menurow>}';
 	s.push(
-		`if(user){*${menuTitle('user')}`,
+		`if(user){${menuTitle('user')}`,
 		'<menu>',
 		'<menurow><<userPage|shortcut=u|user&nbsp;page>>|<<userSpace|space>></menurow>',
 		'<<userTalk|shortcut=t|user talk>><<editUserTalk|edit user talk>>' + '<<newUserTalk|shortcut=+|leave comment>>'
@@ -256,7 +254,7 @@ pg.structures.menus.popupTopLinks = (x: PgStructureArgs, shorter?: boolean): Nav
 	if (getValueOf('popupSetupMenu') && !x.navpop.hasPopupMenu /* FIXME: hack */) {
 		x.navpop.hasPopupMenu = true;
 		s.push(
-			`*${menuTitle('popupsMenu')}<menu>`,
+			`${menuTitle('popupsMenu')}<menu>`,
 			'<<togglePreviews|toggle previews>>',
 			'<<purgePopups|reset>>',
 			'<<disablePopups|disable>>',

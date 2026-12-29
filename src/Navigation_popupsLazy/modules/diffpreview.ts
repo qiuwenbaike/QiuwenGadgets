@@ -81,25 +81,35 @@ const loadDiff = (article: Title, oldid: string | null, diff: string, navpop: Na
 			params.torev = diff || 0;
 			break;
 	}
-	api.get(params).then((data: ApiResponse) => {
-		const {compare} = data as CompareResponse;
-		navpop.diffData.oldRev.revid = compare.fromrevid;
-		navpop.diffData.newRev.revid = compare.torevid;
-		addReviewLink(navpop);
-		const go = () => {
-			pendingNavpopTask(navpop);
-			let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
-			url += `revids=${navpop.diffData.oldRev.revid}|${navpop.diffData.newRev.revid}`;
-			url += '&prop=revisions&rvprop=ids|timestamp|content&rvslots=main';
-			getPageWithCaching(url, doneDiff, navpop);
-			return true; // remove hook once run
-		};
-		if (navpop.visible || !getValueOf('popupLazyDownloads')) {
-			go();
-		} else {
-			navpop.addHook(go, 'unhide', 'before', 'DOWNLOAD_DIFFS');
-		}
-	});
+	pendingNavpopTask(navpop);
+	api.get(params)
+		.then((data: ApiResponse) => {
+			const {compare} = data as CompareResponse;
+			if (!compare?.fromrevid || !compare.torevid) {
+				navpop.previewFailed();
+				return;
+			}
+			navpop.diffData.oldRev.revid = compare.fromrevid;
+			navpop.diffData.newRev.revid = compare.torevid;
+			addReviewLink(navpop);
+			const go = () => {
+				let url = `${pg.wiki.apiwikibase}?format=json&formatversion=2&action=query&`;
+				url += `revids=${compare.fromrevid}|${compare.torevid}`;
+				url += '&prop=revisions&rvprop=ids|timestamp|content&rvslots=main';
+				try {
+					getPageWithCaching(url, doneDiff, navpop);
+				} catch {
+					navpop.previewFailed();
+				}
+				return true;
+			};
+			if (navpop.visible || !getValueOf('popupLazyDownloads')) {
+				go();
+			} else {
+				navpop.addHook(go, 'unhide', 'before', 'DOWNLOAD_DIFFS');
+			}
+		})
+		.fail(() => navpop.previewFailed());
 };
 const addReviewLink = (navpop: Navpopup) => {
 	if (!pg.user.canReview) {
@@ -166,26 +176,29 @@ const doneDiff = (download: Dow) => {
 		return;
 	}
 	const navpop = download.owner;
-	completedNavpopTask(navpop);
-	let pages: DiffApiPage[];
-	let revisions: Revision[] = [];
 	try {
-		// Process the downloads
-		({pages} = getJsObj(download.data!).query);
-		for (const page of pages) {
-			revisions = [...revisions, ...(page.revisions ?? [])];
+		const {query, error} = getJsObj(download.data ?? '');
+		if (error || !Array.isArray(query?.pages)) {
+			navpop.previewFailed();
+			return;
 		}
-		for (const revision of revisions) {
-			if (revision.revid === navpop.diffData.oldRev.revid) {
-				navpop.diffData.oldRev.revision = revision;
-			} else if (revision.revid === navpop.diffData.newRev.revid) {
-				navpop.diffData.newRev.revision = revision;
+		const {oldRev, newRev} = navpop.diffData;
+		for (const page of query.pages as DiffApiPage[]) {
+			for (const revision of page.revisions ?? []) {
+				if (revision.revid === oldRev.revid) {
+					oldRev.revision = revision;
+				}
+				if (revision.revid === newRev.revid) {
+					newRev.revision = revision;
+				}
 			}
 		}
+		if (insertDiff(navpop) && !navpop.ui.failed) {
+			completedNavpopTask(navpop);
+		}
 	} catch {
-		errlog('Could not get diff');
+		navpop.previewFailed();
 	}
-	insertDiff(navpop);
 };
 const rmBoringLines = (a: DiffRow[], b: DiffRow[], context?: number): {a: DiffRow[]; b: DiffRow[]} => {
 	if (context === undefined) {
@@ -301,8 +314,8 @@ const insertDiff = (navpop: Navpopup) => {
 	const oldContent = getRevisionContent(navpop.diffData.oldRev.revision);
 	const newContent = getRevisionContent(navpop.diffData.newRev.revision);
 	if (oldContent === null || newContent === null) {
-		errlog('Could not get diff content');
-		return;
+		navpop.previewFailed();
+		return false;
 	}
 	let oldlines = oldContent.split('\n');
 	let newlines = newContent.split('\n');
@@ -342,6 +355,7 @@ const insertDiff = (navpop: Navpopup) => {
 			truncatedText: popupString('Diff truncated for performance reasons'),
 		},
 	];
+	return true;
 };
 const diffDatesTable = (navpop: Navpopup): DiffDateRow[] => {
 	return [
@@ -350,17 +364,13 @@ const diffDatesTable = (navpop: Navpopup): DiffDateRow[] => {
 	];
 };
 const diffDatesTableRow = (revision: Revision, label: string): DiffDateRow => {
-	let txt = '';
-	const lastModifiedDate = new Date(revision.timestamp);
-	txt = formatDateTime(lastModifiedDate, 'datetime');
-	const revlink = generalLink({
-		url: `${mw.config.get('wgScript')}?oldid=${revision.revid}`,
-		text: label,
-		title: label,
-	});
 	return {
-		label: revlink,
-		date: txt,
+		label: generalLink({
+			url: `${mw.config.get('wgScript')}?oldid=${revision.revid}`,
+			text: `${label} #${revision.revid}`,
+			title: label,
+		}),
+		date: formatDateTime(new Date(revision.timestamp), 'datetime'),
 	};
 };
 

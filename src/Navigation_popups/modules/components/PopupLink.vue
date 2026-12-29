@@ -3,6 +3,7 @@ import type {PopupLinkModel} from '../popupState';
 
 const props = defineProps<{
 	link: PopupLinkModel;
+	menuItem?: boolean;
 }>();
 
 const onClick = (event: MouseEvent): void => {
@@ -34,13 +35,13 @@ const onKeydown = (event: KeyboardEvent): void => {
 			:title="props.link.title"
 			:target="props.link.newWindow ? '_blank' : undefined"
 			:rel="props.link.newWindow ? 'noopener' : undefined"
-			:role="props.link.action && !props.link.href ? 'button' : undefined"
+			:role="props.menuItem ? 'menuitem' : props.link.action && !props.link.href ? 'button' : undefined"
 			:tabindex="props.link.action && !props.link.href ? 0 : undefined"
 			:data-nopopup="props.link.noPopup ? '1' : undefined"
 			:data-popupkey="props.link.shortcut"
 			@click="onClick"
 			@keydown="onKeydown"
-			>{{ props.link.label }}</a
+			><slot />{{ props.link.label }}</a
 		>
 	</span>
 </template>
@@ -52,7 +53,7 @@ const onKeydown = (event: KeyboardEvent): void => {
 
 .popup-link {
 	padding: 0;
-	color: #0645ad;
+	color: var(--color-progressive, #36c);
 	cursor: pointer;
 	text-decoration: none;
 

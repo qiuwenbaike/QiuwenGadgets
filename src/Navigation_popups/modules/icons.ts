@@ -1,8 +1,27 @@
-/**
- * Inline SVG paths sourced from `@wikimedia/codex-icons`, matching the
- * approach used by FloatTOC since MediaWiki does not bundle a ResourceLoader
- * module for the icon package.
- */
-const cdxIconDownTriangle = 'M5 8h10v1l-5 5-5-5z';
+import {
+	type SimpleIcon,
+	cdxIconClock,
+	cdxIconEdit,
+	cdxIconHistory,
+	cdxIconLink,
+	cdxIconMove,
+	cdxIconRecentChanges,
+	cdxIconSpeechBubble,
+	cdxIconSpeechBubbleAdd,
+	cdxIconTrash,
+} from '@wikimedia/codex-icons';
 
-export {cdxIconDownTriangle};
+const menuIcons: Record<string, SimpleIcon> = {
+	popup_edit: cdxIconEdit,
+	popup_history: cdxIconHistory,
+	popup_lastEdit: cdxIconClock,
+	popup_whatLinksHere: cdxIconLink,
+	popup_move: cdxIconMove,
+	popup_relatedChanges: cdxIconRecentChanges.ltr,
+	popup_talk: cdxIconSpeechBubble.ltr,
+	popup_editTalk: cdxIconEdit,
+	popup_newTalk: cdxIconSpeechBubbleAdd.ltr,
+	popup_delete: cdxIconTrash,
+};
+
+export {menuIcons};

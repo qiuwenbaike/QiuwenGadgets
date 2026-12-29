@@ -117,7 +117,8 @@ const fillPopupSections = (args: {redir?: boolean; redirTarget?: Title; navpopup
 		ui.error = `Unknown structure (this should never happen): ${String(pg.option.popupStructure)}`;
 		return;
 	}
-	const {structure} = resolved;
+	const {structure, name} = resolved;
+	ui.modern = name === 'shortmenus' || name === 'menus';
 	if (typeof structure.popupLayout !== 'function') {
 		ui.error = 'Bad layout';
 		return;
