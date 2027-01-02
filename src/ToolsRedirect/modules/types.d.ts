@@ -32,6 +32,13 @@ type MessageKey =
 	| 'toolsredirect-progressdone'
 	| 'toolsredirect-progressfailed'
 	| 'toolsredirect-progressfailedlist'
+	| 'toolsredirect-progressfixtitle'
+	| 'toolsredirect-progressfixwaiting'
+	| 'toolsredirect-progressfixing'
+	| 'toolsredirect-progressfixinterrupted'
+	| 'toolsredirect-progressfixdone'
+	| 'toolsredirect-progressfixfailed'
+	| 'toolsredirect-progressfixfailedlist'
 	| 'toolsredirect-progressclose';
 
 declare global {
@@ -54,14 +61,16 @@ type RedirectMethod = {
 	click?: (event: JQuery.ClickEvent) => void;
 };
 type RedirectLoaded = Record<string, boolean>;
-type RedirectCreateProgress = {
+type RedirectProgressAction = 'create' | 'fix';
+type RedirectProgress = {
+	action: RedirectProgressAction;
 	total: number;
 	done: number;
 	title: string;
 	failedTitles: string[];
 	finished: boolean;
 };
-type RedirectCreateProgressListener = (progress: RedirectCreateProgress | null) => void;
+type RedirectProgressListener = (progress: RedirectProgress | null) => void;
 
 interface ToolsRedirectApi {
 	variants: readonly string[];
@@ -76,10 +85,16 @@ interface ToolsRedirectApi {
 		titles: string[],
 		text: string,
 		summary: string,
-		onProgress?: (progress: RedirectCreateProgress) => void
+		onProgress?: (progress: RedirectProgress) => void
 	): JQuery.Promise<string[]>;
-	onCreateProgress(listener: RedirectCreateProgressListener | null): void;
-	bulkEditByRegex(titles: string[], regex: RegExp, text: string, summary: string): JQuery.Promise<unknown>;
+	onProgress(listener: RedirectProgressListener | null): void;
+	bulkEditByRegex(
+		titles: string[],
+		regex: RegExp,
+		text: string,
+		summary: string,
+		onProgress?: (progress: RedirectProgress) => void
+	): JQuery.Promise<string[]>;
 	loadTabCont(tabname: RedirectTabName, callback: () => JQuery.Promise<unknown>, reload?: boolean): void;
 	loading(container: JQuery): void;
 	loaded(container: JQuery): void;
@@ -108,7 +123,8 @@ export type {
 	RedirectTab,
 	RedirectMethod,
 	RedirectLoaded,
-	RedirectCreateProgress,
-	RedirectCreateProgressListener,
+	RedirectProgress,
+	RedirectProgressAction,
+	RedirectProgressListener,
 	ToolsRedirectApi,
 };

@@ -74,7 +74,7 @@ var SUFFIX_APPEND = 0;
 var SUFFIX_REPLACE = 1;
 var SUFFIX_SETDEFAULT = 2;
 var VARIANTS = ["zh-hans", "zh-hant", "zh-cn", "zh-hk", "zh-mo", "zh-sg", "zh-my", "zh-tw"];
-var CREATE_INTERVAL = 1e3;
+var EDIT_INTERVAL = 1e3;
 var PROGRESS_AUTO_CLOSE_DELAY = 1500;
 //! src/ToolsRedirect/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
@@ -124,15 +124,15 @@ var IS_CATEGORY = wgNamespaceNumber === 14;
 var findRedirectCallbacks = [];
 var pageWithRedirectTextSuffix = {};
 var redirectExcludes = {};
-var createProgressListener = null;
+var progressListener = null;
 var sleep = (milliseconds) => {
   return new Promise((resolve) => {
     setTimeout(resolve, milliseconds);
   });
 };
-var reportCreateProgress = (progress) => {
-  if (createProgressListener) {
-    createProgressListener(progress);
+var reportProgress = (progress) => {
+  if (progressListener) {
+    progressListener(progress);
   }
 };
 var forEachTopLevelParagraph = ($content, callback) => {
@@ -215,10 +215,21 @@ var ToolsRedirect = {
   },
   fix(pagenames) {
     const self = this;
+    const showProgress = pagenames.length > 1;
     $("p.desc", self.tabs.view.cont).text(getMessage("fixloading"));
     $("p[class!=desc]", self.tabs.view.cont).remove();
     self.loading(self.tabs.view.cont);
-    void self.bulkEditByRegex(pagenames, /\s*\[\[.*?(#.*?)?\]\]/, ` [[${wgPageName}$1]]`, getMessage("fixsummary")).then(() => {
+    if (showProgress) {
+      reportProgress({
+        action: "fix",
+        total: pagenames.length,
+        done: 0,
+        title: "",
+        failedTitles: [],
+        finished: false
+      });
+    }
+    void self.bulkEditByRegex(pagenames, /\s*\[\[.*?(#.*?)?\]\]/, ` [[${wgPageName}$1]]`, getMessage("fixsummary"), showProgress ? reportProgress : void 0).then(() => {
       setTimeout(() => {
         self.loaded(self.tabs.view.cont);
         self.loadView(true);
@@ -232,7 +243,8 @@ var ToolsRedirect = {
     $("p[class!=desc]", self.tabs.create.cont).remove();
     self.loading(self.tabs.create.cont);
     if (showProgress) {
-      reportCreateProgress({
+      reportProgress({
+        action: "create",
         total: pagenames.length,
         done: 0,
         title: "",
@@ -240,7 +252,7 @@ var ToolsRedirect = {
         finished: false
       });
     }
-    void self.bulkEditSequential(pagenames, getMessage(IS_CATEGORY ? "createtext-category" : "createtext").replace("$1", wgPageName), getMessage("createsummary").replace("$1", wgPageName), showProgress ? reportCreateProgress : void 0).then(() => {
+    void self.bulkEditSequential(pagenames, getMessage(IS_CATEGORY ? "createtext-category" : "createtext").replace("$1", wgPageName), getMessage("createsummary").replace("$1", wgPageName), showProgress ? reportProgress : void 0).then(() => {
       setTimeout(() => {
         self.loaded(self.tabs.create.cont);
         self.tabs.view.loaded = false;
@@ -311,6 +323,7 @@ ${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== n
         title
       }] of pages.entries()) {
         onProgress === null || onProgress === void 0 || onProgress({
+          action: "create",
           total,
           done: index,
           title,
@@ -331,6 +344,7 @@ ${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== n
           failedTitles[failedTitles.length] = title;
         }
         onProgress === null || onProgress === void 0 || onProgress({
+          action: "create",
           total,
           done: index + 1,
           title,
@@ -338,7 +352,7 @@ ${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== n
           finished: false
         });
         if (index + 1 < total) {
-          await sleep(CREATE_INTERVAL);
+          await sleep(EDIT_INTERVAL);
         }
       }
       deferred.resolveWith(self, [failedTitles]);
@@ -346,6 +360,7 @@ ${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== n
       deferred.rejectWith(self, [error]);
     }).finally(() => {
       onProgress === null || onProgress === void 0 || onProgress({
+        action: "create",
         total,
         done: total,
         title: "",
@@ -355,43 +370,92 @@ ${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== n
     });
     return deferred.promise();
   },
-  onCreateProgress(listener) {
-    createProgressListener = listener;
+  onProgress(listener) {
+    progressListener = listener;
   },
-  bulkEditByRegex(titles, regex, text, summary) {
+  bulkEditByRegex(titles, regex, text, summary, onProgress) {
+    const self = this;
     titles = titles.filter((v, i, arr) => {
       return arr.indexOf(v) === i;
     });
-    return api.post({
-      action: "query",
-      format: "json",
-      formatversion: "2",
-      prop: "revisions",
-      rvprop: "content",
-      rvslots: "main",
-      titles
-    }).then(({
-      query
-    }) => {
-      const deferreds = [];
-      for (const page of query.pages) {
+    const deferred = $.Deferred();
+    const failedTitles = [];
+    let total = 0;
+    void (async () => {
+      const {
+        query
+      } = await api.post({
+        action: "query",
+        format: "json",
+        formatversion: "2",
+        prop: "revisions",
+        rvprop: "content",
+        rvslots: "main",
+        titles
+      });
+      const pages = query.pages;
+      total = pages.length;
+      for (const [index, page] of pages.entries()) {
         const {
-          content
-        } = page.revisions[0].slots["main"];
-        const newContent = content.replace(regex, text);
-        deferreds[deferreds.length] = api.postWithToken("csrf", {
-          action: "edit",
-          format: "json",
-          formatversion: "2",
-          title: page.title,
-          text: newContent,
-          tags: apiTag,
-          basetimestamp: page.revisions[0].timestamp,
-          summary
+          title
+        } = page;
+        onProgress === null || onProgress === void 0 || onProgress({
+          action: "fix",
+          total,
+          done: index,
+          title,
+          failedTitles: [...failedTitles],
+          finished: false
         });
+        try {
+          var _page$revisions;
+          const revision = (_page$revisions = page.revisions) === null || _page$revisions === void 0 ? void 0 : _page$revisions[0];
+          if (!revision) {
+            throw new Error("Revision not found");
+          }
+          const {
+            content
+          } = revision.slots["main"];
+          const newContent = content.replace(regex, text);
+          await api.postWithToken("csrf", {
+            action: "edit",
+            format: "json",
+            formatversion: "2",
+            title,
+            text: newContent,
+            tags: apiTag,
+            basetimestamp: revision.timestamp,
+            summary
+          });
+        } catch {
+          failedTitles[failedTitles.length] = title;
+        }
+        onProgress === null || onProgress === void 0 || onProgress({
+          action: "fix",
+          total,
+          done: index + 1,
+          title,
+          failedTitles: [...failedTitles],
+          finished: false
+        });
+        if (index + 1 < total) {
+          await sleep(EDIT_INTERVAL);
+        }
       }
-      return $.when(...deferreds);
+      deferred.resolveWith(self, [failedTitles]);
+    })().catch((error) => {
+      deferred.rejectWith(self, [error]);
+    }).finally(() => {
+      onProgress === null || onProgress === void 0 || onProgress({
+        action: "fix",
+        total,
+        done: total,
+        title: "",
+        failedTitles: [...failedTitles],
+        finished: true
+      });
     });
+    return deferred.promise();
   },
   loadTabCont(tabname, callback, reload) {
     const self = this;
@@ -833,7 +897,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     const activeTab = (0, import_vue2.ref)("view");
     const viewContainer = (0, import_vue2.ref)();
     const createContainer = (0, import_vue2.ref)();
-    const createProgress = (0, import_vue2.ref)(null);
+    const redirectProgress = (0, import_vue2.ref)(null);
     const isProgressOpen = (0, import_vue2.ref)(false);
     let closeProgressTimer;
     const clearCloseProgressTimer = () => {
@@ -842,9 +906,9 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         closeProgressTimer = void 0;
       }
     };
-    props.controller.onCreateProgress((progress) => {
-      const isRunning = createProgress.value !== null && !createProgress.value.finished;
-      createProgress.value = progress;
+    props.controller.onProgress((progress) => {
+      const isRunning = redirectProgress.value !== null && !redirectProgress.value.finished;
+      redirectProgress.value = progress;
       if (progress && !isRunning) {
         clearCloseProgressTimer();
         isProgressOpen.value = true;
@@ -859,40 +923,48 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         }
       }
     });
+    const progressTitle = (0, import_vue2.computed)(() => {
+      var _redirectProgress$val;
+      return getMessage(((_redirectProgress$val = redirectProgress.value) === null || _redirectProgress$val === void 0 ? void 0 : _redirectProgress$val.action) === "fix" ? "progressfixtitle" : "progresstitle");
+    });
     const progressMax = (0, import_vue2.computed)(() => {
-      var _createProgress$value, _createProgress$value2;
-      return Math.max((_createProgress$value = (_createProgress$value2 = createProgress.value) === null || _createProgress$value2 === void 0 ? void 0 : _createProgress$value2.total) !== null && _createProgress$value !== void 0 ? _createProgress$value : 0, 1);
+      var _redirectProgress$val2, _redirectProgress$val3;
+      return Math.max((_redirectProgress$val2 = (_redirectProgress$val3 = redirectProgress.value) === null || _redirectProgress$val3 === void 0 ? void 0 : _redirectProgress$val3.total) !== null && _redirectProgress$val2 !== void 0 ? _redirectProgress$val2 : 0, 1);
     });
     const progressValue = (0, import_vue2.computed)(() => {
-      var _createProgress$value3, _createProgress$value4;
-      return (_createProgress$value3 = (_createProgress$value4 = createProgress.value) === null || _createProgress$value4 === void 0 ? void 0 : _createProgress$value4.done) !== null && _createProgress$value3 !== void 0 ? _createProgress$value3 : 0;
+      var _redirectProgress$val4, _redirectProgress$val5;
+      return (_redirectProgress$val4 = (_redirectProgress$val5 = redirectProgress.value) === null || _redirectProgress$val5 === void 0 ? void 0 : _redirectProgress$val5.done) !== null && _redirectProgress$val4 !== void 0 ? _redirectProgress$val4 : 0;
     });
     const progressStatus = (0, import_vue2.computed)(() => {
-      const progress = createProgress.value;
+      const progress = redirectProgress.value;
       if (!progress) {
         return "";
       }
+      const isFix = progress.action === "fix";
       if (!progress.total) {
-        return progress.finished ? getMessage("progressinterrupted") : getMessage("progresswaiting");
+        if (progress.finished) {
+          return getMessage(isFix ? "progressfixinterrupted" : "progressinterrupted");
+        }
+        return getMessage(isFix ? "progressfixwaiting" : "progresswaiting");
       }
       if (progress.finished) {
-        return progress.failedTitles.length ? getMessage("progressfailed").replace("$1", String(progress.total)).replace("$2", String(progress.failedTitles.length)) : getMessage("progressdone").replace("$1", String(progress.total));
+        return progress.failedTitles.length ? getMessage(isFix ? "progressfixfailed" : "progressfailed").replace("$1", String(progress.total)).replace("$2", String(progress.failedTitles.length)) : getMessage(isFix ? "progressfixdone" : "progressdone").replace("$1", String(progress.total));
       }
-      return getMessage("progresscreating").replace("$1", String(Math.min(progress.done + 1, progress.total))).replace("$2", String(progress.total));
+      return getMessage(isFix ? "progressfixing" : "progresscreating").replace("$1", String(Math.min(progress.done + 1, progress.total))).replace("$2", String(progress.total));
     });
     const progressCurrentTitle = (0, import_vue2.computed)(() => {
-      const progress = createProgress.value;
+      const progress = redirectProgress.value;
       if (!progress || progress.finished || !progress.title) {
         return "";
       }
       return getMessage("progresscurrent").replace("$1", progress.title);
     });
     const progressFailedTitles = (0, import_vue2.computed)(() => {
-      const progress = createProgress.value;
+      const progress = redirectProgress.value;
       if (!(progress !== null && progress !== void 0 && progress.finished) || !progress.failedTitles.length) {
         return "";
       }
-      return getMessage("progressfailedlist").replace("$1", progress.failedTitles.join("、"));
+      return getMessage(progress.action === "fix" ? "progressfixfailedlist" : "progressfailedlist").replace("$1", progress.failedTitles.join("、"));
     });
     const open = () => {
       isOpen.value = true;
@@ -931,7 +1003,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       activeTab,
       viewContainer,
       createContainer,
-      createProgress,
+      redirectProgress,
       isProgressOpen,
       get closeProgressTimer() {
         return closeProgressTimer;
@@ -940,6 +1012,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         closeProgressTimer = v;
       },
       clearCloseProgressTimer,
+      progressTitle,
       progressMax,
       progressValue,
       progressStatus,
@@ -1050,7 +1123,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     }, 8, ["open", "title"]), (0, import_vue3.createVNode)($setup["CdxDialog"], {
       open: $setup.isProgressOpen,
       "onUpdate:open": _cache[3] || (_cache[3] = ($event) => $setup.isProgressOpen = $event),
-      title: $setup.getMessage("progresstitle"),
+      title: $setup.progressTitle,
       "use-close-button": false,
       "default-action": {
         label: $setup.getMessage("progressclose")
@@ -1140,6 +1213,13 @@ var setMessages = () => {
     "toolsredirect-progressdone": "已创建$1个重定向。",
     "toolsredirect-progressfailed": "共$1个重定向，其中$2个创建失败。",
     "toolsredirect-progressfailedlist": "创建失败：$1",
+    "toolsredirect-progressfixtitle": "重定向修复进度",
+    "toolsredirect-progressfixwaiting": "正在准备修复重定向……",
+    "toolsredirect-progressfixing": "正在修复第$1个重定向（共$2个）",
+    "toolsredirect-progressfixinterrupted": "修复过程中断，请稍后重试。",
+    "toolsredirect-progressfixdone": "已修复$1个重定向。",
+    "toolsredirect-progressfixfailed": "共$1个重定向，其中$2个修复失败。",
+    "toolsredirect-progressfixfailedlist": "修复失败：$1",
     "toolsredirect-progressclose": "关闭"
   };
   const DEFAULT_MESSAGES_HANT = {
@@ -1176,6 +1256,13 @@ var setMessages = () => {
     "toolsredirect-progressdone": "已創建$1個重新導向。",
     "toolsredirect-progressfailed": "共$1個重新導向，其中$2個創建失敗。",
     "toolsredirect-progressfailedlist": "創建失敗：$1",
+    "toolsredirect-progressfixtitle": "重新導向修復進度",
+    "toolsredirect-progressfixwaiting": "正在準備修復重新導向……",
+    "toolsredirect-progressfixing": "正在修復第$1個重新導向（共$2個）",
+    "toolsredirect-progressfixinterrupted": "修復過程中斷，請稍後重試。",
+    "toolsredirect-progressfixdone": "已修復$1個重新導向。",
+    "toolsredirect-progressfixfailed": "共$1個重新導向，其中$2個修復失敗。",
+    "toolsredirect-progressfixfailedlist": "修復失敗：$1",
     "toolsredirect-progressclose": "關閉"
   };
   if (["zh-hant", "zh-hk", "zh-mo", "zh-tw"].includes(wgUserLanguage)) {

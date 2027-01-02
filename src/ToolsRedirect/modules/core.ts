@@ -1,6 +1,6 @@
 import * as OPTIONS from '../options.json';
-import {CREATE_INTERVAL, SUFFIX_APPEND, SUFFIX_REPLACE, SUFFIX_SETDEFAULT, VARIANTS} from './constant';
-import {RedirectCallback, RedirectCreateProgress, RedirectMethod, ToolsRedirectApi} from './types';
+import {EDIT_INTERVAL, SUFFIX_APPEND, SUFFIX_REPLACE, SUFFIX_SETDEFAULT, VARIANTS} from './constant';
+import {RedirectCallback, RedirectMethod, RedirectProgress, ToolsRedirectApi} from './types';
 import {api} from './api';
 import {fixNamespace} from './util/fixNamespace';
 import {getLegacyParserParams} from 'ext.gadget.Util';
@@ -10,7 +10,7 @@ const IS_CATEGORY = wgNamespaceNumber === 14;
 let findRedirectCallbacks: RedirectCallback[] = [];
 const pageWithRedirectTextSuffix: Record<string, string[]> = {};
 const redirectExcludes: Record<string, boolean> = {};
-let createProgressListener: ((progress: RedirectCreateProgress | null) => void) | null = null;
+let progressListener: ((progress: RedirectProgress | null) => void) | null = null;
 
 const sleep = (milliseconds: number): Promise<void> => {
 	return new Promise((resolve) => {
@@ -18,9 +18,9 @@ const sleep = (milliseconds: number): Promise<void> => {
 	});
 };
 
-const reportCreateProgress = (progress: RedirectCreateProgress | null): void => {
-	if (createProgressListener) {
-		createProgressListener(progress);
+const reportProgress = (progress: RedirectProgress | null): void => {
+	if (progressListener) {
+		progressListener(progress);
 	}
 };
 
@@ -136,11 +136,28 @@ const ToolsRedirect: ToolsRedirectApi = {
 	},
 	fix(pagenames) {
 		const self = this;
+		const showProgress = pagenames.length > 1;
 		$('p.desc', self.tabs.view.cont).text(getMessage('fixloading'));
 		$('p[class!=desc]', self.tabs.view.cont).remove();
 		self.loading(self.tabs.view.cont);
+		if (showProgress) {
+			reportProgress({
+				action: 'fix',
+				total: pagenames.length,
+				done: 0,
+				title: '',
+				failedTitles: [],
+				finished: false,
+			});
+		}
 		void self
-			.bulkEditByRegex(pagenames, /\s*\[\[.*?(#.*?)?\]\]/, ` [[${wgPageName}$1]]`, getMessage('fixsummary'))
+			.bulkEditByRegex(
+				pagenames,
+				/\s*\[\[.*?(#.*?)?\]\]/,
+				` [[${wgPageName}$1]]`,
+				getMessage('fixsummary'),
+				showProgress ? reportProgress : undefined
+			)
 			.then(() => {
 				// delay load before the asynchronous tasks on server finished
 				setTimeout(() => {
@@ -156,14 +173,21 @@ const ToolsRedirect: ToolsRedirectApi = {
 		$('p[class!=desc]', self.tabs.create.cont).remove();
 		self.loading(self.tabs.create.cont);
 		if (showProgress) {
-			reportCreateProgress({total: pagenames.length, done: 0, title: '', failedTitles: [], finished: false});
+			reportProgress({
+				action: 'create',
+				total: pagenames.length,
+				done: 0,
+				title: '',
+				failedTitles: [],
+				finished: false,
+			});
 		}
 		void self
 			.bulkEditSequential(
 				pagenames,
 				getMessage(IS_CATEGORY ? 'createtext-category' : 'createtext').replace('$1', wgPageName),
 				getMessage('createsummary').replace('$1', wgPageName),
-				showProgress ? reportCreateProgress : undefined
+				showProgress ? reportProgress : undefined
 			)
 			.then(() => {
 				// delay load before the asynchronous tasks on server finished
@@ -229,6 +253,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 			total = pages.length;
 			for (const [index, {title}] of pages.entries()) {
 				onProgress?.({
+					action: 'create',
 					total,
 					done: index,
 					title,
@@ -249,6 +274,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 					failedTitles[failedTitles.length] = title;
 				}
 				onProgress?.({
+					action: 'create',
 					total,
 					done: index + 1,
 					title,
@@ -257,7 +283,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 				});
 				if (index + 1 < total) {
 					// Never send two creation requests at the same time
-					await sleep(CREATE_INTERVAL);
+					await sleep(EDIT_INTERVAL);
 				}
 			}
 			deferred.resolveWith(self, [failedTitles]);
@@ -267,6 +293,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 			})
 			.finally(() => {
 				onProgress?.({
+					action: 'create',
 					total,
 					done: total,
 					title: '',
@@ -276,15 +303,19 @@ const ToolsRedirect: ToolsRedirectApi = {
 			});
 		return deferred.promise();
 	},
-	onCreateProgress(listener) {
-		createProgressListener = listener;
+	onProgress(listener) {
+		progressListener = listener;
 	},
-	bulkEditByRegex(titles, regex, text, summary) {
+	bulkEditByRegex(titles, regex, text, summary, onProgress) {
+		const self = this;
 		titles = titles.filter((v, i, arr) => {
 			return arr.indexOf(v) === i;
 		});
-		return api
-			.post({
+		const deferred = $.Deferred<string[]>();
+		const failedTitles: string[] = [];
+		let total = 0;
+		void (async (): Promise<void> => {
+			const {query} = await api.post({
 				action: 'query',
 				format: 'json',
 				formatversion: '2',
@@ -292,25 +323,70 @@ const ToolsRedirect: ToolsRedirectApi = {
 				rvprop: 'content',
 				rvslots: 'main',
 				titles,
-			})
-			.then(({query}) => {
-				const deferreds: JQuery.Promise<unknown>[] = [];
-				for (const page of query.pages) {
-					const {content} = page.revisions[0].slots['main'];
+			});
+			const pages: {
+				title: string;
+				revisions?: {slots: {main: {content: string}}; timestamp: string}[];
+			}[] = query.pages;
+			total = pages.length;
+			for (const [index, page] of pages.entries()) {
+				const {title} = page;
+				onProgress?.({
+					action: 'fix',
+					total,
+					done: index,
+					title,
+					failedTitles: [...failedTitles],
+					finished: false,
+				});
+				try {
+					const revision = page.revisions?.[0];
+					if (!revision) {
+						throw new Error('Revision not found');
+					}
+					const {content} = revision.slots['main'];
 					const newContent = content.replace(regex, text);
-					deferreds[deferreds.length] = api.postWithToken('csrf', {
+					await api.postWithToken('csrf', {
 						action: 'edit',
 						format: 'json',
 						formatversion: '2',
-						title: page.title,
+						title,
 						text: newContent,
 						tags: OPTIONS.apiTag,
-						basetimestamp: page.revisions[0].timestamp,
+						basetimestamp: revision.timestamp,
 						summary,
 					});
+				} catch {
+					failedTitles[failedTitles.length] = title;
 				}
-				return $.when(...deferreds);
+				onProgress?.({
+					action: 'fix',
+					total,
+					done: index + 1,
+					title,
+					failedTitles: [...failedTitles],
+					finished: false,
+				});
+				if (index + 1 < total) {
+					await sleep(EDIT_INTERVAL);
+				}
+			}
+			deferred.resolveWith(self, [failedTitles]);
+		})()
+			.catch((error: unknown) => {
+				deferred.rejectWith(self, [error]);
+			})
+			.finally(() => {
+				onProgress?.({
+					action: 'fix',
+					total,
+					done: total,
+					title: '',
+					failedTitles: [...failedTitles],
+					finished: true,
+				});
 			});
+		return deferred.promise();
 	},
 	loadTabCont(tabname, callback, reload) {
 		const self = this;

@@ -2,7 +2,7 @@
 import {CdxButton, CdxDialog, CdxProgressBar} from '@wikimedia/codex';
 import {computed, nextTick, ref, watch} from 'vue';
 import {PROGRESS_AUTO_CLOSE_DELAY} from './modules/constant';
-import type {RedirectCreateProgress} from './modules/types';
+import type {RedirectProgress} from './modules/types';
 import {ToolsRedirect} from './modules/core';
 import {getMessage} from './modules/util/getMessage';
 
@@ -15,7 +15,7 @@ const activeTab = ref('view');
 const viewContainer = ref<HTMLElement>();
 const createContainer = ref<HTMLElement>();
 
-const createProgress = ref<RedirectCreateProgress | null>(null);
+const redirectProgress = ref<RedirectProgress | null>(null);
 const isProgressOpen = ref(false);
 let closeProgressTimer: number | undefined;
 
@@ -26,17 +26,17 @@ const clearCloseProgressTimer = (): void => {
 	}
 };
 
-props.controller.onCreateProgress((progress) => {
-	// Only open the dialog when a new creation starts, so that closing it while running does not pop it up again
-	const isRunning = createProgress.value !== null && !createProgress.value.finished;
-	createProgress.value = progress;
+props.controller.onProgress((progress) => {
+	// Only open the dialog when a new operation starts, so that closing it while running does not pop it up again
+	const isRunning = redirectProgress.value !== null && !redirectProgress.value.finished;
+	redirectProgress.value = progress;
 	if (progress && !isRunning) {
 		clearCloseProgressTimer();
 		isProgressOpen.value = true;
 	}
 	if (progress?.finished) {
 		clearCloseProgressTimer();
-		// Close it automatically after a successful creation; keep it open when there is a failure list to read
+		// Close it automatically after a successful operation; keep it open when there is a failure list to read
 		if (progress.total && !progress.failedTitles.length) {
 			closeProgressTimer = window.setTimeout(() => {
 				closeProgressTimer = undefined;
@@ -46,36 +46,44 @@ props.controller.onCreateProgress((progress) => {
 	}
 });
 
+const progressTitle = computed<string>(() => {
+	return getMessage(redirectProgress.value?.action === 'fix' ? 'progressfixtitle' : 'progresstitle');
+});
+
 const progressMax = computed<number>(() => {
-	return Math.max(createProgress.value?.total ?? 0, 1);
+	return Math.max(redirectProgress.value?.total ?? 0, 1);
 });
 
 const progressValue = computed<number>(() => {
-	return createProgress.value?.done ?? 0;
+	return redirectProgress.value?.done ?? 0;
 });
 
 const progressStatus = computed<string>(() => {
-	const progress = createProgress.value;
+	const progress = redirectProgress.value;
 	if (!progress) {
 		return '';
 	}
+	const isFix = progress.action === 'fix';
 	if (!progress.total) {
-		return progress.finished ? getMessage('progressinterrupted') : getMessage('progresswaiting');
+		if (progress.finished) {
+			return getMessage(isFix ? 'progressfixinterrupted' : 'progressinterrupted');
+		}
+		return getMessage(isFix ? 'progressfixwaiting' : 'progresswaiting');
 	}
 	if (progress.finished) {
 		return progress.failedTitles.length
-			? getMessage('progressfailed')
+			? getMessage(isFix ? 'progressfixfailed' : 'progressfailed')
 					.replace('$1', String(progress.total))
 					.replace('$2', String(progress.failedTitles.length))
-			: getMessage('progressdone').replace('$1', String(progress.total));
+			: getMessage(isFix ? 'progressfixdone' : 'progressdone').replace('$1', String(progress.total));
 	}
-	return getMessage('progresscreating')
+	return getMessage(isFix ? 'progressfixing' : 'progresscreating')
 		.replace('$1', String(Math.min(progress.done + 1, progress.total)))
 		.replace('$2', String(progress.total));
 });
 
 const progressCurrentTitle = computed<string>(() => {
-	const progress = createProgress.value;
+	const progress = redirectProgress.value;
 	if (!progress || progress.finished || !progress.title) {
 		return '';
 	}
@@ -83,11 +91,14 @@ const progressCurrentTitle = computed<string>(() => {
 });
 
 const progressFailedTitles = computed<string>(() => {
-	const progress = createProgress.value;
+	const progress = redirectProgress.value;
 	if (!progress?.finished || !progress.failedTitles.length) {
 		return '';
 	}
-	return getMessage('progressfailedlist').replace('$1', progress.failedTitles.join('、'));
+	return getMessage(progress.action === 'fix' ? 'progressfixfailedlist' : 'progressfailedlist').replace(
+		'$1',
+		progress.failedTitles.join('、')
+	);
 });
 
 const open = () => {
@@ -161,7 +172,7 @@ watch(isProgressOpen, (open) => {
 	</cdx-dialog>
 	<cdx-dialog
 		v-model:open="isProgressOpen"
-		:title="getMessage('progresstitle')"
+		:title="progressTitle"
 		:use-close-button="false"
 		:default-action="{label: getMessage('progressclose')}"
 		@default="isProgressOpen = false"
