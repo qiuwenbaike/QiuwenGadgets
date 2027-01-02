@@ -37,6 +37,13 @@ const setMessages = (): void => {
 		'toolsredirect-progressdone': '已创建$1个重定向。',
 		'toolsredirect-progressfailed': '共$1个重定向，其中$2个创建失败。',
 		'toolsredirect-progressfailedlist': '创建失败：$1',
+		'toolsredirect-progressfixtitle': '重定向修复进度',
+		'toolsredirect-progressfixwaiting': '正在准备修复重定向……',
+		'toolsredirect-progressfixing': '正在修复第$1个重定向（共$2个）',
+		'toolsredirect-progressfixinterrupted': '修复过程中断，请稍后重试。',
+		'toolsredirect-progressfixdone': '已修复$1个重定向。',
+		'toolsredirect-progressfixfailed': '共$1个重定向，其中$2个修复失败。',
+		'toolsredirect-progressfixfailedlist': '修复失败：$1',
 		'toolsredirect-progressclose': '关闭',
 	} satisfies Record<MessageKey, string>;
 	const DEFAULT_MESSAGES_HANT = {
@@ -73,6 +80,13 @@ const setMessages = (): void => {
 		'toolsredirect-progressdone': '已創建$1個重新導向。',
 		'toolsredirect-progressfailed': '共$1個重新導向，其中$2個創建失敗。',
 		'toolsredirect-progressfailedlist': '創建失敗：$1',
+		'toolsredirect-progressfixtitle': '重新導向修復進度',
+		'toolsredirect-progressfixwaiting': '正在準備修復重新導向……',
+		'toolsredirect-progressfixing': '正在修復第$1個重新導向（共$2個）',
+		'toolsredirect-progressfixinterrupted': '修復過程中斷，請稍後重試。',
+		'toolsredirect-progressfixdone': '已修復$1個重新導向。',
+		'toolsredirect-progressfixfailed': '共$1個重新導向，其中$2個修復失敗。',
+		'toolsredirect-progressfixfailedlist': '修復失敗：$1',
 		'toolsredirect-progressclose': '關閉',
 	} satisfies Record<MessageKey, string>;
 
