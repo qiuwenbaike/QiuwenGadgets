@@ -59,12 +59,16 @@ const refToolbarConfig = (): void => {
 				autofillid: 'url',
 			},
 			{
+				field: 'publisher',
+				autofillprop: 'publisher',
+			},
+			{
 				field: 'website',
 				autofillprop: 'journal',
 			},
 			{
-				field: 'publisher',
-				autofillprop: 'publisher',
+				field: 'date',
+				autofillprop: 'date',
 			},
 			{
 				field: 'accessdate',
@@ -95,6 +99,9 @@ const refToolbarConfig = (): void => {
 				autofillprop: 'first-incr',
 				increment_group: 'author',
 				increment_button: true,
+			},
+			{
+				field: 'editor',
 			},
 			{
 				field: 'location',
@@ -121,10 +128,6 @@ const refToolbarConfig = (): void => {
 				autofillprop: 'doi',
 			},
 			{
-				field: 'date',
-				autofillprop: 'date',
-			},
-			{
 				field: 'quote',
 			},
 		]
@@ -148,15 +151,9 @@ const refToolbarConfig = (): void => {
 				autofillid: 'url',
 			},
 			{
-				field: 'accessdate',
-			},
-			{
 				field: 'work',
 				tooltip: 'cite-work-tooltip',
 				autofillprop: 'journal',
-			},
-			{
-				field: 'agency',
 			},
 			{
 				field: 'issue',
@@ -166,8 +163,14 @@ const refToolbarConfig = (): void => {
 				autofillprop: 'publisher',
 			},
 			{
+				field: 'agency',
+			},
+			{
 				field: 'date',
 				autofillprop: 'date',
+			},
+			{
+				field: 'accessdate',
 			},
 			{
 				field: 'ref',
@@ -195,6 +198,9 @@ const refToolbarConfig = (): void => {
 				autofillprop: 'first-incr',
 				increment_group: 'author',
 				increment_button: true,
+			},
+			{
+				field: 'editor',
 			},
 			{
 				field: 'location',
@@ -247,8 +253,8 @@ const refToolbarConfig = (): void => {
 				autofillprop: 'title',
 			},
 			{
-				field: 'date',
-				autofillprop: 'year',
+				field: 'url',
+				autofillid: 'url',
 			},
 			{
 				field: 'publisher',
@@ -257,10 +263,6 @@ const refToolbarConfig = (): void => {
 			{
 				field: 'location',
 				autofillprop: 'location',
-			},
-			{
-				field: 'isbn',
-				/* "autofillid":"isbn", */ autofillprop: 'isbn',
 			},
 			{
 				field: 'page',
@@ -276,11 +278,15 @@ const refToolbarConfig = (): void => {
 				autofillprop: 'edition',
 			},
 			{
-				field: 'url',
-				autofillid: 'url',
+				field: 'date',
+				autofillprop: 'year',
 			},
 			{
 				field: 'accessdate',
+			},
+			{
+				field: 'isbn',
+				/* "autofillid":"isbn", */ autofillprop: 'isbn',
 			},
 			{
 				field: 'ref',
@@ -352,6 +358,9 @@ const refToolbarConfig = (): void => {
 			{
 				field: 'coauthors',
 				autofillprop: 'coauthors',
+			},
+			{
+				field: 'editor',
 			},
 			{
 				field: 'title',

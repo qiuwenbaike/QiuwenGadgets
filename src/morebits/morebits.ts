@@ -2842,6 +2842,7 @@ interface WikiPageLoadQuery {
 	titles: string;
 	format: string;
 	rvprop?: string;
+	rvslots?: string;
 	rvlimit?: number;
 	rvstartid?: number | string | null;
 	redirects?: string;
@@ -2883,6 +2884,7 @@ interface WikiPageLookupCreationQuery {
 	titles: string;
 	rvlimit: number;
 	rvprop: string;
+	rvslots?: string;
 	rvdir: string;
 	format: string;
 	rvsection?: number;
@@ -3120,6 +3122,7 @@ class WikiPage {
 
 		if (this.ctx.editMode === 'all') {
 			this.ctx.loadQuery.rvprop = 'content|timestamp'; // get the page content at the same time, if needed
+			this.ctx.loadQuery.rvslots = 'main';
 		} else if (this.ctx.editMode === 'revert') {
 			this.ctx.loadQuery.rvprop = 'timestamp';
 			this.ctx.loadQuery.rvlimit = 1;
@@ -3798,6 +3801,7 @@ class WikiPage {
 		if (this.ctx.lookupNonRedirectCreator) {
 			query.rvsection = 0;
 			query.rvprop += '|content';
+			query.rvslots = 'main';
 		}
 		if (this.ctx.followRedirect) {
 			query.redirects = ''; // follow all redirects
@@ -4102,7 +4106,7 @@ class WikiPage {
 		if (this.ctx.pageExists) {
 			[rev] = page.revisions;
 			this.ctx.lastEditTime = rev.timestamp;
-			this.ctx.pageText = rev.content;
+			this.ctx.pageText = rev.slots?.main?.content ?? '';
 			this.ctx.pageID = page.pageid;
 		} else {
 			this.ctx.pageText = ''; // allow for concatenation, etc.
@@ -4402,7 +4406,7 @@ class WikiPage {
 			this.ctx.onLookupCreationFailure!(this);
 			return;
 		}
-		if (!this.ctx.lookupNonRedirectCreator || !this.isTextRedirect(rev.content)) {
+		if (!this.ctx.lookupNonRedirectCreator || !this.isTextRedirect(rev.slots?.main?.content ?? '')) {
 			this.ctx.creator = rev.user;
 			if (!this.ctx.creator) {
 				this.ctx.statusElement.error(uls('无法获取页面创建者的名字', '無法取得頁面建立者的名字'));
@@ -4435,7 +4439,7 @@ class WikiPage {
 		const response = (this.ctx.lookupCreationApi!.getResponse() as WikiPageApiResponse).query;
 		const revs = response.pages[0].revisions;
 		for (const rev of revs) {
-			if (!this.isTextRedirect(rev.content)) {
+			if (!this.isTextRedirect(rev.slots?.main?.content ?? '')) {
 				this.ctx.creator = rev.user;
 				this.ctx.timestamp = rev.timestamp;
 				break;
@@ -4930,7 +4934,11 @@ type WikiPageApiRevision = {
 	user: string;
 	userhidden?: boolean;
 	timestamp: string;
-	content: string;
+	slots?: {
+		main?: {
+			content?: string;
+		};
+	};
 };
 type WikiPageApiPage = {
 	title: string;

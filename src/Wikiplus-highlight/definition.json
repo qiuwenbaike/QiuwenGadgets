@@ -9,7 +9,7 @@
 		"ext.gadget.Wikiplus",
 		"mediawiki.jqueryMsg",
 		"mediawiki.Title",
-		"oojs-ui",
+		"oojs-ui-windows",
 		"user.options"
 	],
 	"rights": ["skipcaptcha"]

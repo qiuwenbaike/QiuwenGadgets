@@ -344,7 +344,7 @@ const ToolsRedirect: ToolsRedirectApi = {
 					if (!revision) {
 						throw new Error('Revision not found');
 					}
-					const {content} = revision.slots['main'];
+					const {content} = revision.slots.main;
 					const newContent = content.replace(regex, text);
 					await api.postWithToken('csrf', {
 						action: 'edit',

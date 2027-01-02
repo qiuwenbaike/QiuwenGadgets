@@ -1,5 +1,5 @@
 allowBuilds:
-  "@parcel/watcher": false
+  '@parcel/watcher': false
   core-js: false
   esbuild: true
   vue-demi: false
@@ -24,10 +24,12 @@ overrides:
   fast-uri: '>=4.1.3'
   known-css-properties: latest
   ini: '>=1.3.6'
-  minimatch: ">=11.0.1"
+  minimatch: '>=11.0.1'
+  domutils: '>=4.1.0'
+  css-what: '>=8.1.0'
 patchedDependencies:
   alpha-sort: patches/alpha-sort.patch
   esbuild-css-modules-plugin: patches/esbuild-css-modules-plugin.patch
   types-mediawiki-api: patches/types-mediawiki-api.patch
 publicHoistPattern:
-  - "*eslint-plugin*"
+  - '*eslint-plugin*'

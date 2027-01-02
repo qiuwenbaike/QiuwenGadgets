@@ -61,7 +61,7 @@ var init_styles = __esm({
 var getObject;
 var isGlobal;
 var init_dist = __esm({
-  "node_modules/.pnpm/@bhsd+browser@2.4.0_culori@4.0.2/node_modules/@bhsd/browser/dist/index.js"() {
+  "node_modules/.pnpm/@bhsd+browser@2.4.1_culori@4.0.2/node_modules/@bhsd/browser/dist/index.js"() {
     getObject = (key) => JSON.parse(String(localStorage.getItem(key)));
     isGlobal = (prop) => Object.hasOwn(globalThis, prop);
   }
@@ -230,7 +230,7 @@ var init_main = __esm({
           version,
           ...wphl
         };
-        const CM_CDN = "https://gitcdn.qiuwen.net.cn/InterfaceAdmin/codemirror-mediawiki/raw/branch/npm/dist/mw.min.js?version=20261130";
+        const CM_CDN = "https://gitcdn.qiuwen.net.cn/InterfaceAdmin/codemirror-mediawiki/raw/commit/882ac6d32/dist/mw.min.js";
         if (typeof CodeMirror6 !== "function") {
           await $.ajax(CM_CDN, {
             dataType: "script",

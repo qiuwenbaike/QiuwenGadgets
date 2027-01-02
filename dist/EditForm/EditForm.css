@@ -66,6 +66,13 @@
   margin-top: 1em;
   background: rgba(255, 255, 255, 0.75);
 }
+.skin-citizen .wikiEditor-ui-toolbar .tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.skin-citizen .wikiEditor-ui-toolbar .group {
+  height: auto;
+}
 
 /* </nowiki> */
 

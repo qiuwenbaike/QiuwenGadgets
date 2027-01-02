@@ -38,14 +38,9 @@ function _toPropertyKey(t) {
   return "symbol" == typeof i ? i : i + "";
 }
 function _toPrimitive(t, e) {
-  if ("object" != typeof t || !t) return t;
-  var r;
-  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-    var i = r.call(t, e || "default");
-    if ("object" != typeof i) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === e ? String : Number)(t);
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--; ) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 var import_ext_gadget = require("ext.gadget.i18n");
 var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
@@ -1976,9 +1971,10 @@ var WikiPage = class WikiPage2 {
       let rev;
       this.ctx.pageExists = !page.missing;
       if (this.ctx.pageExists) {
+        var _rev$slots$main$conte, _rev$slots;
         [rev] = page.revisions;
         this.ctx.lastEditTime = rev.timestamp;
-        this.ctx.pageText = rev.content;
+        this.ctx.pageText = (_rev$slots$main$conte = (_rev$slots = rev.slots) === null || _rev$slots === void 0 || (_rev$slots = _rev$slots.main) === null || _rev$slots === void 0 ? void 0 : _rev$slots.content) !== null && _rev$slots$main$conte !== void 0 ? _rev$slots$main$conte : "";
         this.ctx.pageID = page.pageid;
       } else {
         this.ctx.pageText = "";
@@ -2172,6 +2168,7 @@ var WikiPage = class WikiPage2 {
       });
     });
     _defineProperty(this, "fnLookupCreationSuccess", () => {
+      var _rev$slots$main$conte2, _rev$slots2;
       const response = this.ctx.lookupCreationApi.getResponse().query;
       if (!this.fnCheckPageName(response, this.ctx.onLookupCreationFailure)) {
         return;
@@ -2182,7 +2179,7 @@ var WikiPage = class WikiPage2 {
         this.ctx.onLookupCreationFailure(this);
         return;
       }
-      if (!this.ctx.lookupNonRedirectCreator || !this.isTextRedirect(rev.content)) {
+      if (!this.ctx.lookupNonRedirectCreator || !this.isTextRedirect((_rev$slots$main$conte2 = (_rev$slots2 = rev.slots) === null || _rev$slots2 === void 0 || (_rev$slots2 = _rev$slots2.main) === null || _rev$slots2 === void 0 ? void 0 : _rev$slots2.content) !== null && _rev$slots$main$conte2 !== void 0 ? _rev$slots$main$conte2 : "")) {
         this.ctx.creator = rev.user;
         if (!this.ctx.creator) {
           this.ctx.statusElement.error(uls("无法获取页面创建者的名字", "無法取得頁面建立者的名字"));
@@ -2209,7 +2206,8 @@ var WikiPage = class WikiPage2 {
       const response = this.ctx.lookupCreationApi.getResponse().query;
       const revs = response.pages[0].revisions;
       for (const rev of revs) {
-        if (!this.isTextRedirect(rev.content)) {
+        var _rev$slots$main$conte3, _rev$slots3;
+        if (!this.isTextRedirect((_rev$slots$main$conte3 = (_rev$slots3 = rev.slots) === null || _rev$slots3 === void 0 || (_rev$slots3 = _rev$slots3.main) === null || _rev$slots3 === void 0 ? void 0 : _rev$slots3.content) !== null && _rev$slots$main$conte3 !== void 0 ? _rev$slots$main$conte3 : "")) {
           this.ctx.creator = rev.user;
           this.ctx.timestamp = rev.timestamp;
           break;
@@ -2686,6 +2684,7 @@ var WikiPage = class WikiPage2 {
     };
     if (this.ctx.editMode === "all") {
       this.ctx.loadQuery.rvprop = "content|timestamp";
+      this.ctx.loadQuery.rvslots = "main";
     } else if (this.ctx.editMode === "revert") {
       this.ctx.loadQuery.rvprop = "timestamp";
       this.ctx.loadQuery.rvlimit = 1;
@@ -3302,6 +3301,7 @@ ${uls("单击确定以确定，或单击取消以取消操作。", "點擊確定
     if (this.ctx.lookupNonRedirectCreator) {
       query.rvsection = 0;
       query.rvprop += "|content";
+      query.rvslots = "main";
     }
     if (this.ctx.followRedirect) {
       query.redirects = "";

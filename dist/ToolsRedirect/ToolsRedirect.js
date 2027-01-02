@@ -415,7 +415,7 @@ ${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== n
           }
           const {
             content
-          } = revision.slots["main"];
+          } = revision.slots.main;
           const newContent = content.replace(regex, text);
           await api.postWithToken("csrf", {
             action: "edit",

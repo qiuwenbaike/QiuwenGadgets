@@ -588,10 +588,14 @@ const evaluate = (params: XfdParams, statusContainer: HTMLElement | null, restor
 		return;
 	}
 	const date = new Morebits.date(); // XXX: avoid use of client clock, still used by TfD, FfD and CfD
+	// XFD record pages follow the Beijing calendar day. Between 00:00 and
+	// 08:00 Beijing time the UTC date is still the previous day, so formatting
+	// in UTC+8 keeps those nominations on the upcoming local day's page.
+	const logDate: string = date.format('YYYY/MM/DD', 8 * 60);
 	switch (params.category) {
 		case 'afd': {
 			// AFD
-			params.logpage = `Qiuwen_talk:存废讨论/记录/${date.format('YYYY/MM/DD', 'utc')}`;
+			params.logpage = `Qiuwen_talk:存废讨论/记录/${logDate}`;
 			params.lognomination =
 				Twinkle.getPref('logXfdNominations') === true &&
 				!Twinkle.getPref('noLogOnXfdNomination').includes(params.xfdcat);
@@ -615,7 +619,7 @@ const evaluate = (params: XfdParams, statusContainer: HTMLElement | null, restor
 		}
 		case 'ffd': {
 			// FFD
-			params.logpage = `Qiuwen_talk:存废讨论/记录/${date.format('YYYY/MM/DD', 'utc')}`;
+			params.logpage = `Qiuwen_talk:存废讨论/记录/${logDate}`;
 			params.lognomination =
 				Twinkle.getPref('logXfdNominations') === true &&
 				!Twinkle.getPref('noLogOnXfdNomination').includes('ffd');
